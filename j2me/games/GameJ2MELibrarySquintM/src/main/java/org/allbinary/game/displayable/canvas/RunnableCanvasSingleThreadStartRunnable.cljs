@@ -1,0 +1,61 @@
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.displayable.canvas
+
+(ns RunnableCanvasSingleThreadStartRunnable (:require-macros [JR]))
+
+(JR/register 'RunnableCanvasSingleThreadStartRunnable 'GameRunnable '[])
+
+(def jclinit-state (atom 0))
+(declare jclinit)
+
+(defn jclinit_p1 []
+  (let [this nil]
+    nil))
+
+(defn jclinit [] (jclinit_p1) nil)
+
+(defn jinitfields [this]
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :runnableCanvas nil)
+    (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
+  this)
+
+    
+(defn jinit_1 [this p_demoCanvas]
+  (let [ l_demoCanvas (volatile! p_demoCanvas)]
+    (GameRunnable/jinit_0 this) (jinitfields this)
+        (JR/fset this :runnableCanvas @l_demoCanvas))
+  this)
+
+(defn jnew_1 [p_demoCanvas ]
+  (let [o (JR/alloc 'RunnableCanvasSingleThreadStartRunnable)] (jinit_1 o p_demoCanvas) o))
+
+    
+(defn jm_run_0 [this]
+  (let [ l_commonStrings (volatile! nil) l_e (volatile! nil)]
+        (try (do
+            (JR/invoke (JR/fget this :runnableCanvas) :jm_run_0))
+            (catch :default jt (let [je (JR/caught jt)] (cond
+                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+            (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
+            (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :RUN) @l_e)) :else (throw jt)))))))
+
+    
+(defn jm_processLoopSleep_0 [this]
+  (let []
+        (JR/invoke (JR/fget this :runnableCanvas) :jm_processLoopSleep_0)))
+
+
+

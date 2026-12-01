@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMSquint</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMSquint</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibrarySquintM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibrarySquintM</module>
+        <!--
+        <module>../../../../working_thirdpartysquint/security/BouncyCastleDESJavaLibrarySquintM</module>
+        <module>../../../../working_thirdpartysquint/communication/XmlRpc/XmlRpcJavaLibrarySquintM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibrarySquintM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibrarySquintM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibrarySquintM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibrarySquintM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibrarySquintM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibrarySquintM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibrarySquintM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibrarySquintM</module>
+
+        <module>../../DebugJavaLibrarySquintM</module>             
+        <module>../../ResourceLibrarySquintM</module>
+        <module>../../ResourceJ2MEJavaLibrarySquintM</module>
+        <!--<module>../../AndroidResourceLibrarySquintM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibrarySquintM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibrarySquintM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibrarySquintM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibrarySquintM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibrarySquintM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibrarySquintM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibrarySquintM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibrarySquintM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibrarySquintM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibrarySquintM</module>
+
+        <module>../../media/graphics/animation/AnimationLibrarySquintM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibrarySquintM</module>
+
+        <module>../../games/GameInputLibrarySquintM</module>
+
+        <module>../../games/GameScoresBaseJavaLibrarySquintM</module>
+        <module>../../games/GameScoresBaseJ2MELibrarySquintM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibrarySquintM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibrarySquintM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibrarySquintM</module>   
+        <module>../../games/GameConfigurationJavaLibrarySquintM</module>
+
+        <module>../../games/GameIntermissionLibrarySquintM</module>
+
+        <module>../../GroupLibrarySquintM</module>
+
+        <module>../../input/NoSensorJavaLibrarySquintM</module>
+
+        <module>../../input/AllBinarySensorJavaLibrarySquintM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibrarySquintM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibrarySquintM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibrarySquintM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibrarySquintM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibrarySquintM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibrarySquintM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibrarySquintM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibrarySquintM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibrarySquintM</module>
+        <module>../../input/MotionGestureJavaLibrarySquintM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibrarySquintM</module>
+
+        <module>../../games/GameInputPersistanceLibrarySquintM</module>
+        <module>../../games/GameInputNoPersistanceLibrarySquintM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibrarySquintM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibrarySquintM</module>
+        <module>../../input/NoGyroSensorJavaLibrarySquintM</module>
+        <module>../../input/JSEGyroSensorJavaLibrarySquintM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibrarySquintM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibrarySquintM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibrarySquintM</module>
+        <module>../../media/sound/NoPlayerJavaLibrarySquintM</module>
+        <module>../../media/sound/SoundJ2MELibrarySquintM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibrarySquintM</module>
+        <module>../../media/motion/NoVibrateJavaLibrarySquintM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibrarySquintM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibrarySquintM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibrarySquintM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibrarySquintM</module>
+        
+        <module>../../media/graphics/FormJavaLibrarySquintM</module>
+        <module>../../media/graphics/FormBaseJavaLibrarySquintM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibrarySquintM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibrarySquintM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibrarySquintM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibrarySquintM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibrarySquintM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibrarySquintM</module>
+        <module>../../games/GameResourceJavaLibrarySquintM</module>
+        <module>../../games/GameSoundsJavaLibrarySquintM</module>
+
+        <module>../../input/TouchInputLibrarySquintP</module>
+
+        <module>../../media/MediaDataSquintM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibrarySquintM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibrarySquintM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibrarySquintM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibrarySquintM</module>
+
+        <module>../../FullScreenNoneJavaLibrarySquintM</module>
+        <!--
+        <module>../../FullScreenJavaLibrarySquintM</module>
+        -->
+
+        <module>../../../physics/VelocityLibrarySquintM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibrarySquintM</module>
+
+        <module>../../lib/TrigJ2MELibrarySquintM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibrarySquintM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibrarySquintM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibrarySquintM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibrarySquintM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibrarySquintM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibrarySquintM</module>
+
+        <module>../GameNotificationJavaLibrarySquintM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibrarySquintM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibrarySquintM</module>
+        <module>../SWTJavaLibrarySquintM</module>
+        <module>../GameJ2MELibrarySquintM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOSquintM</module>
+        -->
+    
+    </modules>
+
+</project>
+

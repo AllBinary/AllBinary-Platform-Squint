@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPSquint</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPSquint</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibrarySquintP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibrarySquintM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibrarySquintM</module>        
+
+        <module>../data/DataTableInterfacesSquintM</module>
+        
+        <module>../QueueJavaLibrarySquintM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibrarySquintM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibrarySquintM</module>
+
+        <module>../JavaUtilLibrarySquintM</module>
+        <module>../NullInitInfoJavaLibrarySquintM</module>        
+        <module>../InitInfoJavaLibrarySquintM</module>
+        <module>../PreLoaderHttpJavaLibrarySquintM</module>
+        
+        <module>../TagsBaseJavaLibrarySquintM</module>
+        <module>../CustomLoaderJavaLibrarySquintM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibrarySquintM</module>
+        <module>../logic/data/file/FileJavaLibrarySquintM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibrarySquintM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibrarySquintM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibrarySquintM</module>
+
+        <module>../VisualStyleJavaLibrarySquintM</module>
+
+        <module>../ConfigurationJavaLibrarySquintM</module>
+
+        <module>../VisualTransformBaseJavaLibrarySquintM</module>
+
+        <module>../CategoryBaseJavaLibrarySquintM</module>
+        <module>../CategoryJavaLibrarySquintM</module>
+
+        <module>../UserJavaLibrarySquintM</module>
+
+        <module>../PaymentGatewayBaseJavaLibrarySquintM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibrarySquintM</module>
+        <module>../PaymentGatewayJavaLibrarySquintM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibrarySquintM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibrarySquintM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibrarySquintM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibrarySquintM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibrarySquintM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibrarySquintM</module>
+        <module>../data/EntityOrderHistoryJavaLibrarySquintM</module>
+        <module>../data/EntityPaymentGatewayJavaLibrarySquintM</module>
+        <module>../data/EntityVisualTransformJavaLibrarySquintM</module>
+        <module>../data/EntityUserJavaLibrarySquintM</module>
+        <module>../data/EntityWorkflowJavaLibrarySquintM</module>
+
+        <module>../SMTPConfigurationJavaLibrarySquintM</module>
+        <module>../SMTPBaseJavaLibrarySquintM</module>
+
+        <module>../VisualTransformJavaLibrarySquintM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibrarySquintM</module>
+        <module>../GatewayJavaLibrarySquintM</module>
+        
+        <module>../WorkflowBaseJavaLibrarySquintM</module>
+        <module>../WorkflowJavaLibrarySquintM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibrarySquintM</module>
+        <module>../BlisketPreVOJavaLibrarySquintM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibrarySquintM</module>
+
+        <module>../UserCommerceJavaLibrarySquintM</module>
+
+        <module>../CustomizerValidatorsJavaLibrarySquintM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibrarySquintM</module>
+        <module>../BlisketBaseJavaLibrarySquintM</module>
+
+        <module>../logging/LoggingGAEAllSquintM</module>
+        <module>../BlisketJavaLibrarySquintM</module>
+        
+    </modules>
+
+</project>
+

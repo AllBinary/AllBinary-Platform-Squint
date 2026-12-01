@@ -1,0 +1,52 @@
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android
+
+(ns ActivityFractureUtil (:require-macros [JR]))
+
+(JR/register 'ActivityFractureUtil nil '[])
+
+(def jclinit-state (atom 0))
+(declare jclinit)
+
+(defn jclinit_p1 []
+  (let [this nil]
+    nil))
+
+(defn jclinit [] (jclinit_p1) nil)
+
+(defn jinitfields [this]
+  this)
+
+(defn jinit_0 [this]
+  nil
+  (jinitfields this))
+
+(defn jnew_0 []
+  (let [o (JR/alloc 'ActivityFractureUtil)] (jinit_0 o) o))
+
+    
+(defn jm_process_1 [this p_activity]
+  (let [ l_activity (volatile! p_activity)]
+        nil))
+(JR/signature 'ActivityFractureUtil :jm_process_1 "Landroid/app/Activity;" 'jm_process_1)
+
+    
+(defn jm_setFullScreen_1 [this p_activity]
+  (let [ l_activity (volatile! p_activity)]
+        nil))
+(JR/signature 'ActivityFractureUtil :jm_setFullScreen_1 "Landroid/app/Activity;" 'jm_setFullScreen_1)
+
+
+

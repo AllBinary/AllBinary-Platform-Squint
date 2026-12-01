@@ -1,0 +1,73 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPlatformWithIntegrationPOMSquint</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPlatformWithIntegrationPOMSquint</name>
+    <url>http://www.allbinary.com/</url>
+    
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../../AllBinary-Platform-Integrationsquint</module>
+        
+<!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibrarySquintM</module>-->
+        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibrarySquintM</module>
+        
+        <module>../j2me/FullScreenJavaLibrarySquintM</module>
+
+        <module>../j2me/SWTToJ2MELibrarySquintM</module>
+        
+        <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibrarySquintM</module>
+        <module>../graphics/opengl/Min3dForNullJavaLibrarySquintM</module>
+        <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibrarySquintM</module>
+        <module>../graphics/opengl/OpenGLESJavaLibrarySquintM</module>
+        <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibrarySquintM</module>
+        <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibrarySquintM</module>
+
+        <module>../j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibrarySquintM</module>        
+        <module>../j2me/media/graphics/geography/map/GeographicMapLibrarySquintM</module>
+        <module>../j2me/media/graphics/geography/GeographicPathFindingLibrarySquintM</module>
+        <module>../j2me/media/graphics/geography/map/RaceTrackGeographicMapLibrarySquintM</module>
+        <module>../j2me/media/graphics/geography/map/BasicTopViewGeographicMapJavaLibrarySquintM</module>
+        <module>../j2me/games/arcade/platformer/TopViewGameBehaviorJavaLibrarySquintM</module>
+
+        <module>../j2me/games/GameJ2MEOptionalLibraryPOSquintM</module>
+
+        <module>../j2me/media/graphics/geography/map/GraphSquintP</module>
+        <module>../j2me/games/strategy/rts/RTSGameJavaLibrarySquintP</module>
+        
+        <!--<module>../j2me/android/AllBinaryPlatformAndroidLibraryPOSquintM</module>-->
+
+    </modules>
+
+    <dependencies>
+        
+    </dependencies>
+
+</project>
+

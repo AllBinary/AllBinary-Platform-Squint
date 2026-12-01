@@ -1,0 +1,142 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMSquint</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMSquint</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibrarySquintM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibrarySquintM</module>
+
+        <module>../../../physics/MovementJavaLibrarySquintM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibrarySquintM</module>
+        <module>../../games/PickupGameJavaLibrarySquintM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibrarySquintM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibrarySquintM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibrarySquintM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibrarySquintM</module>
+        <!--<module>../../games/licensing/PartnerHTMLJavaLibrarySquintM</module>-->
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibrarySquintM</module>-->
+        <module>../../games/licensing/NoGameLicensingJavaLibrarySquintM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibrarySquintM</module>
+        <!--<module>../../games/licensing/GameLicensingOnlyNormalJavaLibrarySquintM</module>-->
+        <module>../../games/licensing/GameLicensingBaseJavaLibrarySquintM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibrarySquintM</module>
+        <module>../../games/GameScoresBaseHTMLLibrarySquintM</module>
+        <module>../../games/GameScoresBaseJ2MELibrarySquintM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibrarySquintM</module>
+        <!--<module>../../games/GameScoresRemoteAndLocalJavaLibrarySquintM</module>-->
+
+        <module>../../../store/ThirdPartyStoreJavaLibrarySquintM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibrarySquintM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibrarySquintM</module>
+        <module>../../games/CollisionLibrarySquintM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibrarySquintM</module>
+
+        <module>../../games/PickupLayerJavaLibrarySquintM</module>
+
+        <module>../../games/DamageGameJavaLibrarySquintM</module>
+        <module>../../games/DropJavaLibrarySquintM</module>
+        <module>../../games/WeaponLayerJavaLibrarySquintM</module>
+
+        <module>../../games/CombatGameJavaLibrarySquintM</module>
+        <module>../../games/LifeJavaLibrarySquintM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibrarySquintM</module>
+        <module>../../games/LifeOrDeathDataJavaLibrarySquintM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibrarySquintM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibrarySquintM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibrarySquintM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibrarySquintM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibrarySquintM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibrarySquintM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackSquintP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../worksquint/j2me/games/strategy/rts/RTSGameJavaLibrarySquintP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibrarySquintP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibrarySquintM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibrarySquintM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibrarySquintM</module>
+
+        <module>../../input/TrackingEventJavaLibrarySquintM</module>
+        <module>../../../game/behavior/BehaviorLibrarySquintP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibrarySquintP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibrarySquintM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibrarySquintM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibrarySquintM</module>-->
+        <!--<module>../../android/VirtualKeyboardJavaLibrarySquintM</module>-->
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+

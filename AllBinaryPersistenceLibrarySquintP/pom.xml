@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPersistenceLibraryPSquint</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPersistenceLibraryPSquint</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        
+        <!--
+        -->
+        <module>../allbinary_src/cache/AllBinaryCacheLibrarySquintM</module>
+        <module>../allbinary_src/PermutationsJavaLibrarySquintM</module>
+        <module>../allbinary_src/logic/BasePreloaderFileJavaLibrarySquintM</module>
+        <module>../allbinary_src/logic/data/file/FileJavaLibrarySquintM</module>
+        <module>../allbinary_src/logic/data/file/FileJ2SEJavaLibrarySquintM</module>
+        <!--<module>../allbinary_src/data/DataJavaLibrarySquintM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileUnamedJavaLibrarySquintM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileAdvancedJavaLibrarySquintM</module>-->
+        <!--<module>../allbinary_src/PreLoaderJavaLibrarySquintM</module>-->
+        <!--<module>../allbinary_src/FileInitInfoJavaLibrarySquintM</module>-->
+        <!--<module>../allbinary_src/PreLoaderFileJavaLibrarySquintM</module>-->
+        <!--<module>../allbinary_src/PreLoaderLicenseJavaLibrarySquintM</module>-->
+        <module>../j2me/PCResourceLibrarySquintM</module>
+        <module>../j2me/ProgressJ2MEJavaLibrarySquintM</module>
+        <module>../allbinary_src/licensing/ClientInfoBaseJavaLibrarySquintM</module>
+        <!--<module>../allbinary_src/licensing/RemoteXmlRpcJavaLibrarySquintM</module>-->
+        <!--<module>../allbinary_src/licensing/LicenseClientJavaLibrarySquintM</module>-->
+
+        <!--
+        <module>../allbinary_src/PreLoaderLicenseJavaLibrarySquintM</module>
+        -->
+    </modules>
+
+</project>
+

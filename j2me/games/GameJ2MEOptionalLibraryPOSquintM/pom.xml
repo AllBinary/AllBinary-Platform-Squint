@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>GameJ2MEOptionalLibraryPOMSquint</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>GameJ2MEOptionalLibraryPOMSquint</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+        
+        <module>../../ProgressLazyJ2MEJavaLibrarySquintM</module>
+        <!--
+                <module>../../games/GameScoresBaseHTMLLibrarySquintM</module>
+                <module>../../games/GameScoresJ2MEJavaLibrarySquintM</module>
+                <module>../../../allbinary_src/licensing/RemoteXmlRpcJavaLibrarySquintM</module>
+                <module>../../games/GameScoresLocalLibrarySquintM</module>
+                <module>../../games/GameScoresRemoteAndLocalLibrarySquintM</module>
+        -->
+<!-- in GameJ2MELibraryPOM <module>../../media/graphics/ImageCacheJ2MEJavaLibrarySquintM</module>-->
+        <module>../../media/graphics/ImageCacheLazyJ2MEJavaLibrarySquintM</module>
+        <!--        <module>../../media/graphics/ImageCacheOpenGLESJavaLibrarySquintM</module>-->
+        <module>../../media/graphics/LazyGameResourceNoneJavaLibrarySquintM</module>
+
+<!-- in GameJ2MELibraryPOM <module>../../../graphics/opengl/OpenGLNoneJavaLibrarySquintM</module>-->
+
+        <!--
+                <module>../../../graphics/opengl/OpenGLESJavaLibrarySquintM</module>
+        -->
+
+<!-- in GameJ2MELibraryPOM <module>../../input/JSEGyroSensorJavaLibrarySquintM</module>-->
+        <!--        
+                <module>../../ProgressJ2MEJavaLibrarySquintM</module>
+        -->
+        <!--        
+                //At some point the GameInput libraries were here
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../worksquint/j2me/media/graphics/FormJMEJavaLibrarySquintM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../worksquint/j2me/media/graphics/FormJSEJavaLibrarySquintM</module>
+        -->
+
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibrarySquintM</module>
+<!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibrarySquintM</module>-->
+        <module>../../media/sound/MediaMIDP2ForHTMLJavaLibrarySquintM</module>
+
+        <!--
+                <module>../../../../worksquint/j2me/ScreenCaptureAndroidJavaLibrarySquintM</module>
+        -->
+    </modules>
+
+</project>
+

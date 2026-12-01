@@ -1,0 +1,87 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>OtherGraphicsMediaLibraryPSquint</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>OtherGraphicsMediaLibraryPSquint</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../../graphics/animation/vector/VectorAnimationBaseJavaLibrarySquintM</module>
+
+        <module>../../graphics/animation/vector/VectorAnimationJ2MEJavaLibrarySquintM</module>
+        <module>../../graphics/animation/vector/VectorAnimationJavaLibrarySquintM</module>
+
+        <module>../../graphics/VectorJavaLibrarySquintM</module>
+
+        <module>../../graphics/BoundsJavaLibrarySquintM</module>
+
+        <module>../../../../graphics/opengl/OpenGLESNullImageJavaLibrarySquintM</module>
+        <module>../../../../graphics/opengl/OpenGLESNullImageJ2MEJavaLibrarySquintM</module>
+
+        <module>../../graphics/animation/image/AllBinaryImageAnimationJavaLibrarySquintM</module>
+        <module>../../graphics/animation/sprite/AllBinarySpriteAnimationJavaLibrarySquintM</module>
+
+        <!--
+        ../../
+        <module>../../../../../worksquint/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibrarySquintM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../../worksquint/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimation2JavaLibrarySquintM</module>
+        -->
+
+        <module>../../graphics/animation/image/ImageJ2MEJavaLibrarySquintM</module>
+        <!--
+        <module>../../graphics/animation/image/ImageHTMLJavaLibrarySquintM</module>
+        -->
+        <!--<module>../../graphics/animation/image/ImageJ2SEJavaLibrarySquintM</module>-->
+        <!--
+        <module>../../graphics/animation/image/ImageAndroidJavaLibrarySquintM</module>
+        -->
+        <!--
+        <module>../../graphics/animation/image/ImageSwtJ2SEJavaLibrarySquintM</module>
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../../worksquint/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibrarySquintM</module>
+        <module>../../graphics/layer/AllBinaryTiledLayerJavaLibrarySquintM</module>
+        -->
+
+        <!-- Not used in Platform Libraries -->
+        <module>../../graphics/GraphicsBasicImageJavaLibrarySquintM</module>
+        <!--
+        -->
+        <module>../../graphics/animation/image/AllBinaryImageAnimationRotationJavaLibrarySquintM</module>
+
+    </modules>
+
+</project>
+
