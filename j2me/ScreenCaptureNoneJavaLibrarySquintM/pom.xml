@@ -60,6 +60,24 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- Squint (as GNU Awk): LogFormatUtil of LogJ2MEJavaLibrarySquint is used by a dependency (an optional dependency of a dependency is not transitive, and the Squint check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2MEJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Squint (as GNU Awk): TsUtil of TempBaseJavaLibrarySquint is used by a dependency (an optional dependency of a dependency is not transitive, and the Squint check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempBaseJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

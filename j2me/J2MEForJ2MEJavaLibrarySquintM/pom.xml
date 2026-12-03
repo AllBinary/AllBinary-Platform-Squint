@@ -136,6 +136,51 @@
         </dependency>
         -->
 
+        <!-- Squint (as GNU Awk): Features of GameConfigurationJavaLibrarySquint is used by a dependency (an optional dependency of a dependency is not transitive, and the Squint check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Squint (as GNU Awk): HardwareFactory of NoHardwareJavaLibrarySquint is used by a dependency (an optional dependency of a dependency is not transitive, and the Squint check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoHardwareJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Squint (as GNU Awk): OperatingSystemFactory of NoSystemJavaLibrarySquint is used by a dependency (an optional dependency of a dependency is not transitive, and the Squint check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSystemJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Squint (as GNU Awk): TouchJ2ME of TouchJ2MENoneJavaLibrarySquint is used by a dependency (an optional dependency of a dependency is not transitive, and the Squint check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchJ2MENoneJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Squint (as GNU Awk): KeyValuePersistance of GameConfigurationJ2MEJavaLibrarySquint is used by a dependency (an optional dependency of a dependency is not transitive, and the Squint check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJ2MEJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

@@ -276,6 +276,33 @@
         </dependency>
         -->
 
+        <!-- Squint (as GNU Awk): KeyValuePersistance of GameConfigurationJ2MEJavaLibrarySquint is used by a dependency (an optional dependency of a dependency is not transitive, and the Squint check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJ2MEJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Squint (as GNU Awk): PlatformRecordIdUtil of TempJavaLibrarySquint is used by a dependency (an optional dependency of a dependency is not transitive, and the Squint check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Squint (as GNU Awk): TsUtil of J2MEOnlyJavaLibrarySquint (getRecord, getByteArray) is used by KeyValuePersistance of GameConfigurationJ2MEJavaLibrarySquint, which has it as an optional dependency (not transitive); the TsUtil of TempBaseJavaLibrarySquint lacks those methods, so the strict check reports jm_getRecord_2__hOI and jm_getByteArray_1__hS unresolved without it -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEOnlyJavaLibrarySquint</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

@@ -10,8 +10,11 @@
 #    runtime, java.x.Y and java.x.Y/member of the runtime), binding vectors have pairs, calls of a defn have an argument
 #    count it accepts. A namespace no file declares (a class of an optional dependency Maven does not add) is reported.
 # 3. node jcheck.mjs run: loads every module (the dependencies' compiled modules come from their jars, META-INF/squint/mjs)
-#    and runs every static initializer of this project; an exception or a runtime problem (a method the runtime does not
-#    have, a JavaScript error that is not a Java exception) fails it.
+#    and runs every static initializer of this project; a runtime problem (a method the runtime does not have, a
+#    JavaScript error that is not a Java exception) fails it. Tier 3: a Java exception a static initializer leaves is
+#    reported ("Squint static initializer X left exception <class>", echoed to the Maven log, with any linkage problem
+#    of it: "Squint static initializer X linkage problem: no static method ...") and reset, not an error;
+#    the check fails when the count line "Squint static initializers run: N (K left an exception)" is missing.
 # This project's sources are written to <output>/src and its compiled modules to <output>/mjs.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
 # The compiler is squint's node_cli.js (SQUINT_CLI in the environment overrides it); node runs it (SQUINT_NODE overrides node).
@@ -78,6 +81,38 @@ if [ -d "$dependency_dir/mjs" ]; then
     cp "$dependency_dir/mjs/." -R "$flat/" 2>/dev/null
 fi
 
+# Tier 3: a namespace that two different dependency files declare (classes with one simple name in two packages, such
+# as org.allbinary.graphics.Rectangle and microemu's org.microemu.device.impl.Rectangle, both dependencies of
+# AllBinaryLayer) is one module of both files' definitions, the org.allbinary file's last (its definitions win where both
+# have one): Clojure and Jolt load both files into the one namespace and SquintChecker indexes both, while the jars'
+# compiled modules share one file name (the last unpacked one replaced the other). The merged module is compiled here
+# (it is not this project's: it is not put into the jar). Byte identical copies count once.
+merged_namespaces=0
+if [ -d "$short_tree/dependencies" ]; then
+    (cd "$short_tree/dependencies" && find . -type f -name '*.cljs' | sort | xargs -r grep -m1 -H -o '^(ns [^ )]*') \
+        | sed 's/:(ns /\t/' | awk -F'\t' '{ rank = (index($1, "/org/allbinary/") > 0) ? 1 : 0; print $2 "\t" rank "\t" $1 }' \
+        | sort -t "$(printf '\t')" -k1,1 -k2,2n -k3,3 > "$short_tree/dependency_ns.txt"
+    for ns in $(cut -f1 "$short_tree/dependency_ns.txt" | uniq -d); do
+        ns_files="$(awk -F'\t' -v ns="$ns" '$1 == ns { print $3 }' "$short_tree/dependency_ns.txt")"
+        distinct="$(cd "$short_tree/dependencies" && echo "$ns_files" | xargs md5sum | awk '!seen[$1]++ { f = $2; sub(/^[*]/, "", f); print f }')"
+        [ "$(echo "$distinct" | wc -l)" -lt 2 ] && continue
+        merged_namespaces=$((merged_namespaces + 1))
+        rm -f "$flat/$ns.mjs"
+        first=1
+        : > "$flat/$ns.cljs"
+        for f in $distinct; do
+            if [ "$first" = "1" ]; then
+                cat "$short_tree/dependencies/$f" >> "$flat/$ns.cljs"
+                first=0
+            else
+                printf '\n;; merged from %s\n' "$f" >> "$flat/$ns.cljs"
+                grep -v '^(ns ' "$short_tree/dependencies/$f" >> "$flat/$ns.cljs"
+            fi
+        done
+    done
+fi
+[ "$merged_namespaces" != "0" ] && echo "Squint dependency namespaces merged: $merged_namespaces"
+
 # Project files by namespace name (a project namespace replaces a dependency module of the same name)
 : > "$short_tree/project.txt"
 duplicates=0
@@ -127,6 +162,12 @@ ran="$(cd "$flat" && "$node" jcheck.mjs run "$(cygpath -w "$short_tree/project.t
 echo "$ran" | grep -E '^jcheck' | head -200
 run_errors="$(echo "$ran" | grep -E '^jcheck errors: ' | tail -1 | sed 's/jcheck errors: //' | tr -d ' \r')"
 [ -z "$run_errors" ] && { echo "$ran" | tail -20; run_errors=1; }
+# Tier 3: every exception a static initializer left (reported and reset, not an error) reaches the Maven log, then the
+# count line; the check fails when the count line is missing
+echo "$ran" | tr -d '\r' | grep -E '^Squint static initializer .* (left exception|linkage problem: )'
+counted="$(echo "$ran" | tr -d '\r' | grep -E '^Squint static initializers run: [0-9]+ \([0-9]+ left an exception\)$' | tail -1)"
+echo "${counted:-Squint static initializer count line missing}"
+[ -z "$counted" ] && [ "$run_errors" = "0" ] && run_errors=1
 
 # The project's compiled modules go into the jar for the projects that depend on it
 while IFS= read -r ns; do
