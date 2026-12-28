@@ -48,4 +48,3 @@
 (JR/signature 'PointsLayerCircularStaticPool :jm_visit_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_visit_1)
 
 
-

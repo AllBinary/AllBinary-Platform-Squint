@@ -60,7 +60,7 @@
   (let [ l_image p_image l_name p_name l_timeDelayHelper p_timeDelayHelper l_playnImage (volatile! nil) l_playnCoreImage (volatile! nil) l_commonStrings (volatile! nil)](JR/method
         (vreset! l_playnImage l_image)
         (vreset! l_playnCoreImage (JR/invoke @l_playnImage :jm_getImage_0))
-        (if (or (not (JR/invoke @l_playnCoreImage :jm_isReady_0)) (<= (JR/add (JR/invoke @l_playnCoreImage :jm_width_0) (JR/invoke @l_playnCoreImage :jm_height_0)) 0))
+        (if (or (not (JR/invoke @l_playnCoreImage :jm_isReady_0)) (<= (JR/add (JR/invoke @l_playnCoreImage :jm_width_0) (JR/invoke @l_playnCoreImage :jm_height_0)) 0.0))
             (do
             (JR/invoke this :jm_handleTimeout_1 l_name)
             (JR/jreturn false)))
@@ -85,6 +85,5 @@
 (defn jm_waitForAll_0 [this]
   (let []
         nil))
-
 
 

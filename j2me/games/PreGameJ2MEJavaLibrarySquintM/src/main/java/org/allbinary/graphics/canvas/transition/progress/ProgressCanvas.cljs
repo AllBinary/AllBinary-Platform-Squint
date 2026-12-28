@@ -60,7 +60,7 @@
     (JR/fset this :inProgress false)
     (JR/fset this :IN_GAME_PROCESSOR (let [ l_pathFindingThreadPool (volatile! nil) jthis (JR/anon 'Processor this {
         :jm_process_0 (fn [jthis] (let []
-            (JR/invoke (JR/fget jthis :pathFindingThreadPool) :jm_runAPriorityTask_0)))} [])] (vreset! l_pathFindingThreadPool (JR/scall 'PathFindingThreadPool :jm_getInstance_0)) jthis))
+            (JR/invoke @l_pathFindingThreadPool :jm_runAPriorityTask_0)))} [])] (vreset! l_pathFindingThreadPool (JR/scall 'PathFindingThreadPool :jm_getInstance_0)) jthis))
     (JR/fset this :inGameProcessor (JR/scall 'Processor :jm_getInstance_0))
     (JR/fset this :progressEndListener (JR/sget 'ProgressEndListener "instance"))
     (JR/fset this :backgroundLabel "Background AI Game Loading...")
@@ -258,6 +258,5 @@
 (defn jm_isBackground_0 [this]
   (let []
         (JR/fget this :background)))
-
 
 

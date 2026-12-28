@@ -42,4 +42,3 @@
         (FallingPickupLayer/jnew_1 (JR/sget 'RemoteInfo "REMOTE_INFO"))))
 
 
-

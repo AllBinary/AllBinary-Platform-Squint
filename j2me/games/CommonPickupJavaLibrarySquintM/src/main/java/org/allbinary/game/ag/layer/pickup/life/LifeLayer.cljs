@@ -51,4 +51,3 @@
 (JR/signature 'LifeLayer :jm_visit_1 "Lorg/allbinary/game/ag/life/Life;" 'jm_visit_1)
 
 
-

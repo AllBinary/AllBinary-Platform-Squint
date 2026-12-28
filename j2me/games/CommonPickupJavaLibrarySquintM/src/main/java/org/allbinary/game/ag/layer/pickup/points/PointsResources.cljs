@@ -57,4 +57,3 @@
         (PointsResources/jstatic_SINGLETON)))
 
 
-

@@ -55,4 +55,3 @@
 (JR/signature 'HealLayer :jm_visit_1 "Lorg/allbinary/game/health/HealthInterface;" 'jm_visit_1)
 
 
-

@@ -51,4 +51,3 @@
         (LifeResources/jstatic_SINGLETON)))
 
 
-

@@ -66,4 +66,3 @@
 (JR/signature 'HealPickedUpLayerInterfaceFactory :jm_process_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_process_1)
 
 
-

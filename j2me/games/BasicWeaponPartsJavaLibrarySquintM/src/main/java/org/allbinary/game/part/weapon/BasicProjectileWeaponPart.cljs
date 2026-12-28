@@ -53,4 +53,3 @@
 (JR/signature 'BasicProjectileWeaponPart :jm_processScore_5 "Lorg/allbinary/layer/AllBinaryLayerManager;SSLorg/allbinary/game/combat/weapon/WeaponProperties;Lorg/allbinary/game/score/ScoreableInterface;" 'jm_processScore_5)
 
 
-

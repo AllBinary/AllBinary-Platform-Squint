@@ -46,4 +46,3 @@
         (PointsLayer/jnew_1 (JR/fget this :points))))
 
 
-

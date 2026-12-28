@@ -92,4 +92,3 @@
 (JR/signature 'OnDemandLoader :jm_initLevel_4 "Lorg/allbinary/game/layer/LayerPlacementInterfaceBasicArrayListFactoryInterface;Lorg/allbinary/image/ImageCache;ILjava/lang/String;" 'jm_initLevel_4)
 
 
-

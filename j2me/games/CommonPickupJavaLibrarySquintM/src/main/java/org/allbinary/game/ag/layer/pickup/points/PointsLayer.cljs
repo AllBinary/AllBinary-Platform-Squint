@@ -53,4 +53,3 @@
 (JR/signature 'PointsLayer :jm_visit_1 "Lorg/allbinary/game/score/ScoreableInterface;" 'jm_visit_1)
 
 
-
