@@ -40,8 +40,8 @@
 
     
 (defn jm_setInputSensor_1 [this p_inputSensor]
-  (let [ l_inputSensor (volatile! p_inputSensor)]
-        (JR/fset this :inputSensor @l_inputSensor)))
+  (let [ l_inputSensor p_inputSensor]
+        (JR/fset this :inputSensor l_inputSensor)))
 (JR/signature 'SensorGameUpdateProcessor :jm_setInputSensor_1 "Lorg/allbinary/input/AllBinarySensor;" 'jm_setInputSensor_1)
 
     
@@ -51,13 +51,13 @@
 
     
 (defn jm_process_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         nil))
 (JR/signature 'SensorGameUpdateProcessor :jm_process_1 "Ljava/lang/Object;" 'jm_process_1)
 
     
 (defn jm_sendNotifications_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         nil))
 (JR/signature 'SensorGameUpdateProcessor :jm_sendNotifications_1 "Ljava/lang/Object;" 'jm_sendNotifications_1)
 

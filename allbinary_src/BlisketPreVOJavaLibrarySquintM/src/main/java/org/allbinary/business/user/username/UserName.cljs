@@ -53,9 +53,9 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
-        (JR/fset this :userName (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'UserData "USERNAME"))))
+        (JR/fset this :userName (JR/invoke l_hashMap :jm_get_1 (JR/sget 'UserData "USERNAME"))))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -80,15 +80,15 @@
 
     
 (defn jm_isValid_1 [this p_aUserName]
-  (let [ l_aUserName (volatile! p_aUserName) l_commonStrings (volatile! nil) l_booleanFactory (volatile! nil) l_valid (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_aUserName p_aUserName l_commonStrings (volatile! nil) l_booleanFactory (volatile! nil) l_valid (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (try (do
             (vreset! l_booleanFactory (JR/scall 'BooleanFactory :jm_getInstance_0))
             (vreset! l_valid (JR/fget @l_booleanFactory :TRUE))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VALIDATION))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "UserName: ") (JR/s @l_aUserName)) this (JR/fget @l_commonStrings :IS_VALID))))
-            (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 @l_aUserName 5 (JR/sget 'UserData "MAXLEN")))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "UserName: ") (JR/s l_aUserName)) this (JR/fget @l_commonStrings :IS_VALID))))
+            (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 l_aUserName 5 (JR/sget 'UserData "MAXLEN")))
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VALIDATION))
                     (do
@@ -105,8 +105,8 @@
 
     
 (defn jm_getValidationInfo_1 [p_aUserName]
-  (let [this nil l_aUserName (volatile! p_aUserName)](JR/method
-        (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 @l_aUserName 5 (JR/sget 'UserData "MAXLEN")))
+  (let [this nil l_aUserName p_aUserName](JR/method
+        (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 l_aUserName 5 (JR/sget 'UserData "MAXLEN")))
             (do
             (JR/jreturn "Please enter a User Name with more than 5 characters.<br/>")))
         (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))

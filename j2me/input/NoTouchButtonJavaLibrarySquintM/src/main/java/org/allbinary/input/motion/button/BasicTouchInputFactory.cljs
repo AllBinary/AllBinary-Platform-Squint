@@ -31,6 +31,7 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
   (JR/fdefault this :SPECIAL_BUTTON_SIX nil)
   (JR/fdefault this :SPECIAL_BUTTON_FIVE nil)
@@ -45,6 +46,7 @@
   (JR/fdefault this :NONE nil)
   (JR/fdefault this :initialized false)
   (JR/fdefault this :list nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :SPECIAL_BUTTON_SIX (TouchButtonInput/jnew_2 (int (JR/unchecked-subtract (JR/fget (JR/scall 'InputFactory :jm_getInstance_0) :MAX) 30)) "Button 6"))
     (JR/fset this :SPECIAL_BUTTON_FIVE (TouchButtonInput/jnew_2 (int (JR/unchecked-subtract (JR/fget (JR/scall 'InputFactory :jm_getInstance_0) :MAX) 31)) "Button 5"))
@@ -78,37 +80,38 @@
 
     
 (defn jm_init_1 [this p_inputToGameKeyMapping]
-  (JR/locking this (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
-        (if (not (JR/fget this :initialized))
-            (do
-            (JR/fset this :initialized true)
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :UP))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :LEFT))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :RIGHT))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :DOWN))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_TWO))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_FOUR))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_THREE))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_ONE))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_FIVE))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_SIX))
-            (JR/invoke this :jm_updateAllList_2 (JR/fget this :list) @l_inputToGameKeyMapping))))))
+  (let [ l_inputToGameKeyMapping p_inputToGameKeyMapping]
+        (JR/locking (JR/fget this :lockObject)
+            (if (not (JR/fget this :initialized))
+                (do
+                (JR/fset this :initialized true)
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :UP))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :LEFT))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :RIGHT))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :DOWN))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_TWO))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_FOUR))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_THREE))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_ONE))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_FIVE))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_SIX))
+                (JR/invoke this :jm_updateAllList_2 (JR/fget this :list) l_inputToGameKeyMapping))))))
 (JR/signature 'BasicTouchInputFactory :jm_init_1 "Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_init_1)
 
     
 (defn jm_updateAll_1 [this p_inputToGameKeyMapping]
-  (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
-        (JR/invoke this :jm_updateAllList_2 (JR/invoke this :jm_getList_0) @l_inputToGameKeyMapping)))
+  (let [ l_inputToGameKeyMapping p_inputToGameKeyMapping]
+        (JR/invoke this :jm_updateAllList_2 (JR/invoke this :jm_getList_0) l_inputToGameKeyMapping)))
 (JR/signature 'BasicTouchInputFactory :jm_updateAll_1 "Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_updateAll_1)
 
     
 (defn jm_updateAllList_2 [this p_list p_inputToGameKeyMapping]
-  (let [ l_list (volatile! p_list) l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping) l_touchButtonInput (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) :jm_appendint_1 (JR/invoke @l_list :jm_size_0))) this "updateAll")
-        (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke @l_list :jm_size_0) 1)))
+  (let [ l_list p_list l_inputToGameKeyMapping p_inputToGameKeyMapping l_touchButtonInput (volatile! nil) l_index (volatile! nil)]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) :jm_appendint_1 (JR/invoke l_list :jm_size_0))) this "updateAll")
+        (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke l_list :jm_size_0) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (vreset! l_touchButtonInput (JR/invoke @l_list :jm_get_1 @l_index))
-            (JR/invoke @l_touchButtonInput :jm_update_1 @l_inputToGameKeyMapping)))))
+            (vreset! l_touchButtonInput (JR/invoke l_list :jm_get_1 @l_index))
+            (JR/invoke @l_touchButtonInput :jm_update_1 l_inputToGameKeyMapping)))))
 (JR/signature 'BasicTouchInputFactory :jm_updateAllList_2 "Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_updateAllList_2)
 
     

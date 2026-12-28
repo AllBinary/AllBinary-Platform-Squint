@@ -57,7 +57,7 @@
 
     
 (defn jm_initAt_5 [this p_imageCache p_resourceAnimationInterfaceFactoryInterfaceFactory p_portion p_loadingString p_index]
-  (let [ l_imageCache (volatile! p_imageCache) l_resourceAnimationInterfaceFactoryInterfaceFactory (volatile! p_resourceAnimationInterfaceFactoryInterfaceFactory) l_portion (volatile! p_portion) l_loadingString (volatile! p_loadingString) l_index (volatile! p_index)]
+  (let [ l_imageCache p_imageCache l_resourceAnimationInterfaceFactoryInterfaceFactory p_resourceAnimationInterfaceFactoryInterfaceFactory l_portion p_portion l_loadingString p_loadingString l_index p_index]
         0))
 (JR/signature 'OnDemandResources :jm_initAt_5 "Lorg/allbinary/image/ImageCache;Lorg/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory;ILjava/lang/String;I" 'jm_initAt_5)
 

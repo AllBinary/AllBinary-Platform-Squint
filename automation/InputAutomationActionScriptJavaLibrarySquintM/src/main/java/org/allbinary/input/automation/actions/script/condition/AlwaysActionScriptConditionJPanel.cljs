@@ -43,12 +43,12 @@
 
     
 (defn jinit_1 [this p_alwaysActionScriptConditionInterface]
-  (let [ l_alwaysActionScriptConditionInterface (volatile! p_alwaysActionScriptConditionInterface)]
+  (let [ l_alwaysActionScriptConditionInterface p_alwaysActionScriptConditionInterface]
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_initComponents_0)
-        (JR/fset this :alwaysActionScriptConditionInterface @l_alwaysActionScriptConditionInterface)
-        (JR/invoke this :jm_set_0))
+        (AlwaysActionScriptConditionJPanel/jm_initComponents_0 this)
+        (JR/fset this :alwaysActionScriptConditionInterface l_alwaysActionScriptConditionInterface)
+        (AlwaysActionScriptConditionJPanel/jm_set_0 this))
   this)
 
 (defn jnew_1 [p_alwaysActionScriptConditionInterface ]
@@ -81,8 +81,8 @@
 
     
 (defn jm_setAlwaysActionJDialog_1 [this p_alwaysActionJDialog]
-  (let [ l_alwaysActionJDialog (volatile! p_alwaysActionJDialog)]
-        (JR/fset this :alwaysActionJDialog @l_alwaysActionJDialog)))
+  (let [ l_alwaysActionJDialog p_alwaysActionJDialog]
+        (JR/fset this :alwaysActionJDialog l_alwaysActionJDialog)))
 (JR/signature 'AlwaysActionScriptConditionJPanel :jm_setAlwaysActionJDialog_1 "Ljavax/swing/JDialog;" 'jm_setAlwaysActionJDialog_1)
 
     
@@ -98,9 +98,9 @@
         (JR/invoke (JR/fget this :alwaysActionJDialog) :jm_setMinimumSize_1 (JR/jvm-new java.awt.Dimension 250 150))
         (JR/invoke (JR/fget this :titleJLabel) :jm_setText_1 "Always Condition Options")
         (JR/invoke (JR/fget this :okJButton) :jm_setText_1 "OK")
-        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_okJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_okJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel2) :jm_setText_1 "On:")
         (JR/invoke (JR/fget this :alwaysJComboBox) :jm_setModel_1 (JR/jvm-new javax.swing.DefaultComboBoxModel (JR/afrom "String" 1 ["true" "false"])))
         (vreset! l_alwaysActionJDialogLayout (JR/jvm-new javax.swing.GroupLayout (JR/invoke (JR/fget this :alwaysActionJDialog) :jm_getContentPane_0)))
@@ -109,9 +109,9 @@
         (JR/invoke @l_alwaysActionJDialogLayout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_alwaysActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_alwaysActionJDialogLayout :jm_createSequentialGroup_0) :jm_addContainerGap_0) :jm_addComponent_1 (JR/fget this :titleJLabel)) :jm_addGap_3 20 20 20) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_alwaysActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_4 (JR/fget this :alwaysJComboBox) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE) :jm_addComponent_1 (JR/fget this :jLabel2))) :jm_addGap_3 15 15 15) :jm_addComponent_1 (JR/fget this :okJButton)) :jm_addContainerGap_0)))
         (JR/invoke this :jm_setMinimumSize_1 (JR/jvm-new java.awt.Dimension 100 0))
         (JR/invoke (JR/fget this :alwaysActionJButton) :jm_setText_1 "Edit")
-        (JR/invoke (JR/fget this :alwaysActionJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_alwaysActionJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :alwaysActionJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_alwaysActionJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel1) :jm_setText_1 "Always:")
         (vreset! l_layout (JR/jvm-new javax.swing.GroupLayout this))
         (JR/invoke this :jm_setLayout_1 @l_layout)
@@ -120,14 +120,14 @@
 
     
 (defn jm_okJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_update_0)
+  (let [ l_evt p_evt]
+        (AlwaysActionScriptConditionJPanel/jm_update_0 this)
         (JR/invoke (JR/invoke this :jm_getAlwaysActionJDialog_0) :jm_setVisible_1 false)))
 (JR/signature 'AlwaysActionScriptConditionJPanel :jm_okJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_okJButtonActionPerformed_1)
 
     
 (defn jm_alwaysActionJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/invoke this :jm_getAlwaysActionJDialog_0) :jm_setVisible_1 true)))
 (JR/signature 'AlwaysActionScriptConditionJPanel :jm_alwaysActionJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_alwaysActionJButtonActionPerformed_1)
 

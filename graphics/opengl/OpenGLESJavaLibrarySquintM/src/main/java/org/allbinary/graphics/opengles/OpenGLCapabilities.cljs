@@ -114,16 +114,17 @@
 
     
 (defn jm_initCapabilities_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl) l_METHOD_NAME (volatile! nil) l_features (volatile! nil) l_openGLFeatureFactory (volatile! nil) l_openGLImageSpecificFactory (volatile! nil) l_stringBuffer (volatile! nil) l_GL_SHADING_LANGUAGE_VERSION (volatile! nil) l_startIndex (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil) l_stringUtil (volatile! nil) l_maxTextureSizeArray (volatile! nil)]
+  (let [ l_gl p_gl l_METHOD_NAME (volatile! nil) l_features (volatile! nil) l_openGLFeatureFactory (volatile! nil) l_openGLImageSpecificFactory (volatile! nil) l_stringBuffer (volatile! nil) l_GL_SHADING_LANGUAGE_VERSION (volatile! nil) l_fixedES (volatile! nil) l_startIndex (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil) l_stringUtil (volatile! nil) l_maxTextureSizeArray (volatile! nil)]
         (vreset! l_METHOD_NAME "initGLCapabilities")
         (try (do
             (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
             (vreset! l_openGLFeatureFactory (JR/scall 'OpenGLFeatureFactory :jm_getInstance_0))
             (vreset! l_openGLImageSpecificFactory (JR/scall 'OpenGLImageSpecificFactory :jm_getInstance_0))
             (vreset! l_stringBuffer (StringMaker/jnew_0))
-            (JR/fset this :glVersionString (JR/invoke @l_gl :jm_glGetString_1 (JR/sget 'GL10 "GL_VERSION")))
+            (JR/fset this :glVersionString (JR/invoke l_gl :jm_glGetString_1 (JR/sget 'GL10 "GL_VERSION")))
             (vreset! l_GL_SHADING_LANGUAGE_VERSION (int 0x8b8c))
-            (JR/fset this :glShaderVersionString (JR/invoke @l_gl :jm_glGetString_1 @l_GL_SHADING_LANGUAGE_VERSION))
+            (vreset! l_fixedES (and (some? (JR/fget this :glVersionString)) (or (or (JR/invoke (JR/fget this :glVersionString) :jm_startsWith_1 "OpenGL ES-CM 1.") (JR/invoke (JR/fget this :glVersionString) :jm_startsWith_1 "OpenGL ES-CL 1.")) (JR/invoke (JR/fget this :glVersionString) :jm_startsWith_1 "OpenGL ES 1."))))
+            (JR/fset this :glShaderVersionString (if @l_fixedES nil (JR/invoke l_gl :jm_glGetString_1 @l_GL_SHADING_LANGUAGE_VERSION)))
             (if (nil? (JR/fget this :glShaderVersionString))
                 (do
                 (JR/fset this :glShaderVersionString (JR/fget (JR/fget this :stringUtil) :EMPTY_STRING))))
@@ -139,9 +140,9 @@
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
                 (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this @l_METHOD_NAME @l_e)) :else (throw jt)))))
-            (JR/fset this :glRenderer (JR/invoke @l_gl :jm_glGetString_1 (JR/sget 'GL10 "GL_RENDERER")))
-            (JR/fset this :glVendor (JR/invoke @l_gl :jm_glGetString_1 (JR/sget 'GL10 "GL_VENDOR")))
-            (JR/fset this :glExtensions (JR/invoke @l_gl :jm_glGetString_1 (JR/sget 'GL10 "GL_EXTENSIONS")))
+            (JR/fset this :glRenderer (JR/invoke l_gl :jm_glGetString_1 (JR/sget 'GL10 "GL_RENDERER")))
+            (JR/fset this :glVendor (JR/invoke l_gl :jm_glGetString_1 (JR/sget 'GL10 "GL_VENDOR")))
+            (JR/fset this :glExtensions (JR/invoke l_gl :jm_glGetString_1 (JR/sget 'GL10 "GL_EXTENSIONS")))
             (if (>= (JR/invoke (JR/fget this :glExtensions) :jm_indexOf_1 (JR/fget this :GL_EXT_GPU_SHADER_100)) 0)
                 (do
                 (JR/fset this :glExtensionGPUShader100 true))
@@ -173,12 +174,24 @@
                 (if (>= (JR/invoke (JR/fget this :glVersionString) :jm_indexOf_1 " 1.1") 0)
                 (do
                 (JR/fset this :glVersion (JR/fget this :VERSION_1_1)))
+                (if (JR/invoke (JR/fget this :glVersionString) :jm_startsWith_1 "OpenGL ES 2.0")
                 (do
-                (JR/fset this :glVersion (JR/fget this :VERSION_UNK))))))
-            (if (JR/instance-of @l_gl 'GL11)
+                (JR/fset this :glVersion (JR/fget this :VERSION_2_0)))
+                (if (JR/invoke (JR/fget this :glVersionString) :jm_startsWith_1 "OpenGL ES 3.0")
+                (do
+                (JR/fset this :glVersion (JR/fget this :VERSION_3_0)))
+                (if (JR/invoke (JR/fget this :glVersionString) :jm_startsWith_1 "OpenGL ES 3.1")
+                (do
+                (JR/fset this :glVersion (JR/fget this :VERSION_3_1)))
+                (if (JR/invoke (JR/fget this :glVersionString) :jm_startsWith_1 "OpenGL ES 3.2")
+                (do
+                (JR/fset this :glVersion (JR/fget this :VERSION_3_2)))
+                (do
+                (JR/fset this :glVersion (JR/fget this :VERSION_UNK))))))))))
+            (if (JR/instance-of l_gl 'GL11)
                 (do
                 (JR/fset this :glInstanceVersion (JR/fget this :VERSION_1_1)))
-                (if (JR/instance-of @l_gl 'GL10)
+                (if (JR/instance-of l_gl 'GL10)
                 (do
                 (JR/fset this :glInstanceVersion (JR/fget this :VERSION_1_0)))))
             (if (nil? (JR/fget this :glVendor))
@@ -189,8 +202,8 @@
                 (JR/fset this :glExtensions (JR/fget (JR/fget this :stringUtil) :EMPTY_STRING))))
             (if (JR/fget this :possiblyAccelerated)
                 (do
-                (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "VBO:?") :jm_appendboolean_1 (JR/eq (JR/fget this :glInstanceVersion) (JR/fget this :VERSION_1_1))) :jm_append_1 "||") :jm_appendboolean_1 (JR/invoke this :jm_isExtension_1 (JR/fget @l_openGLFeatureFactory :OPENGL_VERTEX_BUFFER_OBJECT)))) this @l_METHOD_NAME)
-                (if (or (JR/eq (JR/fget this :glInstanceVersion) (JR/fget this :VERSION_1_1)) (JR/invoke this :jm_isExtension_1 (JR/fget @l_openGLFeatureFactory :OPENGL_VERTEX_BUFFER_OBJECT)))
+                (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "VBO:?") :jm_appendboolean_1 (JR/eq (JR/fget this :glInstanceVersion) (JR/fget this :VERSION_1_1))) :jm_append_1 "||") :jm_appendboolean_1 (OpenGLCapabilities/jm_isExtension_1 this (JR/fget @l_openGLFeatureFactory :OPENGL_VERTEX_BUFFER_OBJECT)))) this @l_METHOD_NAME)
+                (if (or (JR/eq (JR/fget this :glInstanceVersion) (JR/fget this :VERSION_1_1)) (OpenGLCapabilities/jm_isExtension_1 this (JR/fget @l_openGLFeatureFactory :OPENGL_VERTEX_BUFFER_OBJECT)))
                     (do
                     (if (JR/scall 'AndroidUtil :jm_isAndroid_0)
                         (do
@@ -215,7 +228,7 @@
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of @l_stringBuffer) this @l_METHOD_NAME)
                 (JR/invoke @l_openGLImageSpecificFactory :jm_setImageFactory_1 (OpenGLESGL10ImageFactory/jnew_0))))
             (vreset! l_maxTextureSizeArray (JR/anew "INT" 1 1))
-            (JR/invoke @l_gl :jm_glGetIntegerv_3 (JR/sget 'GL10 "GL_MAX_TEXTURE_SIZE") @l_maxTextureSizeArray 0)
+            (JR/invoke l_gl :jm_glGetIntegerv_3 (JR/sget 'GL10 "GL_MAX_TEXTURE_SIZE") @l_maxTextureSizeArray 0)
             (JR/fset this :maxTextureSize (JR/aget* @l_maxTextureSizeArray 0))
             (JR/fset this :initialized true))
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -226,8 +239,8 @@
 
     
 (defn jm_isExtension_1 [this p_gameFeature]
-  (let [ l_gameFeature (volatile! p_gameFeature) l_index (volatile! nil)]
-        (vreset! l_index (JR/invoke (JR/fget this :glExtensions) :jm_indexOf_1 (JR/invoke @l_gameFeature :jm_getName_0)))
+  (let [ l_gameFeature p_gameFeature l_index (volatile! nil)]
+        (vreset! l_index (JR/invoke (JR/fget this :glExtensions) :jm_indexOf_1 (JR/invoke l_gameFeature :jm_getName_0)))
         (if (>= @l_index 0)
             (do
             true)
@@ -238,7 +251,7 @@
     
 (defn jm_isGlExtensionDrawTexture_0 [this]
   (let []
-        (JR/invoke this :jm_requireInitialization_0)
+        (OpenGLCapabilities/jm_requireInitialization_0 this)
         (JR/fget this :glExtensionDrawTexture)))
 
     
@@ -249,50 +262,50 @@
     
 (defn jm_isGlExtensionGPUShader4_0 [this]
   (let []
-        (JR/invoke this :jm_requireInitialization_0)
+        (OpenGLCapabilities/jm_requireInitialization_0 this)
         (JR/fget this :glExtensionGPUShader4)))
 
     
 (defn jm_getGlVersion_0 [this]
   (let []
-        (JR/invoke this :jm_requireInitialization_0)
+        (OpenGLCapabilities/jm_requireInitialization_0 this)
         (JR/fget this :glVersion)))
 
     
 (defn jm_getGlVersionString_0 [this]
   (let []
-        (JR/invoke this :jm_requireInitialization_0)
+        (OpenGLCapabilities/jm_requireInitialization_0 this)
         (JR/fget this :glVersionString)))
 
     
 (defn jm_getGlShaderVersion_0 [this]
   (let []
-        (JR/invoke this :jm_requireInitialization_0)
+        (OpenGLCapabilities/jm_requireInitialization_0 this)
         (JR/fget this :glShaderVersionString)))
 
     
 (defn jm_isGlThreedDrawTexture_0 [this]
   (let []
-        (JR/invoke this :jm_requireInitialization_0)
+        (OpenGLCapabilities/jm_requireInitialization_0 this)
         (JR/fget this :glThreedDrawTexture)))
 
     
 (defn jm_getGlRenderer_0 [this]
   (let []
-        (JR/invoke this :jm_requireInitialization_0)
+        (OpenGLCapabilities/jm_requireInitialization_0 this)
         (JR/fget this :glRenderer)))
 
     
 (defn jm_isVertexBufferObjectSupport_0 [this]
   (let []
-        (JR/invoke this :jm_requireInitialization_0)
+        (OpenGLCapabilities/jm_requireInitialization_0 this)
         (JR/fget this :vertexBufferObjectSupport)))
 
     
 (defn jm_isTextureSizeValid_1 [this p_widthAndHeight]
-  (let [ l_widthAndHeight (volatile! p_widthAndHeight)](JR/method
-        (JR/invoke this :jm_requireInitialization_0)
-        (if (>= (JR/fget this :maxTextureSize) @l_widthAndHeight)
+  (let [ l_widthAndHeight p_widthAndHeight](JR/method
+        (OpenGLCapabilities/jm_requireInitialization_0 this)
+        (if (>= (JR/fget this :maxTextureSize) l_widthAndHeight)
             (do
             (JR/jreturn true)))
         false)))

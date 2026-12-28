@@ -32,9 +32,9 @@
 
     
 (defn jinit_2 [this p_anyType p_whatChanged]
-  (let [ l_anyType (volatile! p_anyType) l_whatChanged (volatile! p_whatChanged)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this)
-        (JR/fset this :whatChanged @l_whatChanged))
+  (let [ l_anyType p_anyType l_whatChanged p_whatChanged]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this)
+        (JR/fset this :whatChanged l_whatChanged))
   this)
 
 (defn jnew_2 [p_anyType p_whatChanged ]

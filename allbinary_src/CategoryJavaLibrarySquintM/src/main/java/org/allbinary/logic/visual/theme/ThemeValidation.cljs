@@ -42,15 +42,15 @@
 
     
 (defn jinit_3 [this p_transformInfoInterface p_cssStyleValidation p_categoryThemePath]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_cssStyleValidation (volatile! p_cssStyleValidation) l_categoryThemePath (volatile! p_categoryThemePath) l_pathData (volatile! nil) l_pathUtil (volatile! nil)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_cssStyleValidation p_cssStyleValidation l_categoryThemePath p_categoryThemePath l_pathData (volatile! nil) l_pathUtil (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
         (vreset! l_pathData (JR/scall 'AbPathData :jm_getInstance_0))
         (vreset! l_pathUtil (JR/scall 'PathUtil :jm_getInstance_0))
-        (JR/fset this :categoryAbPath (JR/invoke @l_pathUtil :jm_removeNameFromPath_1 @l_categoryThemePath))
-        (JR/fset this :themeName (JR/invoke @l_pathData :jm_getNameFromPath_1 @l_categoryThemePath))
-        (JR/fset this :styleValidationInterface @l_cssStyleValidation)
-        (JR/invoke this :jm_init_0))
+        (JR/fset this :categoryAbPath (JR/invoke @l_pathUtil :jm_removeNameFromPath_1 l_categoryThemePath))
+        (JR/fset this :themeName (JR/invoke @l_pathData :jm_getNameFromPath_1 l_categoryThemePath))
+        (JR/fset this :styleValidationInterface l_cssStyleValidation)
+        (ThemeValidation/jm_init_0 this))
   this)
 
 (defn jnew_3 [p_transformInfoInterface p_cssStyleValidation p_categoryThemePath ]
@@ -58,10 +58,10 @@
 
     
 (defn jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Ljava_util_HashMap_ [this p_transformInfoInterface p_hashMap]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_hashMap (volatile! p_hashMap) l_categoryThemeAbPath (volatile! nil) l_pathData (volatile! nil) l_pathUtil (volatile! nil) l_stringBuffer (volatile! nil)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_hashMap p_hashMap l_categoryThemeAbPath (volatile! nil) l_pathData (volatile! nil) l_pathUtil (volatile! nil) l_stringBuffer (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
-        (vreset! l_categoryThemeAbPath (AbPath/jnew_2 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :PATH)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
+        (vreset! l_categoryThemeAbPath (AbPath/jnew_2 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :PATH)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
         (vreset! l_pathData (JR/scall 'AbPathData :jm_getInstance_0))
         (vreset! l_pathUtil (JR/scall 'PathUtil :jm_getInstance_0))
         (JR/fset this :categoryAbPath (JR/invoke @l_pathUtil :jm_removeNameFromPath_1 (JR/to-string-of @l_categoryThemeAbPath)))
@@ -76,7 +76,7 @@
             (JR/invoke @l_stringBuffer :jm_append_1 " & ThemeName: ")
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :themeName))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Http Request Constructor" this (JR/to-string-of @l_stringBuffer))))
-        (JR/invoke this :jm_init_0))
+        (ThemeValidation/jm_init_0 this))
   this)
 
 (declare jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Ljava_util_HashMap_ jinit_2_oLorg_allbinary_business_category_store_theme_StoreThemeCategoryInterface_Lorg_w3c_dom_Node_)
@@ -88,18 +88,18 @@
 
     
 (defn jinit_2_oLorg_allbinary_business_category_store_theme_StoreThemeCategoryInterface_Lorg_w3c_dom_Node_ [this p_storeThemeCategoryInterface p_node]
-  (let [ l_storeThemeCategoryInterface (volatile! p_storeThemeCategoryInterface) l_node (volatile! p_node) l_themeNameNode (volatile! nil) l_valueNode (volatile! nil) l_previewImageNameNode (volatile! nil) l_previewImageNameValueNode (volatile! nil)]
+  (let [ l_storeThemeCategoryInterface p_storeThemeCategoryInterface l_node p_node l_themeNameNode (volatile! nil) l_valueNode (volatile! nil) l_previewImageNameNode (volatile! nil) l_previewImageNameValueNode (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface (JR/invoke @l_storeThemeCategoryInterface :jm_getTransformInfoInterface_0))
-        (JR/fset this :categoryAbPath (JR/invoke @l_storeThemeCategoryInterface :jm_getPath_0))
-        (vreset! l_themeNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :NAME) (JR/invoke @l_node :jm_getChildNodes_0)))
+        (JR/fset this :transformInfoInterface (JR/invoke l_storeThemeCategoryInterface :jm_getTransformInfoInterface_0))
+        (JR/fset this :categoryAbPath (JR/invoke l_storeThemeCategoryInterface :jm_getPath_0))
+        (vreset! l_themeNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :NAME) (JR/invoke l_node :jm_getChildNodes_0)))
         (vreset! l_valueNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'DomData "VALUE") (JR/invoke @l_themeNameNode :jm_getChildNodes_0)))
         (JR/fset this :themeName (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_valueNode))
-        (vreset! l_previewImageNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :PREVIEW_IMAGE_NAME) (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_previewImageNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :PREVIEW_IMAGE_NAME) (JR/invoke l_node :jm_getChildNodes_0)))
         (vreset! l_previewImageNameValueNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'DomData "VALUE") (JR/invoke @l_previewImageNameNode :jm_getChildNodes_0)))
         (JR/fset this :themePreviewImageName (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_previewImageNameValueNode))
-        (JR/fset this :webAppAbPath (JR/invoke @l_storeThemeCategoryInterface :jm_getWebAppPath_0))
-        (JR/invoke this :jm_init_1 @l_storeThemeCategoryInterface))
+        (JR/fset this :webAppAbPath (JR/invoke l_storeThemeCategoryInterface :jm_getWebAppPath_0))
+        (ThemeValidation/jm_init_1 this l_storeThemeCategoryInterface))
   this)
 
     
@@ -108,13 +108,13 @@
         (vreset! l_categoryFactoryInterface (StoreThemeCategoryFactory/jnew_1 (JR/invoke this :jm_getTransformInfoInterface_0)))
         (vreset! l_categoryLoaderInterface (JR/scall 'CategoryLoaderFactory :jm_getInstance_1 @l_categoryFactoryInterface))
         (vreset! l_rootStoreThemeCategoryInterface (JR/invoke @l_categoryFactoryInterface :jm_getRootInstance_0))
-        (JR/invoke this :jm_init_1 @l_rootStoreThemeCategoryInterface)))
+        (ThemeValidation/jm_init_1 this @l_rootStoreThemeCategoryInterface)))
 
     
 (defn jm_init_1 [this p_storeThemeCategoryInterface]
-  (let [ l_storeThemeCategoryInterface (volatile! p_storeThemeCategoryInterface)]
-        (JR/fset this :fileAbPath (AbPath/jnew_2 (str (JR/s (JR/to-string-of (JR/invoke @l_storeThemeCategoryInterface :jm_getRootFilePath_0))) (JR/s (JR/to-string-of (JR/fget this :categoryAbPath)))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
-        (JR/fset this :webAppAbPath (JR/invoke @l_storeThemeCategoryInterface :jm_getWebAppPath_0))))
+  (let [ l_storeThemeCategoryInterface p_storeThemeCategoryInterface]
+        (JR/fset this :fileAbPath (AbPath/jnew_2 (str (JR/s (JR/to-string-of (JR/invoke l_storeThemeCategoryInterface :jm_getRootFilePath_0))) (JR/s (JR/to-string-of (JR/fget this :categoryAbPath)))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+        (JR/fset this :webAppAbPath (JR/invoke l_storeThemeCategoryInterface :jm_getWebAppPath_0))))
 (JR/signature 'ThemeValidation :jm_init_1 "Lorg/allbinary/business/category/store/theme/StoreThemeCategoryInterface;" 'jm_init_1)
 
     
@@ -202,7 +202,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'ThemeValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
@@ -234,10 +234,10 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_domNodeInterface (volatile! nil)]
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :NAME) (JR/invoke this :jm_toHashMap_0)))
+  (let [ l_document p_document l_node (volatile! nil) l_domNodeInterface (volatile! nil)]
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :NAME) (JR/invoke this :jm_toHashMap_0)))
         (vreset! l_domNodeInterface (JR/invoke this :jm_getCssStyleValidation_0))
-        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_domNodeInterface :jm_toXmlNode_1 @l_document))
+        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_domNodeInterface :jm_toXmlNode_1 l_document))
         @l_node))
 (JR/signature 'ThemeValidation :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

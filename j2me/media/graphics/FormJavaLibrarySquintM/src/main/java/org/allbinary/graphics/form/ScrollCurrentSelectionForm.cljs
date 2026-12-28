@@ -44,9 +44,9 @@
 
     
 (defn jinit_8 [this p_title p_items p_formPaintableFactory p_border p_adjustedExtraBorder p_moveForSmallScreen p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_title (volatile! p_title) l_items (volatile! p_items) l_formPaintableFactory (volatile! p_formPaintableFactory) l_border (volatile! p_border) l_adjustedExtraBorder (volatile! p_adjustedExtraBorder) l_moveForSmallScreen (volatile! p_moveForSmallScreen) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (ScrollSelectionForm/jinit_7 this @l_title @l_items @l_formPaintableFactory @l_border @l_adjustedExtraBorder @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this)
-        (JR/fset this :moveForSmallScreen @l_moveForSmallScreen))
+  (let [ l_title p_title l_items p_items l_formPaintableFactory p_formPaintableFactory l_border p_border l_adjustedExtraBorder p_adjustedExtraBorder l_moveForSmallScreen p_moveForSmallScreen l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (ScrollSelectionForm/jinit_7 this l_title l_items l_formPaintableFactory l_border l_adjustedExtraBorder l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this)
+        (JR/fset this :moveForSmallScreen l_moveForSmallScreen))
   this)
 
 (defn jnew_8 [p_title p_items p_formPaintableFactory p_border p_adjustedExtraBorder p_moveForSmallScreen p_backgroundBasicColor p_foregroundBasicColor ]
@@ -54,22 +54,22 @@
 
     
 (defn jm_init_2 [this p_rectangle p_formType]
-  (let [ l_rectangle (volatile! p_rectangle) l_formType (volatile! p_formType) l_formTypeFactory (volatile! nil)]
-        (JR/invoke-super 'ScrollSelectionForm this :jm_init_2 @l_rectangle @l_formType)
+  (let [ l_rectangle p_rectangle l_formType p_formType l_formTypeFactory (volatile! nil)]
+        (JR/invoke-super 'ScrollSelectionForm this :jm_init_2 l_rectangle l_formType)
         (vreset! l_formTypeFactory (JR/scall 'FormTypeFactory :jm_getInstance_0))
-        (if (JR/eq @l_formType (JR/fget @l_formTypeFactory :TEMP_HORIZONTAL_FORM))
+        (if (JR/eq l_formType (JR/fget @l_formTypeFactory :TEMP_HORIZONTAL_FORM))
             (do
             (JR/fset this :processor (TempHorizontalFormProcessor/jnew_1 this))
             (JR/fset this :preItemIndexDx (TempHorizontalItemIndexDx/jnew_1 this)))
-            (if (JR/eq @l_formType (JR/fget @l_formTypeFactory :HORIZONTAL_FORM))
+            (if (JR/eq l_formType (JR/fget @l_formTypeFactory :HORIZONTAL_FORM))
             (do
             (JR/fset this :processor (HorizontalFormProcessor/jnew_1 this))
             (JR/fset this :preItemIndexDx (HorizontalItemIndexDx/jnew_1 this)))
-            (if (JR/eq @l_formType (JR/fget @l_formTypeFactory :VERTICAL_CENTER_FORM))
+            (if (JR/eq l_formType (JR/fget @l_formTypeFactory :VERTICAL_CENTER_FORM))
             (do
             (JR/fset this :processor (VerticalFormProcessor/jnew_1 this))
             (JR/fset this :preItemIndexDx (VerticalItemIndexDx/jnew_1 this)))
-            (if (JR/eq @l_formType (JR/fget @l_formTypeFactory :NULL_FORM_TYPE))
+            (if (JR/eq l_formType (JR/fget @l_formTypeFactory :NULL_FORM_TYPE))
             (do
             nil)
             (do
@@ -79,7 +79,7 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
 (JR/signature 'ScrollCurrentSelectionForm :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
@@ -136,26 +136,26 @@
 
     
 (defn jm_getXTempHorizontalForm_4 [this p_index p_item p_dx p_dy]
-  (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (JR/invoke this :jm_getDiffX_1 @l_item)))
+  (let [ l_index p_index l_item p_item l_dx p_dx l_dy p_dy]
+        (JR/invoke this :jm_getDiffX_1 l_item)))
 (JR/signature 'ScrollCurrentSelectionForm :jm_getXTempHorizontalForm_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getXTempHorizontalForm_4)
 
     
 (defn jm_getXHorizontalForm_4 [this p_index p_item p_dx p_dy]
-  (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
+  (let [ l_index p_index l_item p_item l_dx p_dx l_dy p_dy]
         0))
 (JR/signature 'ScrollCurrentSelectionForm :jm_getXHorizontalForm_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getXHorizontalForm_4)
 
     
 (defn jm_getXVerticalForm_4 [this p_index p_item p_dx p_dy]
-  (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (JR/add (JR/invoke this :jm_getDiffX_1 @l_item) (JR/fget this :halfBorder))))
+  (let [ l_index p_index l_item p_item l_dx p_dx l_dy p_dy]
+        (JR/add (JR/invoke this :jm_getDiffX_1 l_item) (JR/fget this :halfBorder))))
 (JR/signature 'ScrollCurrentSelectionForm :jm_getXVerticalForm_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getXVerticalForm_4)
 
     
 (defn jm_getDiffX_1 [this p_item]
-  (let [ l_item (volatile! p_item)]
-        (JR/ishr (int (JR/unchecked-subtract (JR/fget this :maxWidth) (JR/invoke @l_item :jm_getMinimumWidth_0))) 1)))
+  (let [ l_item p_item]
+        (JR/ishr (int (JR/unchecked-subtract (JR/fget this :maxWidth) (JR/invoke l_item :jm_getMinimumWidth_0))) 1)))
 (JR/signature 'ScrollCurrentSelectionForm :jm_getDiffX_1 "Lorg/allbinary/graphics/form/item/ABCustomItem;" 'jm_getDiffX_1)
 
     
@@ -170,7 +170,7 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_delta (volatile! nil) l_deltaX (volatile! nil) l_deltaY (volatile! nil) l_size (volatile! nil) l_formTypeFactory (volatile! nil) l_item (volatile! nil) l_diffX (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_graphics p_graphics l_delta (volatile! nil) l_deltaX (volatile! nil) l_deltaY (volatile! nil) l_size (volatile! nil) l_formTypeFactory (volatile! nil) l_item (volatile! nil) l_diffX (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :processor) :jm_process_0)
             (vreset! l_delta 0)
@@ -185,11 +185,11 @@
                 (vreset! l_diffX (JR/invoke (JR/fget this :preItemIndexDx) :jm_getDx_4 @l_index @l_item (JR/fget this :dx) (JR/fget this :dy)))
                 (if (== @l_index (JR/invoke this :jm_getSelectedIndex_0))
                     (do
-                    (vreset! l_delta (JR/invoke this :jm_paintItem_5 @l_graphics @l_index @l_item (int (JR/unchecked-add @l_deltaX @l_diffX)) @l_deltaY))
-                    (JR/invoke (JR/fget this :paintable) :jm_paint_4 @l_graphics @l_index (int (JR/unchecked-add @l_deltaX @l_diffX)) @l_deltaY))
+                    (vreset! l_delta (JR/invoke this :jm_paintItem_5 l_graphics @l_index @l_item (int (JR/unchecked-add @l_deltaX @l_diffX)) @l_deltaY))
+                    (JR/invoke (JR/fget this :paintable) :jm_paint_4 l_graphics @l_index (int (JR/unchecked-add @l_deltaX @l_diffX)) @l_deltaY))
                     (do
-                    (vreset! l_delta (JR/invoke this :jm_paintUnselectedItem_5 @l_graphics @l_index @l_item (int (JR/unchecked-add @l_deltaX @l_diffX)) @l_deltaY))
-                    (JR/invoke (JR/fget this :paintable) :jm_paint_4 @l_graphics @l_index (int (JR/unchecked-add @l_deltaX @l_diffX)) @l_deltaY)))
+                    (vreset! l_delta (JR/invoke this :jm_paintUnselectedItem_5 l_graphics @l_index @l_item (int (JR/unchecked-add @l_deltaX @l_diffX)) @l_deltaY))
+                    (JR/invoke (JR/fget this :paintable) :jm_paint_4 l_graphics @l_index (int (JR/unchecked-add @l_deltaX @l_diffX)) @l_deltaY)))
                 (if (JR/eq (JR/fget this :formType) (JR/fget @l_formTypeFactory :TEMP_HORIZONTAL_FORM))
                     (do
                     nil)

@@ -57,37 +57,37 @@
 
     
 (defn jm_setLoadingPaths_2 [this p_path p_ext]
-  (let [ l_path (volatile! p_path) l_ext (volatile! p_ext)]
+  (let [ l_path p_path l_ext p_ext]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED) this "setLoadingPaths")))
 (JR/signature 'ResourceUtil :jm_setLoadingPaths_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_setLoadingPaths_2)
 
     
 (defn jm_setClassLoader_1 [this p_classLoader]
-  (let [ l_classLoader (volatile! p_classLoader)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Resource Loader: ") :jm_append_1 (JR/class-name @l_classLoader))) this "setClassLoader")
-        (ResourceUtil/jstatic_set_classLoader @l_classLoader)))
+  (let [ l_classLoader p_classLoader]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Resource Loader: ") :jm_append_1 (JR/class-name l_classLoader))) this "setClassLoader")
+        (ResourceUtil/jstatic_set_classLoader l_classLoader)))
 (JR/signature 'ResourceUtil :jm_setClassLoader_1 "Ljava/lang/ClassLoader;" 'jm_setClassLoader_1)
 
     
 (defn jm_getResourceAsStream_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource) l_inputStream (volatile! nil)]
-        (vreset! l_inputStream (JR/invoke this :jm_getResourceAsStreamAtStart_2 @l_resource 2))
+  (let [ l_resource p_resource l_inputStream (volatile! nil)]
+        (vreset! l_inputStream (ResourceUtil/jm_getResourceAsStreamAtStart_2 this l_resource 2))
         (if (nil? @l_inputStream)
             (do
-            (vreset! l_inputStream (JR/invoke this :jm_getResourceAsStreamAtStart_2 @l_resource 1))
+            (vreset! l_inputStream (ResourceUtil/jm_getResourceAsStreamAtStart_2 this l_resource 1))
             (if (nil? @l_inputStream)
                 (do
-                (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Unable to obtain: ") :jm_append_1 @l_resource))))))))
+                (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Unable to obtain: ") :jm_append_1 l_resource))))))))
         @l_inputStream))
 (JR/signature 'ResourceUtil :jm_getResourceAsStream_1 "Ljava/lang/String;" 'jm_getResourceAsStream_1)
 
     
 (defn jm_getResourceAsStreamAtStart_2 [this p_resource p_startIndex]
-  (let [ l_resource (volatile! p_resource) l_startIndex (volatile! p_startIndex) l_commonSeps (volatile! nil) l_index (volatile! nil) l_resourcePath (volatile! nil) l_inputStream (volatile! nil) l_classLoader (volatile! nil)](JR/method
+  (let [ l_resource p_resource l_startIndex p_startIndex l_commonSeps (volatile! nil) l_index (volatile! nil) l_resourcePath (volatile! nil) l_inputStream (volatile! nil) l_classLoader (volatile! nil)](JR/method
         (vreset! l_commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
-        (vreset! l_index (JR/invoke @l_resource :jm_indexOf_1 (JR/fget @l_commonSeps :COLON)))
-        (vreset! l_resourcePath (JR/invoke @l_resource :jm_substring_1 (int (JR/unchecked-add @l_index @l_startIndex))))
-        (vreset! l_inputStream (JR/invoke (JR/class-name @l_resource) :jm_getResourceAsStream_1 @l_resourcePath))
+        (vreset! l_index (JR/invoke l_resource :jm_indexOf_1 (JR/fget @l_commonSeps :COLON)))
+        (vreset! l_resourcePath (JR/invoke l_resource :jm_substring_1 (int (JR/unchecked-add @l_index l_startIndex))))
+        (vreset! l_inputStream (JR/invoke (JR/class-name l_resource) :jm_getResourceAsStream_1 @l_resourcePath))
         (if (some? @l_inputStream)
             (do
             (JR/jreturn @l_inputStream)))
@@ -105,7 +105,7 @@
 
     
 (defn jm_addResource_2 [this p_resource p_value]
-  (let [ l_resource (volatile! p_resource) l_value (volatile! p_value)]
+  (let [ l_resource p_resource l_value p_value]
         nil))
 (JR/signature 'ResourceUtil :jm_addResource_2 "Ljava/lang/String;Ljava/lang/Integer;" 'jm_addResource_2)
 

@@ -34,9 +34,9 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_storeName (volatile! nil) l_stringUtil (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_storeName (volatile! nil) l_stringUtil (volatile! nil)]
     (TagHelper/jinit_0 this) (jinitfields this)
-        (vreset! l_storeName (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+        (vreset! l_storeName (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
         (if (some? @l_storeName)
             (do
             (JR/fset this :storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 @l_storeName))

@@ -38,13 +38,13 @@
 
     
 (defn jm_isPurchased_1 [this p_lockableFeature]
-  (let [ l_lockableFeature (volatile! p_lockableFeature)]
+  (let [ l_lockableFeature p_lockableFeature]
         false))
 (JR/signature 'ThirdPartyInApplicationPurchase :jm_isPurchased_1 "Lorg/allbinary/logic/system/security/licensing/LockableFeature;" 'jm_isPurchased_1)
 
     
 (defn jm_onCreate_2 [this p_anyType p_stateObject]
-  (let [ l_anyType (volatile! p_anyType) l_stateObject (volatile! p_stateObject)]
+  (let [ l_anyType p_anyType l_stateObject p_stateObject]
         nil))
 (JR/signature 'ThirdPartyInApplicationPurchase :jm_onCreate_2 "Ljava/lang/Object;Ljava/lang/Object;" 'jm_onCreate_2)
 
@@ -60,13 +60,13 @@
 
     
 (defn jm_onActivityResult_3 [this p_requestCode p_resultCode p_dataObject]
-  (let [ l_requestCode (volatile! p_requestCode) l_resultCode (volatile! p_resultCode) l_dataObject (volatile! p_dataObject)]
+  (let [ l_requestCode p_requestCode l_resultCode p_resultCode l_dataObject p_dataObject]
         nil))
 (JR/signature 'ThirdPartyInApplicationPurchase :jm_onActivityResult_3 "IILjava/lang/Object;" 'jm_onActivityResult_3)
 
     
 (defn jm_onSaveInstanceState_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         nil))
 (JR/signature 'ThirdPartyInApplicationPurchase :jm_onSaveInstanceState_1 "Ljava/lang/Object;" 'jm_onSaveInstanceState_1)
 
@@ -77,7 +77,7 @@
 
     
 (defn jm_requestPurchase_1 [this p_lockableFeature]
-  (let [ l_lockableFeature (volatile! p_lockableFeature)]
+  (let [ l_lockableFeature p_lockableFeature]
         nil))
 (JR/signature 'ThirdPartyInApplicationPurchase :jm_requestPurchase_1 "Lorg/allbinary/logic/system/security/licensing/LockableFeature;" 'jm_requestPurchase_1)
 
@@ -88,7 +88,7 @@
 
     
 (defn jm_add_1 [this p_lockableFeature]
-  (let [ l_lockableFeature (volatile! p_lockableFeature)]
+  (let [ l_lockableFeature p_lockableFeature]
         nil))
 (JR/signature 'ThirdPartyInApplicationPurchase :jm_add_1 "Lorg/allbinary/logic/system/security/licensing/LockableFeature;" 'jm_add_1)
 

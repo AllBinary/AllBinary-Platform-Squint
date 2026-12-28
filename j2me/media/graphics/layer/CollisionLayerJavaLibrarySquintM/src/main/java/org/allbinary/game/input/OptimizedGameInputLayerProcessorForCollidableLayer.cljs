@@ -40,15 +40,15 @@
 
     
 (defn jm_processAt_3 [this p_allBinaryLayerManager p_layerInterface p_index]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_layerInterface (volatile! p_layerInterface) l_index (volatile! p_index) l_gameInputInterface (volatile! nil)]
-        (vreset! l_gameInputInterface @l_layerInterface)
-        (JR/invoke @l_gameInputInterface :jm_processInput_1 @l_allBinaryLayerManager)))
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_layerInterface p_layerInterface l_index p_index l_gameInputInterface (volatile! nil)]
+        (vreset! l_gameInputInterface l_layerInterface)
+        (JR/invoke @l_gameInputInterface :jm_processInput_1 l_allBinaryLayerManager)))
 (JR/signature 'OptimizedGameInputLayerProcessorForCollidableLayer :jm_processAt_3 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/layer/AllBinaryLayer;I" 'jm_processAt_3)
 
     
 (defn jm_isProcessorLayer_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
-        (if (JR/invoke @l_layerInterface :jm_implmentsGameInputInterface_0)
+  (let [ l_layerInterface p_layerInterface]
+        (if (JR/invoke l_layerInterface :jm_implmentsGameInputInterface_0)
             (do
             true)
             (do

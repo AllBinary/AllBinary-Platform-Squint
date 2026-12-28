@@ -21,8 +21,8 @@
 
     
 (defn jinit_6 [this p_label p_image p_layout p_altText p_basicColor p_yOffset]
-  (let [ l_label (volatile! p_label) l_image (volatile! p_image) l_layout (volatile! p_layout) l_altText (volatile! p_altText) l_basicColor (volatile! p_basicColor) l_yOffset (volatile! p_yOffset)]
-        (ABCustomItem/jinit_3 this @l_label @l_basicColor @l_basicColor) (jinitfields this))
+  (let [ l_label p_label l_image p_image l_layout p_layout l_altText p_altText l_basicColor p_basicColor l_yOffset p_yOffset]
+        (ABCustomItem/jinit_3 this l_label l_basicColor l_basicColor) (jinitfields this))
   this)
 
 (defn jnew_6 [p_label p_image p_layout p_altText p_basicColor p_yOffset ]

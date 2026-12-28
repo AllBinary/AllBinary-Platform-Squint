@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_type]
-  (let [ l_type (volatile! p_type)]
-        (JR/jsuper-init this 'javax.sound.sampled.Control [@l_type]) (jinitfields this))
+  (let [ l_type p_type]
+        (JR/jsuper-init this 'javax.sound.sampled.Control [l_type]) (jinitfields this))
   this)
 
 (defn jnew_1 [p_type ]

@@ -64,11 +64,11 @@
 
     
 (defn jm_isValid_1 [this p_pointerId]
-  (let [ l_pointerId (volatile! p_pointerId) l_message (volatile! nil)]
-        (if (> @l_pointerId (JR/fget this :TOTAL_MINUS_ONE))
+  (let [ l_pointerId p_pointerId l_message (volatile! nil)]
+        (if (> l_pointerId (JR/fget this :TOTAL_MINUS_ONE))
             (do
             (vreset! l_message "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: ")
-            (JR/scall 'ForcedLogUtil :jm_log_2 (str (JR/s @l_message) (JR/s @l_pointerId)) this)
+            (JR/scall 'ForcedLogUtil :jm_log_2 (str (JR/s @l_message) (JR/s l_pointerId)) this)
             false)
             (do
             true))))
@@ -76,50 +76,50 @@
 
     
 (defn jm_process_1 [this p_motionEvent]
-  (let [ l_motionEvent (volatile! p_motionEvent) l_action (volatile! nil) l_total (volatile! nil) l_message (volatile! nil) l_totalMinusOne (volatile! nil) l_pointerId (volatile! nil) l_scalableListener (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_pointerIndex (volatile! nil) l_e (volatile! nil)]
+  (let [ l_motionEvent p_motionEvent l_action (volatile! nil) l_total (volatile! nil) l_message (volatile! nil) l_totalMinusOne (volatile! nil) l_pointerId (volatile! nil) l_scalableListener (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_pointerIndex (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_action (JR/invoke @l_motionEvent :jm_getAction_0))
+            (vreset! l_action (JR/invoke l_motionEvent :jm_getAction_0))
             (vreset! l_total (JR/alen (JR/fget this :motionRecognizerArray)))
-            (if (> @l_total (JR/invoke @l_motionEvent :jm_getPointerCount_0))
+            (if (> @l_total (JR/invoke l_motionEvent :jm_getPointerCount_0))
                 (do
-                (vreset! l_total (JR/invoke @l_motionEvent :jm_getPointerCount_0)))
+                (vreset! l_total (JR/invoke l_motionEvent :jm_getPointerCount_0)))
                 (do
                 (vreset! l_message "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): ")
-                (JR/scall 'ForcedLogUtil :jm_log_2 (str (JR/s @l_message) (JR/s (JR/invoke @l_motionEvent :jm_getPointerCount_0))) this)))
+                (JR/scall 'ForcedLogUtil :jm_log_2 (str (JR/s @l_message) (JR/s (JR/invoke l_motionEvent :jm_getPointerCount_0))) this)))
             (vreset! l_totalMinusOne (int (JR/unchecked-subtract @l_total 1)))
             (if (JR/eq @l_action (JR/sget 'MotionEvent "ACTION_DOWN"))
                 (do
                 (do (vreset! l_pointerIndex @l_totalMinusOne)
                     (JR/jfor false false (>= @l_pointerIndex 0) (do (JR/vinc l_pointerIndex -1 :int false))
-                    (vreset! l_pointerId (JR/invoke @l_motionEvent :jm_getPointerId_1 @l_pointerIndex))
-                    (if (JR/invoke this :jm_isValid_1 @l_pointerId)
+                    (vreset! l_pointerId (JR/invoke l_motionEvent :jm_getPointerId_1 @l_pointerIndex))
+                    (if (GameInputMotionEventProcessorAPI5/jm_isValid_1 this @l_pointerId)
                         (do
                         (vreset! l_scalableListener (JR/invoke (JR/fget this :displayInfo) :jm_getScalableListener_0))
-                        (vreset! l_x (JR/i32 (/ (double (- (JR/invoke @l_motionEvent :jm_getX_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getLeft_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
-                        (vreset! l_y (JR/i32 (/ (double (- (JR/invoke @l_motionEvent :jm_getY_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getTop_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
-                        (JR/invoke (JR/aget* (JR/fget this :motionRecognizerArray) @l_pointerId) :jm_processStartMotionEvent_4 @l_x @l_y (JR/invoke @l_motionEvent :jm_getDeviceId_0) 0))))))
+                        (vreset! l_x (JR/i32 (/ (double (- (JR/invoke l_motionEvent :jm_getX_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getLeft_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
+                        (vreset! l_y (JR/i32 (/ (double (- (JR/invoke l_motionEvent :jm_getY_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getTop_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
+                        (JR/invoke (JR/aget* (JR/fget this :motionRecognizerArray) @l_pointerId) :jm_processStartMotionEvent_4 @l_x @l_y (JR/invoke l_motionEvent :jm_getDeviceId_0) 0))))))
                 (if (or (JR/eq @l_action (JR/sget 'MotionEvent "ACTION_UP")) (JR/eq @l_action (JR/sget 'MotionEvent "ACTION_CANCEL")))
                 (do
                 (do (vreset! l_pointerIndex @l_totalMinusOne)
                     (JR/jfor false false (>= @l_pointerIndex 0) (do (JR/vinc l_pointerIndex -1 :int false))
-                    (vreset! l_pointerId (JR/invoke @l_motionEvent :jm_getPointerId_1 @l_pointerIndex))
-                    (if (JR/invoke this :jm_isValid_1 @l_pointerId)
+                    (vreset! l_pointerId (JR/invoke l_motionEvent :jm_getPointerId_1 @l_pointerIndex))
+                    (if (GameInputMotionEventProcessorAPI5/jm_isValid_1 this @l_pointerId)
                         (do
                         (vreset! l_scalableListener (JR/invoke (JR/fget this :displayInfo) :jm_getScalableListener_0))
-                        (vreset! l_x (JR/i32 (/ (double (- (JR/invoke @l_motionEvent :jm_getX_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getLeft_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
-                        (vreset! l_y (JR/i32 (/ (double (- (JR/invoke @l_motionEvent :jm_getY_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getTop_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
-                        (JR/invoke (JR/aget* (JR/fget this :motionRecognizerArray) @l_pointerId) :jm_processEndMotionEvent_4 @l_x @l_y (JR/invoke @l_motionEvent :jm_getDeviceId_0) 0))))))
+                        (vreset! l_x (JR/i32 (/ (double (- (JR/invoke l_motionEvent :jm_getX_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getLeft_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
+                        (vreset! l_y (JR/i32 (/ (double (- (JR/invoke l_motionEvent :jm_getY_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getTop_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
+                        (JR/invoke (JR/aget* (JR/fget this :motionRecognizerArray) @l_pointerId) :jm_processEndMotionEvent_4 @l_x @l_y (JR/invoke l_motionEvent :jm_getDeviceId_0) 0))))))
                 (if (JR/eq @l_action (JR/sget 'MotionEvent "ACTION_MOVE"))
                 (do
                 (do (vreset! l_pointerIndex @l_totalMinusOne)
                     (JR/jfor false false (>= @l_pointerIndex 0) (do (JR/vinc l_pointerIndex -1 :int false))
-                    (vreset! l_pointerId (JR/invoke @l_motionEvent :jm_getPointerId_1 @l_pointerIndex))
-                    (if (JR/invoke this :jm_isValid_1 @l_pointerId)
+                    (vreset! l_pointerId (JR/invoke l_motionEvent :jm_getPointerId_1 @l_pointerIndex))
+                    (if (GameInputMotionEventProcessorAPI5/jm_isValid_1 this @l_pointerId)
                         (do
                         (vreset! l_scalableListener (JR/invoke (JR/fget this :displayInfo) :jm_getScalableListener_0))
-                        (vreset! l_x (JR/i32 (/ (double (- (JR/invoke @l_motionEvent :jm_getX_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getLeft_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
-                        (vreset! l_y (JR/i32 (/ (double (- (JR/invoke @l_motionEvent :jm_getY_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getTop_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
-                        (JR/invoke (JR/aget* (JR/fget this :motionRecognizerArray) @l_pointerId) :jm_processDraggedMotionEvent_4 @l_x @l_y (JR/invoke @l_motionEvent :jm_getDeviceId_0) 0))))))))))
+                        (vreset! l_x (JR/i32 (/ (double (- (JR/invoke l_motionEvent :jm_getX_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getLeft_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
+                        (vreset! l_y (JR/i32 (/ (double (- (JR/invoke l_motionEvent :jm_getY_1 @l_pointerIndex) (JR/invoke (JR/fget this :displayInfo) :jm_getTop_0))) (JR/invoke @l_scalableListener :jm_getRatio_1 (JR/invoke (JR/fget this :displayInfo) :jm_getRatio_0)))))
+                        (JR/invoke (JR/aget* (JR/fget this :motionRecognizerArray) @l_pointerId) :jm_processDraggedMotionEvent_4 @l_x @l_y (JR/invoke l_motionEvent :jm_getDeviceId_0) 0))))))))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :PROCESS) @l_e)) :else (throw jt)))))))

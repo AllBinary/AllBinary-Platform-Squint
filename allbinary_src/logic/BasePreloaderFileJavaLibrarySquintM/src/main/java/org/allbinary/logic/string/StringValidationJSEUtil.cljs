@@ -41,11 +41,11 @@
 
     
 (defn jm_isBlank_1 [p_string]
-  (let [this nil l_string (volatile! p_string) l_len (volatile! nil) l_c (volatile! nil) l_i (volatile! nil)](JR/method
-        (vreset! l_len (JR/slength @l_string))
+  (let [this nil l_string p_string l_len (volatile! nil) l_c (volatile! nil) l_i (volatile! nil)](JR/method
+        (vreset! l_len (JR/slength l_string))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i @l_len) (do (JR/vinc l_i 1 :int false))
-            (vreset! l_c (JR/char-at @l_string @l_i))
+            (vreset! l_c (JR/char-at l_string @l_i))
             (if (= (java.lang.Character/isWhitespace @l_c) false)
                 (do
                 (JR/jreturn false)))))

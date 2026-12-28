@@ -41,8 +41,8 @@
 
     
 (defn jm_getInstance_1 [p_genericProfile]
-  (let [this nil l_genericProfile (volatile! p_genericProfile) l_vector (volatile! nil) l_size (volatile! nil) l_genericProfileDataWorkerType (volatile! nil) l_index (volatile! nil)](JR/method
-        (vreset! l_vector (JR/invoke @l_genericProfile :jm_getGenericProfileDataWorkerTypeVector_0))
+  (let [this nil l_genericProfile p_genericProfile l_vector (volatile! nil) l_size (volatile! nil) l_genericProfileDataWorkerType (volatile! nil) l_index (volatile! nil)](JR/method
+        (vreset! l_vector (JR/invoke l_genericProfile :jm_getGenericProfileDataWorkerTypeVector_0))
         (vreset! l_size (JR/invoke @l_vector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))

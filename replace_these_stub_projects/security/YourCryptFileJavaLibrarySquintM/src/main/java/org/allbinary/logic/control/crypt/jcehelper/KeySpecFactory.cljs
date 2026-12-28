@@ -49,7 +49,7 @@
 
     
 (defn jm_getInstance_2 [p_algorithm p_keyData]
-  (let [this nil l_algorithm (volatile! p_algorithm) l_keyData (volatile! p_keyData)]
+  (let [this nil l_algorithm p_algorithm l_keyData p_keyData]
         nil))
 
 

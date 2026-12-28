@@ -38,7 +38,7 @@
 
     
 (defn jm_getInstance_1 [this p_specialDemoGameMidlet]
-  (let [ l_specialDemoGameMidlet (volatile! p_specialDemoGameMidlet)]
+  (let [ l_specialDemoGameMidlet p_specialDemoGameMidlet]
         (JR/scall 'NullABRunnable :jm_getInstance_0)))
 (JR/signature 'LicenseCheckRunnableFactory :jm_getInstance_1 "Lorg/allbinary/game/midlet/SpecialDemoGameMidlet;" 'jm_getInstance_1)
 

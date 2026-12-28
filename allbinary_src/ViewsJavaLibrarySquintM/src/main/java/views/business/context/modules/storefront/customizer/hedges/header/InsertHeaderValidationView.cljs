@@ -35,8 +35,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_multipartRequestHashMap (volatile! nil) l_storeFrontInterface (volatile! nil) l_fullPath (volatile! nil)]
-        (TopBarView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_multipartRequestHashMap (volatile! nil) l_storeFrontInterface (volatile! nil) l_fullPath (volatile! nil)]
+        (TopBarView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (vreset! l_multipartRequestHashMap (JR/invoke (MultipartRequestParams/jnew_1 (JR/invoke this :jm_getPageContext_0)) :jm_toHashMap_0))
         (vreset! l_storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 (JR/invoke (JR/invoke this :jm_getWeblisketSession_0) :jm_getStoreName_0)))
         (vreset! l_fullPath (str (JR/s (str (JR/s (JR/scall 'URLGLOBALS :jm_getWebappPath_0)) (JR/s (JR/invoke @l_storeFrontInterface :jm_getCurrentHostNamePath_0)))) (JR/s (JR/fget this :LOGOPATH))))
@@ -92,7 +92,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'InsertHeaderValidationView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

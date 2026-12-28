@@ -38,8 +38,8 @@
 
     
 (defn jm_createMusicManager_1 [p_soundList]
-  (let [this nil l_soundList (volatile! p_soundList)]
-        (MusicManager/jnew_2 (JR/class-literal 'MusicService) @l_soundList)))
+  (let [this nil l_soundList p_soundList]
+        (MusicManager/jnew_2 (JR/class-literal 'MusicService) l_soundList)))
 
 
 

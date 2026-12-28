@@ -49,10 +49,10 @@
 
     
 (defn jinit_2 [this p_ownerLayerInterface p_gameInput]
-  (let [ l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
+  (let [ l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
     (ArtificialIntelligence/jinit_0 this) (jinitfields this)
-        (JR/fset this :ownerLayerInterface @l_ownerLayerInterface)
-        (JR/fset this :gameInput @l_gameInput))
+        (JR/fset this :ownerLayerInterface l_ownerLayerInterface)
+        (JR/fset this :gameInput l_gameInput))
   this)
 
 (defn jnew_2 [p_ownerLayerInterface p_gameInput ]
@@ -60,22 +60,22 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'BasicAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
     
 (defn jm_processKeyAI_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (if (not (== @l_key (int (JR/unchecked-negate (JR/c2i 1)))))
+  (let [ l_key p_key]
+        (if (not (== l_key (int (JR/unchecked-negate (JR/c2i 1)))))
             (do
-            (JR/invoke (JR/fget this :gameInput) :jm_add_1 (JR/invoke (JR/fget this :gameKeyEventFactory) :jm_getInstanceForKey_2 this @l_key))))))
+            (JR/invoke (JR/fget this :gameInput) :jm_add_1 (JR/invoke (JR/fget this :gameKeyEventFactory) :jm_getInstanceForKey_2 this l_key))))))
 (JR/signature 'BasicAI :jm_processKeyAI_1 "I" 'jm_processKeyAI_1)
 
     
 (defn jm_setLastKey_1 [this p_lastKey]
-  (let [ l_lastKey (volatile! p_lastKey)]
-        (JR/fset this :lastKey @l_lastKey)))
+  (let [ l_lastKey p_lastKey]
+        (JR/fset this :lastKey l_lastKey)))
 (JR/signature 'BasicAI :jm_setLastKey_1 "I" 'jm_setLastKey_1)
 
     

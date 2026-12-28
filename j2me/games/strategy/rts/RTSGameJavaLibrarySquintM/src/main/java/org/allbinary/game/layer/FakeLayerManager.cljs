@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_gameInfo]
-  (let [ l_gameInfo (volatile! p_gameInfo)]
-        (AllBinaryGameLayerManager/jinit_3 this (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :BLACK) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE) @l_gameInfo) (jinitfields this))
+  (let [ l_gameInfo p_gameInfo]
+        (AllBinaryGameLayerManager/jinit_3 this (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :BLACK) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE) l_gameInfo) (jinitfields this))
   this)
 
 (defn jnew_1 [p_gameInfo ]
@@ -48,8 +48,8 @@
 
     
 (defn jm_setGeographicMapInterface_1 [this p_geographicMapInterfaceArray]
-  (let [ l_geographicMapInterfaceArray (volatile! p_geographicMapInterfaceArray)]
-        (JR/fset this :geographicMapInterfaceArray @l_geographicMapInterfaceArray)
+  (let [ l_geographicMapInterfaceArray p_geographicMapInterfaceArray]
+        (JR/fset this :geographicMapInterfaceArray l_geographicMapInterfaceArray)
         (JR/fset this :cachedGeographicMapCellTypes (JR/anew "Object" 1 (JR/alen (JR/fget this :geographicMapInterfaceArray))))))
 (JR/signature 'FakeLayerManager :jm_setGeographicMapInterface_1 "[Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_setGeographicMapInterface_1)
 

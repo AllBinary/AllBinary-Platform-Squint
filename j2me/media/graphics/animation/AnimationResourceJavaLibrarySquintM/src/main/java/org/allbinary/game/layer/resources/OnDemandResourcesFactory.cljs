@@ -43,7 +43,7 @@
 
     
 (defn jm_remove_1 [this p_layerId]
-  (let [ l_layerId (volatile! p_layerId)]
+  (let [ l_layerId p_layerId]
         (JR/sget 'OnDemandResources "NULL_ON_DEMAND_RESOURCES")))
 (JR/signature 'OnDemandResourcesFactory :jm_remove_1 "I" 'jm_remove_1)
 

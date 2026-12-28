@@ -58,17 +58,17 @@
 
     
 (defn jm_createImageForRotation_1 [this p_originalImage]
-  (let [ l_originalImage (volatile! p_originalImage)]
-        (JR/invoke this :jm_createImage_1 @l_originalImage)))
+  (let [ l_originalImage p_originalImage]
+        (JR/invoke this :jm_createImage_1 l_originalImage)))
 (JR/signature 'ImageCopyUtil :jm_createImageForRotation_1 "Ljavax/microedition/lcdui/Image;" 'jm_createImageForRotation_1)
 
     
 (defn jm_createImage_1 [this p_originalImage]
-  (let [ l_originalImage (volatile! p_originalImage) l_image (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/fget this :imageCreationUtil) :jm_createImageWH_2 (JR/invoke @l_originalImage :jm_getWidth_0) (JR/invoke @l_originalImage :jm_getHeight_0)))
+  (let [ l_originalImage p_originalImage l_image (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/fget this :imageCreationUtil) :jm_createImageWH_2 (JR/invoke l_originalImage :jm_getWidth_0) (JR/invoke l_originalImage :jm_getHeight_0)))
         (if (JR/invoke @l_image :jm_isMutable_0)
             (do
-            (JR/invoke (JR/invoke @l_image :jm_getGraphics_0) :jm_drawImage_4 @l_originalImage 0 0 (JR/fget this :anchor))
+            (JR/invoke (JR/invoke @l_image :jm_getGraphics_0) :jm_drawImage_4 l_originalImage 0 0 (JR/fget this :anchor))
             @l_image)
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Not Mutable"))))))
@@ -76,10 +76,10 @@
 
     
 (defn jm_createImageScale_3 [this p_originalImage p_canvasScale p_resize]
-  (let [ l_originalImage (volatile! p_originalImage) l_canvasScale (volatile! p_canvasScale) l_resize (volatile! p_resize) l_newWidth (volatile! nil) l_newHeight (volatile! nil) l_originalBufferedImage (volatile! nil) l_bufferedImage (volatile! nil) l_image (volatile! nil)]
-        (vreset! l_newWidth (JR/d2i (* (JR/f32 (JR/invoke @l_originalImage :jm_getWidth_0)) @l_canvasScale)))
-        (vreset! l_newHeight (JR/d2i (* (JR/f32 (JR/invoke @l_originalImage :jm_getHeight_0)) @l_canvasScale)))
-        (if @l_resize
+  (let [ l_originalImage p_originalImage l_canvasScale p_canvasScale l_resize p_resize l_newWidth (volatile! nil) l_newHeight (volatile! nil) l_originalBufferedImage (volatile! nil) l_bufferedImage (volatile! nil) l_image (volatile! nil)]
+        (vreset! l_newWidth (JR/d2i (* (JR/f32 (JR/invoke l_originalImage :jm_getWidth_0)) l_canvasScale)))
+        (vreset! l_newHeight (JR/d2i (* (JR/f32 (JR/invoke l_originalImage :jm_getHeight_0)) l_canvasScale)))
+        (if l_resize
             (do
             (if (< @l_newWidth @l_newHeight)
                 (do
@@ -87,7 +87,7 @@
             (if (< @l_newHeight @l_newWidth)
                 (do
                 (vreset! l_newHeight @l_newWidth)))))
-        (vreset! l_originalBufferedImage (JR/invoke (JR/fget this :imageUtil) :jm_getBufferedImage_1 @l_originalImage))
+        (vreset! l_originalBufferedImage (JR/invoke (JR/fget this :imageUtil) :jm_getBufferedImage_1 l_originalImage))
         (vreset! l_bufferedImage (JR/invoke (JR/fget this :imageUtil) :jm_createBufferedImageWithLargerCanvas_3 @l_originalBufferedImage @l_newWidth @l_newHeight))
         (vreset! l_image (J2SEImmutableImage/jnew_1 @l_bufferedImage))
         @l_image))

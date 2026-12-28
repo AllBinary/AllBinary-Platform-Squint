@@ -32,8 +32,8 @@
 
     
 (defn jinit_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (AllBinaryEventObject/jinit_1 this @l_rtsLayer) (jinitfields this))
+  (let [ l_rtsLayer p_rtsLayer]
+        (AllBinaryEventObject/jinit_1 this l_rtsLayer) (jinitfields this))
   this)
 
 (defn jnew_1 [p_rtsLayer ]
@@ -55,8 +55,8 @@
 
     
 (defn jm_setRtsLayer_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/fset this :rtsLayer @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/fset this :rtsLayer l_rtsLayer)))
 (JR/signature 'RTSLayerEvent :jm_setRtsLayer_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_setRtsLayer_1)
 
 

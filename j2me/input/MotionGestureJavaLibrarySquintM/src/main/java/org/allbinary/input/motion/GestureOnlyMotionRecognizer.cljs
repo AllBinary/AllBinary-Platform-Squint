@@ -52,29 +52,29 @@
 
     
 (defn jm_processStartMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_deviceId (volatile! p_deviceId) l_modifiers (volatile! p_modifiers) l_point (volatile! nil)]
+  (let [ l_x p_x l_y p_y l_deviceId p_deviceId l_modifiers p_modifiers l_point (volatile! nil)]
         (vreset! l_point (JR/invoke (GestureOnlyMotionRecognizer/jstatic_pointCircularPool) :jm_getNextInstance_0))
-        (JR/invoke @l_point :jm_setX_1 @l_x)
-        (JR/invoke @l_point :jm_setY_1 @l_y)
-        (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processPressedMotionEvent_3 @l_point @l_deviceId @l_modifiers)))
+        (JR/invoke @l_point :jm_setX_1 l_x)
+        (JR/invoke @l_point :jm_setY_1 l_y)
+        (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processPressedMotionEvent_3 @l_point l_deviceId l_modifiers)))
 (JR/signature 'GestureOnlyMotionRecognizer :jm_processStartMotionEvent_4 "IIII" 'jm_processStartMotionEvent_4)
 
     
 (defn jm_processEndMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_deviceId (volatile! p_deviceId) l_modifiers (volatile! p_modifiers) l_point (volatile! nil)]
+  (let [ l_x p_x l_y p_y l_deviceId p_deviceId l_modifiers p_modifiers l_point (volatile! nil)]
         (vreset! l_point (JR/invoke (GestureOnlyMotionRecognizer/jstatic_pointCircularPool) :jm_getNextInstance_0))
-        (JR/invoke @l_point :jm_setX_1 @l_x)
-        (JR/invoke @l_point :jm_setY_1 @l_y)
-        (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processReleasedMotionEvent_3 @l_point @l_deviceId @l_modifiers)))
+        (JR/invoke @l_point :jm_setX_1 l_x)
+        (JR/invoke @l_point :jm_setY_1 l_y)
+        (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processReleasedMotionEvent_3 @l_point l_deviceId l_modifiers)))
 (JR/signature 'GestureOnlyMotionRecognizer :jm_processEndMotionEvent_4 "IIII" 'jm_processEndMotionEvent_4)
 
     
 (defn jm_processDraggedMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_deviceId (volatile! p_deviceId) l_modifiers (volatile! p_modifiers) l_point (volatile! nil)]
+  (let [ l_x p_x l_y p_y l_deviceId p_deviceId l_modifiers p_modifiers l_point (volatile! nil)]
         (vreset! l_point (JR/invoke (GestureOnlyMotionRecognizer/jstatic_pointCircularPool) :jm_getNextInstance_0))
-        (JR/invoke @l_point :jm_setX_1 @l_x)
-        (JR/invoke @l_point :jm_setY_1 @l_y)
-        (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processDraggedMotionEvent_3 @l_point @l_deviceId @l_modifiers)))
+        (JR/invoke @l_point :jm_setX_1 l_x)
+        (JR/invoke @l_point :jm_setY_1 l_y)
+        (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processDraggedMotionEvent_3 @l_point l_deviceId l_modifiers)))
 (JR/signature 'GestureOnlyMotionRecognizer :jm_processDraggedMotionEvent_4 "IIII" 'jm_processDraggedMotionEvent_4)
 
 

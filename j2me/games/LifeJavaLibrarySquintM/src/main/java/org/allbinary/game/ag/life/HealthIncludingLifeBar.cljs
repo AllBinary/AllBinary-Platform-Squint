@@ -35,17 +35,17 @@
 
     
 (defn jm_createHealthIncludingLifeBar_5 [p_layerInterface p_life p_healthInterface p_location p_direction]
-  (let [this nil l_layerInterface (volatile! p_layerInterface) l_life (volatile! p_life) l_healthInterface (volatile! p_healthInterface) l_location (volatile! p_location) l_direction (volatile! p_direction)]
-        (HealthIncludingLifeBar/jnew_5 @l_layerInterface @l_life @l_healthInterface (HealthBarTwodAnimation/jnew_2 @l_layerInterface @l_location) @l_direction)))
+  (let [this nil l_layerInterface p_layerInterface l_life p_life l_healthInterface p_healthInterface l_location p_location l_direction p_direction]
+        (HealthIncludingLifeBar/jnew_5 l_layerInterface l_life l_healthInterface (HealthBarTwodAnimation/jnew_2 l_layerInterface l_location) l_direction)))
 
     
 (defn jinit_5 [this p_layerInterface p_life p_healthInterface p_animationInterface p_direction]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_life (volatile! p_life) l_healthInterface (volatile! p_healthInterface) l_animationInterface (volatile! p_animationInterface) l_direction (volatile! p_direction)]
+  (let [ l_layerInterface p_layerInterface l_life p_life l_healthInterface p_healthInterface l_animationInterface p_animationInterface l_direction p_direction]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :allbinaryLayer @l_layerInterface)
-        (JR/fset this :animationInterface @l_animationInterface)
-        (JR/fset this :life @l_life)
-        (JR/fset this :healthInterface @l_healthInterface)
+        (JR/fset this :allbinaryLayer l_layerInterface)
+        (JR/fset this :animationInterface l_animationInterface)
+        (JR/fset this :life l_life)
+        (JR/fset this :healthInterface l_healthInterface)
         (JR/invoke (JR/fget this :healthInterface) :jm_addListener_1 this)
         (JR/invoke this :jm_onHealthChange_0))
   this)
@@ -60,14 +60,14 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics 0 0)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 l_graphics 0 0)))
 (JR/signature 'HealthIncludingLifeBar :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :animationInterface) :jm_paintThreedXYZ_4 @l_graphics 0 0 0)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :animationInterface) :jm_paintThreedXYZ_4 l_graphics 0 0 0)))
 (JR/signature 'HealthIncludingLifeBar :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
 

@@ -36,15 +36,15 @@
 
     
 (defn jinit_2 [this p_genericProfileActionJPanel p_node]
-  (let [ l_genericProfileActionJPanel (volatile! p_genericProfileActionJPanel) l_node (volatile! p_node) l_actionNameNode (volatile! nil)]
+  (let [ l_genericProfileActionJPanel p_genericProfileActionJPanel l_node p_node l_actionNameNode (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_actionNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'GenericProfileActionData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_actionNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'GenericProfileActionData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
         (if (some? @l_actionNameNode)
             (do
             (JR/fset this :name (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_actionNameNode)))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Profile Action Name Node Null"))))
-        (JR/invoke this :jm_setGenericProfileActionScript_1 (GenericProfileActionScript/jnew_2 (JR/fget this :genericProfileActionJPanel) @l_node)))
+        (JR/invoke this :jm_setGenericProfileActionScript_1 (GenericProfileActionScript/jnew_2 (JR/fget this :genericProfileActionJPanel) l_node)))
   this)
 
 (defn jnew_2 [p_genericProfileActionJPanel p_node ]
@@ -52,9 +52,9 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
+        (JR/fset this :name l_name)
         (JR/invoke this :jm_setGenericProfileActionScript_1 (GenericProfileActionScript/jnew_1 (JR/fget this :genericProfileActionJPanel))))
   this)
 
@@ -68,8 +68,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'GenericProfileAction :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
@@ -82,9 +82,9 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/sget 'GenericProfileActionData "NAME") (JR/invoke this :jm_toHashMap_0)))
-        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke (JR/invoke this :jm_getGenericProfileActionScript_0) :jm_toXmlNode_1 @l_document))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/sget 'GenericProfileActionData "NAME") (JR/invoke this :jm_toHashMap_0)))
+        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke (JR/invoke this :jm_getGenericProfileActionScript_0) :jm_toXmlNode_1 l_document))
         @l_node))
 (JR/signature 'GenericProfileAction :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
@@ -95,8 +95,8 @@
 
     
 (defn jm_setGenericProfileActionScript_1 [this p_genericProfileActionScript]
-  (let [ l_genericProfileActionScript (volatile! p_genericProfileActionScript)]
-        (JR/fset this :genericProfileActionScript @l_genericProfileActionScript)))
+  (let [ l_genericProfileActionScript p_genericProfileActionScript]
+        (JR/fset this :genericProfileActionScript l_genericProfileActionScript)))
 (JR/signature 'GenericProfileAction :jm_setGenericProfileActionScript_1 "Lorg/allbinary/input/automation/module/generic/configuration/profile/actions/script/GenericProfileActionScript;" 'jm_setGenericProfileActionScript_1)
 
 

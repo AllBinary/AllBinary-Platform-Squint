@@ -32,9 +32,9 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node) l_childNodeList (volatile! nil) l_server (volatile! nil) l_accountName (volatile! nil) l_password (volatile! nil)]
+  (let [ l_node p_node l_childNodeList (volatile! nil) l_server (volatile! nil) l_accountName (volatile! nil) l_password (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_childNodeList (JR/invoke @l_node :jm_getChildNodes_0))
+        (vreset! l_childNodeList (JR/invoke l_node :jm_getChildNodes_0))
         (vreset! l_server (JR/scall 'DomNodeHelper :jm_getTextNodeValue_2 (JR/sget 'EmailServerConfigurationData "SERVER") @l_childNodeList))
         (vreset! l_accountName (JR/scall 'DomNodeHelper :jm_getTextNodeValue_2 (JR/sget 'EmailServerConfigurationData "ACCOUNT") @l_childNodeList))
         (vreset! l_password (JR/scall 'DomNodeHelper :jm_getTextNodeValue_2 (JR/sget 'EmailServerConfigurationData "PASSWORD") @l_childNodeList))
@@ -50,9 +50,9 @@
 
     
 (defn jinit_1_oLorg_allbinary_logic_communication_smtp_configuration_server_EmailServerConfigurationInterface_ [this p_emailServerConfigurationInterface]
-  (let [ l_emailServerConfigurationInterface (volatile! p_emailServerConfigurationInterface)]
+  (let [ l_emailServerConfigurationInterface p_emailServerConfigurationInterface]
     nil (jinitfields this)
-        (JR/fset this :emailServerConfigurationInterface @l_emailServerConfigurationInterface))
+        (JR/fset this :emailServerConfigurationInterface l_emailServerConfigurationInterface))
   this)
 
     
@@ -62,10 +62,10 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_emailConfigurationMapping (volatile! nil) l_hashMap (volatile! nil) l_node (volatile! nil)]
+  (let [ l_document p_document l_emailConfigurationMapping (volatile! nil) l_hashMap (volatile! nil) l_node (volatile! nil)]
         (vreset! l_emailConfigurationMapping (EmailServerConfigurationMapping/jnew_1 (JR/fget this :emailServerConfigurationInterface)))
         (vreset! l_hashMap (JR/invoke @l_emailConfigurationMapping :jm_toHashMap_0))
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/sget 'EmailServerConfigurationData "NAME") @l_hashMap))
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/sget 'EmailServerConfigurationData "NAME") @l_hashMap))
         @l_node))
 (JR/signature 'EmailServerConfigurationView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

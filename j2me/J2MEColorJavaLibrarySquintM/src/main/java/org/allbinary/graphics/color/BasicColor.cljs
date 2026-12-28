@@ -41,20 +41,20 @@
 
     
 (defn jinit_3 [this p_alphaValue p_value p_name]
-  (let [ l_alphaValue (volatile! p_alphaValue) l_value (volatile! p_value) l_name (volatile! p_name) l_tempValue (volatile! nil) l_basicColorUtil (volatile! nil) l_alphaInt (volatile! nil) l_redInt (volatile! nil) l_greenInt (volatile! nil) l_blueInt (volatile! nil)]
+  (let [ l_alphaValue p_alphaValue l_value p_value l_name p_name l_tempValue (volatile! nil) l_basicColorUtil (volatile! nil) l_alphaInt (volatile! nil) l_redInt (volatile! nil) l_greenInt (volatile! nil) l_blueInt (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
+        (JR/fset this :name l_name)
         (vreset! l_tempValue 0)
         (vreset! l_basicColorUtil (JR/scall 'BasicColorUtil :jm_getInstance_0))
         (if (JR/fget @l_basicColorUtil :isAlpha)
             (do
             (if (JR/fget @l_basicColorUtil :ffOpaque)
                 (do
-                (vreset! l_tempValue (bit-or @l_alphaValue @l_value)))
+                (vreset! l_tempValue (bit-or l_alphaValue l_value)))
                 (do
-                (vreset! l_tempValue (bit-or (int 0x00000000) @l_value)))))
+                (vreset! l_tempValue (bit-or (int 0x00000000) l_value)))))
             (do
-            (vreset! l_tempValue @l_value)))
+            (vreset! l_tempValue l_value)))
         (vreset! l_alphaInt (bit-and (JR/ishr @l_tempValue 24) 255))
         (JR/fset this :alpha (JR/i16 @l_alphaInt))
         (JR/fset this :alphaComponent (/ (double (JR/f32 @l_alphaInt)) 255.0))

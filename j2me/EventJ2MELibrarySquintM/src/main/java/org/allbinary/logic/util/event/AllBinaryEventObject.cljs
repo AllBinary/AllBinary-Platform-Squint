@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
     nil (jinitfields this)
-        (JR/fset this :source @l_anyType))
+        (JR/fset this :source l_anyType))
   this)
 
 (defn jnew_1 [p_anyType ]
@@ -51,8 +51,8 @@
 
     
 (defn jm_setSource_1 [this p_source]
-  (let [ l_source (volatile! p_source)]
-        (JR/fset this :source @l_source)))
+  (let [ l_source p_source]
+        (JR/fset this :source l_source)))
 (JR/signature 'AllBinaryEventObject :jm_setSource_1 "Ljava/lang/Object;" 'jm_setSource_1)
 
 

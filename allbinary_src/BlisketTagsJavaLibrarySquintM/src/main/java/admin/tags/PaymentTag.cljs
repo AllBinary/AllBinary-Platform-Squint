@@ -46,8 +46,8 @@
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :storeName l_value)))
 (JR/signature 'PaymentTag :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
@@ -81,7 +81,7 @@
                     (do
                     (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/sget 'PaymentData "SELECT")) 0)
                         (do
-                        (vreset! l_output (JR/invoke this :jm_select_0))
+                        (vreset! l_output (PaymentTag/jm_select_0 this))
                         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAGEXTRAOUTPUT))
                             (do
                             (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (str (JR/s @l_output) (JR/s "<br />")))))

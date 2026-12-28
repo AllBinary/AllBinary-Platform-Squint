@@ -53,9 +53,9 @@
 
     
 (defn jm_update_8 [this p_originalImage p_originalImageArray p_ximageToShowArray p_unused p_scaleX p_scaleY p_maxScaleX p_maxScaleY]
-  (let [ l_originalImage (volatile! p_originalImage) l_originalImageArray (volatile! p_originalImageArray) l_ximageToShowArray (volatile! p_ximageToShowArray) l_unused (volatile! p_unused) l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY) l_maxScaleX (volatile! p_maxScaleX) l_maxScaleY (volatile! p_maxScaleY) l_e (volatile! nil)]
+  (let [ l_originalImage p_originalImage l_originalImageArray p_originalImageArray l_ximageToShowArray p_ximageToShowArray l_unused p_unused l_scaleX p_scaleX l_scaleY p_scaleY l_maxScaleX p_maxScaleX l_maxScaleY p_maxScaleY l_e (volatile! nil)]
         (try (do
-            (JR/invoke (JR/fget this :imageScaleUtil) :jm_scale2_8 @l_originalImage @l_originalImageArray @l_ximageToShowArray @l_unused @l_scaleX @l_scaleY @l_maxScaleX @l_maxScaleY))
+            (JR/invoke (JR/fget this :imageScaleUtil) :jm_scale2_8 l_originalImage l_originalImageArray l_ximageToShowArray l_unused l_scaleX l_scaleY l_maxScaleX l_maxScaleY))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :UPDATE) @l_e)) :else (throw jt)))))))

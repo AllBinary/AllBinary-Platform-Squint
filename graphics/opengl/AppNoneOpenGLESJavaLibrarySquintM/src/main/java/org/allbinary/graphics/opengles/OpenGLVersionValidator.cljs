@@ -54,13 +54,13 @@
 
     
 (defn jm_isAvailable_1 [this p_glVersionRequired]
-  (let [ l_glVersionRequired (volatile! p_glVersionRequired)]
+  (let [ l_glVersionRequired p_glVersionRequired]
         false))
 (JR/signature 'OpenGLVersionValidator :jm_isAvailable_1 "Ljava/lang/String;" 'jm_isAvailable_1)
 
     
 (defn jm_setShaderComposite_2 [this p_shaderComposite p_anyType]
-  (let [ l_shaderComposite (volatile! p_shaderComposite) l_anyType (volatile! p_anyType)]
+  (let [ l_shaderComposite p_shaderComposite l_anyType p_anyType]
         nil))
 (JR/signature 'OpenGLVersionValidator :jm_setShaderComposite_2 "Lorg/allbinary/graphics/opengles/shader/ShaderComposite;Ljava/lang/Object;" 'jm_setShaderComposite_2)
 

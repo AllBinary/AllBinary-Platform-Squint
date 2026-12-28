@@ -43,19 +43,19 @@
 
     
 (defn jm_update_2 [this p_allBinaryGameLayerManager p_geographicMapInterface]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager) l_geographicMapInterface (volatile! p_geographicMapInterface)]
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager l_geographicMapInterface p_geographicMapInterface]
         nil))
 (JR/signature 'BaseDropCellPositionGenerator :jm_update_2 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_update_2)
 
     
 (defn jm_isDropAllowedAt_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
         true))
 (JR/signature 'BaseDropCellPositionGenerator :jm_isDropAllowedAt_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_isDropAllowedAt_1)
 
     
 (defn jm_processTick_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager]
         nil))
 (JR/signature 'BaseDropCellPositionGenerator :jm_processTick_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processTick_1)
 

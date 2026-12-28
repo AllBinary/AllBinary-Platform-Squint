@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_playerGameInputCompositeInterface]
-  (let [ l_playerGameInputCompositeInterface (volatile! p_playerGameInputCompositeInterface)]
+  (let [ l_playerGameInputCompositeInterface p_playerGameInputCompositeInterface]
     (Processor/jinit_0 this) (jinitfields this)
-        (JR/fset this :playerGameInputCompositeInterface @l_playerGameInputCompositeInterface))
+        (JR/fset this :playerGameInputCompositeInterface l_playerGameInputCompositeInterface))
   this)
 
 (defn jnew_1 [p_playerGameInputCompositeInterface ]

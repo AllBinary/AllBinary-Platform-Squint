@@ -47,24 +47,24 @@
 
     
 (defn jm_initOnRun_2 [this p_fullScreenInterface p_commandListener]
-  (let [ l_fullScreenInterface (volatile! p_fullScreenInterface) l_commandListener (volatile! p_commandListener)]
-        (if (some? @l_commandListener)
+  (let [ l_fullScreenInterface p_fullScreenInterface l_commandListener p_commandListener]
+        (if (some? l_commandListener)
             (do
-            (JR/invoke this :jm_init_1 @l_fullScreenInterface)))))
+            (FullScreenUtil/jm_init_1 this l_fullScreenInterface)))))
 (JR/signature 'FullScreenUtil :jm_initOnRun_2 "Ljavax/microedition/lcdui/Canvas;Ljavax/microedition/lcdui/CommandListener;" 'jm_initOnRun_2)
 
     
 (defn jm_init_1 [this p_fullScreenInterface]
-  (let [ l_fullScreenInterface (volatile! p_fullScreenInterface)]
+  (let [ l_fullScreenInterface p_fullScreenInterface]
         nil))
 (JR/signature 'FullScreenUtil :jm_init_1 "Ljavax/microedition/lcdui/Canvas;" 'jm_init_1)
 
     
 (defn jm_isScreenChange_1 [this p_isFullScreen]
-  (let [ l_isFullScreen (volatile! p_isFullScreen) l_mainFeatureFactory (volatile! nil) l_features (volatile! nil)](JR/method
+  (let [ l_isFullScreen p_isFullScreen l_mainFeatureFactory (volatile! nil) l_features (volatile! nil)](JR/method
         (vreset! l_mainFeatureFactory (JR/scall 'MainFeatureFactory :jm_getInstance_0))
         (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
-        (if (not= (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_mainFeatureFactory :FULL_SCREEN)) @l_isFullScreen)
+        (if (not= (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_mainFeatureFactory :FULL_SCREEN)) l_isFullScreen)
             (do
             (JR/jreturn true)))
         false)))
@@ -72,8 +72,8 @@
 
     
 (defn jm_isScreenChangeCanvas_1 [this p_fullScreenInterface]
-  (let [ l_fullScreenInterface (volatile! p_fullScreenInterface)]
-        (JR/invoke this :jm_isScreenChange_1 false)))
+  (let [ l_fullScreenInterface p_fullScreenInterface]
+        (FullScreenUtil/jm_isScreenChange_1 this false)))
 (JR/signature 'FullScreenUtil :jm_isScreenChangeCanvas_1 "Ljavax/microedition/lcdui/Canvas;" 'jm_isScreenChangeCanvas_1)
 
 

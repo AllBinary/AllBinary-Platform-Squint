@@ -35,12 +35,12 @@
 
     
 (defn jinit_2 [this p_label p_node]
-  (let [ l_label (volatile! p_label) l_node (volatile! p_node) l_actionNode (volatile! nil) l_inputTypeString (volatile! nil) l_timeNode (volatile! nil) l_delayString (volatile! nil)]
-        (BasicProfileActionScriptProcessor/jinit_2 this @l_label @l_node) (jinitfields this)
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/fget this :commonStrings) :START)) (JR/s @l_label)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'GenericProfileActionScriptInputData "TYPE") (JR/invoke @l_node :jm_getChildNodes_0)))
+  (let [ l_label p_label l_node p_node l_actionNode (volatile! nil) l_inputTypeString (volatile! nil) l_timeNode (volatile! nil) l_delayString (volatile! nil)]
+        (BasicProfileActionScriptProcessor/jinit_2 this l_label l_node) (jinitfields this)
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/fget this :commonStrings) :START)) (JR/s l_label)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
+        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'GenericProfileActionScriptInputData "TYPE") (JR/invoke l_node :jm_getChildNodes_0)))
         (vreset! l_inputTypeString (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_actionNode))
-        (vreset! l_timeNode (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/sget 'GenericProfileActionScriptInputData "DELAY") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_timeNode (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/sget 'GenericProfileActionScriptInputData "DELAY") (JR/invoke l_node :jm_getChildNodes_0)))
         (if (some? @l_timeNode)
             (do
             (vreset! l_delayString (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_timeNode))
@@ -55,9 +55,9 @@
 
     
 (defn jinit_1 [this p_label]
-  (let [ l_label (volatile! p_label) l_inputRobotFactory (volatile! nil) l_hashtable (volatile! nil) l_set (volatile! nil) l_iterator (volatile! nil)]
-        (BasicProfileActionScriptProcessor/jinit_1 this @l_label) (jinitfields this)
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/fget this :commonStrings) :START)) (JR/s @l_label)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
+  (let [ l_label p_label l_inputRobotFactory (volatile! nil) l_hashtable (volatile! nil) l_set (volatile! nil) l_iterator (volatile! nil)]
+        (BasicProfileActionScriptProcessor/jinit_1 this l_label) (jinitfields this)
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/fget this :commonStrings) :START)) (JR/s l_label)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
         (vreset! l_inputRobotFactory (JR/scall 'InputRobotFactory :jm_getInstance_0))
         (vreset! l_hashtable (JR/invoke @l_inputRobotFactory :jm_get_0))
         (vreset! l_set (JR/invoke @l_hashtable :jm_keySet_0))
@@ -76,8 +76,8 @@
 
     
 (defn jm_setTime_1 [this p_time]
-  (let [ l_time (volatile! p_time)]
-        (JR/fset this :time @l_time)))
+  (let [ l_time p_time]
+        (JR/fset this :time l_time)))
 (JR/signature 'BasicProfileActionScriptInput :jm_setTime_1 "I" 'jm_setTime_1)
 
     
@@ -91,15 +91,15 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/sget 'GenericProfileActionScriptInputData "NAME") (JR/invoke this :jm_BasicProfileActionScriptInput_toHashMap_0)))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/sget 'GenericProfileActionScriptInputData "NAME") (JR/invoke this :jm_BasicProfileActionScriptInput_toHashMap_0)))
         @l_node))
 (JR/signature 'BasicProfileActionScriptInput :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     
 (defn jm_setInputRobotInterface_1 [this p_inputRobotInterface]
-  (let [ l_inputRobotInterface (volatile! p_inputRobotInterface)]
-        (JR/fset this :inputRobotInterface @l_inputRobotInterface)))
+  (let [ l_inputRobotInterface p_inputRobotInterface]
+        (JR/fset this :inputRobotInterface l_inputRobotInterface)))
 (JR/signature 'BasicProfileActionScriptInput :jm_setInputRobotInterface_1 "Lorg/allbinary/input/automation/robot/InputRobotInterface;" 'jm_setInputRobotInterface_1)
 
     

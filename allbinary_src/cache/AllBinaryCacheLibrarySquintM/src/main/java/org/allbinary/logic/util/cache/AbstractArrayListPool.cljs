@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_cacheableInterfaceFactoryInterface]
-  (let [ l_cacheableInterfaceFactoryInterface (volatile! p_cacheableInterfaceFactoryInterface)]
+  (let [ l_cacheableInterfaceFactoryInterface p_cacheableInterfaceFactoryInterface]
     nil (jinitfields this)
-        (JR/fset this :cacheableInterfaceFactoryInterface @l_cacheableInterfaceFactoryInterface))
+        (JR/fset this :cacheableInterfaceFactoryInterface l_cacheableInterfaceFactoryInterface))
   this)
 
 (defn jnew_1 [p_cacheableInterfaceFactoryInterface ]
@@ -51,22 +51,22 @@
 
     
 (defn jm_remove_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'AbstractArrayListPool :jm_remove_1 "Ljava/lang/Object;" 'jm_remove_1)
 
     
 (defn jm_add_1 [this p_cacheableInterface]
-  (let [ l_cacheableInterface (volatile! p_cacheableInterface)]
-        (JR/invoke (JR/fget this :buffers) :jm_add_1 @l_cacheableInterface)))
+  (let [ l_cacheableInterface p_cacheableInterface]
+        (JR/invoke (JR/fget this :buffers) :jm_add_1 l_cacheableInterface)))
 (JR/signature 'AbstractArrayListPool :jm_add_1 "Lorg/allbinary/logic/util/cache/CacheableInterface;" 'jm_add_1)
 
     
 (defn jm_addArray_1 [this p_cacheableInterfaces]
-  (let [ l_cacheableInterfaces (volatile! p_cacheableInterfaces) l_index (volatile! nil)]
+  (let [ l_cacheableInterfaces p_cacheableInterfaces l_index (volatile! nil)]
         (do (vreset! l_index 0)
-            (JR/jfor false false (< @l_index (JR/alen @l_cacheableInterfaces)) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke (JR/fget this :buffers) :jm_add_1 (JR/aget* @l_cacheableInterfaces @l_index))))))
+            (JR/jfor false false (< @l_index (JR/alen l_cacheableInterfaces)) (do (JR/vinc l_index 1 :int false))
+            (JR/invoke (JR/fget this :buffers) :jm_add_1 (JR/aget* l_cacheableInterfaces @l_index))))))
 (JR/signature 'AbstractArrayListPool :jm_addArray_1 "[Lorg/allbinary/logic/util/cache/CacheableInterface;" 'jm_addArray_1)
 
 

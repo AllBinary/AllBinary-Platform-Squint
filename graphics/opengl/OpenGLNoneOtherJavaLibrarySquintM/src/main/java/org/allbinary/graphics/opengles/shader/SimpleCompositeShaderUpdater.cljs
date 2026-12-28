@@ -31,8 +31,8 @@
 
     
 (defn jinit_4 [this p_uniformBlockArray p_uniformArray p_attributeArray p_attributeHandleArray]
-  (let [ l_uniformBlockArray (volatile! p_uniformBlockArray) l_uniformArray (volatile! p_uniformArray) l_attributeArray (volatile! p_attributeArray) l_attributeHandleArray (volatile! p_attributeHandleArray)]
-        (CompositeShaderUpdater/jinit_4 this @l_uniformBlockArray @l_uniformArray @l_attributeArray @l_attributeHandleArray) (jinitfields this))
+  (let [ l_uniformBlockArray p_uniformBlockArray l_uniformArray p_uniformArray l_attributeArray p_attributeArray l_attributeHandleArray p_attributeHandleArray]
+        (CompositeShaderUpdater/jinit_4 this l_uniformBlockArray l_uniformArray l_attributeArray l_attributeHandleArray) (jinitfields this))
   this)
 
 (defn jnew_4 [p_uniformBlockArray p_uniformArray p_attributeArray p_attributeHandleArray ]

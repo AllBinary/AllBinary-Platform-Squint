@@ -47,8 +47,8 @@
 
     
 (defn jm_colorMask_5 [this p_gl p_red p_green p_blue p_alpha]
-  (let [ l_gl (volatile! p_gl) l_red (volatile! p_red) l_green (volatile! p_green) l_blue (volatile! p_blue) l_alpha (volatile! p_alpha)]
-        (JR/invoke @l_gl :jm_glColor4f_4 @l_red @l_green @l_blue @l_alpha)))
+  (let [ l_gl p_gl l_red p_red l_green p_green l_blue p_blue l_alpha p_alpha]
+        (JR/invoke l_gl :jm_glColor4f_4 l_red l_green l_blue l_alpha)))
 (JR/signature 'ModifierOpenGLESImageProcessor :jm_colorMask_5 "Ljavax/microedition/khronos/opengles/GL10;FFFF" 'jm_colorMask_5)
 
 

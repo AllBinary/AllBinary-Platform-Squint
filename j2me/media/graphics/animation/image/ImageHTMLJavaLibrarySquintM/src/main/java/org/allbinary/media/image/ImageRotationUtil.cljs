@@ -50,23 +50,23 @@
 
     
 (defn jm_createRotatedImage_2 [this p_originalImage p_rotationInDegrees]
-  (let [ l_originalImage (volatile! p_originalImage) l_rotationInDegrees (volatile! p_rotationInDegrees) l_image (volatile! nil) l_originalPlayNImage (volatile! nil) l_originalHTMLImage (volatile! nil) l_htmlImage (volatile! nil) l_canvasImage (volatile! nil) l_canvasSurface (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'ImageCreationUtil :jm_getInstance_0) :jm_getInstance_2 (JR/invoke @l_originalImage :jm_getWidth_0) (JR/invoke @l_originalImage :jm_getHeight_0)))
+  (let [ l_originalImage p_originalImage l_rotationInDegrees p_rotationInDegrees l_image (volatile! nil) l_originalPlayNImage (volatile! nil) l_originalHTMLImage (volatile! nil) l_htmlImage (volatile! nil) l_canvasImage (volatile! nil) l_canvasSurface (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'ImageCreationUtil :jm_getInstance_0) :jm_getInstance_2 (JR/invoke l_originalImage :jm_getWidth_0) (JR/invoke l_originalImage :jm_getHeight_0)))
         (if (JR/invoke @l_image :jm_isMutable_0)
             (do
             (vreset! l_originalPlayNImage nil)
-            (if (JR/invoke @l_originalImage :jm_isMutable_0)
+            (if (JR/invoke l_originalImage :jm_isMutable_0)
                 (do
-                (vreset! l_originalHTMLImage @l_originalImage)
+                (vreset! l_originalHTMLImage l_originalImage)
                 (vreset! l_originalPlayNImage (JR/invoke @l_originalHTMLImage :jm_getImage_0)))
                 (do
-                (vreset! l_originalHTMLImage @l_originalImage)
+                (vreset! l_originalHTMLImage l_originalImage)
                 (vreset! l_originalPlayNImage (JR/invoke @l_originalHTMLImage :jm_getImage_0))))
             (vreset! l_htmlImage @l_image)
             (vreset! l_canvasImage (JR/invoke @l_htmlImage :jm_getImage_0))
             (vreset! l_canvasSurface (JR/invoke @l_htmlImage :jm_getCanvasSurface_1 @l_canvasImage))
             (JR/invoke @l_canvasSurface :jm_translate_2 (JR/div (JR/invoke @l_originalPlayNImage :jm_width_0) 2) (JR/div (JR/invoke @l_originalPlayNImage :jm_height_0) 2))
-            (JR/invoke @l_canvasSurface :jm_rotate_1 (JR/f32 (java.lang.Math/toRadians (double @l_rotationInDegrees))))
+            (JR/invoke @l_canvasSurface :jm_rotate_1 (JR/f32 (java.lang.Math/toRadians (double l_rotationInDegrees))))
             (JR/invoke @l_canvasSurface :jm_drawImage_3 @l_originalPlayNImage (JR/div (- (JR/invoke @l_originalPlayNImage :jm_width_0)) 2) (JR/div (- (JR/invoke @l_originalPlayNImage :jm_height_0)) 2))
             @l_image)
             (do

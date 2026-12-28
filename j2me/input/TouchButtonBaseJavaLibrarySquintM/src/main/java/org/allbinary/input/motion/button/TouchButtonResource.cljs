@@ -25,10 +25,10 @@
 
     
 (defn jinit_2 [this p_resource p_hint]
-  (let [ l_resource (volatile! p_resource) l_hint (volatile! p_hint)]
+  (let [ l_resource p_resource l_hint p_hint]
     nil (jinitfields this)
-        (JR/fset this :RESOURCE @l_resource)
-        (JR/fset this :HINT @l_hint))
+        (JR/fset this :RESOURCE l_resource)
+        (JR/fset this :HINT l_hint))
   this)
 
 (defn jnew_2 [p_resource p_hint ]

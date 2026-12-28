@@ -52,25 +52,25 @@
 
     
 (defn jm_get_3 [this p_inputStream p_outputStream p_buffer]
-  (let [ l_inputStream (volatile! p_inputStream) l_outputStream (volatile! p_outputStream) l_buffer (volatile! p_buffer) l_len (volatile! nil)]
+  (let [ l_inputStream p_inputStream l_outputStream p_outputStream l_buffer p_buffer l_len (volatile! nil)]
         (vreset! l_len 0)
         (JR/jwhile true false true
-            (vreset! l_len (JR/invoke @l_inputStream :jm_read_3 @l_buffer 0 (JR/alen @l_buffer)))
+            (vreset! l_len (JR/invoke l_inputStream :jm_read_3 l_buffer 0 (JR/alen l_buffer)))
             (if (not (== @l_len (int (JR/unchecked-negate (JR/c2i 1)))))
                 (do
                 nil)
                 (do
                 (JR/jbreak)))
-            (JR/invoke @l_outputStream :jm_write_3 @l_buffer 0 @l_len))
-        @l_outputStream))
+            (JR/invoke l_outputStream :jm_write_3 l_buffer 0 @l_len))
+        l_outputStream))
 (JR/signature 'StreamUtil :jm_get_3 "Ljava/io/InputStream;Ljava/io/OutputStream;[B" 'jm_get_3)
 
     
 (defn jm_getByteArray_3 [this p_inputStream p_outputStream2 p_byteArray]
-  (let [ l_inputStream (volatile! p_inputStream) l_outputStream2 (volatile! p_outputStream2) l_byteArray (volatile! p_byteArray) l_outputStream (volatile! nil) l_e (volatile! nil)](JR/method
-        (vreset! l_outputStream @l_outputStream2)
+  (let [ l_inputStream p_inputStream l_outputStream2 p_outputStream2 l_byteArray p_byteArray l_outputStream (volatile! nil) l_e (volatile! nil)](JR/method
+        (vreset! l_outputStream l_outputStream2)
         (try (do
-            (JR/invoke this :jm_get_3 @l_inputStream @l_outputStream @l_byteArray)
+            (JR/invoke this :jm_get_3 l_inputStream @l_outputStream l_byteArray)
             (JR/jreturn (JR/invoke @l_outputStream :jm_toByteArray_0)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -81,11 +81,11 @@
 
     
 (defn jm_close_1 [this p_closeable]
-  (let [ l_closeable (volatile! p_closeable) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_closeable p_closeable l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (if (some? @l_closeable)
+            (if (some? l_closeable)
                 (do
-                (JR/invoke @l_closeable :jm_close_0)))
+                (JR/invoke l_closeable :jm_close_0)))
             (JR/jreturn true))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

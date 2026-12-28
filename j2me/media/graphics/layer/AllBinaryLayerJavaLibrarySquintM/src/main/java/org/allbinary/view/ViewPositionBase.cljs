@@ -35,8 +35,8 @@
 
     
 (defn jinit_3 [this p_x p_y p_z]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
-        (GPoint/jinit_3 this @l_x @l_y @l_z) (jinitfields this))
+  (let [ l_x p_x l_y p_y l_z p_z]
+        (GPoint/jinit_3 this l_x l_y l_z) (jinitfields this))
   this)
 
 (defn jnew_3 [p_x p_y p_z ]
@@ -59,7 +59,7 @@
 
     
 (defn jm_setAllbinaryLayer_1 [this p_allbinaryLayer]
-  (let [ l_allbinaryLayer (volatile! p_allbinaryLayer)]
+  (let [ l_allbinaryLayer p_allbinaryLayer]
         nil))
 (JR/signature 'ViewPositionBase :jm_setAllbinaryLayer_1 "Ljava/lang/Object;" 'jm_setAllbinaryLayer_1)
 

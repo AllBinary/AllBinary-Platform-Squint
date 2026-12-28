@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_selectedRTSLayersPlayerGameInput]
-  (let [ l_selectedRTSLayersPlayerGameInput (volatile! p_selectedRTSLayersPlayerGameInput)]
+  (let [ l_selectedRTSLayersPlayerGameInput p_selectedRTSLayersPlayerGameInput]
     (GameInputProcessor/jinit_0 this) (jinitfields this)
-        (JR/fset this :selectedRTSLayersPlayerGameInput @l_selectedRTSLayersPlayerGameInput))
+        (JR/fset this :selectedRTSLayersPlayerGameInput l_selectedRTSLayersPlayerGameInput))
   this)
 
 (defn jnew_1 [p_selectedRTSLayersPlayerGameInput ]

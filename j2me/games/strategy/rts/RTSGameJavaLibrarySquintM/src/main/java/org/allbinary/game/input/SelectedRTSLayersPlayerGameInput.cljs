@@ -47,12 +47,12 @@
 
     
 (defn jinit_5 [this p_towerInfoPaintable p_rtsPlayerLayerInterface p_list p_playerInputId p_selectRTSLayerVisitorFactoryInterface]
-  (let [ l_towerInfoPaintable (volatile! p_towerInfoPaintable) l_rtsPlayerLayerInterface (volatile! p_rtsPlayerLayerInterface) l_list (volatile! p_list) l_playerInputId (volatile! p_playerInputId) l_selectRTSLayerVisitorFactoryInterface (volatile! p_selectRTSLayerVisitorFactoryInterface) l_smallIntegerSingletonFactory (volatile! nil) l_basicColorFactory (volatile! nil)]
-        (PlayerGameInput/jinit_3 this @l_list (BasicArrayListD/jnew_0) @l_playerInputId) (jinitfields this)
+  (let [ l_towerInfoPaintable p_towerInfoPaintable l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface l_list p_list l_playerInputId p_playerInputId l_selectRTSLayerVisitorFactoryInterface p_selectRTSLayerVisitorFactoryInterface l_smallIntegerSingletonFactory (volatile! nil) l_basicColorFactory (volatile! nil)]
+        (PlayerGameInput/jinit_3 this l_list (BasicArrayListD/jnew_0) l_playerInputId) (jinitfields this)
         (JR/invoke this :jm_initInputProcessors_0)
-        (JR/fset this :rtsPlayerLayerInterface @l_rtsPlayerLayerInterface)
-        (JR/fset this :list @l_list)
-        (JR/fset this :selectRTSLayerVisitorInterface (JR/invoke @l_selectRTSLayerVisitorFactoryInterface :jm_create_1 this))
+        (JR/fset this :rtsPlayerLayerInterface l_rtsPlayerLayerInterface)
+        (JR/fset this :list l_list)
+        (JR/fset this :selectRTSLayerVisitorInterface (JR/invoke l_selectRTSLayerVisitorFactoryInterface :jm_create_1 this))
         (vreset! l_smallIntegerSingletonFactory (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0))
         (vreset! l_basicColorFactory (JR/scall 'BasicColorFactory :jm_getInstance_0))
         (JR/fset this :upgradeGameNotificationEvent (GameNotificationEvent/jnew_5 this (JR/fget (JR/scall 'RTSGameStrings :jm_getInstance_0) :UPGRADE) (JR/invoke @l_smallIntegerSingletonFactory :jm_getAt_1 2) (JR/fget @l_basicColorFactory :PINK) (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :FALSE)))
@@ -65,8 +65,8 @@
 
     
 (defn jm_setAllBinaryGameLayerManager_1 [this p_allBinaryGameLayerManager]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil)]
-        (vreset! l_geographicMapCompositeInterface @l_allBinaryGameLayerManager)
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil)]
+        (vreset! l_geographicMapCompositeInterface l_allBinaryGameLayerManager)
         (vreset! l_geographicMapInterface (JR/aget* (JR/invoke @l_geographicMapCompositeInterface :jm_getGeographicMapInterface_0) 0))
         (JR/invoke (JR/fget this :upgradeGameNotificationEvent) :jm_setBasicColorP_1 (JR/invoke @l_geographicMapInterface :jm_getForegroundBasicColor_0))
         (JR/invoke (JR/fget this :noMoneyGameNotificationEvent) :jm_setBasicColorP_1 (JR/invoke @l_geographicMapInterface :jm_getForegroundBasicColor_0))
@@ -75,8 +75,8 @@
 
     
 (defn jm_isSelected_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (if (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_contains_1 @l_rtsLayer)
+  (let [ l_rtsLayer p_rtsLayer]
+        (if (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_contains_1 l_rtsLayer)
             (do
             true)
             (do
@@ -145,15 +145,15 @@
 
     
 (defn jm_processInputKey_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
         (if (some? (JR/fget this :selectedRTSLayersList))
             (do
-            (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) @l_key) :jm_processEvent_2 (JR/scall 'AllBinaryGameLayerManager :jm_getNullInstance_0) (JR/sget 'GameKeyEvent "NONE"))))))
+            (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) l_key) :jm_processEvent_2 (JR/scall 'AllBinaryGameLayerManager :jm_getNullInstance_0) (JR/sget 'GameKeyEvent "NONE"))))))
 (JR/signature 'SelectedRTSLayersPlayerGameInput :jm_processInputKey_1 "I" 'jm_processInputKey_1)
 
     
 (defn jm_processInput_1 [this p_layerManager]
-  (let [ l_layerManager (volatile! p_layerManager) l_size (volatile! nil) l_key (volatile! nil) l_gameKeyEvent (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_layerManager p_layerManager l_size (volatile! nil) l_key (volatile! nil) l_gameKeyEvent (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_size (JR/invoke (JR/fget this :list) :jm_size_0))
             (vreset! l_key 0)
@@ -179,30 +179,30 @@
 
     
 (defn jm_addSelectedRTSLayer_1 [this p_selectedLayer]
-  (let [ l_selectedLayer (volatile! p_selectedLayer)]
+  (let [ l_selectedLayer p_selectedLayer]
         (JR/fset this :paintSelectedRTSLayersList (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0))
-        (if (JR/eq @l_selectedLayer (JR/scall 'CollidableDestroyableDamageableLayer :jm_getNullInstance_0))
+        (if (JR/eq l_selectedLayer (JR/scall 'CollidableDestroyableDamageableLayer :jm_getNullInstance_0))
             (do
             (JR/invoke this :jm_deselectAll_0)
             (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_clear_0))
             (do
-            (if (not (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_contains_1 @l_selectedLayer))
+            (if (not (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_contains_1 l_selectedLayer))
                 (do
-                (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_add_1 @l_selectedLayer)))))
+                (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_add_1 l_selectedLayer)))))
         (JR/fset this :paintSelectedRTSLayersList (JR/fget this :selectedRTSLayersList))))
 (JR/signature 'SelectedRTSLayersPlayerGameInput :jm_addSelectedRTSLayer_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_addSelectedRTSLayer_1)
 
     
 (defn jm_setSelectedRTSLayer_1 [this p_selectedLayer]
-  (let [ l_selectedLayer (volatile! p_selectedLayer) l_stringBuffer (volatile! nil) l_tempList (volatile! nil)]
+  (let [ l_selectedLayer p_selectedLayer l_stringBuffer (volatile! nil) l_tempList (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "Selected Layer: ")
-        (if (some? @l_selectedLayer)
+        (if (some? l_selectedLayer)
             (do
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_selectedLayer :jm_getName_0))))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_selectedLayer :jm_getName_0))))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "setSelectedRTSLayer")
         (JR/fset this :paintSelectedRTSLayersList (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0))
-        (JR/invoke (JR/fget this :selectRTSLayerVisitorInterface) :jm_visit_1 @l_selectedLayer)
+        (JR/invoke (JR/fget this :selectRTSLayerVisitorInterface) :jm_visit_1 l_selectedLayer)
         (JR/invoke this :jm_deselectAll_0)
         (if (> (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_size_0) 0)
             (do
@@ -211,9 +211,9 @@
             (JR/fset this :preSelectedRTSLayersList (JR/fget this :selectedRTSLayersList))
             (JR/fset this :selectedRTSLayersList @l_tempList)
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Preselected: ") :jm_append_1 (JR/to-string-of (JR/fget this :preSelectedRTSLayersList)))) this "setSelectedRTSLayer")))
-        (if (not (JR/eq @l_selectedLayer (JR/scall 'CollidableDestroyableDamageableLayer :jm_getNullInstance_0)))
+        (if (not (JR/eq l_selectedLayer (JR/scall 'CollidableDestroyableDamageableLayer :jm_getNullInstance_0)))
             (do
-            (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_add_1 @l_selectedLayer)))
+            (JR/invoke (JR/fget this :selectedRTSLayersList) :jm_add_1 l_selectedLayer)))
         (JR/fset this :paintSelectedRTSLayersList (JR/fget this :selectedRTSLayersList))))
 (JR/signature 'SelectedRTSLayersPlayerGameInput :jm_setSelectedRTSLayer_1 "Lorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;" 'jm_setSelectedRTSLayer_1)
 

@@ -23,8 +23,8 @@
 
     
 (defn jinit_3 [this p_label p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_label (volatile! p_label) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (ABCustomItem/jinit_3 this @l_label @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this))
+  (let [ l_label p_label l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (ABCustomItem/jinit_3 this l_label l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this))
   this)
 
 (defn jnew_3 [p_label p_backgroundBasicColor p_foregroundBasicColor ]
@@ -32,7 +32,7 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'CustomCustomItem :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 

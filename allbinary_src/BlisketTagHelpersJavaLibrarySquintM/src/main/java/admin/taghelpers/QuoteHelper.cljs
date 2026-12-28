@@ -38,16 +38,16 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_storeName (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_storeName (volatile! nil)]
     (BasicTable/jinit_0 this) (jinitfields this)
-        (vreset! l_storeName (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+        (vreset! l_storeName (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
         (if (some? @l_storeName)
             (do
             (JR/fset this :storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 @l_storeName)))
             (do
             (JR/fset this :storeFrontInterface (StoreFront/jnew_0))))
-        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_pageContext))
-        (JR/fset this :portion (Portion/jnew_1 @l_hashMap)))
+        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 l_hashMap l_pageContext))
+        (JR/fset this :portion (Portion/jnew_1 l_hashMap)))
   this)
 
 (defn jnew_2 [p_hashMap p_pageContext ]
@@ -55,8 +55,8 @@
 
     
 (defn jm_emailUser_1 [this p_quoteRequest]
-  (let [ l_quoteRequest (volatile! p_quoteRequest) l_user (volatile! nil) l_userEmailSubject (volatile! nil) l_stringBuffer (volatile! nil) l_userEmailTextBody (volatile! nil) l_basicEmailInfo (volatile! nil) l_emailInfo (volatile! nil) l_userEmailEventHandler (volatile! nil)]
-        (vreset! l_user (JR/invoke (JR/scall 'UserEntityFactory :jm_getInstance_0) :jm_getUser_1 (JR/invoke @l_quoteRequest :jm_getUserName_0)))
+  (let [ l_quoteRequest p_quoteRequest l_user (volatile! nil) l_userEmailSubject (volatile! nil) l_stringBuffer (volatile! nil) l_userEmailTextBody (volatile! nil) l_basicEmailInfo (volatile! nil) l_emailInfo (volatile! nil) l_userEmailEventHandler (volatile! nil)]
+        (vreset! l_user (JR/invoke (JR/scall 'UserEntityFactory :jm_getInstance_0) :jm_getUser_1 (JR/invoke l_quoteRequest :jm_getUserName_0)))
         (vreset! l_userEmailSubject "Quote Request Receipt")
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "This is just a verification email. ")
@@ -71,21 +71,21 @@
 
     
 (defn jm_emailAdmins_1 [this p_quoteRequest]
-  (let [ l_quoteRequest (volatile! p_quoteRequest) l_adminEmailSubject (volatile! nil) l_stringBuffer (volatile! nil) l_adminEmailTextBody (volatile! nil) l_basicEmailInfo (volatile! nil) l_emailInfo (volatile! nil) l_storeAdminUserEmailEventHandler (volatile! nil) l_adminUserEmailEventHandler (volatile! nil)]
+  (let [ l_quoteRequest p_quoteRequest l_adminEmailSubject (volatile! nil) l_stringBuffer (volatile! nil) l_adminEmailTextBody (volatile! nil) l_basicEmailInfo (volatile! nil) l_emailInfo (volatile! nil) l_storeAdminUserEmailEventHandler (volatile! nil) l_adminUserEmailEventHandler (volatile! nil)]
         (vreset! l_adminEmailSubject "Quote Request")
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "\nUserName: ")
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_quoteRequest :jm_getUserName_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_quoteRequest :jm_getUserName_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "\nProject Info: \n")
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_quoteRequest :jm_getProjectInfo_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_quoteRequest :jm_getProjectInfo_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "\nUser Comments: \n")
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_quoteRequest :jm_getUserComments_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_quoteRequest :jm_getUserComments_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "\nBudget: \n")
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_quoteRequest :jm_getBudget_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_quoteRequest :jm_getBudget_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "\nTime Frame: \n")
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_quoteRequest :jm_getTimeFrame_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_quoteRequest :jm_getTimeFrame_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "\nComments: \n")
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_quoteRequest :jm_getComments_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_quoteRequest :jm_getComments_0))
         (vreset! l_adminEmailTextBody (JR/to-string-of @l_stringBuffer))
         (vreset! l_basicEmailInfo (StoreEmailInfo/jnew_3 (JR/fget this :storeFrontInterface) @l_adminEmailSubject @l_adminEmailTextBody))
         (vreset! l_emailInfo (EmailInfo/jnew_1 @l_basicEmailInfo))
@@ -113,8 +113,8 @@
             (vreset! l_quoteRequest (JR/invoke @l_quoteRequestEntity :jm_get_2 @l_userName @l_id))
             (if (some? @l_quoteRequest)
                 (do
-                (JR/invoke this :jm_emailUser_1 @l_quoteRequest)
-                (JR/invoke this :jm_emailAdmins_1 @l_quoteRequest)
+                (QuoteHelper/jm_emailUser_1 this @l_quoteRequest)
+                (QuoteHelper/jm_emailAdmins_1 this @l_quoteRequest)
                 (JR/jreturn "Thank You For Your Business.<p/>"))
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception "No Quote Request")))))

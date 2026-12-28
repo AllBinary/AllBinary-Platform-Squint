@@ -40,19 +40,19 @@
 
     
 (defn jm_addList_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_size (volatile! nil) l_baseTouchInput (volatile! nil) l_index (volatile! nil)]
+  (let [ l_list p_list l_size (volatile! nil) l_baseTouchInput (volatile! nil) l_index (volatile! nil)]
         (vreset! l_size (JR/invoke (JR/fget this :baseTouchInputList) :jm_size_0))
         (vreset! l_baseTouchInput nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_baseTouchInput (JR/invoke (JR/fget this :baseTouchInputList) :jm_get_1 @l_index))
-            (JR/invoke @l_list :jm_addAllList_1 (JR/invoke @l_baseTouchInput :jm_getList_0))))))
+            (JR/invoke l_list :jm_addAllList_1 (JR/invoke @l_baseTouchInput :jm_getList_0))))))
 (JR/signature 'TouchButtonsListBuilder :jm_addList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_addList_1)
 
     
 (defn jm_add_1 [this p_baseTouchInput]
-  (let [ l_baseTouchInput (volatile! p_baseTouchInput)]
-        (JR/invoke (JR/fget this :baseTouchInputList) :jm_add_1 @l_baseTouchInput)))
+  (let [ l_baseTouchInput p_baseTouchInput]
+        (JR/invoke (JR/fget this :baseTouchInputList) :jm_add_1 l_baseTouchInput)))
 (JR/signature 'TouchButtonsListBuilder :jm_add_1 "Lorg/allbinary/input/motion/button/BaseTouchInput;" 'jm_add_1)
 
 

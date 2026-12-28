@@ -43,10 +43,10 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_childNode (volatile! nil) l_booleanString (volatile! nil) l_index (volatile! nil)]
-        (BasicProfileActionScriptOutput/jinit_2 this (ImageActionScriptOutput/jstatic_NAME) @l_node) (jinitfields this)
+  (let [ l_node p_node l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_childNode (volatile! nil) l_booleanString (volatile! nil) l_index (volatile! nil)]
+        (BasicProfileActionScriptOutput/jinit_2 this (ImageActionScriptOutput/jstatic_NAME) l_node) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'ImageActionScriptOutputData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'ImageActionScriptOutputData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
         (if (some? @l_actionNode)
             (do
             (vreset! l_nodeList (JR/invoke @l_actionNode :jm_getChildNodes_0))
@@ -103,18 +103,18 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_newNode (volatile! nil)]
-        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptOutput this :jm_toXmlNode_1 @l_document))
-        (vreset! l_newNode (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/sget 'ImageActionScriptOutputData "NAME") (JR/invoke this :jm_toHashMap_0)))
-        (JR/invoke @l_newNode :jm_appendChild_1 (JR/invoke (JR/invoke this :jm_getImageTypes_0) :jm_toXmlNode_1 @l_document))
+  (let [ l_document p_document l_node (volatile! nil) l_newNode (volatile! nil)]
+        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptOutput this :jm_toXmlNode_1 l_document))
+        (vreset! l_newNode (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/sget 'ImageActionScriptOutputData "NAME") (JR/invoke this :jm_toHashMap_0)))
+        (JR/invoke @l_newNode :jm_appendChild_1 (JR/invoke (JR/invoke this :jm_getImageTypes_0) :jm_toXmlNode_1 l_document))
         (JR/invoke @l_node :jm_appendChild_1 @l_newNode)
         @l_node))
 (JR/signature 'ImageActionScriptOutput :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     
 (defn jm_process_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
-        (JR/scall 'ImageActionScriptOutputProcessor :jm_process_2 this @l_frame)))
+  (let [ l_frame p_frame]
+        (JR/scall 'ImageActionScriptOutputProcessor :jm_process_2 this l_frame)))
 (JR/signature 'ImageActionScriptOutput :jm_process_1 "Ljava/lang/Long;" 'jm_process_1)
 
     
@@ -129,8 +129,8 @@
 
     
 (defn jm_setSaved_1 [this p_saved]
-  (let [ l_saved (volatile! p_saved)]
-        (JR/fset this :saved @l_saved)))
+  (let [ l_saved p_saved]
+        (JR/fset this :saved l_saved)))
 (JR/signature 'ImageActionScriptOutput :jm_setSaved_1 "Z" 'jm_setSaved_1)
 
     
@@ -140,8 +140,8 @@
 
     
 (defn jm_setDisplay_1 [this p_display]
-  (let [ l_display (volatile! p_display)]
-        (JR/fset this :display @l_display)))
+  (let [ l_display p_display]
+        (JR/fset this :display l_display)))
 (JR/signature 'ImageActionScriptOutput :jm_setDisplay_1 "Z" 'jm_setDisplay_1)
 
     
@@ -168,8 +168,8 @@
 
     
 (defn jm_setImageTypes_1 [this p_imageTypes]
-  (let [ l_imageTypes (volatile! p_imageTypes)]
-        (JR/fset this :imageTypes @l_imageTypes)))
+  (let [ l_imageTypes p_imageTypes]
+        (JR/fset this :imageTypes l_imageTypes)))
 (JR/signature 'ImageActionScriptOutput :jm_setImageTypes_1 "Lorg/allbinary/input/automation/module/actions/script/condition/processors/output/ImageTypes;" 'jm_setImageTypes_1)
 
 

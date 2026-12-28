@@ -65,68 +65,68 @@
 
     
 (defn jm_appendTouchButtonInput_2 [this p_append p_touchButtonInput]
-  (let [ l_append (volatile! p_append) l_touchButtonInput (volatile! p_touchButtonInput) l_stringBuffer (volatile! nil)]
+  (let [ l_append p_append l_touchButtonInput p_touchButtonInput l_stringBuffer (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_touchButtonInput))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_touchButtonInput))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_append)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_append)
         (JR/fset this :appendText (JR/to-string-of @l_stringBuffer))
         (JR/fset this :string (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :listString)) :jm_append_1 (JR/fget this :appendText))))))
 (JR/signature 'CurrentlyPressedTouchButtonSingletonDebug :jm_appendTouchButtonInput_2 "Ljava/lang/String;Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_appendTouchButtonInput_2)
 
     
 (defn jm_append_1 [this p_append]
-  (let [ l_append (volatile! p_append)]
-        (JR/fset this :appendText (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :appendText)) :jm_append_1 @l_append)))
+  (let [ l_append p_append]
+        (JR/fset this :appendText (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :appendText)) :jm_append_1 l_append)))
         (JR/fset this :string (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :listString)) :jm_append_1 (JR/fget this :appendText))))))
 (JR/signature 'CurrentlyPressedTouchButtonSingletonDebug :jm_append_1 "Ljava/lang/String;" 'jm_append_1)
 
     
 (defn jm_clearLog_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/fset this :appendText (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/scall 'GPoint :jm_toStringStatic_3 @l_x @l_y 0)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))))
+  (let [ l_x p_x l_y p_y]
+        (JR/fset this :appendText (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/scall 'GPoint :jm_toStringStatic_3 l_x l_y 0)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))))
         (JR/fset this :string (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :listString)) :jm_append_1 (JR/fget this :appendText))))))
 (JR/signature 'CurrentlyPressedTouchButtonSingletonDebug :jm_clearLog_2 "II" 'jm_clearLog_2)
 
     
 (defn jm_releaseAndNotFired_0 [this]
   (let []
-        (JR/invoke this :jm_append_1 (JR/fget this :RELEASED_AND_NOT_FIRED))))
+        (CurrentlyPressedTouchButtonSingletonDebug/jm_append_1 this (JR/fget this :RELEASED_AND_NOT_FIRED))))
 
     
 (defn jm_releaseAndFired_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/invoke this :jm_appendTouchButtonInput_2 (JR/fget this :RELEASED_AND_FIRED) @l_touchButtonInput)))
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (CurrentlyPressedTouchButtonSingletonDebug/jm_appendTouchButtonInput_2 this (JR/fget this :RELEASED_AND_FIRED) l_touchButtonInput)))
 (JR/signature 'CurrentlyPressedTouchButtonSingletonDebug :jm_releaseAndFired_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_releaseAndFired_1)
 
     
 (defn jm_releaseAndFired2_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/invoke this :jm_appendTouchButtonInput_2 (JR/fget this :RELEASED_AND_FIRED_2) @l_touchButtonInput)))
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (CurrentlyPressedTouchButtonSingletonDebug/jm_appendTouchButtonInput_2 this (JR/fget this :RELEASED_AND_FIRED_2) l_touchButtonInput)))
 (JR/signature 'CurrentlyPressedTouchButtonSingletonDebug :jm_releaseAndFired2_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_releaseAndFired2_1)
 
     
 (defn jm_releaseAndFiredAssociated_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/invoke this :jm_appendTouchButtonInput_2 (JR/fget this :ASSOCIATED_RELEASED_AND_FIRED) @l_touchButtonInput)))
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (CurrentlyPressedTouchButtonSingletonDebug/jm_appendTouchButtonInput_2 this (JR/fget this :ASSOCIATED_RELEASED_AND_FIRED) l_touchButtonInput)))
 (JR/signature 'CurrentlyPressedTouchButtonSingletonDebug :jm_releaseAndFiredAssociated_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_releaseAndFiredAssociated_1)
 
     
 (defn jm_pressedAndFired_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/invoke this :jm_appendTouchButtonInput_2 (JR/fget this :PRESSED_AND_FIRED) @l_touchButtonInput)))
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (CurrentlyPressedTouchButtonSingletonDebug/jm_appendTouchButtonInput_2 this (JR/fget this :PRESSED_AND_FIRED) l_touchButtonInput)))
 (JR/signature 'CurrentlyPressedTouchButtonSingletonDebug :jm_pressedAndFired_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_pressedAndFired_1)
 
     
 (defn jm_pressedAndNotFired_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/invoke this :jm_appendTouchButtonInput_2 (JR/fget this :PRESSED_AND_NOT_FIRED) @l_touchButtonInput)))
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (CurrentlyPressedTouchButtonSingletonDebug/jm_appendTouchButtonInput_2 this (JR/fget this :PRESSED_AND_NOT_FIRED) l_touchButtonInput)))
 (JR/signature 'CurrentlyPressedTouchButtonSingletonDebug :jm_pressedAndNotFired_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_pressedAndNotFired_1)
 
     
 (defn jm_removeAt_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_touchButtonInput (volatile! nil)]
-        (vreset! l_touchButtonInput (JR/invoke-super 'CurrentlyPressedTouchButtonSingleton this :jm_removeAt_1 @l_index))
+  (let [ l_index p_index l_touchButtonInput (volatile! nil)]
+        (vreset! l_touchButtonInput (JR/invoke-super 'CurrentlyPressedTouchButtonSingleton this :jm_removeAt_1 l_index))
         (JR/fset this :listString (JR/to-string-of (JR/fget this :list)))
         (JR/fset this :string (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :listString)) :jm_append_1 (JR/fget this :appendText))))
         @l_touchButtonInput))
@@ -134,8 +134,8 @@
 
     
 (defn jm_remove_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput) l_isRemoved (volatile! nil)]
-        (vreset! l_isRemoved (JR/invoke-super 'CurrentlyPressedTouchButtonSingleton this :jm_remove_1 @l_touchButtonInput))
+  (let [ l_touchButtonInput p_touchButtonInput l_isRemoved (volatile! nil)]
+        (vreset! l_isRemoved (JR/invoke-super 'CurrentlyPressedTouchButtonSingleton this :jm_remove_1 l_touchButtonInput))
         (JR/fset this :listString (JR/to-string-of (JR/fget this :list)))
         (JR/fset this :string (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :listString)) :jm_append_1 (JR/fget this :appendText))))
         @l_isRemoved))
@@ -143,8 +143,8 @@
 
     
 (defn jm_add_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/invoke-super 'CurrentlyPressedTouchButtonSingleton this :jm_add_1 @l_touchButtonInput)
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (JR/invoke-super 'CurrentlyPressedTouchButtonSingleton this :jm_add_1 l_touchButtonInput)
         (JR/fset this :listString (JR/to-string-of (JR/fget this :list)))
         (JR/fset this :string (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :listString)) :jm_append_1 (JR/fget this :appendText))))))
 (JR/signature 'CurrentlyPressedTouchButtonSingletonDebug :jm_add_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_add_1)

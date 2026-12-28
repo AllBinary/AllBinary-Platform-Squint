@@ -41,11 +41,11 @@
 
     
 (defn jm_getInstance_1_oLorg_w3c_dom_NodeList_ [p_nodeList]
-  (let [this nil l_nodeList (volatile! p_nodeList) l_propertiesVector (volatile! nil) l_node (volatile! nil) l_cssPropertyValidationInterface (volatile! nil) l_index (volatile! nil)]
+  (let [this nil l_nodeList p_nodeList l_propertiesVector (volatile! nil) l_node (volatile! nil) l_cssPropertyValidationInterface (volatile! nil) l_index (volatile! nil)]
         (vreset! l_propertiesVector (BasicArrayListD/jnew_0))
         (do (vreset! l_index 0)
-            (JR/jfor false false (< @l_index (JR/invoke @l_nodeList :jm_getLength_0)) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_node (JR/invoke @l_nodeList :jm_item_1 @l_index))
+            (JR/jfor false false (< @l_index (JR/invoke l_nodeList :jm_getLength_0)) (do (JR/vinc l_index 1 :int false))
+            (vreset! l_node (JR/invoke l_nodeList :jm_item_1 @l_index))
             (if (== (JR/invoke (JR/invoke @l_node :jm_getNodeName_0) :jm_compareTo_1 (JR/fget (JR/scall 'CssPropertyData :jm_getInstance_0) :NAME)) 0)
                 (do
                 (vreset! l_cssPropertyValidationInterface (JR/scall 'CssPropertyValidationFactory :jm_getInstance_1 @l_node))
@@ -58,7 +58,7 @@
 
     
 (defn jm_getInstance_1_oLjava_util_HashMap_ [p_hashMap]
-  (let [this nil l_hashMap (volatile! p_hashMap) l_styles (volatile! nil)]
+  (let [this nil l_hashMap p_hashMap l_styles (volatile! nil)]
         (vreset! l_styles (BasicArrayListD/jnew_0))
         @l_styles))
 

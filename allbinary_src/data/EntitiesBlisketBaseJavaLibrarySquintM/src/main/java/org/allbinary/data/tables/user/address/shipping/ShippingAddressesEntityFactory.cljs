@@ -52,9 +52,9 @@
 
     
 (defn jm_getInstance_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_userName p_userName l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (ShippingAddressesEntity/jnew_1 @l_userName)))
+            (JR/jreturn (ShippingAddressesEntity/jnew_1 l_userName)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

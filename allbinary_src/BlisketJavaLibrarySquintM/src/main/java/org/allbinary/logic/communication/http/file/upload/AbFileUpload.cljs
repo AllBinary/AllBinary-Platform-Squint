@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_fileItemFactory]
-  (let [ l_fileItemFactory (volatile! p_fileItemFactory)]
-        (FileUpload/jinit_1 this @l_fileItemFactory) (jinitfields this))
+  (let [ l_fileItemFactory p_fileItemFactory]
+        (FileUpload/jinit_1 this l_fileItemFactory) (jinitfields this))
   this)
 
 (defn jnew_1 [p_fileItemFactory ]
@@ -40,8 +40,8 @@
 
     
 (defn jm_getItemIterator_1 [this p_request]
-  (let [ l_request (volatile! p_request)]
-        (JR/invoke-super 'FileUpload this :jm_getItemIterator_1 (ServletRequestContext/jnew_1 @l_request))))
+  (let [ l_request p_request]
+        (JR/invoke-super 'FileUpload this :jm_getItemIterator_1 (ServletRequestContext/jnew_1 l_request))))
 (JR/signature 'AbFileUpload :jm_getItemIterator_1 "Ljavax/servlet/http/HttpServletRequest;" 'jm_getItemIterator_1)
 
 

@@ -59,8 +59,8 @@
 
     
 (defn jm_toStringb_1 [this p_bool]
-  (let [ l_bool (volatile! p_bool)]
-        (if @l_bool
+  (let [ l_bool p_bool]
+        (if l_bool
             (do
             (JR/fget this :TRUE_STRING))
             (do

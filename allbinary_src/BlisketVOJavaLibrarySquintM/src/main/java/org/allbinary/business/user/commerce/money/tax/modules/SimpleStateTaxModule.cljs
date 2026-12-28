@@ -54,9 +54,9 @@
 
     
 (defn jm_getTaxRate_2 [this p_streetAddress p_storeFrontInterface]
-  (let [ l_streetAddress (volatile! p_streetAddress) l_storeFrontInterface (volatile! p_storeFrontInterface) l_fileAbPath (volatile! nil) l_data (volatile! nil) l_state (volatile! nil) l_country (volatile! nil) l_nodeList (volatile! nil) l_node (volatile! nil) l_taxNodeChildren (volatile! nil) l_streetAddressNode (volatile! nil) l_taxableStreetAddress (volatile! nil) l_stringValidationUtil (volatile! nil) l_rateNode (volatile! nil) l_taxRate (volatile! nil) l_taxRateFloat (volatile! nil) l_index (volatile! nil)](JR/method
-        (JR/fset this :streetAddress @l_streetAddress)
-        (JR/fset this :storeFrontInterface @l_storeFrontInterface)
+  (let [ l_streetAddress p_streetAddress l_storeFrontInterface p_storeFrontInterface l_fileAbPath (volatile! nil) l_data (volatile! nil) l_state (volatile! nil) l_country (volatile! nil) l_nodeList (volatile! nil) l_node (volatile! nil) l_taxNodeChildren (volatile! nil) l_streetAddressNode (volatile! nil) l_taxableStreetAddress (volatile! nil) l_stringValidationUtil (volatile! nil) l_rateNode (volatile! nil) l_taxRate (volatile! nil) l_taxRateFloat (volatile! nil) l_index (volatile! nil)](JR/method
+        (JR/fset this :streetAddress l_streetAddress)
+        (JR/fset this :storeFrontInterface l_storeFrontInterface)
         (vreset! l_fileAbPath (AbPath/jnew_2 (str (JR/s (str (JR/s (str (JR/s (JR/scall 'URLGLOBALS :jm_getMainPath_0)) (JR/s (JR/fget (JR/scall 'FREEBLISKET_PATH_GLOBALS :jm_getInstance_0) :XSLPATH)))) (JR/s (JR/invoke (JR/fget this :storeFrontInterface) :jm_getName_0)))) (JR/s (JR/fget this :STATETAXPATH))) (JR/fget this :STATETAXFILE)))
         (vreset! l_data (JR/invoke (CryptFileReader/jnew_2 (JR/fget (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0) :UNCRYPTED_EXTENSION) (JR/fget (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0) :ENCRYPTED_EXTENSION)) :jm_get_1 @l_fileAbPath))
         (JR/fset this :document (JR/scall 'DomDocumentHelper :jm_create_1 @l_data))
@@ -87,10 +87,10 @@
 
     
 (defn jm_isValid_2 [this p_streetAddress p_storeFrontInterface]
-  (let [ l_streetAddress (volatile! p_streetAddress) l_storeFrontInterface (volatile! p_storeFrontInterface) l_fileAbPath (volatile! nil) l_data (volatile! nil) l_country (volatile! nil) l_rootNode (volatile! nil) l_nodeList (volatile! nil) l_node (volatile! nil) l_taxNodeChildren (volatile! nil) l_streetAddressNode (volatile! nil) l_stringBuffer (volatile! nil) l_taxableStreetAddress (volatile! nil) l_stringValidationUtil (volatile! nil) l_state (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_streetAddress p_streetAddress l_storeFrontInterface p_storeFrontInterface l_fileAbPath (volatile! nil) l_data (volatile! nil) l_country (volatile! nil) l_rootNode (volatile! nil) l_nodeList (volatile! nil) l_node (volatile! nil) l_taxNodeChildren (volatile! nil) l_streetAddressNode (volatile! nil) l_stringBuffer (volatile! nil) l_taxableStreetAddress (volatile! nil) l_stringValidationUtil (volatile! nil) l_state (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (JR/fset this :streetAddress @l_streetAddress)
-            (JR/fset this :storeFrontInterface @l_storeFrontInterface)
+            (JR/fset this :streetAddress l_streetAddress)
+            (JR/fset this :storeFrontInterface l_storeFrontInterface)
             (vreset! l_fileAbPath (AbPath/jnew_2 (str (JR/s (str (JR/s (str (JR/s (JR/scall 'URLGLOBALS :jm_getMainPath_0)) (JR/s (JR/fget (JR/scall 'FREEBLISKET_PATH_GLOBALS :jm_getInstance_0) :XSLPATH)))) (JR/s (JR/invoke (JR/fget this :storeFrontInterface) :jm_getName_0)))) (JR/s (JR/fget this :STATETAXPATH))) (JR/fget this :STATETAXFILE)))
             (vreset! l_data (JR/invoke (CryptFileReader/jnew_2 (JR/fget (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0) :UNCRYPTED_EXTENSION) (JR/fget (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0) :ENCRYPTED_EXTENSION)) :jm_get_1 @l_fileAbPath))
             (JR/fset this :document (JR/scall 'DomDocumentHelper :jm_create_1 @l_data))

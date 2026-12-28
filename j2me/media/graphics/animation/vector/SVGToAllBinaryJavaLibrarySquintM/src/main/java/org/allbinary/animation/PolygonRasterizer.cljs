@@ -35,30 +35,30 @@
 
     
 (defn jm_getPixelBuffer_6 [this p_svgPath p_pathX p_pathY p_pixelBuffer p_width p_height]
-  (let [ l_svgPath (volatile! p_svgPath) l_pathX (volatile! p_pathX) l_pathY (volatile! p_pathY) l_pixelBuffer (volatile! p_pixelBuffer) l_width (volatile! p_width) l_height (volatile! p_height) l_pointCount (volatile! nil) l_i (volatile! nil)]
-        (vreset! l_pointCount (JR/scall 'PathParser :jm_parsePath_4 @l_svgPath @l_pathX @l_pathY (JR/alen @l_pathX)))
+  (let [ l_svgPath p_svgPath l_pathX p_pathX l_pathY p_pathY l_pixelBuffer p_pixelBuffer l_width p_width l_height p_height l_pointCount (volatile! nil) l_i (volatile! nil)]
+        (vreset! l_pointCount (JR/scall 'PathParser :jm_parsePath_4 l_svgPath l_pathX l_pathY (JR/alen l_pathX)))
         (do (vreset! l_i 0)
-            (JR/jfor false false (< @l_i (JR/alen @l_pixelBuffer)) (do (JR/vinc l_i 1 :int false))
-            (JR/aset* @l_pixelBuffer @l_i (int 0xFFFFFFFF))))
-        (JR/invoke (PolygonRasterizer/jm_getInstance_0) :jm_fillPolygon_7 @l_pathX @l_pathY @l_pointCount @l_pixelBuffer @l_width @l_height (int 0xFFFF00FF))
-        @l_pixelBuffer))
+            (JR/jfor false false (< @l_i (JR/alen l_pixelBuffer)) (do (JR/vinc l_i 1 :int false))
+            (JR/aset* l_pixelBuffer @l_i (int 0xFFFFFFFF))))
+        (JR/invoke (PolygonRasterizer/jm_getInstance_0) :jm_fillPolygon_7 l_pathX l_pathY @l_pointCount l_pixelBuffer l_width l_height (int 0xFFFF00FF))
+        l_pixelBuffer))
 (JR/signature 'PolygonRasterizer :jm_getPixelBuffer_6 "Ljava/lang/String;[I[I[III" 'jm_getPixelBuffer_6)
 
     
 (defn jm_fillPolygon_7 [this p_polyX p_polyY p_numPoints p_buffer p_width p_height p_colorRGB]
-  (let [ l_polyX (volatile! p_polyX) l_polyY (volatile! p_polyY) l_numPoints (volatile! p_numPoints) l_buffer (volatile! p_buffer) l_width (volatile! p_width) l_height (volatile! p_height) l_colorRGB (volatile! p_colorRGB) l_fixedPoint (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_minY (volatile! nil) l_maxY (volatile! nil) l_i (volatile! nil) l_scanlineX (volatile! nil) l_intersectCount (volatile! nil) l_next (volatile! nil) l_x1 (volatile! nil) l_y1 (volatile! nil) l_x2 (volatile! nil) l_y2 (volatile! nil) l_interX (volatile! nil) l_temp (volatile! nil) l_j (volatile! nil) l_startX (volatile! nil) l_endX (volatile! nil) l_rowOffset (volatile! nil) l_pixelX (volatile! nil) l_scanY (volatile! nil)](JR/method
-        (if (< @l_numPoints 3)
+  (let [ l_polyX p_polyX l_polyY p_polyY l_numPoints p_numPoints l_buffer p_buffer l_width p_width l_height p_height l_colorRGB p_colorRGB l_fixedPoint (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_minY (volatile! nil) l_maxY (volatile! nil) l_i (volatile! nil) l_scanlineX (volatile! nil) l_intersectCount (volatile! nil) l_next (volatile! nil) l_x1 (volatile! nil) l_y1 (volatile! nil) l_x2 (volatile! nil) l_y2 (volatile! nil) l_interX (volatile! nil) l_temp (volatile! nil) l_j (volatile! nil) l_startX (volatile! nil) l_endX (volatile! nil) l_rowOffset (volatile! nil) l_pixelX (volatile! nil) l_scanY (volatile! nil)](JR/method
+        (if (< l_numPoints 3)
             (do
             (JR/jreturn)))
         (vreset! l_fixedPoint (JR/scall 'FixedPoint :jm_getInstance_0))
-        (vreset! l_x (JR/anew "INT" 1 @l_numPoints))
-        (vreset! l_y (JR/anew "INT" 1 @l_numPoints))
-        (vreset! l_minY @l_height)
+        (vreset! l_x (JR/anew "INT" 1 l_numPoints))
+        (vreset! l_y (JR/anew "INT" 1 l_numPoints))
+        (vreset! l_minY l_height)
         (vreset! l_maxY 0)
         (do (vreset! l_i 0)
-            (JR/jfor false false (< @l_i @l_numPoints) (do (JR/vinc l_i 1 :int false))
-            (JR/aset* @l_x @l_i (JR/invoke @l_fixedPoint :jm_toInt_1 (JR/aget* @l_polyX @l_i)))
-            (JR/aset* @l_y @l_i (JR/invoke @l_fixedPoint :jm_toInt_1 (JR/aget* @l_polyY @l_i)))
+            (JR/jfor false false (< @l_i l_numPoints) (do (JR/vinc l_i 1 :int false))
+            (JR/aset* @l_x @l_i (JR/invoke @l_fixedPoint :jm_toInt_1 (JR/aget* l_polyX @l_i)))
+            (JR/aset* @l_y @l_i (JR/invoke @l_fixedPoint :jm_toInt_1 (JR/aget* l_polyY @l_i)))
             (if (< (JR/aget* @l_y @l_i) @l_minY)
                 (do
                 (vreset! l_minY (JR/aget* @l_y @l_i))))
@@ -68,16 +68,16 @@
         (if (< @l_minY 0)
             (do
             (vreset! l_minY 0)))
-        (if (>= @l_maxY @l_height)
+        (if (>= @l_maxY l_height)
             (do
-            (vreset! l_maxY (int (JR/unchecked-subtract @l_height 1)))))
-        (vreset! l_scanlineX (JR/anew "INT" 1 @l_numPoints))
+            (vreset! l_maxY (int (JR/unchecked-subtract l_height 1)))))
+        (vreset! l_scanlineX (JR/anew "INT" 1 l_numPoints))
         (do (vreset! l_scanY @l_minY)
             (JR/jfor false false (<= @l_scanY @l_maxY) (do (JR/vinc l_scanY 1 :int false))
             (vreset! l_intersectCount 0)
             (do (vreset! l_i 0)
-                (JR/jfor false false (< @l_i @l_numPoints) (do (JR/vinc l_i 1 :int false))
-                (vreset! l_next (rem (int (JR/unchecked-add @l_i 1)) @l_numPoints))
+                (JR/jfor false false (< @l_i l_numPoints) (do (JR/vinc l_i 1 :int false))
+                (vreset! l_next (rem (int (JR/unchecked-add @l_i 1)) l_numPoints))
                 (vreset! l_x1 (JR/aget* @l_x @l_i))
                 (vreset! l_y1 (JR/aget* @l_y @l_i))
                 (vreset! l_x2 (JR/aget* @l_x @l_next))
@@ -107,18 +107,18 @@
                 (if (< @l_startX 0)
                     (do
                     (vreset! l_startX 0)))
-                (if (>= @l_endX @l_width)
+                (if (>= @l_endX l_width)
                     (do
-                    (vreset! l_endX (int (JR/unchecked-subtract @l_width 1)))))
-                (vreset! l_rowOffset (JR/imul @l_scanY @l_width))
+                    (vreset! l_endX (int (JR/unchecked-subtract l_width 1)))))
+                (vreset! l_rowOffset (JR/imul @l_scanY l_width))
                 (do (vreset! l_pixelX @l_startX)
                     (JR/jfor false false (<= @l_pixelX @l_endX) (do (JR/vinc l_pixelX 1 :int false))
-                    (JR/aset* @l_buffer (int (JR/unchecked-add @l_rowOffset @l_pixelX)) @l_colorRGB))))))))))
+                    (JR/aset* l_buffer (int (JR/unchecked-add @l_rowOffset @l_pixelX)) l_colorRGB))))))))))
 (JR/signature 'PolygonRasterizer :jm_fillPolygon_7 "[I[II[IIII" 'jm_fillPolygon_7)
 
     
 (defn jm_main_1 [this p_args]
-  (let [ l_args (volatile! p_args) l_width (volatile! nil) l_height (volatile! nil) l_pathX (volatile! nil) l_pathY (volatile! nil) l_pixelBuffer (volatile! nil) l_svgPath (volatile! nil)]
+  (let [ l_args p_args l_width (volatile! nil) l_height (volatile! nil) l_pathX (volatile! nil) l_pathY (volatile! nil) l_pixelBuffer (volatile! nil) l_svgPath (volatile! nil)]
         (vreset! l_width 100)
         (vreset! l_height 100)
         (vreset! l_pathX (JR/anew "INT" 1 200))

@@ -55,8 +55,8 @@
 
     
 (defn jm_isTooSmall_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
-        (if (or (< (JR/fget @l_rectangle :width) (JR/fget (JR/invoke this :jm_getMinDimension_0) :width)) (< (JR/fget @l_rectangle :height) (JR/fget (JR/invoke this :jm_getMinDimension_0) :height)))
+  (let [ l_rectangle p_rectangle]
+        (if (or (< (JR/fget l_rectangle :width) (JR/fget (JR/invoke this :jm_getMinDimension_0) :width)) (< (JR/fget l_rectangle :height) (JR/fget (JR/invoke this :jm_getMinDimension_0) :height)))
             (do
             true)
             (do
@@ -65,8 +65,8 @@
 
     
 (defn jm_isAreaTooSmall_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
-        (if (< (JR/imul (JR/fget @l_rectangle :width) (JR/fget @l_rectangle :height)) (JR/invoke this :jm_getMinArea_0))
+  (let [ l_rectangle p_rectangle]
+        (if (< (JR/imul (JR/fget l_rectangle :width) (JR/fget l_rectangle :height)) (JR/invoke this :jm_getMinArea_0))
             (do
             true)
             (do
@@ -75,8 +75,8 @@
 
     
 (defn jm_isTooBig_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
-        (if (or (> (JR/fget @l_rectangle :width) (JR/fget (JR/invoke this :jm_getMaxDimension_0) :width)) (> (JR/fget @l_rectangle :height) (JR/fget (JR/invoke this :jm_getMaxDimension_0) :height)))
+  (let [ l_rectangle p_rectangle]
+        (if (or (> (JR/fget l_rectangle :width) (JR/fget (JR/invoke this :jm_getMaxDimension_0) :width)) (> (JR/fget l_rectangle :height) (JR/fget (JR/invoke this :jm_getMaxDimension_0) :height)))
             (do
             true)
             (do
@@ -85,20 +85,20 @@
 
     
 (defn jm_isValid_3 [this p_frame p_bufferedImage p_rectangle]
-  (let [ l_frame (volatile! p_frame) l_bufferedImage (volatile! p_bufferedImage) l_rectangle (volatile! p_rectangle)]
+  (let [ l_frame p_frame l_bufferedImage p_bufferedImage l_rectangle p_rectangle]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'MotionRectangleConstraints :jm_isValid_3 "Ljava/lang/Long;Ljava/awt/image/BufferedImage;Ljava/awt/Rectangle;" 'jm_isValid_3)
 
     
 (defn jm_setMinDimension_1 [this p_minDimension]
-  (let [ l_minDimension (volatile! p_minDimension)]
-        (JR/fset this :minDimension @l_minDimension)))
+  (let [ l_minDimension p_minDimension]
+        (JR/fset this :minDimension l_minDimension)))
 (JR/signature 'MotionRectangleConstraints :jm_setMinDimension_1 "Ljava/awt/Dimension;" 'jm_setMinDimension_1)
 
     
 (defn jm_setMaxDimension_1 [this p_maxDimension]
-  (let [ l_maxDimension (volatile! p_maxDimension)]
-        (JR/fset this :maxDimension @l_maxDimension)))
+  (let [ l_maxDimension p_maxDimension]
+        (JR/fset this :maxDimension l_maxDimension)))
 (JR/signature 'MotionRectangleConstraints :jm_setMaxDimension_1 "Ljava/awt/Dimension;" 'jm_setMaxDimension_1)
 
     
@@ -108,8 +108,8 @@
 
     
 (defn jm_setMaxMotionRectangles_1 [this p_maxMotionRectangles]
-  (let [ l_maxMotionRectangles (volatile! p_maxMotionRectangles)]
-        (JR/fset this :maxMotionRectangles @l_maxMotionRectangles)))
+  (let [ l_maxMotionRectangles p_maxMotionRectangles]
+        (JR/fset this :maxMotionRectangles l_maxMotionRectangles)))
 (JR/signature 'MotionRectangleConstraints :jm_setMaxMotionRectangles_1 "I" 'jm_setMaxMotionRectangles_1)
 
     
@@ -119,8 +119,8 @@
 
     
 (defn jm_setMinArea_1 [this p_minArea]
-  (let [ l_minArea (volatile! p_minArea)]
-        (JR/fset this :minArea @l_minArea)))
+  (let [ l_minArea p_minArea]
+        (JR/fset this :minArea l_minArea)))
 (JR/signature 'MotionRectangleConstraints :jm_setMinArea_1 "I" 'jm_setMinArea_1)
 
 

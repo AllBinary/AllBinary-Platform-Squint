@@ -42,18 +42,18 @@
 
     
 (defn jinit_2 [this p_type p_reset]
-  (let [ l_type (volatile! p_type) l_reset (volatile! p_reset) l_geographicMapCellTypeFactory (volatile! nil) l_geographicMapCellTypeArray (volatile! nil)]
+  (let [ l_type p_type l_reset p_reset l_geographicMapCellTypeFactory (volatile! nil) l_geographicMapCellTypeArray (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :type @l_type)
-        (if (not (== @l_type java.lang.Integer/MIN_VALUE))
+        (JR/fset this :type l_type)
+        (if (not (== l_type java.lang.Integer/MIN_VALUE))
             (do
             (vreset! l_geographicMapCellTypeFactory (JR/scall 'GeographicMapCellTypeFactory :jm_getInstance_0))
             (vreset! l_geographicMapCellTypeArray (JR/invoke @l_geographicMapCellTypeFactory :jm_getGeographicMapCellTypeArray_0))
-            (if (or (nil? (JR/aget* @l_geographicMapCellTypeArray @l_type)) (== @l_reset 1))
+            (if (or (nil? (JR/aget* @l_geographicMapCellTypeArray l_type)) (== l_reset 1))
                 (do
-                (JR/aset* @l_geographicMapCellTypeArray @l_type this))
+                (JR/aset* @l_geographicMapCellTypeArray l_type this))
                 (do
-                (if (not (== @l_reset (int (JR/unchecked-negate (JR/c2i 1)))))
+                (if (not (== l_reset (int (JR/unchecked-negate (JR/c2i 1)))))
                     (do
                     (JR/jthrow (JR/jvm-new java.lang.RuntimeException)))))))))
   this)

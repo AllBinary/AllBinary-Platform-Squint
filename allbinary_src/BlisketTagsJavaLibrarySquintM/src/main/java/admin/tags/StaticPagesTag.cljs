@@ -45,8 +45,8 @@
 
     
 (defn jm_setXsl_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :xslFile @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :xslFile l_value)))
 (JR/signature 'StaticPagesTag :jm_setXsl_1 "Ljava/lang/String;" 'jm_setXsl_1)
 
     

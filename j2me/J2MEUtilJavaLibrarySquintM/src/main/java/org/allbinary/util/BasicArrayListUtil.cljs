@@ -53,43 +53,43 @@
 
     
 (defn jm_getRandom_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_i_random (volatile! nil)]
-        (vreset! l_i_random (JR/invoke this :jm_getRandomIndex_1 @l_list))
-        (JR/aget* (JR/fget @l_list :objectArray) @l_i_random)))
+  (let [ l_list p_list l_i_random (volatile! nil)]
+        (vreset! l_i_random (JR/invoke this :jm_getRandomIndex_1 l_list))
+        (JR/aget* (JR/fget l_list :objectArray) @l_i_random)))
 (JR/signature 'BasicArrayListUtil :jm_getRandom_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_getRandom_1)
 
     
 (defn jm_getRandomIndex_1 [this p_list]
-  (let [ l_list (volatile! p_list)]
-        (JR/invoke (JR/fget this :myRandomFactory) :jm_getAbsoluteNextInt_1 (JR/invoke @l_list :jm_size_0))))
+  (let [ l_list p_list]
+        (JR/invoke (JR/fget this :myRandomFactory) :jm_getAbsoluteNextInt_1 (JR/invoke l_list :jm_size_0))))
 (JR/signature 'BasicArrayListUtil :jm_getRandomIndex_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_getRandomIndex_1)
 
     
 (defn jm_reverse_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_lastMinusOneIndex (volatile! nil) l_temp (volatile! nil) l_size (volatile! nil) l_secondSwapIndex (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_lastMinusOneIndex (int (JR/unchecked-subtract (JR/invoke @l_list :jm_size_0) 2)))
+  (let [ l_list p_list l_lastMinusOneIndex (volatile! nil) l_temp (volatile! nil) l_size (volatile! nil) l_secondSwapIndex (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_lastMinusOneIndex (int (JR/unchecked-subtract (JR/invoke l_list :jm_size_0) 2)))
         (vreset! l_temp nil)
         (vreset! l_size (JR/idiv @l_lastMinusOneIndex 2))
         (vreset! l_secondSwapIndex 0)
         (do (vreset! l_index 0)
             (JR/jfor false false (<= @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_secondSwapIndex (int (JR/unchecked-subtract @l_lastMinusOneIndex @l_index)))
-            (vreset! l_temp (JR/invoke @l_list :jm_removeAt_1 @l_index))
-            (JR/invoke @l_list :jm_addAt_2 @l_index (JR/invoke @l_list :jm_removeAt_1 @l_secondSwapIndex))
-            (JR/invoke @l_list :jm_addAt_2 (int (JR/unchecked-add @l_secondSwapIndex 1)) @l_temp)))))
+            (vreset! l_temp (JR/invoke l_list :jm_removeAt_1 @l_index))
+            (JR/invoke l_list :jm_addAt_2 @l_index (JR/invoke l_list :jm_removeAt_1 @l_secondSwapIndex))
+            (JR/invoke l_list :jm_addAt_2 (int (JR/unchecked-add @l_secondSwapIndex 1)) @l_temp)))))
 (JR/signature 'BasicArrayListUtil :jm_reverse_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_reverse_1)
 
     
 (defn jm_log_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_S_LABEL (volatile! nil) l_size (volatile! nil) l_stringBuffer (volatile! nil) l_usedList (volatile! nil) l_index (volatile! nil)]
+  (let [ l_list p_list l_S_LABEL (volatile! nil) l_size (volatile! nil) l_stringBuffer (volatile! nil) l_usedList (volatile! nil) l_index (volatile! nil)]
         (vreset! l_S_LABEL " s: ")
-        (vreset! l_size (JR/invoke @l_list :jm_size_0))
+        (vreset! l_size (JR/invoke l_list :jm_size_0))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :TOTAL_LABEL))
         (JR/invoke @l_stringBuffer :jm_appendint_1 @l_size)
         (do (vreset! l_index (int (JR/unchecked-subtract @l_size 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (vreset! l_usedList (JR/aget* (JR/fget @l_list :objectArray) @l_index))
+            (vreset! l_usedList (JR/aget* (JR/fget l_list :objectArray) @l_index))
             (JR/invoke @l_stringBuffer :jm_append_1 @l_S_LABEL)
             (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke @l_usedList :jm_size_0))))
         (JR/to-string-of @l_stringBuffer)))
@@ -102,7 +102,7 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_commonPhoneStrings (volatile! nil) l_list (volatile! nil)]
+  (let [this nil l_args p_args l_commonPhoneStrings (volatile! nil) l_list (volatile! nil)]
         (vreset! l_commonPhoneStrings (JR/scall 'CommonPhoneStrings :jm_getInstance_0))
         (vreset! l_list (BasicArrayListD/jnew_0))
         (JR/invoke @l_list :jm_add_1 (JR/fget @l_commonPhoneStrings :ONE))

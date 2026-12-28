@@ -38,19 +38,19 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         nil))
 (JR/signature 'LayerManagerEventListener :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onCreateLayerManagerEvent_1 [this p_layerManagerEvent]
-  (let [ l_layerManagerEvent (volatile! p_layerManagerEvent)]
+  (let [ l_layerManagerEvent p_layerManagerEvent]
         nil))
 (JR/signature 'LayerManagerEventListener :jm_onCreateLayerManagerEvent_1 "Lorg/allbinary/layer/event/LayerManagerEvent;" 'jm_onCreateLayerManagerEvent_1)
 
     
 (defn jm_onDeleteLayerManagerEvent_1 [this p_layerManagerEvent]
-  (let [ l_layerManagerEvent (volatile! p_layerManagerEvent)]
+  (let [ l_layerManagerEvent p_layerManagerEvent]
         nil))
 (JR/signature 'LayerManagerEventListener :jm_onDeleteLayerManagerEvent_1 "Lorg/allbinary/layer/event/LayerManagerEvent;" 'jm_onDeleteLayerManagerEvent_1)
 

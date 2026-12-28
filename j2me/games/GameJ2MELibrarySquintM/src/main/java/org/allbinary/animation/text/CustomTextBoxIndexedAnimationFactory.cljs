@@ -35,11 +35,11 @@
 
     
 (defn jinit_2 [this p_fontSize p_maxLength]
-  (let [ l_fontSize (volatile! p_fontSize) l_maxLength (volatile! p_maxLength)]
+  (let [ l_fontSize p_fontSize l_maxLength p_maxLength]
     nil (jinitfields this)
         (JR/fset this :scaleProperties (ScaleProperties/jnew_0))
-        (JR/fset (JR/fget this :scaleProperties) :scaleHeight @l_fontSize)
-        (JR/fset this :maxLength @l_maxLength))
+        (JR/fset (JR/fget this :scaleProperties) :scaleHeight l_fontSize)
+        (JR/fset this :maxLength l_maxLength))
   this)
 
 (defn jnew_2 [p_fontSize p_maxLength ]
@@ -47,7 +47,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_abToGBUtil (volatile! nil) l_abCanvas (volatile! nil) l_font (volatile! nil) l_customTextBox (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_abToGBUtil (volatile! nil) l_abCanvas (volatile! nil) l_font (volatile! nil) l_customTextBox (volatile! nil)]
         (vreset! l_abToGBUtil (JR/scall 'ABToGBUtil :jm_getInstance_0))
         (vreset! l_abCanvas (JR/fget @l_abToGBUtil :abCanvas))
         (vreset! l_font (JR/scall 'Font :jm_getFont_3 (JR/sget 'Font "FACE_SYSTEM") (JR/sget 'Font "STYLE_PLAIN") (JR/fget (JR/fget this :scaleProperties) :scaleHeight)))
@@ -57,9 +57,9 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties) l_fontSize (volatile! nil)]
+  (let [ l_scaleProperties p_scaleProperties l_fontSize (volatile! nil)]
         (vreset! l_fontSize (JR/fget (JR/fget this :scaleProperties) :scaleHeight))
-        (JR/fset this :scaleProperties @l_scaleProperties)
+        (JR/fset this :scaleProperties l_scaleProperties)
         (if (< (JR/fget (JR/fget this :scaleProperties) :scaleHeight) 6)
             (do
             (JR/fset (JR/fget this :scaleProperties) :scaleHeight @l_fontSize)))))

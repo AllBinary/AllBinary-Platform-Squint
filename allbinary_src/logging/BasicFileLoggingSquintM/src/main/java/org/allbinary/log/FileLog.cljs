@@ -17,6 +17,7 @@
 
 (JR/register 'FileLog nil '[])
 
+(def jsv_CLASS_LOCK_OBJECT (atom nil))
 (def jsv_stringUtil (atom nil))
 (def jsv_logLength (atom 0))
 (def jsv_logPath (atom nil))
@@ -31,6 +32,8 @@
 (def jsv_backupIndex (atom 0))
 (def jclinit-state (atom 0))
 (declare jclinit)
+(defn jstatic_CLASS_LOCK_OBJECT [] (JR/ensure-init jclinit-state jclinit) @jsv_CLASS_LOCK_OBJECT)
+(defn jstatic_set_CLASS_LOCK_OBJECT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CLASS_LOCK_OBJECT v))
 (defn jstatic_stringUtil [] (JR/ensure-init jclinit-state jclinit) @jsv_stringUtil)
 (defn jstatic_set_stringUtil [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_stringUtil v))
 (defn jstatic_logLength [] (JR/ensure-init jclinit-state jclinit) @jsv_logLength)
@@ -58,6 +61,7 @@
 
 (defn jclinit_p1 []
   (let [this nil]
+    (reset! jsv_CLASS_LOCK_OBJECT (JR/jvm-new java.lang.Object))
     (reset! jsv_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
     (reset! jsv_logLength 33000000)
     (reset! jsv_logPath "g:\\log\\")
@@ -86,55 +90,58 @@
 
     
 (defn jm_createLogFile_0 []
-  (JR/locking (JR/the-ns 'FileLog) (let [this nil l_raFile (volatile! nil) l_canWrite (volatile! nil) l_e (volatile! nil)](JR/method
-        (try (do
-            (FileLog/jstatic_set_logFile (JR/jvm-new java.io.File (FileLog/jstatic_logPath) (FileLog/jstatic_fileName)))
-            (if (not (FileLog/jstatic_firstTime))
-                (do
-                (FileLog/jstatic_set_fileOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (FileLog/jstatic_logFile)))))
-                (do
-                (FileLog/jstatic_set_firstTime false)
-                (vreset! l_raFile (JR/jvm-new java.io.RandomAccessFile (FileLog/jstatic_logFile) "rw"))
-                (JR/invoke @l_raFile :jm_seek_1 (JR/invoke @l_raFile :jm_length_0))
-                (FileLog/jstatic_set_fileOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (JR/invoke @l_raFile :jm_getFD_0))))))
-            (vreset! l_canWrite (JR/invoke (FileLog/jstatic_logFile) :jm_canWrite_0))
-            (JR/jreturn @l_canWrite))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/println* (str (JR/s "Error Creating Log: ") (JR/s @l_e)))
-            (JR/jreturn false)) :else (throw jt)))))))))
+  (let [this nil l_raFile (volatile! nil) l_canWrite (volatile! nil) l_e (volatile! nil)](JR/method
+        (JR/locking (FileLog/jstatic_CLASS_LOCK_OBJECT)
+            (try (do
+                (FileLog/jstatic_set_logFile (JR/jvm-new java.io.File (FileLog/jstatic_logPath) (FileLog/jstatic_fileName)))
+                (if (not (FileLog/jstatic_firstTime))
+                    (do
+                    (FileLog/jstatic_set_fileOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (FileLog/jstatic_logFile)))))
+                    (do
+                    (FileLog/jstatic_set_firstTime false)
+                    (vreset! l_raFile (JR/jvm-new java.io.RandomAccessFile (FileLog/jstatic_logFile) "rw"))
+                    (JR/invoke @l_raFile :jm_seek_1 (JR/invoke @l_raFile :jm_length_0))
+                    (FileLog/jstatic_set_fileOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (JR/invoke @l_raFile :jm_getFD_0))))))
+                (vreset! l_canWrite (JR/invoke (FileLog/jstatic_logFile) :jm_canWrite_0))
+                (JR/jreturn @l_canWrite))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/println* (str (JR/s "Error Creating Log: ") (JR/s @l_e)))
+                (JR/jreturn false)) :else (throw jt)))))))))
 
     
 (defn jm_createLogFileBackup_0 []
-  (JR/locking (JR/the-ns 'FileLog) (let [this nil l_stringMaker (volatile! nil) l_line (volatile! nil) l_tmpOut (volatile! nil) l_tmpIn (volatile! nil) l_e (volatile! nil)](JR/method
-        (try (do
-            (vreset! l_stringMaker (StringMaker/jnew_0))
-            (FileLog/jstatic_set_logFileBak (JR/jvm-new java.io.File (FileLog/jstatic_logPath) (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (FileLog/jstatic_backupFileName)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :PERIOD)) :jm_appendint_1 (FileLog/jstatic_backupIndex)))))
-            (JR/jwhile false false (JR/invoke (FileLog/jstatic_logFileBak) :jm_isFile_0)
-                (JR/ginc (fn [] (FileLog/jstatic_backupIndex)) (fn [v] (FileLog/jstatic_set_backupIndex v)) 1 :int false)
-                (JR/invoke @l_stringMaker :jm_delete_2 0 (JR/invoke @l_stringMaker :jm_length_0))
-                (FileLog/jstatic_set_logFileBak (JR/jvm-new java.io.File (FileLog/jstatic_logPath) (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (FileLog/jstatic_backupFileName)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :PERIOD)) :jm_appendint_1 (FileLog/jstatic_backupIndex))))))
-            (vreset! l_line "")
-            (vreset! l_tmpOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (FileLog/jstatic_logFileBak))))
-            (vreset! l_tmpIn (JR/jvm-new java.io.BufferedReader (JR/jvm-new java.io.FileReader (FileLog/jstatic_logFile))))
-            (JR/jwhile false false (JR/invoke @l_tmpIn :jm_ready_0)
-                (vreset! l_line (JR/invoke @l_tmpIn :jm_readLine_0))
-                (JR/invoke @l_tmpOut :jm_write_3 @l_line 0 (JR/slength @l_line))
-                (JR/invoke @l_tmpOut :jm_newLine_0))
-            (JR/invoke @l_tmpOut :jm_flush_0)
-            (JR/invoke @l_tmpOut :jm_close_0)
-            (JR/invoke @l_tmpIn :jm_close_0)
-            (JR/invoke (FileLog/jstatic_logFile) :jm_delete_0)
-            (JR/jreturn true))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/println* (str (JR/s "Error Creating Backup: ") (JR/s @l_e)))
-            (JR/jreturn false)) :else (throw jt)))))))))
+  (let [this nil l_stringMaker (volatile! nil) l_line (volatile! nil) l_tmpOut (volatile! nil) l_tmpIn (volatile! nil) l_e (volatile! nil)](JR/method
+        (JR/locking (FileLog/jstatic_CLASS_LOCK_OBJECT)
+            (try (do
+                (vreset! l_stringMaker (StringMaker/jnew_0))
+                (FileLog/jstatic_set_logFileBak (JR/jvm-new java.io.File (FileLog/jstatic_logPath) (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (FileLog/jstatic_backupFileName)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :PERIOD)) :jm_appendint_1 (FileLog/jstatic_backupIndex)))))
+                (JR/jwhile false false (JR/invoke (FileLog/jstatic_logFileBak) :jm_isFile_0)
+                    (JR/ginc (fn [] (FileLog/jstatic_backupIndex)) (fn [v] (FileLog/jstatic_set_backupIndex v)) 1 :int false)
+                    (JR/invoke @l_stringMaker :jm_delete_2 0 (JR/invoke @l_stringMaker :jm_length_0))
+                    (FileLog/jstatic_set_logFileBak (JR/jvm-new java.io.File (FileLog/jstatic_logPath) (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (FileLog/jstatic_backupFileName)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :PERIOD)) :jm_appendint_1 (FileLog/jstatic_backupIndex))))))
+                (vreset! l_line "")
+                (vreset! l_tmpOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (FileLog/jstatic_logFileBak))))
+                (vreset! l_tmpIn (JR/jvm-new java.io.BufferedReader (JR/jvm-new java.io.FileReader (FileLog/jstatic_logFile))))
+                (JR/jwhile false false (JR/invoke @l_tmpIn :jm_ready_0)
+                    (vreset! l_line (JR/invoke @l_tmpIn :jm_readLine_0))
+                    (JR/invoke @l_tmpOut :jm_write_3 @l_line 0 (JR/slength @l_line))
+                    (JR/invoke @l_tmpOut :jm_newLine_0))
+                (JR/invoke @l_tmpOut :jm_flush_0)
+                (JR/invoke @l_tmpOut :jm_close_0)
+                (JR/invoke @l_tmpIn :jm_close_0)
+                (JR/invoke (FileLog/jstatic_logFile) :jm_delete_0)
+                (JR/jreturn true))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/println* (str (JR/s "Error Creating Backup: ") (JR/s @l_e)))
+                (JR/jreturn false)) :else (throw jt)))))))))
 
     
 (defn jm_put_3_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_ [p_specialMessage p_anyType p_functionName]
-  (JR/locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName)]
-        (FileLog/jm_put_4 @l_specialMessage @l_anyType @l_functionName nil))))
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName](JR/method
+        (JR/locking (FileLog/jstatic_CLASS_LOCK_OBJECT)
+            (JR/jreturn (FileLog/jm_put_4 l_specialMessage l_anyType l_functionName nil))))))
 
 (declare jm_put_3_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_ jm_put_3_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_)
 (defn jm_put_3 [& jargs]
@@ -142,38 +149,39 @@
 
     
 (defn jm_put_4_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_Ljava_lang_Throwable_ [p_specialMessage p_anyType p_functionName p_exception]
-  (JR/locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_length (volatile! nil) l_className (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)](JR/method
-        (try (do
-            (if (= (FileLog/jstatic_firstTime) true)
-                (do
-                (FileLog/jm_createLogFileBackup_0)
-                (if (= (FileLog/jm_createLogFile_0) false)
+  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType p_anyType l_functionName (volatile! p_functionName) l_exception p_exception l_length (volatile! nil) l_className (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)](JR/method
+        (JR/locking (FileLog/jstatic_CLASS_LOCK_OBJECT)
+            (try (do
+                (if (= (FileLog/jstatic_firstTime) true)
                     (do
-                    (JR/jreturn (JR/new-string "Log File Creation Error"))))))
-            (vreset! l_length (JR/invoke (FileLog/jstatic_logFile) :jm_length_0))
-            (if (> @l_length (FileLog/jstatic_logLength))
-                (do
-                (if (or (not (FileLog/jm_createLogFileBackup_0)) (= (FileLog/jm_createLogFile_0) false))
+                    (FileLog/jm_createLogFileBackup_0)
+                    (if (= (FileLog/jm_createLogFile_0) false)
+                        (do
+                        (JR/jreturn (JR/new-string "Log File Creation Error"))))))
+                (vreset! l_length (JR/invoke (FileLog/jstatic_logFile) :jm_length_0))
+                (if (> @l_length (FileLog/jstatic_logLength))
                     (do
-                    (JR/jreturn (JR/new-string "Couldn't Create a Backup file"))))))
-            (vreset! l_className (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))
-            (if (nil? @l_functionName)
-                (do
-                (vreset! l_functionName (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
-            (if (nil? @l_specialMessage)
-                (do
-                (vreset! l_specialMessage (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
-            (if (some? (JR/class-name @l_anyType))
-                (do
-                (vreset! l_className (JR/new-string (JR/class-name @l_anyType)))))
-            (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
-            (JR/invoke (FileLog/jstatic_fileOut) :jm_write_3 @l_message 0 (JR/slength @l_message))
-            (JR/invoke (FileLog/jstatic_fileOut) :jm_newLine_0)
-            (JR/invoke (FileLog/jstatic_fileOut) :jm_flush_0)
-            (JR/jreturn (JR/new-string (str (JR/s (FileLog/jstatic_ORG_ALLBINARY)) (JR/s @l_message)))))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/jreturn (JR/new-string (str (JR/s "Error: ") (JR/s @l_e))))) :else (throw jt)))))))))
+                    (if (or (not (FileLog/jm_createLogFileBackup_0)) (= (FileLog/jm_createLogFile_0) false))
+                        (do
+                        (JR/jreturn (JR/new-string "Couldn't Create a Backup file"))))))
+                (vreset! l_className (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))
+                (if (nil? @l_functionName)
+                    (do
+                    (vreset! l_functionName (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
+                (if (nil? @l_specialMessage)
+                    (do
+                    (vreset! l_specialMessage (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
+                (if (some? (JR/class-name l_anyType))
+                    (do
+                    (vreset! l_className (JR/new-string (JR/class-name l_anyType)))))
+                (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage l_exception))
+                (JR/invoke (FileLog/jstatic_fileOut) :jm_write_3 @l_message 0 (JR/slength @l_message))
+                (JR/invoke (FileLog/jstatic_fileOut) :jm_newLine_0)
+                (JR/invoke (FileLog/jstatic_fileOut) :jm_flush_0)
+                (JR/jreturn (JR/new-string (str (JR/s (FileLog/jstatic_ORG_ALLBINARY)) (JR/s @l_message)))))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/jreturn (JR/new-string (str (JR/s "Error: ") (JR/s @l_e))))) :else (throw jt)))))))))
 
 (declare jm_put_4_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_Ljava_lang_Throwable_ jm_put_4_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_Ljava_lang_Exception_)
 (defn jm_put_4 [& jargs]
@@ -181,39 +189,41 @@
 
     
 (defn jm_put_3_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_ [p_specialMessage p_className p_functionName]
-  (JR/locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName)]
-        (FileLog/jm_put_4 @l_specialMessage @l_className @l_functionName nil))))
+  (let [this nil l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName](JR/method
+        (JR/locking (FileLog/jstatic_CLASS_LOCK_OBJECT)
+            (JR/jreturn (FileLog/jm_put_4 l_specialMessage l_className l_functionName nil))))))
 
     
 (defn jm_put_4_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_Ljava_lang_Exception_ [p_specialMessage p_className p_functionName p_exception]
-  (JR/locking (JR/the-ns 'FileLog) (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_length (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)](JR/method
-        (try (do
-            (if (= (FileLog/jstatic_firstTime) true)
-                (do
-                (FileLog/jm_createLogFileBackup_0)
-                (if (= (FileLog/jm_createLogFile_0) false)
+  (let [this nil l_specialMessage (volatile! p_specialMessage) l_className p_className l_functionName (volatile! p_functionName) l_exception p_exception l_length (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)](JR/method
+        (JR/locking (FileLog/jstatic_CLASS_LOCK_OBJECT)
+            (try (do
+                (if (= (FileLog/jstatic_firstTime) true)
                     (do
-                    (JR/jreturn (JR/new-string "Log File Creation Error"))))))
-            (vreset! l_length (JR/invoke (FileLog/jstatic_logFile) :jm_length_0))
-            (if (> @l_length (FileLog/jstatic_logLength))
-                (do
-                (if (or (not (FileLog/jm_createLogFileBackup_0)) (= (FileLog/jm_createLogFile_0) false))
+                    (FileLog/jm_createLogFileBackup_0)
+                    (if (= (FileLog/jm_createLogFile_0) false)
+                        (do
+                        (JR/jreturn (JR/new-string "Log File Creation Error"))))))
+                (vreset! l_length (JR/invoke (FileLog/jstatic_logFile) :jm_length_0))
+                (if (> @l_length (FileLog/jstatic_logLength))
                     (do
-                    (JR/jreturn (JR/new-string "Couldn't Create a Backup file"))))))
-            (if (nil? @l_functionName)
-                (do
-                (vreset! l_functionName (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
-            (if (nil? @l_specialMessage)
-                (do
-                (vreset! l_specialMessage (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
-            (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
-            (JR/invoke (FileLog/jstatic_fileOut) :jm_write_3 @l_message 0 (JR/slength @l_message))
-            (JR/invoke (FileLog/jstatic_fileOut) :jm_newLine_0)
-            (JR/invoke (FileLog/jstatic_fileOut) :jm_flush_0)
-            (JR/jreturn (JR/new-string (str (JR/s (FileLog/jstatic_ORG_ALLBINARY)) (JR/s @l_message)))))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/jreturn (JR/new-string (str (JR/s "Error: ") (JR/s @l_e))))) :else (throw jt)))))))))
+                    (if (or (not (FileLog/jm_createLogFileBackup_0)) (= (FileLog/jm_createLogFile_0) false))
+                        (do
+                        (JR/jreturn (JR/new-string "Couldn't Create a Backup file"))))))
+                (if (nil? @l_functionName)
+                    (do
+                    (vreset! l_functionName (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
+                (if (nil? @l_specialMessage)
+                    (do
+                    (vreset! l_specialMessage (JR/new-string (JR/fget (FileLog/jstatic_stringUtil) :NULL_STRING)))))
+                (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 l_className @l_functionName @l_specialMessage l_exception))
+                (JR/invoke (FileLog/jstatic_fileOut) :jm_write_3 @l_message 0 (JR/slength @l_message))
+                (JR/invoke (FileLog/jstatic_fileOut) :jm_newLine_0)
+                (JR/invoke (FileLog/jstatic_fileOut) :jm_flush_0)
+                (JR/jreturn (JR/new-string (str (JR/s (FileLog/jstatic_ORG_ALLBINARY)) (JR/s @l_message)))))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/jreturn (JR/new-string (str (JR/s "Error: ") (JR/s @l_e))))) :else (throw jt)))))))))
 
     
 (defn jm_getFilePath_0 []

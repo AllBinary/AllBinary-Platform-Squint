@@ -79,7 +79,7 @@
 
     
 (defn jm_initCapabilities_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
+  (let [ l_gl p_gl]
         nil))
 (JR/signature 'OpenGLCapabilities :jm_initCapabilities_1 "Ljava/lang/Object;" 'jm_initCapabilities_1)
 
@@ -100,7 +100,7 @@
 
     
 (defn jm_isTextureSizeValid_1 [this p_widthAndHeight]
-  (let [ l_widthAndHeight (volatile! p_widthAndHeight)]
+  (let [ l_widthAndHeight p_widthAndHeight]
         true))
 (JR/signature 'OpenGLCapabilities :jm_isTextureSizeValid_1 "I" 'jm_isTextureSizeValid_1)
 

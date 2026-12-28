@@ -52,24 +52,24 @@
 
     
 (defn jm_init_2 [this p_classLoader p_pathString]
-  (let [ l_classLoader (volatile! p_classLoader) l_pathString (volatile! p_pathString) l_commonStrings (volatile! nil) l_appUrlGlobals (volatile! nil) l_stringBuffer (volatile! nil) l_stringValidationUtil (volatile! nil)]
+  (let [ l_classLoader p_classLoader l_pathString p_pathString l_commonStrings (volatile! nil) l_appUrlGlobals (volatile! nil) l_stringBuffer (volatile! nil) l_stringValidationUtil (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (vreset! l_appUrlGlobals (AppUrlGlobals/jnew_0))
-        (JR/invoke @l_appUrlGlobals :jm_setWebappPath_1 @l_pathString)
+        (JR/invoke @l_appUrlGlobals :jm_setWebappPath_1 l_pathString)
         (JR/scall 'URLGLOBALS :jm_init_1 @l_appUrlGlobals)
-        (JR/scall 'WebappClassLoaderInfo :jm_setLoader_1 @l_classLoader)
+        (JR/scall 'WebappClassLoaderInfo :jm_setLoader_1 l_classLoader)
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "Setting Up AllBinary System Configuration Args: ")
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_pathString)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_pathString)
         (JR/invoke @l_stringBuffer :jm_append_1 " ClassLoader: ")
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name @l_classLoader))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name l_classLoader))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget @l_commonStrings :INIT))
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
-        (if (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_pathString)
+        (if (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 l_pathString)
             (do
             (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "No Path Provided. Using Process Path: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_pathString)
+            (JR/invoke @l_stringBuffer :jm_append_1 l_pathString)
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :EQUALS))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))

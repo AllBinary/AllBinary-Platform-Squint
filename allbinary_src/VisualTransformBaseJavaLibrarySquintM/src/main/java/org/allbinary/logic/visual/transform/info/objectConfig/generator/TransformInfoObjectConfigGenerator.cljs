@@ -40,7 +40,7 @@
 
     
 (defn jm_process_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
+  (let [ l_input p_input]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'TransformInfoObjectConfigGenerator :jm_process_1 "Ljava/lang/String;" 'jm_process_1)
 

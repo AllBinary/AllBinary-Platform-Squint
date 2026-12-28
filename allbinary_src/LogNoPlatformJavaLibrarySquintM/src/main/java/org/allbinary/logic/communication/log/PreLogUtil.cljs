@@ -42,17 +42,17 @@
 
     
 (defn jm_put_3 [p_specialMessage p_anyType p_functionName]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName)]
-        (PreLogUtil/jm_putOE_4 @l_specialMessage @l_anyType @l_functionName (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))))
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName]
+        (PreLogUtil/jm_putOE_4 l_specialMessage l_anyType l_functionName (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))))
 
     
 (defn jm_putOE_4 [p_specialMessage p_anyType p_functionName p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception)]
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
     
 (defn jm_putSE_4 [p_specialMessage p_className p_functionName p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception)]
+  (let [this nil l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName l_exception p_exception]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
 

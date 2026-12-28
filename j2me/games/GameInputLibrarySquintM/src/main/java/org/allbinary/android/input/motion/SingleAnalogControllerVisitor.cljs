@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_playerInputId]
-  (let [ l_playerInputId (volatile! p_playerInputId)]
+  (let [ l_playerInputId p_playerInputId]
     (AnalogControllerVisitor/jinit_0 this) (jinitfields this)
-        (JR/fset this :playerInputId @l_playerInputId))
+        (JR/fset this :playerInputId l_playerInputId))
   this)
 
 (defn jnew_1 [p_playerInputId ]
@@ -42,9 +42,9 @@
 
     
 (defn jm_process_2 [this p_allbinaryLayerManager p_analogLocationInputProcessor]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_analogLocationInputProcessor (volatile! p_analogLocationInputProcessor) l_analogLocationInput (volatile! nil)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_analogLocationInputProcessor p_analogLocationInputProcessor l_analogLocationInput (volatile! nil)]
         (vreset! l_analogLocationInput (JR/invoke (JR/scall 'AnalogLocationInputFactory :jm_getInstance_0) :jm_getInstanceForPlayer_1 (JR/fget this :playerInputId)))
-        (JR/invoke @l_analogLocationInputProcessor :jm_process_2 @l_allbinaryLayerManager @l_analogLocationInput)))
+        (JR/invoke l_analogLocationInputProcessor :jm_process_2 l_allbinaryLayerManager @l_analogLocationInput)))
 (JR/signature 'SingleAnalogControllerVisitor :jm_process_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/android/input/motion/AnalogLocationInputProcessor;" 'jm_process_2)
 
 

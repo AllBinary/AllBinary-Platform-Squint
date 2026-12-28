@@ -43,8 +43,8 @@
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :storeName l_value)))
 (JR/signature 'InventoryTag :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     

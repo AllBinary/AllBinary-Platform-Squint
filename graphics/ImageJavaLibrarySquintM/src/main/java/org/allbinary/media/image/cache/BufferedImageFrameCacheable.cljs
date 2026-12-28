@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_bufferedImage p_frame]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_frame (volatile! p_frame)]
+  (let [ l_bufferedImage p_bufferedImage l_frame p_frame]
     nil (jinitfields this)
-        (JR/fset this :frame @l_frame)
-        (JR/invoke this :jm_setBufferedImage_1 @l_bufferedImage))
+        (JR/fset this :frame l_frame)
+        (BufferedImageFrameCacheable/jm_setBufferedImage_1 this l_bufferedImage))
   this)
 
 (defn jnew_2 [p_bufferedImage p_frame ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setBufferedImage_1 [this p_bufferedImage]
-  (let [ l_bufferedImage (volatile! p_bufferedImage)]
-        (JR/fset this :bufferedImage @l_bufferedImage)))
+  (let [ l_bufferedImage p_bufferedImage]
+        (JR/fset this :bufferedImage l_bufferedImage)))
 (JR/signature 'BufferedImageFrameCacheable :jm_setBufferedImage_1 "Ljava/awt/image/BufferedImage;" 'jm_setBufferedImage_1)
 
     
@@ -65,8 +65,8 @@
 
     
 (defn jm_setFrame_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
-        (JR/fset this :frame @l_frame)))
+  (let [ l_frame p_frame]
+        (JR/fset this :frame l_frame)))
 (JR/signature 'BufferedImageFrameCacheable :jm_setFrame_1 "Ljava/lang/Long;" 'jm_setFrame_1)
 
     

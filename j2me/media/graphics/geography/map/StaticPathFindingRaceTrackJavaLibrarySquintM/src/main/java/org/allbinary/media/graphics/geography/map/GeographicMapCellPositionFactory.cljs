@@ -44,14 +44,14 @@
 
     
 (defn jm_getInstance_1 [this p_geographicMapInterface]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_commonStrings (volatile! nil) l_allBinaryTiledLayer (volatile! nil) l_geographicMapCellPositionFactoryCanBeNull (volatile! nil)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_commonStrings (volatile! nil) l_allBinaryTiledLayer (volatile! nil) l_geographicMapCellPositionFactoryCanBeNull (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-        (vreset! l_allBinaryTiledLayer (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
+        (vreset! l_allBinaryTiledLayer (JR/invoke l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
         (vreset! l_geographicMapCellPositionFactoryCanBeNull (JR/invoke (GeographicMapCellPositionFactory/jstatic_hashtable) :jm_get_1 (JR/invoke @l_allBinaryTiledLayer :jm_getDataId_0)))
         (if (nil? @l_geographicMapCellPositionFactoryCanBeNull)
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Creating GeographicMapCellPositionFactory for TileLayer: ") :jm_appendint_1 (JR/invoke (JR/invoke @l_allBinaryTiledLayer :jm_getDataId_0) :jm_intValue_0))) this (JR/fget @l_commonStrings :GET_INSTANCE))
-            (vreset! l_geographicMapCellPositionFactoryCanBeNull (BasicGeographicMapCellPositionFactory/jnew_1 @l_geographicMapInterface))
+            (vreset! l_geographicMapCellPositionFactoryCanBeNull (BasicGeographicMapCellPositionFactory/jnew_1 l_geographicMapInterface))
             (JR/invoke (GeographicMapCellPositionFactory/jstatic_hashtable) :jm_put_2 (JR/invoke @l_allBinaryTiledLayer :jm_getDataId_0) @l_geographicMapCellPositionFactoryCanBeNull)
             @l_geographicMapCellPositionFactoryCanBeNull)
             (do

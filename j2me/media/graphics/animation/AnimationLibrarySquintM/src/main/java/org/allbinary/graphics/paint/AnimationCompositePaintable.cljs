@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface)]
+  (let [ l_animationInterface p_animationInterface]
     (InitUpdatePaintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :animationInterface @l_animationInterface))
+        (JR/fset this :animationInterface l_animationInterface))
   this)
 
 (defn jnew_1 [p_animationInterface ]
@@ -42,14 +42,14 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics 0 0)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 l_graphics 0 0)))
 (JR/signature 'AnimationCompositePaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :animationInterface) :jm_paintThreedXYZ_4 @l_graphics 0 0 0)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :animationInterface) :jm_paintThreedXYZ_4 l_graphics 0 0 0)))
 (JR/signature 'AnimationCompositePaintable :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
 

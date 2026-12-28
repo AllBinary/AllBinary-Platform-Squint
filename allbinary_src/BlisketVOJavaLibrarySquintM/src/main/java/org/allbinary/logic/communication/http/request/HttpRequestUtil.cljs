@@ -50,23 +50,23 @@
 
     
 (defn jm_getLastSeparatorIndex_1 [this p_requestPath]
-  (let [ l_requestPath (volatile! p_requestPath) l_beginIndex (volatile! nil)]
-        (vreset! l_beginIndex (JR/invoke @l_requestPath :jm_lastIndexOf_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR)))
+  (let [ l_requestPath p_requestPath l_beginIndex (volatile! nil)]
+        (vreset! l_beginIndex (JR/invoke l_requestPath :jm_lastIndexOf_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR)))
         (if (< @l_beginIndex 0)
             (do
-            (vreset! l_beginIndex (JR/invoke @l_requestPath :jm_lastIndexOf_1 "\\"))))
+            (vreset! l_beginIndex (JR/invoke l_requestPath :jm_lastIndexOf_1 "\\"))))
         @l_beginIndex))
 (JR/signature 'HttpRequestUtil :jm_getLastSeparatorIndex_1 "Ljava/lang/String;" 'jm_getLastSeparatorIndex_1)
 
     
 (defn jm_generateFileName_1 [this p_requestPath]
-  (let [ l_requestPath (volatile! p_requestPath) l_beginIndex (volatile! nil)]
-        (vreset! l_beginIndex (JR/invoke this :jm_getLastSeparatorIndex_1 @l_requestPath))
+  (let [ l_requestPath p_requestPath l_beginIndex (volatile! nil)]
+        (vreset! l_beginIndex (JR/invoke this :jm_getLastSeparatorIndex_1 l_requestPath))
         (if (< @l_beginIndex 0)
             (do
-            @l_requestPath)
+            l_requestPath)
             (do
-            (JR/invoke @l_requestPath :jm_substring_1 (int (JR/unchecked-add @l_beginIndex 1)))))))
+            (JR/invoke l_requestPath :jm_substring_1 (int (JR/unchecked-add @l_beginIndex 1)))))))
 (JR/signature 'HttpRequestUtil :jm_generateFileName_1 "Ljava/lang/String;" 'jm_generateFileName_1)
 
 

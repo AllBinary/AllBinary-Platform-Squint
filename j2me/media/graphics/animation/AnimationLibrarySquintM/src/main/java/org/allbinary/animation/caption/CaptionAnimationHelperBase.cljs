@@ -52,13 +52,13 @@
 
     
 (defn jm_update_2 [this p_message p_basicColor]
-  (let [ l_message (volatile! p_message) l_basicColor (volatile! p_basicColor)]
+  (let [ l_message p_message l_basicColor p_basicColor]
         nil))
 (JR/signature 'CaptionAnimationHelperBase :jm_update_2 "Ljava/lang/String;Lorg/allbinary/graphics/color/BasicColor;" 'jm_update_2)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
         nil))
 (JR/signature 'CaptionAnimationHelperBase :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 

@@ -61,8 +61,8 @@
 
     
 (defn jm_process_1 [this p_sourceLayerInterface]
-  (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface)]
-        (JR/invoke (JR/fget this :pool) :jm_visit_1 @l_sourceLayerInterface)))
+  (let [ l_sourceLayerInterface p_sourceLayerInterface]
+        (JR/invoke (JR/fget this :pool) :jm_visit_1 l_sourceLayerInterface)))
 (JR/signature 'LifePickedUpLayerInterfaceFactory :jm_process_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_process_1)
 
 

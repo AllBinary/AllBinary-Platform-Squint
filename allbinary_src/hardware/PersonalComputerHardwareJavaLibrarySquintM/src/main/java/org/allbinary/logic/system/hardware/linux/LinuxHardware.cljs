@@ -55,9 +55,9 @@
 
     
 (defn jinit_1 [this p_path]
-  (let [ l_path (volatile! p_path)]
+  (let [ l_path p_path]
     nil (jinitfields this)
-        (JR/invoke this :jm_init_1 @l_path))
+        (LinuxHardware/jm_init_1 this l_path))
   this)
 
 (defn jnew_1 [p_path ]
@@ -67,7 +67,7 @@
 (defn jinit_0 [this]
   (let [ l_cpu (volatile! nil)]
     nil (jinitfields this)
-        (JR/invoke this :jm_init_1 (LinuxHardware/jstatic_PCIFILE))
+        (LinuxHardware/jm_init_1 this (LinuxHardware/jstatic_PCIFILE))
         (if (< (JR/invoke (JR/fget this :componentInterfaceVector) :jm_size_0) (JR/fget this :MINHARDWARE))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Not Enough Data For A Valid License On Linux"))))
@@ -86,10 +86,10 @@
 
     
 (defn jm_init_1 [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath) l_lineNumberReader (volatile! nil) l_e (volatile! nil)]
+  (let [ l_filePath p_filePath l_lineNumberReader (volatile! nil) l_e (volatile! nil)]
         (vreset! l_lineNumberReader nil)
         (try (do
-            (JR/invoke this :jm_init_2 @l_lineNumberReader @l_filePath))
+            (LinuxHardware/jm_init_2 this @l_lineNumberReader l_filePath))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :OS))
@@ -100,7 +100,7 @@
 
     
 (defn jm_init_2 [this p_lineNumberReader p_filePath]
-  (let [ l_lineNumberReader (volatile! p_lineNumberReader) l_filePath (volatile! p_filePath) l_pciFile (volatile! nil) l_fileVector (volatile! nil) l_file (volatile! nil) l_nextLine (volatile! nil) l_componentData (volatile! nil) l_componentType (volatile! nil) l_componentInterface (volatile! nil)]
+  (let [ l_lineNumberReader (volatile! p_lineNumberReader) l_filePath p_filePath l_pciFile (volatile! nil) l_fileVector (volatile! nil) l_file (volatile! nil) l_nextLine (volatile! nil) l_componentData (volatile! nil) l_componentType (volatile! nil) l_componentInterface (volatile! nil)]
         (try (do
             (JR/fset this :componentInterfaceVector (BasicArrayListD/jnew_0))
             (JR/fset this :videoInterfaceVector (BasicArrayListD/jnew_0))
@@ -114,11 +114,11 @@
             (JR/fset this :hardDriveInterfaceVector (BasicArrayListD/jnew_0))
             (JR/fset this :macInterfaceVector (BasicArrayListD/jnew_0))
             (JR/fset this :monitorInterfaceVector (BasicArrayListD/jnew_0))
-            (vreset! l_pciFile (JR/jvm-new java.io.FileReader @l_filePath))
+            (vreset! l_pciFile (JR/jvm-new java.io.FileReader l_filePath))
             (vreset! l_lineNumberReader (JR/jvm-new java.io.LineNumberReader @l_pciFile))
             (if (nil? @l_lineNumberReader)
                 (do
-                (vreset! l_fileVector (JR/invoke (JR/scall 'SubDirectory :jm_getInstance_0) :jm_search_2 @l_filePath (JR/scall 'AbFile :jm_createAbFile_1 (JR/fget (JR/scall 'FilePathData :jm_getInstance_0) :PATH_START))))
+                (vreset! l_fileVector (JR/invoke (JR/scall 'SubDirectory :jm_getInstance_0) :jm_search_2 l_filePath (JR/scall 'AbFile :jm_createAbFile_1 (JR/fget (JR/scall 'FilePathData :jm_getInstance_0) :PATH_START))))
                 (if (not (JR/invoke @l_fileVector :jm_isEmpty_0))
                     (do
                     (vreset! l_file (JR/invoke @l_fileVector :jm_get_1 0))
@@ -170,74 +170,74 @@
 
     
 (defn jm_getMultimedia_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :multimediaInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :multimediaInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getMultimedia_1 "I" 'jm_getMultimedia_1)
 
     
 (defn jm_getBridge_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :bridgeInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :bridgeInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getBridge_1 "I" 'jm_getBridge_1)
 
     
 (defn jm_getCpu_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :cpuInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :cpuInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getCpu_1 "I" 'jm_getCpu_1)
 
     
 (defn jm_getEthernet_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :ethernetInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :ethernetInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getEthernet_1 "I" 'jm_getEthernet_1)
 
     
 (defn jm_getFireWire_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :fireWireInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :fireWireInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getFireWire_1 "I" 'jm_getFireWire_1)
 
     
 (defn jm_getHardDriveController_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :hardDriveControllerInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :hardDriveControllerInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getHardDriveController_1 "I" 'jm_getHardDriveController_1)
 
     
 (defn jm_getHardDrive_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :hardDriveInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :hardDriveInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getHardDrive_1 "I" 'jm_getHardDrive_1)
 
     
 (defn jm_getMachineAccessControlAddress_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :macInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :macInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getMachineAccessControlAddress_1 "I" 'jm_getMachineAccessControlAddress_1)
 
     
 (defn jm_getMonitor_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :monitorInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :monitorInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getMonitor_1 "I" 'jm_getMonitor_1)
 
     
 (defn jm_getUsb_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :usbInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :usbInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getUsb_1 "I" 'jm_getUsb_1)
 
     
 (defn jm_getVideo_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :videoInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :videoInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getVideo_1 "I" 'jm_getVideo_1)
 
     
 (defn jm_getComponent_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :componentInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :componentInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'LinuxHardware :jm_getComponent_1 "I" 'jm_getComponent_1)
 
     
@@ -257,22 +257,22 @@
 
     
 (defn jm_compareTo_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         true))
 (JR/signature 'LinuxHardware :jm_compareTo_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_compareTo_1)
 
     
 (defn jm_difference_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         (JR/fget (JR/scall 'StdUtil :jm_getInstance_0) :NULL_TABLE)))
 (JR/signature 'LinuxHardware :jm_difference_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_difference_1)
 
     
 (defn jm_isNextHardware_1 [this p_nextLine]
-  (let [ l_nextLine (volatile! p_nextLine) l_index (volatile! nil)](JR/method
-        (if (some? @l_nextLine)
+  (let [ l_nextLine p_nextLine l_index (volatile! nil)](JR/method
+        (if (some? l_nextLine)
             (do
-            (vreset! l_index (JR/invoke @l_nextLine :jm_indexOf_1 "Bus"))
+            (vreset! l_index (JR/invoke l_nextLine :jm_indexOf_1 "Bus"))
             (if (and (>= @l_index 0) (< @l_index 4))
                 (do
                 (JR/jreturn true)))))

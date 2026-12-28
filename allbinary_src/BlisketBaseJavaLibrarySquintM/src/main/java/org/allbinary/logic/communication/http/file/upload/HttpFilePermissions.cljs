@@ -38,12 +38,12 @@
 
     
 (defn jinit_1 [this p_fullPath]
-  (let [ l_fullPath (volatile! p_fullPath)]
+  (let [ l_fullPath p_fullPath]
     nil (jinitfields this)
-        (JR/fset this :file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 (AbPath/jnew_2 (JR/invoke @l_fullPath :jm_toFileSystemString_0) (JR/fget (JR/scall 'FileUploadData :jm_getInstance_0) :FILE))))
+        (JR/fset this :file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 (AbPath/jnew_2 (JR/invoke l_fullPath :jm_toFileSystemString_0) (JR/fget (JR/scall 'FileUploadData :jm_getInstance_0) :FILE))))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEWERROR))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Loading Privileges: ") (JR/s (JR/invoke @l_fullPath :jm_toFileSystemString_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Loading Privileges: ") (JR/s (JR/invoke l_fullPath :jm_toFileSystemString_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
         (if (JR/invoke this :jm_isFile_0)
             (do
             (JR/invoke (JR/fget this :userRoles) :jm_add_1 (JR/fget (JR/scall 'BasicUserRoleFactory :jm_getInstance_0) :ADMINISTRATOR))))

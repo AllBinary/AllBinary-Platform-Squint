@@ -47,13 +47,13 @@
 
     
 (defn jinit_4 [this p_name p_defaultValue p_minValue p_maxValue]
-  (let [ l_name (volatile! p_name) l_defaultValue (volatile! p_defaultValue) l_minValue (volatile! p_minValue) l_maxValue (volatile! p_maxValue)]
+  (let [ l_name p_name l_defaultValue p_defaultValue l_minValue p_minValue l_maxValue p_maxValue]
     nil (jinitfields this)
-        (JR/invoke this :jm_setName_1 @l_name)
-        (JR/invoke this :jm_setDefaultValue_1 @l_defaultValue)
+        (JR/invoke this :jm_setName_1 l_name)
+        (JR/invoke this :jm_setDefaultValue_1 l_defaultValue)
         (JR/fset this :value (JR/invoke this :jm_getDefaultValue_0))
-        (JR/invoke this :jm_setMinValue_1 @l_minValue)
-        (JR/invoke this :jm_setMaxValue_1 @l_maxValue)
+        (JR/invoke this :jm_setMinValue_1 l_minValue)
+        (JR/invoke this :jm_setMaxValue_1 l_maxValue)
         (JR/invoke (JR/invoke (JR/scall 'GameConfigurationSingleton :jm_getInstance_0) :jm_getHashtable_0) :jm_put_2 (JR/invoke this :jm_getName_0) this))
   this)
 
@@ -62,11 +62,11 @@
 
     
 (defn jm_setValue_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_oldValue (volatile! nil)]
-        (if (not (JR/eq (JR/fget this :value) @l_value))
+  (let [ l_value p_value l_oldValue (volatile! nil)]
+        (if (not (JR/eq (JR/fget this :value) l_value))
             (do
             (vreset! l_oldValue (JR/fget this :value))
-            (JR/fset this :value @l_value)
+            (JR/fset this :value l_value)
             (JR/invoke (JR/scall 'GameFeatureEventHandler :jm_getInstance_0) :jm_fireEvent_1 (GameFeatureEvent/jnew_2 this (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :name)) :jm_append_1 " value: from: ") :jm_appendint_1 (JR/invoke @l_oldValue :jm_intValue_0)) :jm_append_1 " to ") :jm_appendint_1 (JR/invoke (JR/fget this :value) :jm_intValue_0)))))))))
 (JR/signature 'GameConfiguration :jm_setValue_1 "Ljava/lang/Integer;" 'jm_setValue_1)
 
@@ -77,8 +77,8 @@
 
     
 (defn jm_setMaxValue_1 [this p_maxValue]
-  (let [ l_maxValue (volatile! p_maxValue)]
-        (JR/fset this :maxValue @l_maxValue)))
+  (let [ l_maxValue p_maxValue]
+        (JR/fset this :maxValue l_maxValue)))
 (JR/signature 'GameConfiguration :jm_setMaxValue_1 "Ljava/lang/Integer;" 'jm_setMaxValue_1)
 
     
@@ -88,8 +88,8 @@
 
     
 (defn jm_setMinValue_1 [this p_minValue]
-  (let [ l_minValue (volatile! p_minValue)]
-        (JR/fset this :minValue @l_minValue)))
+  (let [ l_minValue p_minValue]
+        (JR/fset this :minValue l_minValue)))
 (JR/signature 'GameConfiguration :jm_setMinValue_1 "Ljava/lang/Integer;" 'jm_setMinValue_1)
 
     
@@ -99,8 +99,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'GameConfiguration :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
@@ -110,8 +110,8 @@
 
     
 (defn jm_setDefaultValue_1 [this p_defaultValue]
-  (let [ l_defaultValue (volatile! p_defaultValue)]
-        (JR/fset this :defaultValue @l_defaultValue)))
+  (let [ l_defaultValue p_defaultValue]
+        (JR/fset this :defaultValue l_defaultValue)))
 (JR/signature 'GameConfiguration :jm_setDefaultValue_1 "Ljava/lang/Integer;" 'jm_setDefaultValue_1)
 
     
@@ -144,8 +144,8 @@
 
     
 (defn jm_setModifiable_1 [this p_modifiable]
-  (let [ l_modifiable (volatile! p_modifiable)]
-        (JR/fset this :modifiable @l_modifiable)))
+  (let [ l_modifiable p_modifiable]
+        (JR/fset this :modifiable l_modifiable)))
 (JR/signature 'GameConfiguration :jm_setModifiable_1 "Ljava/lang/Boolean;" 'jm_setModifiable_1)
 
     

@@ -45,14 +45,14 @@
 
     
 (defn jm_onMotionGestureCompleted_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_configuration (volatile! nil) l_commandActionsList (volatile! nil) l_size (volatile! nil) l_association (volatile! nil) l_completeMotionGestureInputEvent (volatile! nil) l_index (volatile! nil)]
+  (let [ l_list p_list l_configuration (volatile! nil) l_commandActionsList (volatile! nil) l_size (volatile! nil) l_association (volatile! nil) l_completeMotionGestureInputEvent (volatile! nil) l_index (volatile! nil)]
         (vreset! l_configuration (JR/scall 'MotionGestureConfigurationFactory :jm_getInstance_0))
         (vreset! l_commandActionsList (JR/invoke @l_configuration :jm_getAssociateCommandActionsList_0))
         (vreset! l_size (JR/invoke @l_commandActionsList :jm_size_0))
         (do (vreset! l_index (int (JR/unchecked-subtract @l_size 1)))
             (JR/jfor true false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (vreset! l_association (JR/aget* (JR/fget @l_commandActionsList :objectArray) @l_index))
-            (if (= (JR/invoke @l_association :jm_isMotionGestureArrayEquals_1 @l_list) true)
+            (if (= (JR/invoke @l_association :jm_isMotionGestureArrayEquals_1 l_list) true)
                 (do
                 (vreset! l_completeMotionGestureInputEvent (JR/invoke @l_association :jm_getCommandAction_0))
                 (JR/invoke (JR/scall 'CompleteMotionGestureInputEventHandler :jm_getInstance_0) :jm_fireEvent_1 @l_completeMotionGestureInputEvent)

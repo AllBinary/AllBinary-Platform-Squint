@@ -52,11 +52,11 @@
 
     
 (defn jm_get_1 [this p_httpServletRequest]
-  (let [ l_httpServletRequest (volatile! p_httpServletRequest) l_commonStrings (volatile! nil) l_acceptableResponseUtil (volatile! nil) l_acceptable (volatile! nil) l_result (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_httpServletRequest p_httpServletRequest l_commonStrings (volatile! nil) l_acceptableResponseUtil (volatile! nil) l_acceptable (volatile! nil) l_result (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (try (do
             (vreset! l_acceptableResponseUtil (JR/scall 'AcceptableResponseUtil :jm_getInstance_0))
-            (vreset! l_acceptable (JR/invoke @l_httpServletRequest :jm_getHeader_1 "accept"))
+            (vreset! l_acceptable (JR/invoke l_httpServletRequest :jm_getHeader_1 "accept"))
             (vreset! l_result (JR/invoke @l_acceptableResponseUtil :jm_getTagName_1 0))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :HTTP))
                 (do

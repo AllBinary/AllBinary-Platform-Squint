@@ -59,7 +59,7 @@
 
     
 (defn jm_setTouch_1 [this p_touch]
-  (let [ l_touch (volatile! p_touch)]
+  (let [ l_touch p_touch]
         nil))
 (JR/signature 'TouchScreenFactory :jm_setTouch_1 "Z" 'jm_setTouch_1)
 

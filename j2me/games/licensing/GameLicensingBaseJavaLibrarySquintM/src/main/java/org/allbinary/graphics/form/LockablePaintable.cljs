@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_lockedIndex]
-  (let [ l_lockedIndex (volatile! p_lockedIndex)]
+  (let [ l_lockedIndex p_lockedIndex]
     (ItemPaintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :lockedIndex @l_lockedIndex))
+        (JR/fset this :lockedIndex l_lockedIndex))
   this)
 
 (defn jnew_1 [p_lockedIndex ]
@@ -44,10 +44,10 @@
 
     
 (defn jm_paint_4 [this p_graphics p_currentIndex p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_currentIndex (volatile! p_currentIndex) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (if (and (JR/invoke (JR/scall 'LockedUtil :jm_getInstance_0) :jm_isLocked_0) (>= @l_currentIndex (JR/invoke this :jm_getLockedIndex_0)))
+  (let [ l_graphics p_graphics l_currentIndex p_currentIndex l_x p_x l_y p_y]
+        (if (and (JR/invoke (JR/scall 'LockedUtil :jm_getInstance_0) :jm_isLocked_0) (>= l_currentIndex (JR/invoke this :jm_getLockedIndex_0)))
             (do
-            (JR/invoke (JR/invoke this :jm_getAnimation_0) :jm_paintXY_3 @l_graphics @l_x @l_y)))))
+            (JR/invoke (JR/invoke this :jm_getAnimation_0) :jm_paintXY_3 l_graphics l_x l_y)))))
 (JR/signature 'LockablePaintable :jm_paint_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paint_4)
 
     

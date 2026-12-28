@@ -51,19 +51,19 @@
 
     
 (defn jm_getAsTextureSize_1 [this p_textureSize]
-  (let [ l_textureSize (volatile! p_textureSize)]
+  (let [ l_textureSize p_textureSize]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'TrueTypeFontUtil :jm_getAsTextureSize_1 "I" 'jm_getAsTextureSize_1)
 
     
 (defn jm_getCellSize_1 [this p_cellSize]
-  (let [ l_cellSize (volatile! p_cellSize)]
+  (let [ l_cellSize p_cellSize]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'TrueTypeFontUtil :jm_getCellSize_1 "I" 'jm_getCellSize_1)
 
     
 (defn jm_getFontBitmap_4 [this p_filename p_fontSize p_cellSize p_basicColor]
-  (let [ l_filename (volatile! p_filename) l_fontSize (volatile! p_fontSize) l_cellSize (volatile! p_cellSize) l_basicColor (volatile! p_basicColor)]
+  (let [ l_filename p_filename l_fontSize p_fontSize l_cellSize p_cellSize l_basicColor p_basicColor]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'TrueTypeFontUtil :jm_getFontBitmap_4 "Ljava/lang/String;IILorg/allbinary/graphics/color/BasicColor;" 'jm_getFontBitmap_4)
 
@@ -74,13 +74,13 @@
 
     
 (defn jm_getFontBitmapGL_4 [this p_gl p_filename p_cellSize p_basicColor]
-  (let [ l_gl (volatile! p_gl) l_filename (volatile! p_filename) l_cellSize (volatile! p_cellSize) l_basicColor (volatile! p_basicColor)]
+  (let [ l_gl p_gl l_filename p_filename l_cellSize p_cellSize l_basicColor p_basicColor]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'TrueTypeFontUtil :jm_getFontBitmapGL_4 "Ljavax/microedition/khronos/opengles/GL10;Ljava/lang/String;ILorg/allbinary/graphics/color/BasicColor;" 'jm_getFontBitmapGL_4)
 
     
 (defn jm_getFontWidths_2 [this p_filename p_fontSize]
-  (let [ l_filename (volatile! p_filename) l_fontSize (volatile! p_fontSize)]
+  (let [ l_filename p_filename l_fontSize p_fontSize]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'TrueTypeFontUtil :jm_getFontWidths_2 "Ljava/lang/String;I" 'jm_getFontWidths_2)
 

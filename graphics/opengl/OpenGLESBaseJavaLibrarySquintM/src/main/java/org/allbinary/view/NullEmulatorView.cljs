@@ -42,19 +42,19 @@
 
     
 (defn jm_setMidlet_1 [this p_midlet]
-  (let [ l_midlet (volatile! p_midlet)]
+  (let [ l_midlet p_midlet]
         nil))
 (JR/signature 'NullEmulatorView :jm_setMidlet_1 "Ljavax/microedition/midlet/MIDlet;" 'jm_setMidlet_1)
 
     
 (defn jm_onEmulatorInitComplete_1 [this p_midletActivity]
-  (let [ l_midletActivity (volatile! p_midletActivity)]
+  (let [ l_midletActivity p_midletActivity]
         nil))
 (JR/signature 'NullEmulatorView :jm_onEmulatorInitComplete_1 "Ljava/lang/Object;" 'jm_onEmulatorInitComplete_1)
 
     
 (defn jm_onSetDisplayable_1 [this p_displayable]
-  (let [ l_displayable (volatile! p_displayable)]
+  (let [ l_displayable p_displayable]
         nil))
 (JR/signature 'NullEmulatorView :jm_onSetDisplayable_1 "Ljavax/microedition/lcdui/Displayable;" 'jm_onSetDisplayable_1)
 

@@ -49,13 +49,13 @@
 
     
 (defn jm_addPoints_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
+  (let [ l_points p_points]
         nil))
 (JR/signature 'NoScoreable :jm_addPoints_1 "I" 'jm_addPoints_1)
 
     
 (defn jm_removePoints_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
+  (let [ l_points p_points]
         nil))
 (JR/signature 'NoScoreable :jm_removePoints_1 "I" 'jm_removePoints_1)
 

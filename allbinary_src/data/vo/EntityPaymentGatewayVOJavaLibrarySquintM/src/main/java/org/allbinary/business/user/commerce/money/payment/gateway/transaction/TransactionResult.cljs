@@ -37,12 +37,12 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_result]
-  (let [ l_result (volatile! p_result) l_tokenizer (volatile! nil) l_tokens (volatile! nil) l_tokenizer2 (volatile! nil) l_hashtable (volatile! nil) l_exceptionMessage (volatile! nil) l_e (volatile! nil)]
+  (let [ l_result p_result l_tokenizer (volatile! nil) l_tokens (volatile! nil) l_tokenizer2 (volatile! nil) l_hashtable (volatile! nil) l_exceptionMessage (volatile! nil) l_e (volatile! nil)]
     nil (jinitfields this)
         (try (do
-            (JR/fset this :result @l_result)
+            (JR/fset this :result l_result)
             (vreset! l_tokenizer (Tokenizer/jnew_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :AMPERSAND)))
-            (vreset! l_tokens (JR/invoke @l_tokenizer :jm_getTokensFromString_2 @l_result (BasicArrayListD/jnew_0)))
+            (vreset! l_tokens (JR/invoke @l_tokenizer :jm_getTokensFromString_2 l_result (BasicArrayListD/jnew_0)))
             (vreset! l_tokenizer2 (Tokenizer/jnew_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :EQUALS)))
             (vreset! l_hashtable (JR/invoke @l_tokenizer2 :jm_getTokens_1 @l_tokens))
             (JR/invoke (JR/fget this :keyValuePairs) :jm_putAll_1 @l_hashtable))
@@ -109,7 +109,7 @@
     
 (defn jm_getValues_0 [this]
   (let [ l_keyVector (volatile! nil) l_valueVector (volatile! nil) l_size (volatile! nil) l_key (volatile! nil) l_stringUtil (volatile! nil) l_i (volatile! nil)]
-        (vreset! l_keyVector (JR/invoke this :jm_getAllPossibleKeys_0))
+        (vreset! l_keyVector (TransactionResult/jm_getAllPossibleKeys_0 this))
         (vreset! l_valueVector (BasicArrayListD/jnew_0))
         (vreset! l_size (JR/invoke @l_keyVector :jm_size_0))
         (do (vreset! l_i 0)

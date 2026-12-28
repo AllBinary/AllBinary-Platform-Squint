@@ -34,12 +34,12 @@
 
     
 (defn jinit_2 [this p_label p_itemArrayFactoryInterface]
-  (let [ l_label (volatile! p_label) l_itemArrayFactoryInterface (volatile! p_itemArrayFactoryInterface) l_scrollSelectionForm (volatile! nil) l_items (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_label p_label l_itemArrayFactoryInterface p_itemArrayFactoryInterface l_scrollSelectionForm (volatile! nil) l_items (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
     (RTSLayerFormFactory/jinit_0 this) (jinitfields this)
         (vreset! l_scrollSelectionForm (JR/scall 'ScrollSelectionForm :jm_getNullScrollSelectionForm_0))
         (try (do
-            (vreset! l_items (JR/invoke @l_itemArrayFactoryInterface :jm_getItems_0))
-            (vreset! l_scrollSelectionForm (JR/scall 'RTSScrollSelectionFormFactory :jm_getInstance_2 @l_label @l_items)))
+            (vreset! l_items (JR/invoke l_itemArrayFactoryInterface :jm_getItems_0))
+            (vreset! l_scrollSelectionForm (JR/scall 'RTSScrollSelectionFormFactory :jm_getInstance_2 l_label @l_items)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -52,7 +52,7 @@
 
     
 (defn jm_getInstance_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
+  (let [ l_rtsLayer p_rtsLayer]
         (JR/fget this :scrollSelectionForm)))
 (JR/signature 'AdvancedRTSLayerFormFactory :jm_getInstance_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_getInstance_1)
 

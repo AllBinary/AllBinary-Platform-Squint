@@ -52,7 +52,7 @@
 
     
 (defn jm_processt_1 [this p_timeDelta]
-  (let [ l_timeDelta (volatile! p_timeDelta)]
+  (let [ l_timeDelta p_timeDelta]
         nil))
 (JR/signature 'Processor :jm_processt_1 "J" 'jm_processt_1)
 

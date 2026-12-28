@@ -59,14 +59,14 @@
 
     
 (defn jm_add_2 [this p_pathId p_list]
-  (let [ l_pathId (volatile! p_pathId) l_list (volatile! p_list)]
-        (JR/invoke (JR/fget this :hashtable) :jm_put_2 @l_pathId @l_list)))
+  (let [ l_pathId p_pathId l_list p_list]
+        (JR/invoke (JR/fget this :hashtable) :jm_put_2 l_pathId l_list)))
 (JR/signature 'PathCacheFactory :jm_add_2 "Ljava/lang/Integer;Lorg/allbinary/util/BasicArrayList;" 'jm_add_2)
 
     
 (defn jm_remove_1 [this p_pathId]
-  (let [ l_pathId (volatile! p_pathId)]
-        (JR/invoke (JR/fget this :hashtable) :jm_remove_1 @l_pathId)))
+  (let [ l_pathId p_pathId]
+        (JR/invoke (JR/fget this :hashtable) :jm_remove_1 l_pathId)))
 (JR/signature 'PathCacheFactory :jm_remove_1 "Ljava/lang/Integer;" 'jm_remove_1)
 
     
@@ -79,8 +79,8 @@
 
     
 (defn jm_getOrCreate_1 [this p_pathIdInteger]
-  (let [ l_pathIdInteger (volatile! p_pathIdInteger) l_listCanBeNull (volatile! nil)]
-        (vreset! l_listCanBeNull (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_pathIdInteger))
+  (let [ l_pathIdInteger p_pathIdInteger l_listCanBeNull (volatile! nil)]
+        (vreset! l_listCanBeNull (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_pathIdInteger))
         (if (nil? @l_listCanBeNull)
             (do
             (vreset! l_listCanBeNull (JR/invoke (JR/fget this :basicArrayListUtil) :jm_getImmutableInstance_0))))

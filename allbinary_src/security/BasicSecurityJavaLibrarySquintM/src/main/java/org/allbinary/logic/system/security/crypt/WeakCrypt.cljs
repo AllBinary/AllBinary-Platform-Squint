@@ -43,10 +43,10 @@
 
     
 (defn jinit_1 [this p_key]
-  (let [ l_key (volatile! p_key) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_key p_key l_commonStrings (volatile! nil) l_e (volatile! nil)]
     nil (jinitfields this)
         (try (do
-            (JR/invoke (JR/fget this :abCrypt) :jm_init_1 (JR/aget* (WeakCrypt/jstatic_keys) @l_key)))
+            (JR/invoke (JR/fget this :abCrypt) :jm_init_1 (JR/aget* (WeakCrypt/jstatic_keys) l_key)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -58,9 +58,9 @@
 
     
 (defn jm_encrypt_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_crypted (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_value p_value l_crypted (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_crypted (JR/invoke (JR/fget this :abCrypt) :jm_encrypt_1 (JR/invoke (JR/fget this :tsUtil) :jm_getByteArray_1 @l_value)))
+            (vreset! l_crypted (JR/invoke (JR/fget this :abCrypt) :jm_encrypt_1 (JR/invoke (JR/fget this :tsUtil) :jm_getByteArray_1 l_value)))
             (JR/jreturn (JR/scall 'DatabaseEncoder :jm_encode_1 @l_crypted)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -70,9 +70,9 @@
 
     
 (defn jm_decrypt_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_decrypted (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_value p_value l_decrypted (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_decrypted (JR/invoke (JR/fget this :abCrypt) :jm_decrypt_1 (JR/scall 'DatabaseEncoder :jm_decode_1 @l_value)))
+            (vreset! l_decrypted (JR/invoke (JR/fget this :abCrypt) :jm_decrypt_1 (JR/scall 'DatabaseEncoder :jm_decode_1 l_value)))
             (JR/jreturn (JR/new-string @l_decrypted)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

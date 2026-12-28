@@ -50,8 +50,8 @@
 
     
 (defn jinit_4 [this p_commandListener p_formTitle p_backgrounBasicColor p_foregroundBasicColor]
-  (let [ l_commandListener (volatile! p_commandListener) l_formTitle (volatile! p_formTitle) l_backgrounBasicColor (volatile! p_backgrounBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor) l_e (volatile! nil)]
-        (Form/jinit_1 this @l_formTitle) (jinitfields this)
+  (let [ l_commandListener p_commandListener l_formTitle p_formTitle l_backgrounBasicColor p_backgrounBasicColor l_foregroundBasicColor p_foregroundBasicColor l_e (volatile! nil)]
+        (Form/jinit_1 this l_formTitle) (jinitfields this)
         (JR/fset this :commandStack (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createStack_0))
         (try (do
             (JR/invoke (JR/fget this :repaintProcessor) :jm_process_0))
@@ -65,7 +65,7 @@
 
     
 (defn jm_initCommands_1 [this p_cmdListener]
-  (let [ l_cmdListener (volatile! p_cmdListener)]
+  (let [ l_cmdListener p_cmdListener]
         nil))
 (JR/signature 'CommandForm :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
@@ -91,9 +91,9 @@
 
     
 (defn jm_addCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
-        (JR/invoke (JR/fget this :commandStack) :jm_push_1 @l_command)
-        (JR/invoke-super 'Form this :jm_addCommand_1 @l_command)))
+  (let [ l_command p_command]
+        (JR/invoke (JR/fget this :commandStack) :jm_push_1 l_command)
+        (JR/invoke-super 'Form this :jm_addCommand_1 l_command)))
 (JR/signature 'CommandForm :jm_addCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_addCommand_1)
 
     

@@ -35,9 +35,9 @@
 
     
 (defn jinit_1_oLjavax_servlet_http_HttpServletRequest_ [this p_request]
-  (let [ l_request (volatile! p_request)]
+  (let [ l_request p_request]
         (RequestParams/jinit_0 this) (jinitfields this)
-        (JR/invoke this :jm_processMultipartRequest_1 @l_request))
+        (MultipartRequestParams/jm_processMultipartRequest_1 this l_request))
   this)
 
 (declare jinit_1_oLjavax_servlet_http_HttpServletRequest_ jinit_1_oLjavax_servlet_jsp_PageContext_)
@@ -49,9 +49,9 @@
 
     
 (defn jinit_1_oLjavax_servlet_jsp_PageContext_ [this p_pageContext]
-  (let [ l_pageContext (volatile! p_pageContext)]
+  (let [ l_pageContext p_pageContext]
         (RequestParams/jinit_0 this) (jinitfields this)
-        (JR/invoke this :jm_processMultipartRequest_1 (JR/invoke @l_pageContext :jm_getRequest_0)))
+        (MultipartRequestParams/jm_processMultipartRequest_1 this (JR/invoke l_pageContext :jm_getRequest_0)))
   this)
 
     
@@ -61,10 +61,10 @@
 
     
 (defn jm_processMultipartRequest_1 [this p_request]
-  (let [ l_request (volatile! p_request) l_specialRequest (volatile! nil) l_multipartRequestList (volatile! nil) l_fileItemArray (volatile! nil) l_size (volatile! nil) l_fileItem (volatile! nil) l_name (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_request p_request l_specialRequest (volatile! nil) l_multipartRequestList (volatile! nil) l_fileItemArray (volatile! nil) l_size (volatile! nil) l_fileItem (volatile! nil) l_name (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_specialRequest (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (vreset! l_multipartRequestList (JR/invoke (JR/scall 'AbFileUploadFactory :jm_getInstance_0) :jm_getFileItemStreamList_1 @l_request))
+            (vreset! l_multipartRequestList (JR/invoke (JR/scall 'AbFileUploadFactory :jm_getInstance_0) :jm_getFileItemStreamList_1 l_request))
             (if (some? @l_multipartRequestList)
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :HTTPREQUEST))
@@ -91,12 +91,12 @@
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :HTTPREQUEST))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Using Normal RequestParams" this "processMultipartRequest()")))
-            (JR/invoke-super 'RequestParams this :jm_setMap_1 (JR/invoke @l_request :jm_getParameterMap_0)))
+            (JR/invoke-super 'RequestParams this :jm_setMap_1 (JR/invoke l_request :jm_getParameterMap_0)))
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :HTTPREQUESTERROR))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Should Not Occur" this "processMultipartRequest()")))
-            (JR/invoke-super 'RequestParams this :jm_setMap_1 (JR/invoke @l_request :jm_getParameterMap_0))) :else (throw jt)))))))
+            (JR/invoke-super 'RequestParams this :jm_setMap_1 (JR/invoke l_request :jm_getParameterMap_0))) :else (throw jt)))))))
 (JR/signature 'MultipartRequestParams :jm_processMultipartRequest_1 "Ljavax/servlet/http/HttpServletRequest;" 'jm_processMultipartRequest_1)
 
     

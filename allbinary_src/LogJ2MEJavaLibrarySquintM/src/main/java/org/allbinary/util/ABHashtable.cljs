@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_initialCapacity]
-  (let [ l_initialCapacity (volatile! p_initialCapacity)]
-        (JR/jsuper-init this 'java.util.Hashtable [@l_initialCapacity]) (jinitfields this))
+  (let [ l_initialCapacity p_initialCapacity]
+        (JR/jsuper-init this 'java.util.Hashtable [l_initialCapacity]) (jinitfields this))
   this)
 
 (defn jnew_1 [p_initialCapacity ]

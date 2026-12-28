@@ -52,18 +52,18 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (LogTableEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_deleteWhere_2 [this p_key p_value]
-  (let [ l_key (volatile! p_key) l_value (volatile! p_value)]
-        (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 @l_key @l_value)))
+  (let [ l_key p_key l_value p_value]
+        (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 l_key l_value)))
 (JR/signature 'LogTableEntity :jm_deleteWhere_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_deleteWhere_2)
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values)]
-        (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)))
+  (let [ l_values p_values]
+        (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)))
 (JR/signature 'LogTableEntity :jm_insert_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_insert_1)
 
     

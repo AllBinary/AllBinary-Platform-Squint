@@ -35,12 +35,12 @@
 
     
 (defn jinit_4 [this p_tireFriction p_brakeFriction p_airFriction p_crashFriction]
-  (let [ l_tireFriction (volatile! p_tireFriction) l_brakeFriction (volatile! p_brakeFriction) l_airFriction (volatile! p_airFriction) l_crashFriction (volatile! p_crashFriction)]
+  (let [ l_tireFriction p_tireFriction l_brakeFriction p_brakeFriction l_airFriction p_airFriction l_crashFriction p_crashFriction]
     (FrictionProperties/jinit_0 this) (jinitfields this)
-        (JR/fset this :TIRE_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) @l_tireFriction)))
-        (JR/fset this :BRAKE_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) @l_brakeFriction)))
-        (JR/fset this :AIR_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) @l_airFriction)))
-        (JR/fset this :CRASH_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) @l_crashFriction))))
+        (JR/fset this :TIRE_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) l_tireFriction)))
+        (JR/fset this :BRAKE_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) l_brakeFriction)))
+        (JR/fset this :AIR_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) l_airFriction)))
+        (JR/fset this :CRASH_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) l_crashFriction))))
   this)
 
 (defn jnew_4 [p_tireFriction p_brakeFriction p_airFriction p_crashFriction ]

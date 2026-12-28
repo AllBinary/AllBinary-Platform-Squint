@@ -52,21 +52,21 @@
 
     
 (defn jm_getInstance_3 [this p_abeClientInformation p_propertiesHashMap p_pageContext]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_workFlowClassName (volatile! nil) l_params (volatile! nil) l_classes (volatile! nil) l_stringBuffer (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_workFlowClassName (volatile! nil) l_params (volatile! nil) l_classes (volatile! nil) l_stringBuffer (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_workFlowClassName (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
+            (vreset! l_workFlowClassName (JR/invoke l_propertiesHashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
             (vreset! l_params (JR/anew "Object" 1 2))
             (vreset! l_classes (JR/anew "Object" 1 2))
-            (JR/aset* @l_classes 0 (JR/class-name @l_propertiesHashMap))
-            (JR/aset* @l_classes 1 (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getClass_2 @l_abeClientInformation "javax.servlet.jsp.PageContext"))
-            (JR/aset* @l_params 0 @l_propertiesHashMap)
-            (JR/aset* @l_params 1 @l_pageContext)
-            (JR/jreturn (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 @l_abeClientInformation @l_workFlowClassName @l_classes @l_params)))
+            (JR/aset* @l_classes 0 (JR/class-name l_propertiesHashMap))
+            (JR/aset* @l_classes 1 (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getClass_2 l_abeClientInformation "javax.servlet.jsp.PageContext"))
+            (JR/aset* @l_params 0 l_propertiesHashMap)
+            (JR/aset* @l_params 1 l_pageContext)
+            (JR/jreturn (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 l_abeClientInformation @l_workFlowClassName @l_classes @l_params)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'LicensingException) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))
                 (do
-                (vreset! l_workFlowClassName (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
+                (vreset! l_workFlowClassName (JR/invoke l_propertiesHashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "Failed To Get Instance: ")
                 (JR/invoke @l_stringBuffer :jm_append_1 @l_workFlowClassName)
@@ -78,7 +78,7 @@
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))
                 (do
-                (vreset! l_workFlowClassName (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
+                (vreset! l_workFlowClassName (JR/invoke l_propertiesHashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "Failed To Get Instance: ")
                 (JR/invoke @l_stringBuffer :jm_append_1 @l_workFlowClassName)

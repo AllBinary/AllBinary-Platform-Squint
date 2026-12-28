@@ -72,7 +72,7 @@
 (defn jinit_0 [this]
   (let [ l_commonPhoneStrings (volatile! nil)]
     (JR/jsuper-init this 'javax.swing.JFrame []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0)
+        (ImageToolJFrame/jm_initComponents_0 this)
         (vreset! l_commonPhoneStrings (JR/scall 'CommonPhoneStrings :jm_getInstance_0))
         (JR/invoke this :jm_setSize_2 640 480)
         (JR/invoke (JR/invoke this :jm_getMaxRedJTextField_0) :jm_setText_1 "255")
@@ -130,80 +130,80 @@
         (JR/invoke (JR/fget this :greenJLabel) :jm_setText_1 "Green:")
         (JR/invoke (JR/fget this :blueJLabel) :jm_setText_1 "Blue:")
         (JR/invoke (JR/fget this :okJButton) :jm_setText_1 "OK")
-        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_okJButtonActionPerformed_1 @l_evt)))} [])))
-        (vreset! l_analysisActionJDialogLayout (JR/new-converted "org.jdesktop.layout.GroupLayout" (JR/invoke (JR/fget this :analysisActionJDialog) :jm_getContentPane_0)))
+        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_okJButtonActionPerformed_1 l_evt)))} [])] jthis))
+        (vreset! l_analysisActionJDialogLayout (GroupLayout/jnew_1 (JR/invoke (JR/fget this :analysisActionJDialog) :jm_getContentPane_0)))
         (JR/invoke (JR/invoke (JR/fget this :analysisActionJDialog) :jm_getContentPane_0) :jm_setLayout_1 @l_analysisActionJDialogLayout)
-        (JR/invoke @l_analysisActionJDialogLayout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_addContainerGap_0) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/fget this :blueJLabel)) :jm_add_1 (JR/fget this :greenJLabel)) :jm_add_1 (JR/fget this :redJLabel)) :jm_add_1 (JR/fget this :colorRangeJLabel))) :jm_add_3 29 29 29) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_5 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "TRAILING") (JR/fget this :minJLabel) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") 58 java.lang.Short/MAX_VALUE) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "TRAILING") false) :jm_add_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING") (JR/fget this :minBlueJTextField)) :jm_add_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING") (JR/fget this :minGreenJTextField)) :jm_add_5 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING") (JR/fget this :minRedJTextField) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") 42 java.lang.Short/MAX_VALUE) :jm_add_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING") (JR/fget this :okJButton)))) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "TRAILING")) :jm_add_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING") (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "TRAILING") false) :jm_add_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING") (JR/fget this :maxRedJTextField)) :jm_add_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING") (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_3 1 1 1) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/fget this :maxBlueJTextField)) :jm_add_4 (JR/fget this :maxGreenJTextField) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE") 43 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE"))))) :jm_addPreferredGap_3 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED") 17 java.lang.Short/MAX_VALUE)) :jm_add_5 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING") (JR/fget this :maxJLabel) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") 61 java.lang.Short/MAX_VALUE)) :jm_addContainerGap_0)) :jm_add_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "TRAILING") (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_1 (JR/fget this :titleJLabel)) :jm_add_3 25 25 25)))))
-        (JR/invoke @l_analysisActionJDialogLayout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_1 (JR/fget this :titleJLabel)) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "BASELINE")) :jm_add_1 (JR/fget this :minJLabel)) :jm_add_1 (JR/fget this :colorRangeJLabel)) :jm_add_1 (JR/fget this :maxJLabel))) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "TRAILING")) :jm_add_1 (JR/fget this :redJLabel)) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "BASELINE")) :jm_add_4 (JR/fget this :minRedJTextField) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE")) :jm_add_4 (JR/fget this :maxRedJTextField) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE")))) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "TRAILING")) :jm_add_1 (JR/fget this :greenJLabel)) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "BASELINE")) :jm_add_4 (JR/fget this :minGreenJTextField) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE")) :jm_add_4 (JR/fget this :maxGreenJTextField) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE")))) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "TRAILING")) :jm_add_1 (JR/fget this :blueJLabel)) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "BASELINE")) :jm_add_4 (JR/fget this :minBlueJTextField) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE")) :jm_add_4 (JR/fget this :maxBlueJTextField) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE")))) :jm_add_3 16 16 16) :jm_add_1 (JR/fget this :okJButton)) :jm_addContainerGap_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") java.lang.Short/MAX_VALUE)))
+        (JR/invoke @l_analysisActionJDialogLayout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_addContainerGap_0) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/fget this :blueJLabel)) :jm_add_1 (JR/fget this :greenJLabel)) :jm_add_1 (JR/fget this :redJLabel)) :jm_add_1 (JR/fget this :colorRangeJLabel))) :jm_add_3 29 29 29) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_5 (JR/sget 'GroupLayout "TRAILING") (JR/fget this :minJLabel) (JR/sget 'GroupLayout "DEFAULT_SIZE") 58 java.lang.Short/MAX_VALUE) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_2 (JR/sget 'GroupLayout "TRAILING") false) :jm_add_2 (JR/sget 'GroupLayout "LEADING") (JR/fget this :minBlueJTextField)) :jm_add_2 (JR/sget 'GroupLayout "LEADING") (JR/fget this :minGreenJTextField)) :jm_add_5 (JR/sget 'GroupLayout "LEADING") (JR/fget this :minRedJTextField) (JR/sget 'GroupLayout "DEFAULT_SIZE") 42 java.lang.Short/MAX_VALUE) :jm_add_2 (JR/sget 'GroupLayout "LEADING") (JR/fget this :okJButton)))) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "TRAILING")) :jm_add_2 (JR/sget 'GroupLayout "LEADING") (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_2 (JR/sget 'GroupLayout "TRAILING") false) :jm_add_2 (JR/sget 'GroupLayout "LEADING") (JR/fget this :maxRedJTextField)) :jm_add_2 (JR/sget 'GroupLayout "LEADING") (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_3 1 1 1) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/fget this :maxBlueJTextField)) :jm_add_4 (JR/fget this :maxGreenJTextField) (JR/sget 'GroupLayout "PREFERRED_SIZE") 43 (JR/sget 'GroupLayout "PREFERRED_SIZE"))))) :jm_addPreferredGap_3 (JR/sget 'LayoutStyle "RELATED") 17 java.lang.Short/MAX_VALUE)) :jm_add_5 (JR/sget 'GroupLayout "LEADING") (JR/fget this :maxJLabel) (JR/sget 'GroupLayout "DEFAULT_SIZE") 61 java.lang.Short/MAX_VALUE)) :jm_addContainerGap_0)) :jm_add_2 (JR/sget 'GroupLayout "TRAILING") (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_1 (JR/fget this :titleJLabel)) :jm_add_3 25 25 25)))))
+        (JR/invoke @l_analysisActionJDialogLayout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createSequentialGroup_0) :jm_add_1 (JR/fget this :titleJLabel)) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "BASELINE")) :jm_add_1 (JR/fget this :minJLabel)) :jm_add_1 (JR/fget this :colorRangeJLabel)) :jm_add_1 (JR/fget this :maxJLabel))) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "TRAILING")) :jm_add_1 (JR/fget this :redJLabel)) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "BASELINE")) :jm_add_4 (JR/fget this :minRedJTextField) (JR/sget 'GroupLayout "PREFERRED_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "PREFERRED_SIZE")) :jm_add_4 (JR/fget this :maxRedJTextField) (JR/sget 'GroupLayout "PREFERRED_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "PREFERRED_SIZE")))) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "TRAILING")) :jm_add_1 (JR/fget this :greenJLabel)) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "BASELINE")) :jm_add_4 (JR/fget this :minGreenJTextField) (JR/sget 'GroupLayout "PREFERRED_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "PREFERRED_SIZE")) :jm_add_4 (JR/fget this :maxGreenJTextField) (JR/sget 'GroupLayout "PREFERRED_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "PREFERRED_SIZE")))) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "RELATED")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "TRAILING")) :jm_add_1 (JR/fget this :blueJLabel)) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_analysisActionJDialogLayout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "BASELINE")) :jm_add_4 (JR/fget this :minBlueJTextField) (JR/sget 'GroupLayout "PREFERRED_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "PREFERRED_SIZE")) :jm_add_4 (JR/fget this :maxBlueJTextField) (JR/sget 'GroupLayout "PREFERRED_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "PREFERRED_SIZE")))) :jm_add_3 16 16 16) :jm_add_1 (JR/fget this :okJButton)) :jm_addContainerGap_2 (JR/sget 'GroupLayout "DEFAULT_SIZE") java.lang.Short/MAX_VALUE)))
         (JR/invoke this :jm_setDefaultCloseOperation_1 javax.swing.WindowConstants/EXIT_ON_CLOSE)
         (JR/invoke (JR/invoke this :jm_getContentPane_0) :jm_setLayout_1 (JR/jvm-new java.awt.GridLayout 1 0))
         (JR/invoke (JR/fget this :jPanel1) :jm_setLayout_1 (JR/jvm-new java.awt.GridLayout 1 0))
         (JR/invoke (JR/invoke this :jm_getContentPane_0) :jm_add_1 (JR/fget this :jPanel1))
         (JR/invoke (JR/fget this :fileJMenu) :jm_setText_1 "File")
-        (JR/invoke (JR/fget this :fileJMenu) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_fileJMenuActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :fileJMenu) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_fileJMenuActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :openImageJMenuItem) :jm_setText_1 "Open")
-        (JR/invoke (JR/fget this :openImageJMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_openImageJMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :openImageJMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_openImageJMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :fileJMenu) :jm_add_1 (JR/fget this :openImageJMenuItem))
         (JR/invoke (JR/fget this :mainJMenuBar) :jm_add_1 (JR/fget this :fileJMenu))
         (JR/invoke (JR/fget this :processingJMenu) :jm_setText_1 "Processing")
-        (JR/invoke (JR/fget this :processingJMenu) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_processingJMenuActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :processingJMenu) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_processingJMenuActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :analyzeJMenuItem) :jm_setText_1 "Image Analyze")
-        (JR/invoke (JR/fget this :analyzeJMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_analyzeJMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :analyzeJMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_analyzeJMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :analyzeJMenuItem))
         (JR/invoke (JR/fget this :generateMirrorSpriteMenuItem) :jm_setText_1 "Mirror Sprite Generator")
-        (JR/invoke (JR/fget this :generateMirrorSpriteMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_generateMirrorSpriteMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :generateMirrorSpriteMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_generateMirrorSpriteMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :generateMirrorSpriteMenuItem))
         (JR/invoke (JR/fget this :generateRotationSpriteJMenuItem) :jm_setText_1 "Rotation Sprite Generator")
-        (JR/invoke (JR/fget this :generateRotationSpriteJMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_generateRotationSpriteJMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :generateRotationSpriteJMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_generateRotationSpriteJMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :generateRotationSpriteJMenuItem))
         (JR/invoke (JR/fget this :generateSpriteSplitterMenuItem) :jm_setText_1 "Sprite Splitter Generator")
-        (JR/invoke (JR/fget this :generateSpriteSplitterMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_generateSpriteSplitterMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :generateSpriteSplitterMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_generateSpriteSplitterMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :generateSpriteSplitterMenuItem))
         (JR/invoke (JR/fget this :generateRotationMenuItem) :jm_setText_1 "Rotate Image Generator")
-        (JR/invoke (JR/fget this :generateRotationMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_generateRotationMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :generateRotationMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_generateRotationMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :generateRotationMenuItem))
         (JR/invoke (JR/fget this :createStripImageJMenuItem) :jm_setText_1 "Multi Image Unifier")
-        (JR/invoke (JR/fget this :createStripImageJMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_createStripImageJMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :createStripImageJMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_createStripImageJMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :createStripImageJMenuItem))
         (JR/invoke (JR/fget this :mirrorJMenuItem) :jm_setText_1 "Mirror Image(s)")
-        (JR/invoke (JR/fget this :mirrorJMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_mirrorJMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :mirrorJMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_mirrorJMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :mirrorJMenuItem))
         (JR/invoke (JR/fget this :scaleImagesJMenuItem) :jm_setText_1 "Scale Image(s)")
-        (JR/invoke (JR/fget this :scaleImagesJMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_scaleImagesJMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :scaleImagesJMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_scaleImagesJMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :scaleImagesJMenuItem))
         (JR/invoke (JR/fget this :canvasImagesJMenuItem) :jm_setText_1 "Canvas Image(s)")
-        (JR/invoke (JR/fget this :canvasImagesJMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_canvasImagesJMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :canvasImagesJMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_canvasImagesJMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :canvasImagesJMenuItem))
         (JR/invoke (JR/fget this :createIconImagesJMenuItem) :jm_setText_1 "Create Icon Image(s)")
-        (JR/invoke (JR/fget this :createIconImagesJMenuItem) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_createIconsJMenuItemActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :createIconImagesJMenuItem) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_createIconsJMenuItemActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :processingJMenu) :jm_add_1 (JR/fget this :createIconImagesJMenuItem))
         (JR/invoke (JR/fget this :mainJMenuBar) :jm_add_1 (JR/fget this :processingJMenu))
         (JR/invoke this :jm_setJMenuBar_1 (JR/fget this :mainJMenuBar))
@@ -211,7 +211,7 @@
 
     
 (defn jm_createStripImageJMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_imageUnifierJPanel (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_imageUnifierJPanel (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_imageUnifierJPanel (ImageUnifierJPanel/jnew_1 (JR/fget this :imageProcessorInput)))
             (JR/invoke (JR/fget this :jPanel1) :jm_removeAll_0)
@@ -225,10 +225,10 @@
 
     
 (defn jm_okJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_imageAnalysisResultsArray (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_imageAnalysisResultsArray (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this "okJButtonActionPerformed")
-            (vreset! l_imageAnalysisResultsArray (JR/invoke (JR/scall 'ImageAnalysis :jm_getInstance_0) :jm_process_2 (JR/invoke (JR/fget this :imageProcessorInput) :jm_getBufferedImageArray_0) (JR/invoke this :jm_getColorRangeInterface_0)))
+            (vreset! l_imageAnalysisResultsArray (JR/invoke (JR/scall 'ImageAnalysis :jm_getInstance_0) :jm_process_2 (JR/invoke (JR/fget this :imageProcessorInput) :jm_getBufferedImageArray_0) (ImageToolJFrame/jm_getColorRangeInterface_0 this)))
             (JR/invoke (JR/fget this :jPanel1) :jm_removeAll_0)
             (JR/invoke (JR/fget this :jPanel1) :jm_add_1 (ImageAnalysisResultsJPanel/jnew_1 @l_imageAnalysisResultsArray))
             (JR/invoke (JR/fget this :jPanel1) :jm_updateUI_0)
@@ -241,13 +241,13 @@
 
     
 (defn jm_processingJMenuActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         nil))
 (JR/signature 'ImageToolJFrame :jm_processingJMenuActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_processingJMenuActionPerformed_1)
 
     
 (defn jm_openImageJMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this "openImageJMenuItemActionPerformed")
             (JR/invoke (JR/fget this :fileJDialog) :jm_setVisible_1 true))
@@ -258,33 +258,33 @@
 
     
 (defn jm_onFiles_1 [this p_files]
-  (let [ l_files (volatile! p_files) l_bufferedImageArray (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_files p_files l_bufferedImageArray (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s "Reading ") (JR/s (JR/alen @l_files)))) (JR/s " files.")) this "onFiles")
-            (java.util.Arrays/sort @l_files (let [] (JR/anon java.util.Comparator this {
-                :jm_compare_2 (fn [jthis p_file1 p_file2] (let [ l_file1 (volatile! p_file1) l_file2 (volatile! p_file2) l_fileNameIndexValue1 (volatile! nil) l_fileNameIndexValue2 (volatile! nil)]
-                    (vreset! l_fileNameIndexValue1 (JR/invoke jthis :jm_extractIndexNumberIfAnyFromFileName_1 (JR/invoke @l_file1 :jm_getName_0)))
-                    (vreset! l_fileNameIndexValue2 (JR/invoke jthis :jm_extractIndexNumberIfAnyFromFileName_1 (JR/invoke @l_file2 :jm_getName_0)))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s "Reading ") (JR/s (JR/alen l_files)))) (JR/s " files.")) this "onFiles")
+            (java.util.Arrays/sort l_files (let [ jthis (JR/anon java.util.Comparator this {
+                :jm_compare_2 (fn [jthis p_file1 p_file2] (let [ l_file1 p_file1 l_file2 p_file2 l_fileNameIndexValue1 (volatile! nil) l_fileNameIndexValue2 (volatile! nil)]
+                    (vreset! l_fileNameIndexValue1 (JR/invoke jthis :jm_extractIndexNumberIfAnyFromFileName_1 (JR/invoke l_file1 :jm_getName_0)))
+                    (vreset! l_fileNameIndexValue2 (JR/invoke jthis :jm_extractIndexNumberIfAnyFromFileName_1 (JR/invoke l_file2 :jm_getName_0)))
                     (int (JR/unchecked-subtract @l_fileNameIndexValue1 @l_fileNameIndexValue2))))
-                :jm_extractIndexNumberIfAnyFromFileName_1 (fn [jthis p_name] (let [ l_name (volatile! p_name) l_i (volatile! nil) l_start (volatile! nil) l_end (volatile! nil) l_number (volatile! nil) l_e (volatile! nil)]
+                :jm_extractIndexNumberIfAnyFromFileName_1 (fn [jthis p_name] (let [ l_name p_name l_i (volatile! nil) l_start (volatile! nil) l_end (volatile! nil) l_number (volatile! nil) l_e (volatile! nil)]
                     (vreset! l_i 0)
                     (try (do
-                        (vreset! l_start (int (JR/unchecked-add (JR/invoke @l_name :jm_lastIndexOf_1 \_) 1)))
-                        (vreset! l_end (JR/invoke @l_name :jm_lastIndexOf_1 \.))
-                        (vreset! l_number (JR/invoke @l_name :jm_substring_2 @l_start @l_end))
+                        (vreset! l_start (int (JR/unchecked-add (JR/invoke l_name :jm_lastIndexOf_1 \_) 1)))
+                        (vreset! l_end (JR/invoke l_name :jm_lastIndexOf_1 \.))
+                        (vreset! l_number (JR/invoke l_name :jm_substring_2 @l_start @l_end))
                         (vreset! l_i (java.lang.Integer/parseInt @l_number)))
                         (catch :default jt (let [je (JR/caught jt)] (cond
                             (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
                         (vreset! l_i 0)) :else (throw jt)))))
-                    @l_i))} [])))
-            (vreset! l_bufferedImageArray (JR/anew "Object" 1 (JR/alen @l_files)))
+                    @l_i))} [])] jthis))
+            (vreset! l_bufferedImageArray (JR/anew "Object" 1 (JR/alen l_files)))
             (do (vreset! l_index 0)
-                (JR/jfor false false (< @l_index (JR/alen @l_files)) (do (JR/vinc l_index 1 :int false))
-                (JR/aset* @l_bufferedImageArray @l_index (javax.imageio.ImageIO/read (JR/aget* @l_files @l_index)))
+                (JR/jfor false false (< @l_index (JR/alen l_files)) (do (JR/vinc l_index 1 :int false))
+                (JR/aset* @l_bufferedImageArray @l_index (javax.imageio.ImageIO/read (JR/aget* l_files @l_index)))
                 (if (nil? (JR/aget* @l_bufferedImageArray @l_index))
                     (do
-                    (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Unable to read file: ") (JR/s (JR/invoke (JR/aget* @l_files @l_index) :jm_getPath_0)))))))))
-            (JR/fset this :imageProcessorInput (ImageProcessorInput/jnew_2 @l_files @l_bufferedImageArray))
+                    (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Unable to read file: ") (JR/s (JR/invoke (JR/aget* l_files @l_index) :jm_getPath_0)))))))))
+            (JR/fset this :imageProcessorInput (ImageProcessorInput/jnew_2 l_files @l_bufferedImageArray))
             (JR/invoke (JR/fget this :fileJDialog) :jm_setVisible_1 false)
             (if (some? (ImageToolJFrame/jstatic_imageProcessorInputCompositeInterface))
                 (do
@@ -296,13 +296,13 @@
 
     
 (defn jm_fileJMenuActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         nil))
 (JR/signature 'ImageToolJFrame :jm_fileJMenuActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_fileJMenuActionPerformed_1)
 
     
 (defn jm_analyzeJMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this "analyzeJMenuItemActionPerformed")
             (JR/invoke (JR/fget this :analysisActionJDialog) :jm_setVisible_1 true))
@@ -313,7 +313,7 @@
 
     
 (defn jm_generateRotationSpriteJMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_spriteImageJPanel (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_spriteImageJPanel (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this "generateRotationSpriteJMenuItemActionPerformed")
             (vreset! l_spriteImageJPanel (RotationSpriteImageJPanel/jnew_1 (JR/fget this :imageProcessorInput)))
@@ -328,7 +328,7 @@
 
     
 (defn jm_generateSpriteSplitterMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_imageJPanel (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_imageJPanel (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this "generateRotationSpriteJMenuItemActionPerformed")
             (vreset! l_imageJPanel (SpriteSplitterImageJPanel/jnew_1 (JR/fget this :imageProcessorInput)))
@@ -343,7 +343,7 @@
 
     
 (defn jm_generateRotationMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_rotationImageJPanel (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_rotationImageJPanel (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this "generateRotationSpriteJMenuItemActionPerformed")
             (vreset! l_rotationImageJPanel (RotationImageJPanel/jnew_1 (JR/fget this :imageProcessorInput)))
@@ -358,7 +358,7 @@
 
     
 (defn jm_scaleImagesJMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_resizeImageJPanel (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_resizeImageJPanel (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "scaleImagesJMenuItemActionPerformed")
             (vreset! l_resizeImageJPanel (ResizeImageJPanel/jnew_1 (JR/fget this :imageProcessorInput)))
@@ -373,7 +373,7 @@
 
     
 (defn jm_createIconsJMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_createIconImagesJPanel (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_createIconImagesJPanel (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "createIconsJMenuItemActionPerformed")
             (vreset! l_createIconImagesJPanel (CreateIconImagesJPanel/jnew_1 (JR/fget this :imageProcessorInput)))
@@ -388,7 +388,7 @@
 
     
 (defn jm_canvasImagesJMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_resizeImageJPanel (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_resizeImageJPanel (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "canvasImagesJMenuItemActionPerformed")
             (vreset! l_resizeImageJPanel (CanvasImageJPanel/jnew_1 (JR/fget this :imageProcessorInput)))
@@ -403,7 +403,7 @@
 
     
 (defn jm_generateMirrorSpriteMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_spriteImageJPanel (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_spriteImageJPanel (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this "generateMirrorSpriteJMenuItemActionPerformed")
             (vreset! l_spriteImageJPanel (MirrorSpriteImageJPanel/jnew_1 (JR/fget this :imageProcessorInput)))
@@ -418,7 +418,7 @@
 
     
 (defn jm_mirrorJMenuItemActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_mirrorImageJPanel (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_mirrorImageJPanel (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this "generateMirrorJMenuItemActionPerformed")
             (vreset! l_mirrorImageJPanel (MirrorImageJPanel/jnew_1 (JR/fget this :imageProcessorInput)))
@@ -450,7 +450,7 @@
 
     
 (defn jm_setMaxBlueJTextField_1 [this p_maxBlueJTextField]
-  (let [ l_maxBlueJTextField (volatile! p_maxBlueJTextField)]
+  (let [ l_maxBlueJTextField p_maxBlueJTextField]
         (JR/fset this :maxBlueJTextField (JR/fget this :maxBlueJTextField))))
 (JR/signature 'ImageToolJFrame :jm_setMaxBlueJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMaxBlueJTextField_1)
 
@@ -461,7 +461,7 @@
 
     
 (defn jm_setMaxGreenJTextField_1 [this p_maxGreenJTextField]
-  (let [ l_maxGreenJTextField (volatile! p_maxGreenJTextField)]
+  (let [ l_maxGreenJTextField p_maxGreenJTextField]
         (JR/fset this :maxGreenJTextField (JR/fget this :maxGreenJTextField))))
 (JR/signature 'ImageToolJFrame :jm_setMaxGreenJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMaxGreenJTextField_1)
 
@@ -472,7 +472,7 @@
 
     
 (defn jm_setMaxRedJTextField_1 [this p_maxRedJTextField]
-  (let [ l_maxRedJTextField (volatile! p_maxRedJTextField)]
+  (let [ l_maxRedJTextField p_maxRedJTextField]
         (JR/fset this :maxRedJTextField (JR/fget this :maxRedJTextField))))
 (JR/signature 'ImageToolJFrame :jm_setMaxRedJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMaxRedJTextField_1)
 
@@ -483,7 +483,7 @@
 
     
 (defn jm_setMinBlueJTextField_1 [this p_minBlueJTextField]
-  (let [ l_minBlueJTextField (volatile! p_minBlueJTextField)]
+  (let [ l_minBlueJTextField p_minBlueJTextField]
         (JR/fset this :minBlueJTextField (JR/fget this :minBlueJTextField))))
 (JR/signature 'ImageToolJFrame :jm_setMinBlueJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMinBlueJTextField_1)
 
@@ -494,7 +494,7 @@
 
     
 (defn jm_setMinGreenJTextField_1 [this p_minGreenJTextField]
-  (let [ l_minGreenJTextField (volatile! p_minGreenJTextField)]
+  (let [ l_minGreenJTextField p_minGreenJTextField]
         (JR/fset this :minGreenJTextField (JR/fget this :minGreenJTextField))))
 (JR/signature 'ImageToolJFrame :jm_setMinGreenJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMinGreenJTextField_1)
 
@@ -505,7 +505,7 @@
 
     
 (defn jm_setMinRedJTextField_1 [this p_minRedJTextField]
-  (let [ l_minRedJTextField (volatile! p_minRedJTextField)]
+  (let [ l_minRedJTextField p_minRedJTextField]
         (JR/fset this :minRedJTextField (JR/fget this :minRedJTextField))))
 (JR/signature 'ImageToolJFrame :jm_setMinRedJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMinRedJTextField_1)
 

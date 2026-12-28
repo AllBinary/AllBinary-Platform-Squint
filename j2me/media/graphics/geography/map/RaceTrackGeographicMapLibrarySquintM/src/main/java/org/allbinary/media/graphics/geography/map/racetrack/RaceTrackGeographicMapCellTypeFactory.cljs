@@ -87,8 +87,8 @@
 
     
 (defn jm_isPath_1 [this p_cellType]
-  (let [ l_cellType (volatile! p_cellType)](JR/method
-        (if (and (not (JR/eq @l_cellType (JR/fget this :EMPTY_CELL_TYPE))) (not (JR/eq @l_cellType (JR/fget this :EASY_CELL_TYPE))))
+  (let [ l_cellType p_cellType](JR/method
+        (if (and (not (JR/eq l_cellType (JR/fget this :EMPTY_CELL_TYPE))) (not (JR/eq l_cellType (JR/fget this :EASY_CELL_TYPE))))
             (do
             (JR/jreturn true)))
         false)))

@@ -38,9 +38,9 @@
 
     
 (defn jinit_2 [this p_motionRectangleConstraintsInterface p_motionRectangles]
-  (let [ l_motionRectangleConstraintsInterface (volatile! p_motionRectangleConstraintsInterface) l_motionRectangles (volatile! p_motionRectangles)]
-        (MotionRectangles/jinit_2 this (ConstrainedMotionRectangles/jstatic_NAME) (JR/invoke @l_motionRectangles :jm_getImageComparisonResult_0)) (jinitfields this)
-        (JR/invoke this :jm_setMotionRectangleConstraintsInterface_1 @l_motionRectangleConstraintsInterface))
+  (let [ l_motionRectangleConstraintsInterface p_motionRectangleConstraintsInterface l_motionRectangles p_motionRectangles]
+        (MotionRectangles/jinit_2 this (ConstrainedMotionRectangles/jstatic_NAME) (JR/invoke l_motionRectangles :jm_getImageComparisonResult_0)) (jinitfields this)
+        (JR/invoke this :jm_setMotionRectangleConstraintsInterface_1 l_motionRectangleConstraintsInterface))
   this)
 
 (defn jnew_2 [p_motionRectangleConstraintsInterface p_motionRectangles ]
@@ -48,12 +48,12 @@
 
     
 (defn jm_applyMotionRectangleConstraints_1 [this p_motionRectangles]
-  (let [ l_motionRectangles (volatile! p_motionRectangles) l_bufferedImageArray (volatile! nil) l_bufferedImage (volatile! nil) l_vector (volatile! nil) l_vector2 (volatile! nil) l_size (volatile! nil) l_motionRectangle (volatile! nil) l_rectangle (volatile! nil) l_isTooSmall (volatile! nil) l_isAreaTooSmall (volatile! nil) l_isTooBig (volatile! nil) l_isValid (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Start - Size Before: ") (JR/s (JR/invoke (JR/invoke @l_motionRectangles :jm_getVector_0) :jm_size_0))) this "applyMotionRectangleConstraints")
-        (vreset! l_bufferedImageArray (JR/invoke (JR/invoke @l_motionRectangles :jm_getImageComparisonResult_0) :jm_getBufferedImages_0))
+  (let [ l_motionRectangles p_motionRectangles l_bufferedImageArray (volatile! nil) l_bufferedImage (volatile! nil) l_vector (volatile! nil) l_vector2 (volatile! nil) l_size (volatile! nil) l_motionRectangle (volatile! nil) l_rectangle (volatile! nil) l_isTooSmall (volatile! nil) l_isAreaTooSmall (volatile! nil) l_isTooBig (volatile! nil) l_isValid (volatile! nil) l_index (volatile! nil)]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Start - Size Before: ") (JR/s (JR/invoke (JR/invoke l_motionRectangles :jm_getVector_0) :jm_size_0))) this "applyMotionRectangleConstraints")
+        (vreset! l_bufferedImageArray (JR/invoke (JR/invoke l_motionRectangles :jm_getImageComparisonResult_0) :jm_getBufferedImages_0))
         (vreset! l_bufferedImage (JR/aget* @l_bufferedImageArray 1))
         (vreset! l_vector (BasicArrayListD/jnew_0))
-        (vreset! l_vector2 (JR/invoke @l_motionRectangles :jm_getVector_0))
+        (vreset! l_vector2 (JR/invoke l_motionRectangles :jm_getVector_0))
         (vreset! l_size (JR/invoke @l_vector2 :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false true (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
@@ -88,8 +88,8 @@
 
     
 (defn jm_setMotionRectangleConstraintsInterface_1 [this p_motionRectangleConstraintsInterface]
-  (let [ l_motionRectangleConstraintsInterface (volatile! p_motionRectangleConstraintsInterface)]
-        (JR/fset this :motionRectangleConstraintsInterface @l_motionRectangleConstraintsInterface)))
+  (let [ l_motionRectangleConstraintsInterface p_motionRectangleConstraintsInterface]
+        (JR/fset this :motionRectangleConstraintsInterface l_motionRectangleConstraintsInterface)))
 (JR/signature 'ConstrainedMotionRectangles :jm_setMotionRectangleConstraintsInterface_1 "Lorg/allbinary/media/image/comparison/motion/MotionRectangleConstraintsInterface;" 'jm_setMotionRectangleConstraintsInterface_1)
 
 

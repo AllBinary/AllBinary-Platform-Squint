@@ -42,19 +42,19 @@
 
     
 (defn jm_pointerDragged_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         nil))
 (JR/signature 'TouchJ2ME :jm_pointerDragged_2 "II" 'jm_pointerDragged_2)
 
     
 (defn jm_pointerPressed_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         nil))
 (JR/signature 'TouchJ2ME :jm_pointerPressed_2 "II" 'jm_pointerPressed_2)
 
     
 (defn jm_pointerReleased_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         nil))
 (JR/signature 'TouchJ2ME :jm_pointerReleased_2 "II" 'jm_pointerReleased_2)
 

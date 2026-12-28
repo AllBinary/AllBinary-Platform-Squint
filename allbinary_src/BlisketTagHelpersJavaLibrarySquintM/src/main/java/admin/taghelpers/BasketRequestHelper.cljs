@@ -44,19 +44,19 @@
 
     
 (defn jinit_2 [this p_propertiesHashMap p_pageContext]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_storeName (volatile! nil)]
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_storeName (volatile! nil)]
     (TagHelper/jinit_0 this) (jinitfields this)
-        (JR/fset this :propertiesHashMap @l_propertiesHashMap)
-        (JR/fset this :pageContext @l_pageContext)
-        (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0))
-        (vreset! l_storeName (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+        (JR/fset this :propertiesHashMap l_propertiesHashMap)
+        (JR/fset this :pageContext l_pageContext)
+        (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0))
+        (vreset! l_storeName (JR/invoke l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
         (if (some? @l_storeName)
             (do
             (JR/fset this :storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 @l_storeName)))
             (do
             (JR/fset this :storeFrontInterface (StoreFront/jnew_0))))
-        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 @l_propertiesHashMap @l_pageContext))
-        (JR/invoke this :jm_getFormData_0))
+        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 l_propertiesHashMap l_pageContext))
+        (BasketRequestHelper/jm_getFormData_0 this))
   this)
 
 (defn jnew_2 [p_propertiesHashMap p_pageContext ]

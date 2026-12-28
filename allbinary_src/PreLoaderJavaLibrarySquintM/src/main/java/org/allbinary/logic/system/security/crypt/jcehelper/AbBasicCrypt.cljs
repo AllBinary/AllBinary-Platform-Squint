@@ -35,12 +35,12 @@
 
     
 (defn jinit_2 [this p_algorithm p_key]
-  (let [ l_algorithm (volatile! p_algorithm) l_key (volatile! p_key) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_algorithm p_algorithm l_key p_key l_commonStrings (volatile! nil) l_e (volatile! nil)]
     nil (jinitfields this)
         (try (do
-            (JR/fset this :algorithm @l_algorithm)
-            (JR/fset this :key (JR/invoke @l_key :jm_getBytes_0))
-            (JR/invoke this :jm_init_0))
+            (JR/fset this :algorithm l_algorithm)
+            (JR/fset this :key (JR/invoke l_key :jm_getBytes_0))
+            (AbBasicCrypt/jm_init_0 this))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -67,11 +67,11 @@
 
     
 (defn jm_encrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array) l_ivArray (volatile! nil) l_encrypted (volatile! nil) l_result (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_array p_array l_ivArray (volatile! nil) l_encrypted (volatile! nil) l_result (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (JR/invoke (JR/fget this :cipher) :jm_init_2 javax.crypto.Cipher/ENCRYPT_MODE (JR/fget this :secretKey))
             (vreset! l_ivArray (JR/invoke (JR/fget this :secretKey) :jm_getEncoded_0))
-            (vreset! l_encrypted (JR/invoke (JR/fget this :cipher) :jm_doFinal_1 @l_array))
+            (vreset! l_encrypted (JR/invoke (JR/fget this :cipher) :jm_doFinal_1 l_array))
             (vreset! l_result (JR/anew "BYTE" 1 (int (JR/unchecked-add (JR/alen @l_ivArray) (JR/alen @l_encrypted)))))
             (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s "ivArray Length: ") (JR/s (JR/alen @l_ivArray))) this "encrypt")
             (do (vreset! l_index 0)
@@ -89,18 +89,18 @@
 
     
 (defn jm_decrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array) l_ivArray (volatile! nil) l_index (volatile! nil) l_result (volatile! nil) l_decrypted (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_array p_array l_ivArray (volatile! nil) l_index (volatile! nil) l_result (volatile! nil) l_decrypted (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (JR/invoke (JR/fget this :cipher) :jm_init_2 javax.crypto.Cipher/DECRYPT_MODE (JR/fget this :secretKey))
             (vreset! l_ivArray (JR/anew "BYTE" 1 8))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index 8) (do (JR/vinc l_index 1 :int false))
-                (JR/aset* @l_ivArray @l_index (JR/aget* @l_array @l_index))))
+                (JR/aset* @l_ivArray @l_index (JR/aget* l_array @l_index))))
             (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s "ivArray Length: ") (JR/s (JR/alen @l_ivArray))) this "encrypt")
-            (vreset! l_result (JR/anew "BYTE" 1 (int (JR/unchecked-subtract (JR/alen @l_array) (JR/alen @l_ivArray)))))
+            (vreset! l_result (JR/anew "BYTE" 1 (int (JR/unchecked-subtract (JR/alen l_array) (JR/alen @l_ivArray)))))
             (do (vreset! l_index (JR/alen @l_ivArray))
-                (JR/jfor false false (< @l_index (JR/alen @l_array)) (do (JR/vinc l_index 1 :int false))
-                (JR/aset* @l_result (int (JR/unchecked-subtract @l_index (JR/alen @l_ivArray))) (JR/aget* @l_array @l_index))))
+                (JR/jfor false false (< @l_index (JR/alen l_array)) (do (JR/vinc l_index 1 :int false))
+                (JR/aset* @l_result (int (JR/unchecked-subtract @l_index (JR/alen @l_ivArray))) (JR/aget* l_array @l_index))))
             (vreset! l_decrypted (JR/invoke (JR/fget this :cipher) :jm_doFinal_1 @l_result))
             (JR/jreturn @l_result))
             (catch :default jt (let [je (JR/caught jt)] (cond

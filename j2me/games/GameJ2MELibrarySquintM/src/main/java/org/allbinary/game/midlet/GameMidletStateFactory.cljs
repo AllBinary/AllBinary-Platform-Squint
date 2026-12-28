@@ -47,9 +47,9 @@
 
     
 (defn jm_setCurrentGameState_1 [this p_currentGameState]
-  (let [ l_currentGameState (volatile! p_currentGameState)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :CURRENT)) :jm_append_1 " GameState: ") :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_currentGameState))) this "setCurrentGameState")
-        (JR/fset this :currentGameState @l_currentGameState)))
+  (let [ l_currentGameState p_currentGameState]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :CURRENT)) :jm_append_1 " GameState: ") :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 l_currentGameState))) this "setCurrentGameState")
+        (JR/fset this :currentGameState l_currentGameState)))
 (JR/signature 'GameMidletStateFactory :jm_setCurrentGameState_1 "Lorg/allbinary/game/state/GameState;" 'jm_setCurrentGameState_1)
 
 

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_time]
-  (let [ l_time (volatile! p_time)]
+  (let [ l_time p_time]
     nil (jinitfields this)
-        (JR/fset this :timeLong (long @l_time)))
+        (JR/fset this :timeLong (long l_time)))
   this)
 
 (declare jinit_1_oLjava_lang_String_ jinit_1_oJ)
@@ -46,9 +46,9 @@
 
     
 (defn jinit_1_oJ [this p_time]
-  (let [ l_time (volatile! p_time)]
+  (let [ l_time p_time]
     nil (jinitfields this)
-        (JR/fset this :timeLong (long @l_time)))
+        (JR/fset this :timeLong (long l_time)))
   this)
 
     

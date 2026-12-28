@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_unitLayer]
-  (let [ l_unitLayer (volatile! p_unitLayer)]
+  (let [ l_unitLayer p_unitLayer]
     (GameInputProcessor/jinit_0 this) (jinitfields this)
-        (JR/fset this :unitLayer @l_unitLayer))
+        (JR/fset this :unitLayer l_unitLayer))
   this)
 
 (defn jnew_1 [p_unitLayer ]

@@ -35,7 +35,7 @@
 
     
 (defn jinit_1 [this p_categoryFactoryInterface]
-  (let [ l_categoryFactoryInterface (volatile! p_categoryFactoryInterface)]
+  (let [ l_categoryFactoryInterface p_categoryFactoryInterface]
         (AbSqlBean/jinit_1 this (InventoryDbInitInfo/jnew_0)) (jinitfields this)
         (JR/invoke this :jm_setTableName_1 (JR/fget this :tableName)))
   this)
@@ -55,9 +55,9 @@
 
     
 (defn jm_insert_1_oLorg_allbinary_business_category_Category_ [this p_category]
-  (let [ l_category (volatile! p_category) l_categoryVector (volatile! nil) l_values (volatile! nil) l_e (volatile! nil)]
+  (let [ l_category p_category l_categoryVector (volatile! nil) l_values (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_categoryVector (JR/invoke @l_category :jm_toVector_0))
+            (vreset! l_categoryVector (JR/invoke l_category :jm_toVector_0))
             (vreset! l_values (BasicArrayListD/jnew_0))
             (JR/invoke @l_values :jm_add_1 (JR/invoke @l_categoryVector :jm_get_1 0))
             (JR/invoke @l_values :jm_add_1 (JR/invoke @l_categoryVector :jm_get_1 1))
@@ -78,9 +78,9 @@
 
     
 (defn jm_delete_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_e (volatile! nil)]
+  (let [ l_value p_value l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME) @l_value)
+            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME) l_value)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget (JR/fget this :commonStrings) :delete)))))
@@ -110,12 +110,12 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (CategoryEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_update_1 [this p_updatedValues]
-  (let [ l_updatedValues (volatile! p_updatedValues)]
-        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME) (JR/invoke @l_updatedValues :jm_get_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME)) @l_updatedValues)))
+  (let [ l_updatedValues p_updatedValues]
+        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME) (JR/invoke l_updatedValues :jm_get_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME)) l_updatedValues)))
 (JR/signature 'CategoryEntity :jm_update_1 "Ljava/util/HashMap;" 'jm_update_1)
 
     
@@ -125,8 +125,8 @@
 
     
 (defn jm_insert_1_oLorg_allbinary_util_BasicArrayList_ [this p_values]
-  (let [ l_values (volatile! p_values)]
-        (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)))
+  (let [ l_values p_values]
+        (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)))
 (JR/signature 'CategoryEntity :jm_insert_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_insert_1_oLorg_allbinary_util_BasicArrayList_)
 
 

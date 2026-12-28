@@ -46,14 +46,14 @@
 
     
 (defn jm_setCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
-        (JR/fset this :command @l_command)))
+  (let [ l_command p_command]
+        (JR/fset this :command l_command)))
 (JR/signature 'OrderTag :jm_setCommand_1 "Ljava/lang/String;" 'jm_setCommand_1)
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :storeName l_value)))
 (JR/signature 'OrderTag :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
@@ -104,10 +104,10 @@
                 (JR/invoke (JR/fget this :propertiesHashMap) :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/fget this :storeName))
                 (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'GLOBALS2 "PROCESS")) 0)
                     (do
-                    (JR/invoke this :jm_process_0))
+                    (OrderTag/jm_process_0 this))
                     (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/to-string-of (JR/sget 'PaymentGatewayData "NAME"))) 0)
                     (do
-                    (if (JR/eq (JR/invoke this :jm_setPaymentGateway_0) true)
+                    (if (JR/eq (OrderTag/jm_setPaymentGateway_0 this) true)
                         (do
                         (JR/jreturn javax.servlet.jsp.tagext.TagSupport/EVAL_BODY_INCLUDE))))))))
             (JR/jreturn javax.servlet.jsp.tagext.TagSupport/SKIP_BODY))

@@ -38,9 +38,9 @@
 
     
 (defn jinit_1 [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath)]
+  (let [ l_filePath p_filePath]
     nil (jinitfields this)
-        (JR/invoke this :jm_init_1 @l_filePath))
+        (Cpu/jm_init_1 this l_filePath))
   this)
 
 (defn jnew_1 [p_filePath ]
@@ -50,7 +50,7 @@
 (defn jinit_0 [this]
   (let []
     nil (jinitfields this)
-        (JR/invoke this :jm_init_1 (JR/fget this :CPUFILE)))
+        (Cpu/jm_init_1 this (JR/fget this :CPUFILE)))
   this)
 
 (defn jnew_0 []
@@ -58,10 +58,10 @@
 
     
 (defn jm_init_1 [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath) l_lineNumberReader (volatile! nil) l_e (volatile! nil)]
+  (let [ l_filePath p_filePath l_lineNumberReader (volatile! nil) l_e (volatile! nil)]
         (vreset! l_lineNumberReader nil)
         (try (do
-            (JR/invoke this :jm_init_2 @l_lineNumberReader @l_filePath))
+            (Cpu/jm_init_2 this @l_lineNumberReader l_filePath))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :OS))
@@ -72,14 +72,14 @@
 
     
 (defn jm_init_2 [this p_lineNumberReader p_filePath]
-  (let [ l_lineNumberReader (volatile! p_lineNumberReader) l_filePath (volatile! p_filePath) l_fileReader (volatile! nil) l_fileVector (volatile! nil) l_file (volatile! nil) l_nextLine (volatile! nil) l_index (volatile! nil) l_key (volatile! nil) l_valueIndex (volatile! nil) l_value (volatile! nil)]
+  (let [ l_lineNumberReader (volatile! p_lineNumberReader) l_filePath p_filePath l_fileReader (volatile! nil) l_fileVector (volatile! nil) l_file (volatile! nil) l_nextLine (volatile! nil) l_index (volatile! nil) l_key (volatile! nil) l_valueIndex (volatile! nil) l_value (volatile! nil)]
         (try (do
-            (vreset! l_fileReader (JR/jvm-new java.io.FileReader @l_filePath))
+            (vreset! l_fileReader (JR/jvm-new java.io.FileReader l_filePath))
             (vreset! l_lineNumberReader (JR/jvm-new java.io.LineNumberReader @l_fileReader))
             (JR/fset this :cpuHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
             (if (nil? @l_lineNumberReader)
                 (do
-                (vreset! l_fileVector (JR/invoke (JR/scall 'SubDirectory :jm_getInstance_0) :jm_search_2 @l_filePath (JR/scall 'AbFile :jm_createAbFile_1 (JR/fget (JR/scall 'FilePathData :jm_getInstance_0) :PATH_START))))
+                (vreset! l_fileVector (JR/invoke (JR/scall 'SubDirectory :jm_getInstance_0) :jm_search_2 l_filePath (JR/scall 'AbFile :jm_createAbFile_1 (JR/fget (JR/scall 'FilePathData :jm_getInstance_0) :PATH_START))))
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :OS))
                     (do
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Cpu File BasicArrayList Size: ") :jm_appendint_1 (JR/invoke @l_fileVector :jm_size_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
@@ -170,7 +170,7 @@
 
     
 (defn jm_compareTo_1_oLorg_allbinary_logic_system_hardware_components_interfaces_CpuInterface_ [this p_cpuInterface]
-  (let [ l_cpuInterface (volatile! p_cpuInterface)]
+  (let [ l_cpuInterface p_cpuInterface]
         true))
 (JR/signature 'Cpu :jm_compareTo_1 "Lorg/allbinary/logic/system/hardware/components/interfaces/CpuInterface;" 'jm_compareTo_1_oLorg_allbinary_logic_system_hardware_components_interfaces_CpuInterface_)
 
@@ -180,7 +180,7 @@
 
     
 (defn jm_compareTo_1_oLorg_allbinary_logic_system_hardware_components_interfaces_HardwareComponentInterface_ [this p_componentInterface]
-  (let [ l_componentInterface (volatile! p_componentInterface)]
+  (let [ l_componentInterface p_componentInterface]
         true))
 (JR/signature 'Cpu :jm_compareTo_1 "Lorg/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface;" 'jm_compareTo_1_oLorg_allbinary_logic_system_hardware_components_interfaces_HardwareComponentInterface_)
 

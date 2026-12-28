@@ -47,11 +47,11 @@
 
     
 (defn jm_update_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity) l_commonStrings (volatile! nil) l_touchScreenFactory (volatile! nil) l_touchScreenTypesFactory (volatile! nil) l_configuration (volatile! nil) l_touchScreen (volatile! nil)]
+  (let [ l_activity p_activity l_commonStrings (volatile! nil) l_touchScreenFactory (volatile! nil) l_touchScreenTypesFactory (volatile! nil) l_configuration (volatile! nil) l_touchScreen (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (vreset! l_touchScreenFactory (JR/scall 'TouchScreenFactory :jm_getInstance_0))
         (vreset! l_touchScreenTypesFactory (JR/scall 'TouchScreenTypesFactory :jm_getInstance_0))
-        (vreset! l_configuration (JR/invoke (JR/invoke @l_activity :jm_getResources_0) :jm_getConfiguration_0))
+        (vreset! l_configuration (JR/invoke (JR/invoke l_activity :jm_getResources_0) :jm_getConfiguration_0))
         (vreset! l_touchScreen (JR/fget @l_configuration :touchscreen))
         (if (JR/eq @l_touchScreen (JR/sget 'Configuration "TOUCHSCREEN_FINGER"))
             (do

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_scrollCurrentSelectionForm]
-  (let [ l_scrollCurrentSelectionForm (volatile! p_scrollCurrentSelectionForm)]
+  (let [ l_scrollCurrentSelectionForm p_scrollCurrentSelectionForm]
     (Processor/jinit_0 this) (jinitfields this)
-        (JR/fset this :scrollCurrentSelectionForm @l_scrollCurrentSelectionForm))
+        (JR/fset this :scrollCurrentSelectionForm l_scrollCurrentSelectionForm))
   this)
 
 (defn jnew_1 [p_scrollCurrentSelectionForm ]

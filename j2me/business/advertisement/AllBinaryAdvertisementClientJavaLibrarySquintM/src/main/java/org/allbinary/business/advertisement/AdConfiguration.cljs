@@ -34,11 +34,11 @@
 
     
 (defn jinit_1 [this p_advertIdArray]
-  (let [ l_advertIdArray (volatile! p_advertIdArray)]
+  (let [ l_advertIdArray p_advertIdArray]
     nil (jinitfields this)
-        (JR/fset this :INNERACTIVE (JR/aget* @l_advertIdArray 0))
-        (JR/fset this :ADMOB (JR/aget* @l_advertIdArray 1))
-        (JR/fset this :LEADBOLT (JR/aget* @l_advertIdArray 2)))
+        (JR/fset this :INNERACTIVE (JR/aget* l_advertIdArray 0))
+        (JR/fset this :ADMOB (JR/aget* l_advertIdArray 1))
+        (JR/fset this :LEADBOLT (JR/aget* l_advertIdArray 2)))
   this)
 
 (defn jnew_1 [p_advertIdArray ]
@@ -51,13 +51,13 @@
 
     
 (defn jm_process_1 [this p_gameState]
-  (let [ l_gameState (volatile! p_gameState)]
+  (let [ l_gameState p_gameState]
         nil))
 (JR/signature 'AdConfiguration :jm_process_1 "Lorg/allbinary/game/state/GameState;" 'jm_process_1)
 
     
 (defn jm_processDemo_1 [this p_state]
-  (let [ l_state (volatile! p_state)]
+  (let [ l_state p_state]
         nil))
 (JR/signature 'AdConfiguration :jm_processDemo_1 "I" 'jm_processDemo_1)
 
@@ -68,7 +68,7 @@
 
     
 (defn jm_setToggleAds_1 [this p_showAds]
-  (let [ l_showAds (volatile! p_showAds)]
+  (let [ l_showAds p_showAds]
         nil))
 (JR/signature 'AdConfiguration :jm_setToggleAds_1 "Z" 'jm_setToggleAds_1)
 

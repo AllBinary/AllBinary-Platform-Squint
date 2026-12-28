@@ -35,7 +35,7 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     nil (jinitfields this)
         nil)
   this)
@@ -64,10 +64,10 @@
 
     
 (defn jm_setWebappPath_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_urlGlobals (volatile! nil) l_e (volatile! nil)]
+  (let [ l_path p_path l_urlGlobals (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_urlGlobals (AppUrlGlobals/jnew_0))
-            (JR/invoke @l_urlGlobals :jm_setWebappPath_1 @l_path)
+            (JR/invoke @l_urlGlobals :jm_setWebappPath_1 l_path)
             (JR/scall 'URLGLOBALS :jm_init_1 @l_urlGlobals))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

@@ -43,11 +43,11 @@
 
     
 (defn jinit_3 [this p_geographicMapInterface p_list p_playerInputId]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_list (volatile! p_list) l_playerInputId (volatile! p_playerInputId)]
-        (PlayerGameInput/jinit_3 this @l_list (BasicArrayListD/jnew_0) @l_playerInputId) (jinitfields this)
+  (let [ l_geographicMapInterface p_geographicMapInterface l_list p_list l_playerInputId p_playerInputId]
+        (PlayerGameInput/jinit_3 this l_list (BasicArrayListD/jnew_0) l_playerInputId) (jinitfields this)
         (JR/invoke this :jm_initInputProcessors_0)
-        (JR/fset this :geographicMapInterface @l_geographicMapInterface)
-        (JR/fset this :inputList @l_list)
+        (JR/fset this :geographicMapInterface l_geographicMapInterface)
+        (JR/fset this :inputList l_list)
         (JR/invoke this :jm_init_0))
   this)
 
@@ -56,51 +56,51 @@
 
     
 (defn jm_move_2 [this p_dx p_dy]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_terrainTiledLayer (volatile! nil)]
+  (let [ l_dx p_dx l_dy p_dy l_terrainTiledLayer (volatile! nil)]
         (vreset! l_terrainTiledLayer (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0))
-        (JR/invoke @l_terrainTiledLayer :jm_moveDXY_2 (int (JR/unchecked-negate (JR/c2i @l_dx))) (int (JR/unchecked-negate (JR/c2i @l_dy))))
-        (JR/invoke (JR/fget this :scrollMapEvent) :jm_setDxDy_2 (int (JR/unchecked-negate (JR/c2i @l_dx))) (int (JR/unchecked-negate (JR/c2i @l_dy))))
+        (JR/invoke @l_terrainTiledLayer :jm_moveDXY_2 (int (JR/unchecked-negate (JR/c2i l_dx))) (int (JR/unchecked-negate (JR/c2i l_dy))))
+        (JR/invoke (JR/fget this :scrollMapEvent) :jm_setDxDy_2 (int (JR/unchecked-negate (JR/c2i l_dx))) (int (JR/unchecked-negate (JR/c2i l_dy))))
         (JR/invoke (JR/scall 'ScrollMapEventHandler :jm_getInstance_0) :jm_fireEvent_1 (JR/fget this :scrollMapEvent))))
 (JR/signature 'ScrollMapPlayerGameInput :jm_move_2 "II" 'jm_move_2)
 
     
 (defn jm_init_0 [this]
   (let []
-        (JR/fset this :maxBottom (JR/invoke this :jm_getSpecialHeight_0))
-        (JR/fset this :maxRight (JR/invoke this :jm_getSpecialWidth_0))))
+        (JR/fset this :maxBottom (ScrollMapPlayerGameInput/jm_getSpecialHeight_0 this))
+        (JR/fset this :maxRight (ScrollMapPlayerGameInput/jm_getSpecialWidth_0 this))))
 
     
 (defn jm_scrollMiddleX_0 [this]
   (let [ l_terrainTiledLayer (volatile! nil) l_displayInfo (volatile! nil) l_diffX (volatile! nil)]
         (vreset! l_terrainTiledLayer (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0))
         (vreset! l_displayInfo (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
-        (JR/invoke this :jm_move_2 (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_terrainTiledLayer :jm_getXP_0)))) 0)
+        (ScrollMapPlayerGameInput/jm_move_2 this (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_terrainTiledLayer :jm_getXP_0)))) 0)
         (if (< (JR/invoke @l_terrainTiledLayer :jm_getWidth_0) (JR/invoke @l_displayInfo :jm_getLastWidth_0))
             (do
             (vreset! l_diffX (JR/ishr (int (JR/unchecked-subtract (JR/invoke @l_displayInfo :jm_getLastWidth_0) (JR/invoke @l_terrainTiledLayer :jm_getWidth_0))) 1))
-            (JR/invoke this :jm_move_2 (int (JR/unchecked-negate (JR/c2i @l_diffX))) 0))
+            (ScrollMapPlayerGameInput/jm_move_2 this (int (JR/unchecked-negate (JR/c2i @l_diffX))) 0))
             (do
             (vreset! l_diffX (JR/ishr (int (JR/unchecked-subtract (JR/invoke @l_terrainTiledLayer :jm_getWidth_0) (JR/invoke @l_displayInfo :jm_getLastWidth_0))) 1))
-            (JR/invoke this :jm_move_2 @l_diffX 0)))))
+            (ScrollMapPlayerGameInput/jm_move_2 this @l_diffX 0)))))
 
     
 (defn jm_scrollY_1 [this p_anchor]
-  (let [ l_anchor (volatile! p_anchor) l_terrainTiledLayer (volatile! nil) l_displayInfo (volatile! nil) l_diffY (volatile! nil)]
+  (let [ l_anchor p_anchor l_terrainTiledLayer (volatile! nil) l_displayInfo (volatile! nil) l_diffY (volatile! nil)]
         (vreset! l_terrainTiledLayer (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0))
         (vreset! l_displayInfo (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
-        (if (== @l_anchor (JR/sget 'Graphics "TOP"))
+        (if (== l_anchor (JR/sget 'Graphics "TOP"))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Top" this "scrollY"))
-            (if (== @l_anchor (JR/sget 'Graphics "BOTTOM"))
+            (if (== l_anchor (JR/sget 'Graphics "BOTTOM"))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Bottom" this "scrollY")
             (vreset! l_diffY (int (JR/unchecked-subtract (JR/invoke @l_terrainTiledLayer :jm_getHeight_0) (JR/invoke @l_displayInfo :jm_getLastHeight_0))))
-            (JR/invoke this :jm_move_2 0 @l_diffY))
-            (if (== @l_anchor (JR/sget 'Graphics "VCENTER"))
+            (ScrollMapPlayerGameInput/jm_move_2 this 0 @l_diffY))
+            (if (== l_anchor (JR/sget 'Graphics "VCENTER"))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Center" this "scrollY")
             (vreset! l_diffY (JR/idiv (int (JR/unchecked-subtract (JR/invoke @l_terrainTiledLayer :jm_getHeight_0) (JR/invoke @l_displayInfo :jm_getLastHeight_0))) 2))
-            (JR/invoke this :jm_move_2 0 @l_diffY))
+            (ScrollMapPlayerGameInput/jm_move_2 this 0 @l_diffY))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "No Such Anchor Supported"))))))))
 (JR/signature 'ScrollMapPlayerGameInput :jm_scrollY_1 "I" 'jm_scrollY_1)
@@ -111,7 +111,7 @@
         (vreset! l_y (int (JR/unchecked-subtract (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0) :jm_getYP_0) 10)))
         (if (JR/invoke this :jm_keepOnMapMinY_1 @l_y)
             (do
-            (JR/invoke this :jm_move_2 0 (int (JR/unchecked-negate (JR/c2i 10))))))))
+            (ScrollMapPlayerGameInput/jm_move_2 this 0 (int (JR/unchecked-negate (JR/c2i 10))))))))
 
     
 (defn jm_down_0 [this]
@@ -119,7 +119,7 @@
         (vreset! l_y (int (JR/unchecked-add (int (JR/unchecked-negate (JR/c2i (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0) :jm_getYP_0)))) 10)))
         (if (JR/invoke this :jm_keepOnMapMaxY_1 @l_y)
             (do
-            (JR/invoke this :jm_move_2 0 10)))))
+            (ScrollMapPlayerGameInput/jm_move_2 this 0 10)))))
 
     
 (defn jm_right_0 [this]
@@ -127,7 +127,7 @@
         (vreset! l_x (int (JR/unchecked-add (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0) :jm_getYP_0) 10)))
         (if (JR/invoke this :jm_keepOnMapMinX_1 @l_x)
             (do
-            (JR/invoke this :jm_move_2 10 0)))))
+            (ScrollMapPlayerGameInput/jm_move_2 this 10 0)))))
 
     
 (defn jm_left_0 [this]
@@ -135,7 +135,7 @@
         (vreset! l_x (int (JR/unchecked-subtract (int (JR/unchecked-negate (JR/c2i (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0) :jm_getYP_0)))) 10)))
         (if (JR/invoke this :jm_keepOnMapMaxX_1 @l_x)
             (do
-            (JR/invoke this :jm_move_2 (int (JR/unchecked-negate (JR/c2i 10))) 0)))))
+            (ScrollMapPlayerGameInput/jm_move_2 this (int (JR/unchecked-negate (JR/c2i 10))) 0)))))
 
     
 (defn jm_initInputProcessors_0 [this]
@@ -148,13 +148,13 @@
 
     
 (defn jm_processInputKey_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) @l_key) :jm_processEvent_2 (JR/scall 'AllBinaryGameLayerManager :jm_getNullInstance_0) (JR/sget 'GameKeyEvent "NONE"))))
+  (let [ l_key p_key]
+        (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) l_key) :jm_processEvent_2 (JR/scall 'AllBinaryGameLayerManager :jm_getNullInstance_0) (JR/sget 'GameKeyEvent "NONE"))))
 (JR/signature 'ScrollMapPlayerGameInput :jm_processInputKey_1 "I" 'jm_processInputKey_1)
 
     
 (defn jm_processInput_1 [this p_layerManager]
-  (let [ l_layerManager (volatile! p_layerManager) l_size (volatile! nil) l_key (volatile! nil) l_gameKeyEvent (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_layerManager p_layerManager l_size (volatile! nil) l_key (volatile! nil) l_gameKeyEvent (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_size (JR/invoke (JR/fget this :inputList) :jm_size_0))
             (vreset! l_key 0)
@@ -197,7 +197,7 @@
 
     
 (defn jm_keepOnMapMaxY_1 [this p_newY]
-  (let [ l_newY (volatile! p_newY) l_y (volatile! nil)]
+  (let [ l_newY p_newY l_y (volatile! nil)]
         (vreset! l_y (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0) :jm_getYP_0))
         (if (> @l_y (int (JR/unchecked-add (JR/fget this :maxBottom) (JR/fget this :border))))
             (do
@@ -208,7 +208,7 @@
 
     
 (defn jm_keepOnMapMinY_1 [this p_newY]
-  (let [ l_newY (volatile! p_newY) l_y (volatile! nil)]
+  (let [ l_newY p_newY l_y (volatile! nil)]
         (vreset! l_y (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0) :jm_getYP_0))
         (if (< @l_y (int (JR/unchecked-negate (JR/c2i (JR/fget this :border)))))
             (do
@@ -219,7 +219,7 @@
 
     
 (defn jm_keepOnMapMaxX_1 [this p_newX]
-  (let [ l_newX (volatile! p_newX) l_x (volatile! nil)]
+  (let [ l_newX p_newX l_x (volatile! nil)]
         (vreset! l_x (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0) :jm_getXP_0))
         (if (< @l_x (int (JR/unchecked-subtract (int (JR/unchecked-negate (JR/c2i (JR/fget this :maxRight)))) (JR/fget this :border))))
             (do
@@ -230,7 +230,7 @@
 
     
 (defn jm_keepOnMapMinX_1 [this p_newX]
-  (let [ l_newX (volatile! p_newX) l_x (volatile! nil)]
+  (let [ l_newX p_newX l_x (volatile! nil)]
         (vreset! l_x (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0) :jm_getXP_0))
         (if (> @l_x (JR/fget this :border))
             (do

@@ -41,10 +41,10 @@
 
     
 (defn jm_getInstance_1 [p_categoryFactoryInterface]
-  (let [this nil l_categoryFactoryInterface (volatile! p_categoryFactoryInterface) l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_categoryFactoryInterface p_categoryFactoryInterface l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (try (do
-            (JR/jreturn (CategoryLoader/jnew_1 @l_categoryFactoryInterface)))
+            (JR/jreturn (CategoryLoader/jnew_1 l_categoryFactoryInterface)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

@@ -37,11 +37,11 @@
 
     
 (defn jinit_2 [this p_name p_motionGestureInput]
-  (let [ l_name (volatile! p_name) l_motionGestureInput (volatile! p_motionGestureInput) l_commonStrings (volatile! nil) l_e (volatile! nil)]
-        (AllBinaryEventObject/jinit_1 this @l_motionGestureInput) (jinitfields this)
-        (JR/invoke this :jm_setName_1 @l_name)
+  (let [ l_name p_name l_motionGestureInput p_motionGestureInput l_commonStrings (volatile! nil) l_e (volatile! nil)]
+        (AllBinaryEventObject/jinit_1 this l_motionGestureInput) (jinitfields this)
+        (JR/invoke this :jm_setName_1 l_name)
         (try (do
-            (JR/invoke this :jm_setMotionGestureInput_1 @l_motionGestureInput))
+            (JR/invoke this :jm_setMotionGestureInput_1 l_motionGestureInput))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -53,8 +53,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'CompleteMotionGestureInputEvent :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
@@ -64,8 +64,8 @@
 
     
 (defn jm_setMotionGestureInput_1 [this p_motionGestureInput]
-  (let [ l_motionGestureInput (volatile! p_motionGestureInput)]
-        (JR/fset this :motionGestureInput @l_motionGestureInput)))
+  (let [ l_motionGestureInput p_motionGestureInput]
+        (JR/fset this :motionGestureInput l_motionGestureInput)))
 (JR/signature 'CompleteMotionGestureInputEvent :jm_setMotionGestureInput_1 "Lorg/allbinary/input/motion/gesture/MotionGestureInput;" 'jm_setMotionGestureInput_1)
 
     

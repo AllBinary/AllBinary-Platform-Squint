@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_cacheableInterfaceFactoryInterface]
-  (let [ l_cacheableInterfaceFactoryInterface (volatile! p_cacheableInterfaceFactoryInterface)]
-        (AbstractArrayListPool/jinit_1 this @l_cacheableInterfaceFactoryInterface) (jinitfields this))
+  (let [ l_cacheableInterfaceFactoryInterface p_cacheableInterfaceFactoryInterface]
+        (AbstractArrayListPool/jinit_1 this l_cacheableInterfaceFactoryInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_cacheableInterfaceFactoryInterface ]
@@ -45,13 +45,13 @@
 
     
 (defn jm_remove_1 [this p_key]
-  (let [ l_key (volatile! p_key) l_size (volatile! nil)]
+  (let [ l_key p_key l_size (volatile! nil)]
         (vreset! l_size (JR/invoke (JR/fget this :buffers) :jm_size_0))
         (if (> @l_size 0)
             (do
             (JR/invoke (JR/fget this :buffers) :jm_removeAt_1 (int (JR/unchecked-subtract @l_size 1))))
             (do
-            (JR/invoke (JR/fget this :cacheableInterfaceFactoryInterface) :jm_getInstance_1 @l_key)))))
+            (JR/invoke (JR/fget this :cacheableInterfaceFactoryInterface) :jm_getInstance_1 l_key)))))
 (JR/signature 'BasicArrayListResetablePool :jm_remove_1 "Ljava/lang/Object;" 'jm_remove_1)
 
 

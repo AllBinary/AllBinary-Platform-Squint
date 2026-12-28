@@ -48,10 +48,10 @@
 
     
 (defn jinit_2 [this p_resourceInitializationArray p_portion]
-  (let [ l_resourceInitializationArray (volatile! p_resourceInitializationArray) l_portion (volatile! p_portion)]
+  (let [ l_resourceInitializationArray p_resourceInitializationArray l_portion p_portion]
     nil (jinitfields this)
-        (JR/fset this :resourceInitializationArray @l_resourceInitializationArray)
-        (JR/fset this :portion @l_portion))
+        (JR/fset this :resourceInitializationArray l_resourceInitializationArray)
+        (JR/fset this :portion l_portion))
   this)
 
 (defn jnew_2 [p_resourceInitializationArray p_portion ]
@@ -59,33 +59,33 @@
 
     
 (defn jm_initKey_1 [this p_portion]
-  (let [ l_portion (volatile! p_portion)]
+  (let [ l_portion p_portion]
         nil))
 (JR/signature 'BaseGameInitialization :jm_initKey_1 "I" 'jm_initKey_1)
 
     
 (defn jm_initKeyMapping_2 [this p_abeClientInformation p_portion]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_portion (volatile! p_portion)]
+  (let [ l_abeClientInformation p_abeClientInformation l_portion p_portion]
         (if (JR/invoke (JR/scall 'ChangedGameFeatureListener :jm_getInstance_0) :jm_isChangedFeature_1 (JR/fget (JR/scall 'InputFeatureFactory :jm_getInstance_0) :INPUT_MAPPING))
             (do
-            (JR/invoke (JR/invoke (JR/scall 'PlatformInputMappingFactory :jm_getInstance_0) :jm_getPersistentInputMappingInstance_0) :jm_init_1 @l_abeClientInformation)
+            (JR/invoke (JR/invoke (JR/scall 'PlatformInputMappingFactory :jm_getInstance_0) :jm_getPersistentInputMappingInstance_0) :jm_init_1 l_abeClientInformation)
             (JR/invoke (JR/scall 'ProgressCanvasFactory :jm_getInstance_0) :jm_addNormalPortion_2 50 "Game Keys")
             (JR/invoke (JR/scall 'ChangedGameFeatureListener :jm_getInstance_0) :jm_remove_1 (JR/fget (JR/scall 'InputFeatureFactory :jm_getInstance_0) :INPUT_MAPPING))))))
 (JR/signature 'BaseGameInitialization :jm_initKeyMapping_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;I" 'jm_initKeyMapping_2)
 
     
 (defn jm_init_3 [this p_abeClientInformation p_commandListener p_level]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_commandListener (volatile! p_commandListener) l_level (volatile! p_level) l_resourceLoadingLevelFactory (volatile! nil) l_localPortion (volatile! nil) l_progressCanvas (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_commandListener p_commandListener l_level p_level l_resourceLoadingLevelFactory (volatile! nil) l_localPortion (volatile! nil) l_progressCanvas (volatile! nil)]
         (vreset! l_resourceLoadingLevelFactory (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0))
-        (if (and (not (JR/invoke this :jm_isInitialized_0)) (or (== @l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_ALL) :jm_getLevel_0)) (== @l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0))))
+        (if (and (not (JR/invoke this :jm_isInitialized_0)) (or (== l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_ALL) :jm_getLevel_0)) (== l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0))))
             (do
             (vreset! l_localPortion 40)
-            (if (== @l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0))
+            (if (== l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0))
                 (do
                 (vreset! l_localPortion 8)))
             (JR/invoke this :jm_setInitialized_1 true)
             (JR/invoke this :jm_initKey_1 (JR/invoke this :jm_getPortion_0))
-            (JR/invoke this :jm_initKeyMapping_2 @l_abeClientInformation (JR/invoke this :jm_getPortion_0))
+            (JR/invoke this :jm_initKeyMapping_2 l_abeClientInformation (JR/invoke this :jm_getPortion_0))
             (JR/invoke (JR/scall 'GameKeyEventFactory :jm_getInstance_0) :jm_init_0)
             (vreset! l_progressCanvas (JR/scall 'ProgressCanvasFactory :jm_getInstance_0))
             (JR/invoke @l_progressCanvas :jm_addNormalPortion_2 @l_localPortion "Game Key Events")
@@ -101,17 +101,17 @@
 
     
 (defn jm_resourceInitialization_1 [this p_level]
-  (let [ l_level (volatile! p_level) l_resourceLoadingLevelFactory (volatile! nil)]
+  (let [ l_level p_level l_resourceLoadingLevelFactory (volatile! nil)]
         (vreset! l_resourceLoadingLevelFactory (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0))
-        (if (and (JR/invoke this :jm_resourceAnimationChange_0) (== @l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0)))
+        (if (and (JR/invoke this :jm_resourceAnimationChange_0) (== l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0)))
             (do
-            (JR/invoke this :jm_clearResources_0)
+            (BaseGameInitialization/jm_clearResources_0 this)
             (JR/invoke (JR/aget* (JR/fget this :resourceInitializationArray) (JR/fget this :EARLY_CHANGABLE_RESOURCES)) :jm_init_0)))
-        (if (and (JR/invoke this :jm_resourceAnimationChange_0) (== @l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_ALL) :jm_getLevel_0)))
+        (if (and (JR/invoke this :jm_resourceAnimationChange_0) (== l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_ALL) :jm_getLevel_0)))
             (do
             (if (JR/fget this :allLoaded)
                 (do
-                (JR/invoke this :jm_clearResources_0)))
+                (BaseGameInitialization/jm_clearResources_0 this)))
             (if (== (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_getList_0) :jm_size_0) 0)
                 (do
                 (JR/invoke (JR/aget* (JR/fget this :resourceInitializationArray) (JR/fget this :EARLY_CHANGABLE_RESOURCES)) :jm_init_0)))
@@ -143,8 +143,8 @@
 
     
 (defn jm_setGameInitialized_1 [this p_gameInitialized]
-  (let [ l_gameInitialized (volatile! p_gameInitialized)]
-        (JR/fset this :gameInitialized @l_gameInitialized)))
+  (let [ l_gameInitialized p_gameInitialized]
+        (JR/fset this :gameInitialized l_gameInitialized)))
 (JR/signature 'BaseGameInitialization :jm_setGameInitialized_1 "Z" 'jm_setGameInitialized_1)
 
     
@@ -159,8 +159,8 @@
 
     
 (defn jm_setInitialized_1 [this p_initialized]
-  (let [ l_initialized (volatile! p_initialized)]
-        (JR/fset this :initialized @l_initialized)))
+  (let [ l_initialized p_initialized]
+        (JR/fset this :initialized l_initialized)))
 (JR/signature 'BaseGameInitialization :jm_setInitialized_1 "Z" 'jm_setInitialized_1)
 
     

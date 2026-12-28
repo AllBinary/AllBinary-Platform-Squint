@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity)]
+  (let [ l_activity p_activity]
     nil (jinitfields this)
-        (JR/fset this :activity @l_activity))
+        (JR/fset this :activity l_activity))
   this)
 
 (defn jnew_1 [p_activity ]

@@ -47,18 +47,18 @@
 
     
 (defn jm_isValid_2 [this p_tagClass p_parentTag]
-  (let [ l_tagClass (volatile! p_tagClass) l_parentTag (volatile! p_parentTag) l_stringBuffer (volatile! nil)]
-        (if (nil? @l_parentTag)
+  (let [ l_tagClass p_tagClass l_parentTag p_parentTag l_stringBuffer (volatile! nil)]
+        (if (nil? l_parentTag)
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Must have parent tag.")))
-            (if (not (JR/instance-of @l_parentTag 'HelperTag))
+            (if (not (JR/instance-of l_parentTag 'HelperTag))
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "Must have at least a ")
             (JR/invoke @l_stringBuffer :jm_append_1 "tags.HelperTag")
             (JR/invoke @l_stringBuffer :jm_append_1 " as parent")
             (JR/invoke @l_stringBuffer :jm_append_1 "and not: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name @l_parentTag))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name l_parentTag))
             (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of @l_stringBuffer))))))))
 (JR/signature 'ParentInventoryTagHelper :jm_isValid_2 "Ljava/lang/Object;Ljavax/servlet/jsp/tagext/Tag;" 'jm_isValid_2)
 

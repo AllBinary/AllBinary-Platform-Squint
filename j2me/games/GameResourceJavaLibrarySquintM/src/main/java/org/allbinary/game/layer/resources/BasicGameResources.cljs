@@ -51,12 +51,12 @@
 
     
 (defn jm_init_2 [this p_ROOT p_SIZE]
-  (let [ l_ROOT (volatile! p_ROOT) l_SIZE (volatile! p_SIZE) l_scale (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_ROOT p_ROOT l_SIZE p_SIZE l_scale (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_scale (JR/invoke (JR/invoke (JR/fget (JR/scall 'GameConfigurationCentral :jm_getInstance_0) :SCALE) :jm_getValue_0) :jm_intValue_0))
-            (if (and (> @l_scale 1) (< (int (JR/unchecked-subtract @l_scale 1)) (JR/alen @l_SIZE)))
+            (if (and (> @l_scale 1) (< (int (JR/unchecked-subtract @l_scale 1)) (JR/alen l_SIZE)))
                 (do
-                (JR/invoke this :jm_append_2 @l_ROOT (JR/aget* @l_SIZE (int (JR/unchecked-subtract @l_scale 1)))))
+                (JR/invoke this :jm_append_2 l_ROOT (JR/aget* l_SIZE (int (JR/unchecked-subtract @l_scale 1)))))
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Invalid Value: ") :jm_appendint_1 @l_scale)))))))
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -67,19 +67,19 @@
 
     
 (defn jm_append_2 [this p_ROOT p_sizeString]
-  (let [ l_ROOT (volatile! p_ROOT) l_sizeString (volatile! p_sizeString) l_DESTROY (volatile! nil) l_string (volatile! nil)]
+  (let [ l_ROOT p_ROOT l_sizeString p_sizeString l_DESTROY (volatile! nil) l_string (volatile! nil)]
         (vreset! l_DESTROY "_destroy")
         (vreset! l_string (JR/invoke this :jm_getString_0))
         (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_delete_2 0 (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_length_0))
-        (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 @l_ROOT)
+        (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 l_ROOT)
         (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 @l_string)
-        (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 @l_sizeString)
+        (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 l_sizeString)
         (JR/fset this :RESOURCE (JR/to-string-of (BasicGameResources/jstatic_stringBuffer)))
         (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_delete_2 0 (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_length_0))
-        (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 @l_ROOT)
+        (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 l_ROOT)
         (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 @l_DESTROY)
         (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 @l_string)
-        (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 @l_sizeString)
+        (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 l_sizeString)
         (JR/fset this :RESOURCE_DESTROY (JR/to-string-of (BasicGameResources/jstatic_stringBuffer)))))
 (JR/signature 'BasicGameResources :jm_append_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_append_2)
 

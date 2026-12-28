@@ -38,7 +38,7 @@
 
     
 (defn jm_getProperty_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
         (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT)))
 (JR/signature 'NullServiceReference :jm_getProperty_1 "Ljava/lang/String;" 'jm_getProperty_1)
 
@@ -49,7 +49,7 @@
 
     
 (defn jm_compareTo_1 [this p_o]
-  (let [ l_o (volatile! p_o)]
+  (let [ l_o p_o]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullServiceReference :jm_compareTo_1 "Ljava/lang/Object;" 'jm_compareTo_1)
 

@@ -31,14 +31,14 @@
 
     
 (defn jinit_1 [this p_searchRequest]
-  (let [ l_searchRequest (volatile! p_searchRequest) l_dataFileName (volatile! nil)]
-        (TransformInfoHttp/jinit_2 this (JR/invoke @l_searchRequest :jm_getPropertiesHashMap_0) (JR/invoke @l_searchRequest :jm_getPageContext_0)) (jinitfields this)
-        (if (some? (JR/invoke (JR/invoke @l_searchRequest :jm_getStoreFront_0) :jm_getName_0))
+  (let [ l_searchRequest p_searchRequest l_dataFileName (volatile! nil)]
+        (TransformInfoHttp/jinit_2 this (JR/invoke l_searchRequest :jm_getPropertiesHashMap_0) (JR/invoke l_searchRequest :jm_getPageContext_0)) (jinitfields this)
+        (if (some? (JR/invoke (JR/invoke l_searchRequest :jm_getStoreFront_0) :jm_getName_0))
             (do
-            (JR/invoke this :jm_setStoreName_1 (JR/invoke (JR/invoke @l_searchRequest :jm_getStoreFront_0) :jm_getName_0)))
+            (JR/invoke this :jm_setStoreName_1 (JR/invoke (JR/invoke l_searchRequest :jm_getStoreFront_0) :jm_getName_0)))
             (do
             (JR/invoke this :jm_setStoreName_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
-        (vreset! l_dataFileName (JR/invoke @l_searchRequest :jm_getXslFile_0))
+        (vreset! l_dataFileName (JR/invoke l_searchRequest :jm_getXslFile_0))
         (JR/invoke this :jm_setTemplateFile_1 @l_dataFileName))
   this)
 
@@ -58,17 +58,17 @@
     
 (defn jm_getTemplateFilePath_0 [this]
   (let []
-        (AbPath/jnew_2 (JR/invoke this :jm_getPath_0) (JR/invoke this :jm_getTemplateFile_0))))
+        (AbPath/jnew_2 (TransformInfoHttpSearch/jm_getPath_0 this) (JR/invoke this :jm_getTemplateFile_0))))
 
     
 (defn jm_getObjectConfigFilePath_0 [this]
   (let []
-        (AbPath/jnew_2 (JR/invoke this :jm_getPath_0) (JR/invoke this :jm_getObjectConfigFile_0))))
+        (AbPath/jnew_2 (TransformInfoHttpSearch/jm_getPath_0 this) (JR/invoke this :jm_getObjectConfigFile_0))))
 
     
 (defn jm_getDataFilePath_0 [this]
   (let []
-        (AbPath/jnew_2 (JR/invoke this :jm_getPath_0) (JR/invoke this :jm_getDataFile_0))))
+        (AbPath/jnew_2 (TransformInfoHttpSearch/jm_getPath_0 this) (JR/invoke this :jm_getDataFile_0))))
 
 
 

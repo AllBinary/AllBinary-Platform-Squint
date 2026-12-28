@@ -38,19 +38,19 @@
 
     
 (defn jm_processStartMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_deviceId (volatile! p_deviceId) l_modifiers (volatile! p_modifiers)]
+  (let [ l_x p_x l_y p_y l_deviceId p_deviceId l_modifiers p_modifiers]
         nil))
 (JR/signature 'MotionRecognizer :jm_processStartMotionEvent_4 "IIII" 'jm_processStartMotionEvent_4)
 
     
 (defn jm_processEndMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_deviceId (volatile! p_deviceId) l_modifiers (volatile! p_modifiers)]
+  (let [ l_x p_x l_y p_y l_deviceId p_deviceId l_modifiers p_modifiers]
         nil))
 (JR/signature 'MotionRecognizer :jm_processEndMotionEvent_4 "IIII" 'jm_processEndMotionEvent_4)
 
     
 (defn jm_processDraggedMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_deviceId (volatile! p_deviceId) l_modifiers (volatile! p_modifiers)]
+  (let [ l_x p_x l_y p_y l_deviceId p_deviceId l_modifiers p_modifiers]
         nil))
 (JR/signature 'MotionRecognizer :jm_processDraggedMotionEvent_4 "IIII" 'jm_processDraggedMotionEvent_4)
 

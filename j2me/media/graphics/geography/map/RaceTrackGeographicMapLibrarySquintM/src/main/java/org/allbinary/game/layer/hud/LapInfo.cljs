@@ -37,9 +37,9 @@
 
     
 (defn jinit_1 [this p_totalLaps]
-  (let [ l_totalLaps (volatile! p_totalLaps)]
+  (let [ l_totalLaps p_totalLaps]
     nil (jinitfields this)
-        (JR/fset this :totalLaps @l_totalLaps)
+        (JR/fset this :totalLaps l_totalLaps)
         (JR/fset this :numberOfLaps 1))
   this)
 

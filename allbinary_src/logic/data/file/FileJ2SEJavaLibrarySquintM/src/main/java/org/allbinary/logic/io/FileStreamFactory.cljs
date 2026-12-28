@@ -53,16 +53,16 @@
 
     
 (defn jm_getFileInputStreamInstance_2 [this p_path p_fileName]
-  (let [ l_path (volatile! p_path) l_fileName (volatile! p_fileName) l_FILEABPATH (volatile! nil) l_file (volatile! nil)]
-        (vreset! l_FILEABPATH (AbPath/jnew_2 @l_path @l_fileName))
+  (let [ l_path p_path l_fileName p_fileName l_FILEABPATH (volatile! nil) l_file (volatile! nil)]
+        (vreset! l_FILEABPATH (AbPath/jnew_2 l_path l_fileName))
         (vreset! l_file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 @l_FILEABPATH))
         (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 @l_file)))
 (JR/signature 'FileStreamFactory :jm_getFileInputStreamInstance_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_getFileInputStreamInstance_2)
 
     
 (defn jm_getFileOutputStreamInstance_2 [this p_path p_fileName]
-  (let [ l_path (volatile! p_path) l_fileName (volatile! p_fileName) l_FILEABPATH (volatile! nil) l_file (volatile! nil)]
-        (vreset! l_FILEABPATH (AbPath/jnew_2 @l_path @l_fileName))
+  (let [ l_path p_path l_fileName p_fileName l_FILEABPATH (volatile! nil) l_file (volatile! nil)]
+        (vreset! l_FILEABPATH (AbPath/jnew_2 l_path l_fileName))
         (vreset! l_file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 @l_FILEABPATH))
         (if (JR/invoke @l_file :jm_exists_0)
             (do
@@ -73,8 +73,8 @@
 
     
 (defn jm_delete_2 [this p_path p_fileName]
-  (let [ l_path (volatile! p_path) l_fileName (volatile! p_fileName) l_FILEABPATH (volatile! nil) l_file (volatile! nil)]
-        (vreset! l_FILEABPATH (AbPath/jnew_2 @l_path @l_fileName))
+  (let [ l_path p_path l_fileName p_fileName l_FILEABPATH (volatile! nil) l_file (volatile! nil)]
+        (vreset! l_FILEABPATH (AbPath/jnew_2 l_path l_fileName))
         (vreset! l_file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 @l_FILEABPATH))
         (JR/invoke @l_file :jm_delete_0)))
 (JR/signature 'FileStreamFactory :jm_delete_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_delete_2)

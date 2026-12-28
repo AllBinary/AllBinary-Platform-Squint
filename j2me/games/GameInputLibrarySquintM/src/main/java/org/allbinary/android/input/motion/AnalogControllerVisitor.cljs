@@ -38,7 +38,7 @@
 
     
 (defn jm_process_2 [this p_allbinaryLayerManager p_analogLocationInputProcessor]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_analogLocationInputProcessor (volatile! p_analogLocationInputProcessor)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_analogLocationInputProcessor p_analogLocationInputProcessor]
         nil))
 (JR/signature 'AnalogControllerVisitor :jm_process_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/android/input/motion/AnalogLocationInputProcessor;" 'jm_process_2)
 

@@ -26,12 +26,12 @@
 
     
 (defn jm_getAbFile_1 [p_contextName]
-  (let [this nil l_contextName (volatile! p_contextName)]
+  (let [this nil l_contextName p_contextName]
         nil))
 
     
 (defn jm_getAbPath_1 [p_contextName]
-  (let [this nil l_contextName (volatile! p_contextName)]
+  (let [this nil l_contextName p_contextName]
         nil))
 
     
@@ -41,7 +41,7 @@
 
     
 (defn jm_getFileName_1 [p_contextName]
-  (let [this nil l_contextName (volatile! p_contextName)]
+  (let [this nil l_contextName p_contextName]
         nil))
 
 

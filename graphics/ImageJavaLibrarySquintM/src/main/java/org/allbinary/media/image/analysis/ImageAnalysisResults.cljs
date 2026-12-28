@@ -50,8 +50,8 @@
 
     
 (defn jm_setImageColorRangeResults_1 [this p_imageColorRangeResults]
-  (let [ l_imageColorRangeResults (volatile! p_imageColorRangeResults)]
-        (JR/fset this :imageColorRangeResults @l_imageColorRangeResults)))
+  (let [ l_imageColorRangeResults p_imageColorRangeResults]
+        (JR/fset this :imageColorRangeResults l_imageColorRangeResults)))
 (JR/signature 'ImageAnalysisResults :jm_setImageColorRangeResults_1 "Lorg/allbinary/media/image/analysis/ImageColorRangeResults;" 'jm_setImageColorRangeResults_1)
 
     
@@ -61,8 +61,8 @@
 
     
 (defn jm_setAverageAmbientLevel_1 [this p_averageAmbientLevel]
-  (let [ l_averageAmbientLevel (volatile! p_averageAmbientLevel)]
-        (JR/fset this :averageAmbientLevel @l_averageAmbientLevel)))
+  (let [ l_averageAmbientLevel p_averageAmbientLevel]
+        (JR/fset this :averageAmbientLevel l_averageAmbientLevel)))
 (JR/signature 'ImageAnalysisResults :jm_setAverageAmbientLevel_1 "F" 'jm_setAverageAmbientLevel_1)
 
     
@@ -72,8 +72,8 @@
 
     
 (defn jm_setImageColorResults_1 [this p_imageColorResults]
-  (let [ l_imageColorResults (volatile! p_imageColorResults)]
-        (JR/fset this :imageColorResults @l_imageColorResults)))
+  (let [ l_imageColorResults p_imageColorResults]
+        (JR/fset this :imageColorResults l_imageColorResults)))
 (JR/signature 'ImageAnalysisResults :jm_setImageColorResults_1 "Lorg/allbinary/media/image/analysis/ImageColorResults;" 'jm_setImageColorResults_1)
 
 

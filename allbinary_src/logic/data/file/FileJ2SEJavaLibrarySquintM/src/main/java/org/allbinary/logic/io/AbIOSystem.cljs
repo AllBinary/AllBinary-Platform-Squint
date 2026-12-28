@@ -54,8 +54,8 @@
 
     
 (defn jm_isType_1 [this p_type]
-  (let [ l_type (volatile! p_type)]
-        (if (== (JR/invoke (JR/fget this :type) :jm_compareTo_1 @l_type) 0)
+  (let [ l_type p_type]
+        (if (== (JR/invoke (JR/fget this :type) :jm_compareTo_1 l_type) 0)
             (do
             true)
             (do

@@ -51,8 +51,8 @@
 
     
 (defn jm_add_1 [this p_gameKeyCompleteMotionGestureInputEvent]
-  (let [ l_gameKeyCompleteMotionGestureInputEvent (volatile! p_gameKeyCompleteMotionGestureInputEvent)]
-        (JR/invoke (JR/fget this :eventList) :jm_add_1 @l_gameKeyCompleteMotionGestureInputEvent)))
+  (let [ l_gameKeyCompleteMotionGestureInputEvent p_gameKeyCompleteMotionGestureInputEvent]
+        (JR/invoke (JR/fget this :eventList) :jm_add_1 l_gameKeyCompleteMotionGestureInputEvent)))
 (JR/signature 'GameKeyCompleteMotionGestureInputEventFactory :jm_add_1 "Lorg/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent;" 'jm_add_1)
 
     

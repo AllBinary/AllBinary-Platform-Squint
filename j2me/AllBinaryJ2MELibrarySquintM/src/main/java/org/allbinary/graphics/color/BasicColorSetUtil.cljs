@@ -50,14 +50,14 @@
 
     
 (defn jm_setBasicColorP_2 [this p_graphics p_basicColor]
-  (let [ l_graphics (volatile! p_graphics) l_basicColor (volatile! p_basicColor)]
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke @l_basicColor :jm_intValue_0))))
+  (let [ l_graphics p_graphics l_basicColor p_basicColor]
+        (JR/invoke l_graphics :jm_setColor_1 (JR/invoke l_basicColor :jm_intValue_0))))
 (JR/signature 'BasicColorSetUtil :jm_setBasicColorP_2 "Ljavax/microedition/lcdui/Graphics;Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_2)
 
     
 (defn jm_setBasicColorP3_3 [this p_graphics p_basicColor p_value]
-  (let [ l_graphics (volatile! p_graphics) l_basicColor (volatile! p_basicColor) l_value (volatile! p_value)]
-        (JR/invoke @l_graphics :jm_setColor_1 @l_value)))
+  (let [ l_graphics p_graphics l_basicColor p_basicColor l_value p_value]
+        (JR/invoke l_graphics :jm_setColor_1 l_value)))
 (JR/signature 'BasicColorSetUtil :jm_setBasicColorP3_3 "Ljavax/microedition/lcdui/Graphics;Lorg/allbinary/graphics/color/BasicColor;I" 'jm_setBasicColorP3_3)
 
 

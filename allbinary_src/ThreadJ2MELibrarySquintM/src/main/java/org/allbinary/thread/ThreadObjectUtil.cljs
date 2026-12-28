@@ -37,26 +37,26 @@
 
     
 (defn jm_notifyObject_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke @l_anyType :jm_notify_0)))
+  (let [ l_anyType p_anyType]
+        (JR/invoke l_anyType :jm_notify_0)))
 (JR/signature 'ThreadObjectUtil :jm_notifyObject_1 "Ljava/lang/Object;" 'jm_notifyObject_1)
 
     
 (defn jm_waitObject_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke @l_anyType :jm_wait_0)))
+  (let [ l_anyType p_anyType]
+        (JR/invoke l_anyType :jm_wait_0)))
 (JR/signature 'ThreadObjectUtil :jm_waitObject_1 "Ljava/lang/Object;" 'jm_waitObject_1)
 
     
 (defn jm_waitObjectFor_2 [this p_anyType p_delay]
-  (let [ l_anyType (volatile! p_anyType) l_delay (volatile! p_delay)]
-        (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_waitFor_2 @l_anyType @l_delay)))
+  (let [ l_anyType p_anyType l_delay p_delay]
+        (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_waitFor_2 l_anyType l_delay)))
 (JR/signature 'ThreadObjectUtil :jm_waitObjectFor_2 "Ljava/lang/Object;J" 'jm_waitObjectFor_2)
 
     
 (defn jm_processThread_1 [this p_runnable]
-  (let [ l_runnable (volatile! p_runnable) l_thread (volatile! nil)]
-        (vreset! l_thread (JR/jvm-new java.lang.Thread @l_runnable))
+  (let [ l_runnable p_runnable l_thread (volatile! nil)]
+        (vreset! l_thread (JR/jvm-new java.lang.Thread l_runnable))
         (JR/invoke @l_thread :jm_start_0)))
 (JR/signature 'ThreadObjectUtil :jm_processThread_1 "Ljava/lang/Runnable;" 'jm_processThread_1)
 

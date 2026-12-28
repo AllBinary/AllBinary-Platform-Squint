@@ -32,10 +32,10 @@
 
     
 (defn jinit_2 [this p_emailInfo p_to]
-  (let [ l_emailInfo (volatile! p_emailInfo) l_to (volatile! p_to) l_basicEmailInfo (volatile! nil)]
+  (let [ l_emailInfo p_emailInfo l_to p_to l_basicEmailInfo (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_basicEmailInfo (JR/invoke @l_emailInfo :jm_getBasicEmailInfo_0))
-        (JR/fset this :email (AbEmail/jnew_7 (JR/invoke (JR/invoke @l_basicEmailInfo :jm_getEmailServerConfigurationInterface_0) :jm_getSmtpServer_0) (JR/invoke (JR/invoke @l_basicEmailInfo :jm_getEmailServerConfigurationInterface_0) :jm_getAccountName_0) @l_to (JR/invoke @l_basicEmailInfo :jm_getSubject_0) (JR/invoke @l_basicEmailInfo :jm_getTextBody_0) (JR/invoke @l_emailInfo :jm_getHtmlAttachment_0) (JR/invoke @l_emailInfo :jm_getContentBase_0))))
+        (vreset! l_basicEmailInfo (JR/invoke l_emailInfo :jm_getBasicEmailInfo_0))
+        (JR/fset this :email (AbEmail/jnew_7 (JR/invoke (JR/invoke @l_basicEmailInfo :jm_getEmailServerConfigurationInterface_0) :jm_getSmtpServer_0) (JR/invoke (JR/invoke @l_basicEmailInfo :jm_getEmailServerConfigurationInterface_0) :jm_getAccountName_0) l_to (JR/invoke @l_basicEmailInfo :jm_getSubject_0) (JR/invoke @l_basicEmailInfo :jm_getTextBody_0) (JR/invoke l_emailInfo :jm_getHtmlAttachment_0) (JR/invoke l_emailInfo :jm_getContentBase_0))))
   this)
 
 (defn jnew_2 [p_emailInfo p_to ]
@@ -68,8 +68,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/invoke (JR/fget this :email) :jm_toXmlNode_1 @l_document)))
+  (let [ l_document p_document]
+        (JR/invoke (JR/fget this :email) :jm_toXmlNode_1 l_document)))
 (JR/signature 'BasicEmail :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     

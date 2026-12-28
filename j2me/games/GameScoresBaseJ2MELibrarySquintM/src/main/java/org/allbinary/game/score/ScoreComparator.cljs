@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_isHighestBest]
-  (let [ l_isHighestBest (volatile! p_isHighestBest)]
+  (let [ l_isHighestBest p_isHighestBest]
     nil (jinitfields this)
-        (JR/fset this :isHighestBest @l_isHighestBest))
+        (JR/fset this :isHighestBest l_isHighestBest))
   this)
 
 (defn jnew_1 [p_isHighestBest ]
@@ -49,10 +49,10 @@
 
     
 (defn jm_compare_2 [this p_recordOne p_recordTwo]
-  (let [ l_recordOne (volatile! p_recordOne) l_recordTwo (volatile! p_recordTwo) l_byteArrayInputStreamOne (volatile! nil) l_inputStreamOne (volatile! nil) l_byteArrayInputStreamTwo (volatile! nil) l_inputStreamTwo (volatile! nil) l_scoreOne (volatile! nil) l_scoreTwo (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
-        (vreset! l_byteArrayInputStreamOne (JR/jvm-new java.io.ByteArrayInputStream @l_recordOne))
+  (let [ l_recordOne p_recordOne l_recordTwo p_recordTwo l_byteArrayInputStreamOne (volatile! nil) l_inputStreamOne (volatile! nil) l_byteArrayInputStreamTwo (volatile! nil) l_inputStreamTwo (volatile! nil) l_scoreOne (volatile! nil) l_scoreTwo (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+        (vreset! l_byteArrayInputStreamOne (JR/jvm-new java.io.ByteArrayInputStream l_recordOne))
         (vreset! l_inputStreamOne (JR/jvm-new java.io.DataInputStream @l_byteArrayInputStreamOne))
-        (vreset! l_byteArrayInputStreamTwo (JR/jvm-new java.io.ByteArrayInputStream @l_recordTwo))
+        (vreset! l_byteArrayInputStreamTwo (JR/jvm-new java.io.ByteArrayInputStream l_recordTwo))
         (vreset! l_inputStreamTwo (JR/jvm-new java.io.DataInputStream @l_byteArrayInputStreamTwo))
         (vreset! l_scoreOne 0)
         (vreset! l_scoreTwo 0)
@@ -80,11 +80,11 @@
 
     
 (defn jm_getHighTooLow_2 [this p_scoreOne p_scoreTwo]
-  (let [ l_scoreOne (volatile! p_scoreOne) l_scoreTwo (volatile! p_scoreTwo)]
-        (if (> @l_scoreOne @l_scoreTwo)
+  (let [ l_scoreOne p_scoreOne l_scoreTwo p_scoreTwo]
+        (if (> l_scoreOne l_scoreTwo)
             (do
             (JR/sget 'RecordComparator "PRECEDES"))
-            (if (< @l_scoreOne @l_scoreTwo)
+            (if (< l_scoreOne l_scoreTwo)
             (do
             (JR/sget 'RecordComparator "FOLLOWS"))
             (do
@@ -93,11 +93,11 @@
 
     
 (defn jm_getLowTooHigh_2 [this p_scoreOne p_scoreTwo]
-  (let [ l_scoreOne (volatile! p_scoreOne) l_scoreTwo (volatile! p_scoreTwo)]
-        (if (< @l_scoreOne @l_scoreTwo)
+  (let [ l_scoreOne p_scoreOne l_scoreTwo p_scoreTwo]
+        (if (< l_scoreOne l_scoreTwo)
             (do
             (JR/sget 'RecordComparator "PRECEDES"))
-            (if (> @l_scoreOne @l_scoreTwo)
+            (if (> l_scoreOne l_scoreTwo)
             (do
             (JR/sget 'RecordComparator "FOLLOWS"))
             (do

@@ -49,7 +49,7 @@
 
     
 (defn jm_update_2 [this p_gameInfo p_myCanvas]
-  (let [ l_gameInfo (volatile! p_gameInfo) l_myCanvas (volatile! p_myCanvas)]
+  (let [ l_gameInfo p_gameInfo l_myCanvas p_myCanvas]
         (JR/invoke this :jm_setGameOverStr_1 (JR/fget this :NORMAL_GAME_OVER))
         (JR/invoke this :jm_setWinStr_1 (JR/fget this :NORMAL_GAME_OVER_WIN))))
 (JR/signature 'EndGameInfo :jm_update_2 "Lorg/allbinary/game/GameInfo;Lorg/allbinary/graphics/displayable/MyCanvas;" 'jm_update_2)
@@ -61,8 +61,8 @@
 
     
 (defn jm_setGameOverStr_1 [this p_gameOverStr]
-  (let [ l_gameOverStr (volatile! p_gameOverStr)]
-        (JR/fset this :gameOverStr @l_gameOverStr)))
+  (let [ l_gameOverStr p_gameOverStr]
+        (JR/fset this :gameOverStr l_gameOverStr)))
 (JR/signature 'EndGameInfo :jm_setGameOverStr_1 "Ljava/lang/String;" 'jm_setGameOverStr_1)
 
     
@@ -72,8 +72,8 @@
 
     
 (defn jm_setWinStr_1 [this p_winStr]
-  (let [ l_winStr (volatile! p_winStr)]
-        (JR/fset this :winStr @l_winStr)))
+  (let [ l_winStr p_winStr]
+        (JR/fset this :winStr l_winStr)))
 (JR/signature 'EndGameInfo :jm_setWinStr_1 "Ljava/lang/String;" 'jm_setWinStr_1)
 
 

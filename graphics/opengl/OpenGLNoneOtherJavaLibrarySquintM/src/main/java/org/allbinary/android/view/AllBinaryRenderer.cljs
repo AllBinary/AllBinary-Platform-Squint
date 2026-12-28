@@ -47,7 +47,7 @@
 
     
 (defn jm_setRunnable_1 [this p_runnable]
-  (let [ l_runnable (volatile! p_runnable)]
+  (let [ l_runnable p_runnable]
         nil))
 (JR/signature 'AllBinaryRenderer :jm_setRunnable_1 "Ljava/lang/Runnable;" 'jm_setRunnable_1)
 

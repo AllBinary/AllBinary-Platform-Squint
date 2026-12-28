@@ -49,8 +49,8 @@
 
     
 (defn jm_getRecordId_2 [this p_abeClientInformation p_baseRecordId]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_baseRecordId (volatile! p_baseRecordId)]
-        (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_abeClientInformation :jm_toShortString_0)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :UNDERSCORE)) :jm_append_1 (JR/fget this :PLATFORM_SHORT_NAME)) :jm_append_1 @l_baseRecordId))))
+  (let [ l_abeClientInformation p_abeClientInformation l_baseRecordId p_baseRecordId]
+        (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_abeClientInformation :jm_toShortString_0)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :UNDERSCORE)) :jm_append_1 (JR/fget this :PLATFORM_SHORT_NAME)) :jm_append_1 l_baseRecordId))))
 (JR/signature 'PlatformRecordIdUtil :jm_getRecordId_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Ljava/lang/String;" 'jm_getRecordId_2)
 
 

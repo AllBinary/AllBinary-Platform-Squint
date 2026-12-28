@@ -38,10 +38,10 @@
 
     
 (defn jinit_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
+  (let [ l_basicColor p_basicColor]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :foregroundColor (JR/invoke @l_basicColor :jm_intValue_0))
-        (JR/invoke this :jm_init_0))
+        (JR/fset this :foregroundColor (JR/invoke l_basicColor :jm_intValue_0))
+        (TouchButtonsMappingPaintable/jm_init_0 this))
   this)
 
 (defn jnew_1 [p_basicColor ]
@@ -51,7 +51,7 @@
 (defn jm_init_0 [this]
   (let [ l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (JR/fset this :paintableTable (JR/invoke this :jm_createPaintableTable_0)))
+            (JR/fset this :paintableTable (TouchButtonsMappingPaintable/jm_createPaintableTable_0 this)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -74,14 +74,14 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_totalColumns (volatile! nil) l_totalRows (volatile! nil) l_rowIndex (volatile! nil) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_totalColumns (volatile! nil) l_totalRows (volatile! nil) l_rowIndex (volatile! nil) l_index (volatile! nil)]
         (vreset! l_totalColumns (JR/invoke (JR/fget this :touchButtonLocationHelper) :jm_getTotalColumns_0))
         (vreset! l_totalRows (JR/invoke (JR/fget this :touchButtonLocationHelper) :jm_getTotalRows_0))
         (do (vreset! l_index (int (JR/unchecked-subtract @l_totalColumns 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (do (vreset! l_rowIndex (int (JR/unchecked-subtract @l_totalRows 1)))
                 (JR/jfor false false (>= @l_rowIndex 0) (do (JR/vinc l_rowIndex -1 :int false))
-                (JR/invoke (JR/aget* (JR/aget* (JR/fget this :paintableTable) @l_index) @l_rowIndex) :jm_paint_1 @l_graphics)))))))
+                (JR/invoke (JR/aget* (JR/aget* (JR/fget this :paintableTable) @l_index) @l_rowIndex) :jm_paint_1 l_graphics)))))))
 (JR/signature 'TouchButtonsMappingPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

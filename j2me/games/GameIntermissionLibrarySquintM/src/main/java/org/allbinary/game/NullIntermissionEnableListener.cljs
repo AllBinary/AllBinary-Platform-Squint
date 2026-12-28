@@ -50,7 +50,7 @@
 
     
 (defn jm_notifyIntermission_1 [this p_enable]
-  (let [ l_enable (volatile! p_enable)]
+  (let [ l_enable p_enable]
         nil))
 (JR/signature 'NullIntermissionEnableListener :jm_notifyIntermission_1 "Z" 'jm_notifyIntermission_1)
 

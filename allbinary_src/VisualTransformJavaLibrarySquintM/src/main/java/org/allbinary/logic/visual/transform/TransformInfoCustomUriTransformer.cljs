@@ -31,9 +31,9 @@
 
     
 (defn jinit_2 [this p_abeClientInformation p_transformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface) l_transformInfoObjectConfigInterface (volatile! nil)]
-        (BasicTransformer/jinit_2 this @l_abeClientInformation @l_transformInfoInterface) (jinitfields this)
-        (vreset! l_transformInfoObjectConfigInterface (JR/invoke (JR/scall 'TransformInfoObjectConfigAndManipulatorFactory :jm_getInstance_0) :jm_getInstance_2 @l_abeClientInformation @l_transformInfoInterface))
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface l_transformInfoObjectConfigInterface (volatile! nil)]
+        (BasicTransformer/jinit_2 this l_abeClientInformation l_transformInfoInterface) (jinitfields this)
+        (vreset! l_transformInfoObjectConfigInterface (JR/invoke (JR/scall 'TransformInfoObjectConfigAndManipulatorFactory :jm_getInstance_0) :jm_getInstance_2 l_abeClientInformation l_transformInfoInterface))
         (JR/invoke this :jm_setURIResolver_1 (CustomUriResolver/jnew_2 (JR/invoke @l_transformInfoObjectConfigInterface :jm_getImportUriPath_0) (JR/invoke this :jm_getURIResolver_0))))
   this)
 

@@ -42,10 +42,10 @@
 
     
 (defn jinit_4 [this p_inputAutomationActionInterface p_genericProfileActions p_imageComparatorConstraintsInterface p_motionRectangleConstraintsInterface]
-  (let [ l_inputAutomationActionInterface (volatile! p_inputAutomationActionInterface) l_genericProfileActions (volatile! p_genericProfileActions) l_imageComparatorConstraintsInterface (volatile! p_imageComparatorConstraintsInterface) l_motionRectangleConstraintsInterface (volatile! p_motionRectangleConstraintsInterface)]
-        (AbstractInputAutomationWorker/jinit_1 this @l_inputAutomationActionInterface) (jinitfields this)
+  (let [ l_inputAutomationActionInterface p_inputAutomationActionInterface l_genericProfileActions p_genericProfileActions l_imageComparatorConstraintsInterface p_imageComparatorConstraintsInterface l_motionRectangleConstraintsInterface p_motionRectangleConstraintsInterface]
+        (AbstractInputAutomationWorker/jinit_1 this l_inputAutomationActionInterface) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget this :MESSAGE) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_setGenericProfileActions_1 @l_genericProfileActions))
+        (JR/invoke this :jm_setGenericProfileActions_1 l_genericProfileActions))
   this)
 
 (defn jnew_4 [p_inputAutomationActionInterface p_genericProfileActions p_imageComparatorConstraintsInterface p_motionRectangleConstraintsInterface ]
@@ -87,8 +87,8 @@
 
     
 (defn jm_setGenericProfileActions_1 [this p_genericProfileActions]
-  (let [ l_genericProfileActions (volatile! p_genericProfileActions)]
-        (JR/fset this :genericProfileActions @l_genericProfileActions)))
+  (let [ l_genericProfileActions p_genericProfileActions]
+        (JR/fset this :genericProfileActions l_genericProfileActions)))
 (JR/signature 'TestInputAutomationCaptureWorker :jm_setGenericProfileActions_1 "Lorg/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileActions;" 'jm_setGenericProfileActions_1)
 
 

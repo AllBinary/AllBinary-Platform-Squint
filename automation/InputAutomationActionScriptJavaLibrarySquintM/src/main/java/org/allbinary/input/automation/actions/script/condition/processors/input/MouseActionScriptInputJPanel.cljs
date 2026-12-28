@@ -53,17 +53,17 @@
 
     
 (defn jinit_1 [this p_mouseActionScriptInputInterface]
-  (let [ l_mouseActionScriptInputInterface (volatile! p_mouseActionScriptInputInterface) l_defaultComboBoxModel (volatile! nil)]
+  (let [ l_mouseActionScriptInputInterface p_mouseActionScriptInputInterface l_defaultComboBoxModel (volatile! nil)]
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s @l_mouseActionScriptInputInterface)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_initComponents_0)
-        (JR/fset this :mouseActionScriptInputInterface @l_mouseActionScriptInputInterface)
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s l_mouseActionScriptInputInterface)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
+        (MouseActionScriptInputJPanel/jm_initComponents_0 this)
+        (JR/fset this :mouseActionScriptInputInterface l_mouseActionScriptInputInterface)
         (vreset! l_defaultComboBoxModel (JR/jvm-new javax.swing.DefaultComboBoxModel))
         (JR/invoke @l_defaultComboBoxModel :jm_addElement_1 (JR/sget 'TempInputRobotNames "LOW_NAME"))
         (JR/invoke @l_defaultComboBoxModel :jm_addElement_1 (JR/sget 'TempInputRobotNames "SYS_NAME"))
         (JR/invoke @l_defaultComboBoxModel :jm_addElement_1 (JR/sget 'InputRobot "NAME"))
         (JR/invoke (JR/fget this :inputAutomationTypeJComboBox) :jm_setModel_1 @l_defaultComboBoxModel)
-        (JR/invoke this :jm_set_0))
+        (MouseActionScriptInputJPanel/jm_set_0 this))
   this)
 
 (defn jnew_1 [p_mouseActionScriptInputInterface ]
@@ -101,7 +101,7 @@
     
 (defn jm_update_0 [this]
   (let [ l_mouseXString (volatile! nil) l_mouseYString (volatile! nil)]
-        (JR/invoke this :jm_updateInputType_0)
+        (MouseActionScriptInputJPanel/jm_updateInputType_0 this)
         (JR/invoke (JR/fget this :mouseActionScriptInputInterface) :jm_setTime_1 (JR/s (JR/invoke (JR/fget this :mouseDelayJTextField) :jm_getText_0)))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Button State: ") (JR/s (JR/invoke (JR/fget this :mouseActionScriptInputInterface) :jm_getButtonClicks_0))) this "update")
         (if (JR/invoke (JR/fget this :button1JCheckBox) :jm_isSelected_0)
@@ -143,8 +143,8 @@
 
     
 (defn jm_setMouseActionJDialog_1 [this p_mouseActionJDialog]
-  (let [ l_mouseActionJDialog (volatile! p_mouseActionJDialog)]
-        (JR/fset this :mouseActionJDialog @l_mouseActionJDialog)))
+  (let [ l_mouseActionJDialog p_mouseActionJDialog]
+        (JR/fset this :mouseActionJDialog l_mouseActionJDialog)))
 (JR/signature 'MouseActionScriptInputJPanel :jm_setMouseActionJDialog_1 "Ljavax/swing/JDialog;" 'jm_setMouseActionJDialog_1)
 
     
@@ -170,9 +170,9 @@
         (JR/invoke (JR/fget this :mouseActionJDialog) :jm_setMinimumSize_1 (JR/jvm-new java.awt.Dimension 275 185))
         (JR/invoke (JR/fget this :titleJLabel) :jm_setText_1 "Mouse Input Options")
         (JR/invoke (JR/fget this :okJButton) :jm_setText_1 "OK")
-        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_okJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_okJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel2) :jm_setText_1 "Buttons:")
         (JR/invoke (JR/fget this :jLabel3) :jm_setText_1 "Move To:")
         (JR/invoke (JR/fget this :button1JCheckBox) :jm_setText_1 (JR/fget (JR/scall 'CommonPhoneStrings :jm_getInstance_0) :ONE))
@@ -181,9 +181,9 @@
         (JR/invoke (JR/fget this :button2JCheckBox) :jm_setText_1 (JR/fget (JR/scall 'CommonPhoneStrings :jm_getInstance_0) :TWO))
         (JR/invoke (JR/fget this :button2JCheckBox) :jm_setBorder_1 (javax.swing.BorderFactory/createEmptyBorder 0 0 0 0))
         (JR/invoke (JR/fget this :button2JCheckBox) :jm_setMargin_1 (JR/jvm-new java.awt.Insets 0 0 0 0))
-        (JR/invoke (JR/fget this :button2JCheckBox) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_button2JCheckBoxActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :button2JCheckBox) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_button2JCheckBoxActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel4) :jm_setText_1 "x:")
         (JR/invoke (JR/fget this :mouseXJTextField) :jm_setText_1 (JR/fget (JR/scall 'CommonPhoneStrings :jm_getInstance_0) :ZERO))
         (JR/invoke (JR/fget this :jLabel5) :jm_setText_1 "y:")
@@ -197,9 +197,9 @@
         (JR/invoke @l_mouseActionJDialogLayout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_mouseActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_mouseActionJDialogLayout :jm_createSequentialGroup_0) :jm_addComponent_1 (JR/fget this :titleJLabel)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_mouseActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_1 (JR/fget this :inputTypeJLabel)) :jm_addComponent_4 (JR/fget this :inputAutomationTypeJComboBox) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_mouseActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addComponent_4 (JR/fget this :jLabel2) javax.swing.GroupLayout/PREFERRED_SIZE 15 javax.swing.GroupLayout/PREFERRED_SIZE) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_mouseActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_1 (JR/fget this :button1JCheckBox)) :jm_addComponent_1 (JR/fget this :button2JCheckBox)))) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_mouseActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_1 (JR/fget this :jLabel6)) :jm_addComponent_4 (JR/fget this :mouseDelayJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_mouseActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_1 (JR/fget this :jLabel3)) :jm_addComponent_1 (JR/fget this :jLabel4)) :jm_addComponent_1 (JR/fget this :jLabel5)) :jm_addComponent_4 (JR/fget this :mouseYJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE) :jm_addComponent_4 (JR/fget this :mouseXJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE)) :jm_addPreferredGap_3 javax.swing.LayoutStyle$ComponentPlacement/RELATED javax.swing.GroupLayout/DEFAULT_SIZE java.lang.Short/MAX_VALUE) :jm_addComponent_1 (JR/fget this :okJButton)) :jm_addContainerGap_0)))
         (JR/invoke this :jm_setMinimumSize_1 (JR/jvm-new java.awt.Dimension 100 0))
         (JR/invoke (JR/fget this :mouseActionJButton) :jm_setText_1 "Edit")
-        (JR/invoke (JR/fget this :mouseActionJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_mouseActionJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :mouseActionJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_mouseActionJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel1) :jm_setText_1 "Mouse:")
         (vreset! l_layout (JR/jvm-new javax.swing.GroupLayout this))
         (JR/invoke this :jm_setLayout_1 @l_layout)
@@ -208,15 +208,15 @@
 
     
 (defn jm_button2JCheckBoxActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         nil))
 (JR/signature 'MouseActionScriptInputJPanel :jm_button2JCheckBoxActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_button2JCheckBoxActionPerformed_1)
 
     
 (defn jm_okJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_e (volatile! nil)]
         (try (do
-            (JR/invoke this :jm_update_0)
+            (MouseActionScriptInputJPanel/jm_update_0 this)
             (JR/invoke (JR/invoke this :jm_getMouseActionJDialog_0) :jm_setVisible_1 false))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -225,7 +225,7 @@
 
     
 (defn jm_mouseActionJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/invoke this :jm_getMouseActionJDialog_0) :jm_setVisible_1 true)))
 (JR/signature 'MouseActionScriptInputJPanel :jm_mouseActionJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_mouseActionJButtonActionPerformed_1)
 

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_contextConfigurationInterface]
-  (let [ l_contextConfigurationInterface (volatile! p_contextConfigurationInterface)]
+  (let [ l_contextConfigurationInterface p_contextConfigurationInterface]
     nil (jinitfields this)
-        (JR/fset this :contextConfigurationInterface @l_contextConfigurationInterface))
+        (JR/fset this :contextConfigurationInterface l_contextConfigurationInterface))
   this)
 
 (defn jnew_1 [p_contextConfigurationInterface ]

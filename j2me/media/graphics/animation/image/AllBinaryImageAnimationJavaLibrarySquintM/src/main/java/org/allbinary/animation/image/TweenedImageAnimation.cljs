@@ -38,12 +38,12 @@
 
     
 (defn jinit_5 [this p_image p_dx p_dy p_totalFrames p_animationBehavior]
-  (let [ l_image (volatile! p_image) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_totalFrames (volatile! p_totalFrames) l_animationBehavior (volatile! p_animationBehavior)]
-        (IndexedAnimation/jinit_1 this @l_animationBehavior) (jinitfields this)
-        (JR/fset this :image @l_image)
-        (JR/fset this :dx @l_dx)
-        (JR/fset this :dy @l_dy)
-        (JR/fset this :totalFrames @l_totalFrames)
+  (let [ l_image p_image l_dx p_dx l_dy p_dy l_totalFrames p_totalFrames l_animationBehavior p_animationBehavior]
+        (IndexedAnimation/jinit_1 this l_animationBehavior) (jinitfields this)
+        (JR/fset this :image l_image)
+        (JR/fset this :dx l_dx)
+        (JR/fset this :dy l_dy)
+        (JR/fset this :totalFrames l_totalFrames)
         (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/fget this :totalFrames))))
   this)
 
@@ -67,8 +67,8 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 l_index)))
 (JR/signature 'TweenedImageAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
@@ -83,7 +83,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'TweenedImageAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
@@ -94,11 +94,11 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_frame (volatile! nil) l_currentX (volatile! nil) l_currentY (volatile! nil)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_frame (volatile! nil) l_currentX (volatile! nil) l_currentY (volatile! nil)]
         (vreset! l_frame (JR/invoke this :jm_getFrame_0))
         (vreset! l_currentX (JR/imul (JR/fget this :dx) @l_frame))
         (vreset! l_currentY (JR/imul (JR/fget this :dy) @l_frame))
-        (JR/invoke @l_graphics :jm_drawImage_4 (JR/fget this :image) (int (JR/unchecked-add @l_x @l_currentX)) (int (JR/unchecked-add @l_y @l_currentY)) (JR/fget this :anchor))))
+        (JR/invoke l_graphics :jm_drawImage_4 (JR/fget this :image) (int (JR/unchecked-add l_x @l_currentX)) (int (JR/unchecked-add l_y @l_currentY)) (JR/fget this :anchor))))
 (JR/signature 'TweenedImageAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     

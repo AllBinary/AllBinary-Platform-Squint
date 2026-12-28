@@ -26,8 +26,8 @@
 
     
 (defn jm_isCollision_2 [this p_myLayer p_myLayer2]
-  (let [ l_myLayer (volatile! p_myLayer) l_myLayer2 (volatile! p_myLayer2)]
-        (if (or (or (or (>= (JR/invoke @l_myLayer2 :jm_getXP_0) (JR/invoke @l_myLayer :jm_getX2_0)) (>= (JR/invoke @l_myLayer2 :jm_getYP_0) (JR/invoke @l_myLayer :jm_getY2_0))) (<= (JR/invoke @l_myLayer2 :jm_getX2_0) (JR/invoke @l_myLayer :jm_getXP_0))) (<= (JR/invoke @l_myLayer2 :jm_getY2_0) (JR/invoke @l_myLayer :jm_getYP_0)))
+  (let [ l_myLayer p_myLayer l_myLayer2 p_myLayer2]
+        (if (or (or (or (>= (JR/invoke l_myLayer2 :jm_getXP_0) (JR/invoke l_myLayer :jm_getX2_0)) (>= (JR/invoke l_myLayer2 :jm_getYP_0) (JR/invoke l_myLayer :jm_getY2_0))) (<= (JR/invoke l_myLayer2 :jm_getX2_0) (JR/invoke l_myLayer :jm_getXP_0))) (<= (JR/invoke l_myLayer2 :jm_getY2_0) (JR/invoke l_myLayer :jm_getYP_0)))
             (do
             false)
             (do

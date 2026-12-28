@@ -49,9 +49,9 @@
 
     
 (defn jm_pointerDragged_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_x p_x l_y p_y l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (JR/invoke (JR/fget this :motionRecognizer) :jm_processDraggedMotionEvent_4 @l_x @l_y (JR/fget this :DEVICE_ID) 0))
+            (JR/invoke (JR/fget this :motionRecognizer) :jm_processDraggedMotionEvent_4 l_x l_y (JR/fget this :DEVICE_ID) 0))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -60,9 +60,9 @@
 
     
 (defn jm_pointerPressed_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_x p_x l_y p_y l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (JR/invoke (JR/fget this :motionRecognizer) :jm_processStartMotionEvent_4 @l_x @l_y (JR/fget this :DEVICE_ID) 0))
+            (JR/invoke (JR/fget this :motionRecognizer) :jm_processStartMotionEvent_4 l_x l_y (JR/fget this :DEVICE_ID) 0))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -71,9 +71,9 @@
 
     
 (defn jm_pointerReleased_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_x p_x l_y p_y l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (JR/invoke (JR/fget this :motionRecognizer) :jm_processEndMotionEvent_4 @l_x @l_y (JR/fget this :DEVICE_ID) 0))
+            (JR/invoke (JR/fget this :motionRecognizer) :jm_processEndMotionEvent_4 l_x l_y (JR/fget this :DEVICE_ID) 0))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

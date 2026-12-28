@@ -41,8 +41,8 @@
 
     
 (defn jm_getInstance_2 [p_pageContext p_weblisketSession]
-  (let [this nil l_pageContext (volatile! p_pageContext) l_weblisketSession (volatile! p_weblisketSession)]
-        (TransformHttpRequestDocument/jnew_2 @l_pageContext @l_weblisketSession)))
+  (let [this nil l_pageContext p_pageContext l_weblisketSession p_weblisketSession]
+        (TransformHttpRequestDocument/jnew_2 l_pageContext l_weblisketSession)))
 
 
 

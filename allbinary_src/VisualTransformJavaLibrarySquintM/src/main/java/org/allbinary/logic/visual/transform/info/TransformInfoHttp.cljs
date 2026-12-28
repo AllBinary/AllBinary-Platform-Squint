@@ -34,13 +34,13 @@
 
     
 (defn jinit_3_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_Z [this p_propertiesHashMap p_pageContext p_crud]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_crud (volatile! p_crud)]
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_crud p_crud]
         (TransformInfo/jinit_0 this) (jinitfields this)
-        (JR/fset this :abContext (AbContext/jnew_2 @l_propertiesHashMap @l_pageContext))
+        (JR/fset this :abContext (AbContext/jnew_2 l_propertiesHashMap l_pageContext))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of @l_propertiesHashMap))) this "Constructor(HashMap, PageContext, boolean)")))
-        (JR/invoke this :jm_override_1 @l_propertiesHashMap))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of l_propertiesHashMap))) this "Constructor(HashMap, PageContext, boolean)")))
+        (JR/invoke this :jm_override_1 l_propertiesHashMap))
   this)
 
 (declare jinit_3_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_Z jinit_3_oLjavax_servlet_http_HttpServletRequest_Ljava_util_HashMap_Ljavax_servlet_jsp_PageContext_ jinit_3_oLjava_util_HashMap_Ljava_util_HashMap_Ljavax_servlet_jsp_PageContext_)
@@ -52,36 +52,36 @@
 
     
 (defn jinit_3_oLjavax_servlet_http_HttpServletRequest_Ljava_util_HashMap_Ljavax_servlet_jsp_PageContext_ [this p_request p_propertiesHashMap p_pageContext]
-  (let [ l_request (volatile! p_request) l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_request p_request l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext]
         (TransformInfo/jinit_0 this) (jinitfields this)
-        (JR/fset this :abContext (AbContext/jnew_2 @l_propertiesHashMap @l_pageContext))
+        (JR/fset this :abContext (AbContext/jnew_2 l_propertiesHashMap l_pageContext))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of @l_propertiesHashMap))) this "Constructor(HttpServletRequest, HashMap, PageContext)")))
-        (JR/invoke this :jm_set_1 (JR/invoke (RequestParams/jnew_1 @l_request) :jm_toHashMap_0))
-        (JR/invoke this :jm_override_1 @l_propertiesHashMap))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of l_propertiesHashMap))) this "Constructor(HttpServletRequest, HashMap, PageContext)")))
+        (TransformInfoHttp/jm_set_1 this (JR/invoke (RequestParams/jnew_1 l_request) :jm_toHashMap_0))
+        (JR/invoke this :jm_override_1 l_propertiesHashMap))
   this)
 
     
 (defn jinit_3_oLjava_util_HashMap_Ljava_util_HashMap_Ljavax_servlet_jsp_PageContext_ [this p_databaseHashMap p_propertiesHashMap p_pageContext]
-  (let [ l_databaseHashMap (volatile! p_databaseHashMap) l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_databaseHashMap p_databaseHashMap l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext]
         (TransformInfo/jinit_0 this) (jinitfields this)
-        (JR/fset this :abContext (AbContext/jnew_2 @l_propertiesHashMap @l_pageContext))
+        (JR/fset this :abContext (AbContext/jnew_2 l_propertiesHashMap l_pageContext))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of @l_propertiesHashMap))) this "Constructor(HashMap, HashMap, PageContext)")))
-        (JR/invoke this :jm_set_1 @l_databaseHashMap))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of l_propertiesHashMap))) this "Constructor(HashMap, HashMap, PageContext)")))
+        (TransformInfoHttp/jm_set_1 this l_databaseHashMap))
   this)
 
     
 (defn jinit_2 [this p_propertiesHashMap p_pageContext]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext]
         (TransformInfo/jinit_0 this) (jinitfields this)
-        (JR/fset this :abContext (AbContext/jnew_2 @l_propertiesHashMap @l_pageContext))
+        (JR/fset this :abContext (AbContext/jnew_2 l_propertiesHashMap l_pageContext))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of @l_propertiesHashMap))) this "Constructor(HashMap, PageContext)")))
-        (JR/invoke this :jm_set_1 @l_propertiesHashMap))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of l_propertiesHashMap))) this "Constructor(HashMap, PageContext)")))
+        (TransformInfoHttp/jm_set_1 this l_propertiesHashMap))
   this)
 
 (defn jnew_2 [p_propertiesHashMap p_pageContext ]
@@ -89,9 +89,9 @@
 
     
 (defn jinit_1 [this p_parentViewOfThisTransformInfoInterface]
-  (let [ l_parentViewOfThisTransformInfoInterface (volatile! p_parentViewOfThisTransformInfoInterface)]
+  (let [ l_parentViewOfThisTransformInfoInterface p_parentViewOfThisTransformInfoInterface]
         (TransformInfo/jinit_0 this) (jinitfields this)
-        (JR/fset this :abContext (AbContext/jnew_2 (JR/invoke @l_parentViewOfThisTransformInfoInterface :jm_getPropertiesHashMap_0) (JR/invoke @l_parentViewOfThisTransformInfoInterface :jm_getPageContext_0))))
+        (JR/fset this :abContext (AbContext/jnew_2 (JR/invoke l_parentViewOfThisTransformInfoInterface :jm_getPropertiesHashMap_0) (JR/invoke l_parentViewOfThisTransformInfoInterface :jm_getPageContext_0))))
   this)
 
 (defn jnew_1 [p_parentViewOfThisTransformInfoInterface ]
@@ -99,29 +99,29 @@
 
     
 (defn jm_set_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_transformInfoData (volatile! nil) l_stringValidationUtil (volatile! nil) l_objectConfigString (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_transformInfoData (volatile! nil) l_stringValidationUtil (volatile! nil) l_objectConfigString (volatile! nil)]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of @l_hashMap))) this "set()")))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of l_hashMap))) this "set()")))
         (vreset! l_transformInfoData (JR/scall 'TransformInfoData :jm_getInstance_0))
-        (JR/invoke this :jm_setName_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)))
-        (JR/invoke this :jm_setStoreName_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
-        (JR/invoke this :jm_setObjectFile_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTFILENAME)))
-        (JR/invoke this :jm_setObject_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECT)))
+        (JR/invoke this :jm_setName_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)))
+        (JR/invoke this :jm_setStoreName_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+        (JR/invoke this :jm_setObjectFile_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTFILENAME)))
+        (JR/invoke this :jm_setObject_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECT)))
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
-        (vreset! l_objectConfigString (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIG)))
+        (vreset! l_objectConfigString (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIG)))
         (if (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 @l_objectConfigString 10 (JR/sget 'AbSqlData "MAXBLOB"))
             (do
             (JR/invoke this :jm_setObjectConfig_1 @l_objectConfigString))
             (do
             (JR/invoke this :jm_setObjectConfig_1 (JR/to-string-of (TransformInfoObjectConfig/jnew_1 this)))))
-        (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIGFILENAME))))
+        (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIGFILENAME))))
             (do
-            (JR/invoke this :jm_setObjectConfigFile_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIGFILENAME)))))
-        (JR/invoke this :jm_setTemplateFile_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :TEMPLATEFILENAME)))
-        (JR/invoke this :jm_setTemplate_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :TEMPLATE)))
-        (JR/invoke this :jm_setDataFile_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :DATAFILENAME)))
-        (JR/invoke this :jm_setData_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :DATA)))
+            (JR/invoke this :jm_setObjectConfigFile_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIGFILENAME)))))
+        (JR/invoke this :jm_setTemplateFile_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :TEMPLATEFILENAME)))
+        (JR/invoke this :jm_setTemplate_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :TEMPLATE)))
+        (JR/invoke this :jm_setDataFile_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :DATAFILENAME)))
+        (JR/invoke this :jm_setData_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :DATA)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORY))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/invoke this :jm_log_0) this "set()")))))

@@ -56,10 +56,10 @@
 
     
 (defn jm_process_1 [this p_motionEvent]
-  (let [ l_motionEvent (volatile! p_motionEvent) l_x (volatile! nil) l_y (volatile! nil) l_e (volatile! nil)]
+  (let [ l_motionEvent p_motionEvent l_x (volatile! nil) l_y (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_x (JR/invoke @l_motionEvent :jm_getX_0))
-            (vreset! l_y (JR/invoke @l_motionEvent :jm_getY_0))
+            (vreset! l_x (JR/invoke l_motionEvent :jm_getX_0))
+            (vreset! l_y (JR/invoke l_motionEvent :jm_getY_0))
             (if (< @l_x 0.0)
                 (do
                 (JR/invoke (JR/fget this :listener) :jm_onCompleteMotionGestureInputEvent_1 (JR/scall 'LeftTrackballInputToGameKeyEventAction :jm_getInstance_0)))

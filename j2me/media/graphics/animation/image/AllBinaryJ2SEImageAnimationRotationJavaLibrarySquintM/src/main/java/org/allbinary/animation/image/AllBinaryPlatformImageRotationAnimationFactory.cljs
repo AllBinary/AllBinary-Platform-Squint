@@ -31,8 +31,8 @@
 
     
 (defn jinit_6 [this p_image p_width p_height p_angleIncrement p_animationBehaviorFactory p_resizeCanvasForRotation]
-  (let [ l_image (volatile! p_image) l_width (volatile! p_width) l_height (volatile! p_height) l_angleIncrement (volatile! p_angleIncrement) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory) l_resizeCanvasForRotation (volatile! p_resizeCanvasForRotation)]
-        (AllBinaryJ2SEImageRotationAnimationFactory/jinit_6 this @l_image @l_width @l_height @l_angleIncrement @l_animationBehaviorFactory @l_resizeCanvasForRotation) (jinitfields this))
+  (let [ l_image p_image l_width p_width l_height p_height l_angleIncrement p_angleIncrement l_animationBehaviorFactory p_animationBehaviorFactory l_resizeCanvasForRotation p_resizeCanvasForRotation]
+        (AllBinaryJ2SEImageRotationAnimationFactory/jinit_6 this l_image l_width l_height l_angleIncrement l_animationBehaviorFactory l_resizeCanvasForRotation) (jinitfields this))
   this)
 
 (defn jnew_6 [p_image p_width p_height p_angleIncrement p_animationBehaviorFactory p_resizeCanvasForRotation ]

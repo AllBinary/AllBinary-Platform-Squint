@@ -41,10 +41,10 @@
 
     
 (defn jm_getInstance_3 [p_transformInfoObjectConfigGeneratorFactoryInterface p_transformInfoObjectConfigAndManipulatorFactoryInterface p_transformInfoFactoryInterface]
-  (let [this nil l_transformInfoObjectConfigGeneratorFactoryInterface (volatile! p_transformInfoObjectConfigGeneratorFactoryInterface) l_transformInfoObjectConfigAndManipulatorFactoryInterface (volatile! p_transformInfoObjectConfigAndManipulatorFactoryInterface) l_transformInfoFactoryInterface (volatile! p_transformInfoFactoryInterface) l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_transformInfoObjectConfigGeneratorFactoryInterface p_transformInfoObjectConfigGeneratorFactoryInterface l_transformInfoObjectConfigAndManipulatorFactoryInterface p_transformInfoObjectConfigAndManipulatorFactoryInterface l_transformInfoFactoryInterface p_transformInfoFactoryInterface l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (try (do
-            (JR/jreturn (TransformInfoEntity/jnew_3 @l_transformInfoObjectConfigGeneratorFactoryInterface @l_transformInfoObjectConfigAndManipulatorFactoryInterface @l_transformInfoFactoryInterface)))
+            (JR/jreturn (TransformInfoEntity/jnew_3 l_transformInfoObjectConfigGeneratorFactoryInterface l_transformInfoObjectConfigAndManipulatorFactoryInterface l_transformInfoFactoryInterface)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

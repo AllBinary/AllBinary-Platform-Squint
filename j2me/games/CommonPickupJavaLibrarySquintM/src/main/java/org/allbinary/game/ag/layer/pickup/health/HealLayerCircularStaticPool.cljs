@@ -31,9 +31,9 @@
 
     
 (defn jinit_2 [this p_allbinaryLayerFactoryInterface p_total]
-  (let [ l_allbinaryLayerFactoryInterface (volatile! p_allbinaryLayerFactoryInterface) l_total (volatile! p_total)]
+  (let [ l_allbinaryLayerFactoryInterface p_allbinaryLayerFactoryInterface l_total p_total]
     (AllBinaryLayerCircularPool/jinit_0 this) (jinitfields this)
-        (JR/invoke-super 'AllBinaryLayerCircularPool this :jm_initAllBinaryLayerCircularPool_2 @l_allbinaryLayerFactoryInterface @l_total))
+        (JR/invoke-super 'AllBinaryLayerCircularPool this :jm_initAllBinaryLayerCircularPool_2 l_allbinaryLayerFactoryInterface l_total))
   this)
 
 (defn jnew_2 [p_allbinaryLayerFactoryInterface p_total ]
@@ -41,9 +41,9 @@
 
     
 (defn jm_visit_1 [this p_sourceLayerInterface]
-  (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface) l_healLayer (volatile! nil) l_healthInterfaceCompositeInterface (volatile! nil) l_healthInterface (volatile! nil)]
+  (let [ l_sourceLayerInterface p_sourceLayerInterface l_healLayer (volatile! nil) l_healthInterfaceCompositeInterface (volatile! nil) l_healthInterface (volatile! nil)]
         (vreset! l_healLayer (JR/invoke this :jm_getNextInstance_0))
-        (vreset! l_healthInterfaceCompositeInterface @l_sourceLayerInterface)
+        (vreset! l_healthInterfaceCompositeInterface l_sourceLayerInterface)
         (vreset! l_healthInterface (JR/invoke @l_healthInterfaceCompositeInterface :jm_getHealthInterface_0))
         (JR/invoke @l_healLayer :jm_visit_1 @l_healthInterface)))
 (JR/signature 'HealLayerCircularStaticPool :jm_visit_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_visit_1)

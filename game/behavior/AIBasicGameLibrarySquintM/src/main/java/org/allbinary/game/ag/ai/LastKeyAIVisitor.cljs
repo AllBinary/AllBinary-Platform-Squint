@@ -45,9 +45,9 @@
 
     
 (defn jm_visit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType) l_basicAI (volatile! nil) l_key (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_anyType p_anyType l_basicAI (volatile! nil) l_key (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_basicAI @l_anyType)
+            (vreset! l_basicAI l_anyType)
             (vreset! l_key (JR/invoke @l_basicAI :jm_getLastKey_0))
             (if (not (== @l_key (int (JR/unchecked-negate (JR/c2i 1)))))
                 (do

@@ -52,17 +52,17 @@
 
     
 (defn jm_rotateImage_3 [this p_originalImage p_image p_totalAngle]
-  (let [ l_originalImage (volatile! p_originalImage) l_image (volatile! p_image) l_totalAngle (volatile! p_totalAngle) l_htmlImage (volatile! nil) l_canvasImage (volatile! nil) l_canvas (volatile! nil) l_image2 (volatile! nil)]
-        (if (JR/invoke @l_image :jm_isMutable_0)
+  (let [ l_originalImage p_originalImage l_image p_image l_totalAngle p_totalAngle l_htmlImage (volatile! nil) l_canvasImage (volatile! nil) l_canvas (volatile! nil) l_image2 (volatile! nil)]
+        (if (JR/invoke l_image :jm_isMutable_0)
             (do
-            (vreset! l_htmlImage @l_image)
+            (vreset! l_htmlImage l_image)
             (vreset! l_canvasImage (JR/invoke @l_htmlImage :jm_getImage_0))
             (vreset! l_canvas (JR/invoke (JR/fget this :playnUtil) :jm_getCanvas_1 @l_canvasImage))
             (JR/invoke @l_canvas :jm_save_0)
             (JR/invoke @l_canvas :jm_clear_0)
-            (JR/invoke @l_canvas :jm_translate_2 (JR/idiv (JR/invoke @l_originalImage :jm_getWidth_0) 2) (JR/idiv (JR/invoke @l_originalImage :jm_getHeight_0) 2))
-            (vreset! l_image2 (JR/invoke this :jm_rotateImageCanvasSurface_4 @l_originalImage @l_image @l_canvas @l_totalAngle))
-            (JR/invoke this :jm_drawImage_3 @l_originalImage @l_image @l_canvas)
+            (JR/invoke @l_canvas :jm_translate_2 (JR/idiv (JR/invoke l_originalImage :jm_getWidth_0) 2) (JR/idiv (JR/invoke l_originalImage :jm_getHeight_0) 2))
+            (vreset! l_image2 (JR/invoke this :jm_rotateImageCanvasSurface_4 l_originalImage l_image @l_canvas l_totalAngle))
+            (JR/invoke this :jm_drawImage_3 l_originalImage l_image @l_canvas)
             (JR/invoke @l_canvas :jm_restore_0)
             @l_image2)
             (do
@@ -71,47 +71,47 @@
 
     
 (defn jm_rotateImageCanvasSurfaceClear_4 [this p_originalImage p_image p_canvasSurface p_totalAngle]
-  (let [ l_originalImage (volatile! p_originalImage) l_image (volatile! p_image) l_canvasSurface (volatile! p_canvasSurface) l_totalAngle (volatile! p_totalAngle)]
-        (if (JR/invoke @l_image :jm_isMutable_0)
+  (let [ l_originalImage p_originalImage l_image p_image l_canvasSurface p_canvasSurface l_totalAngle p_totalAngle]
+        (if (JR/invoke l_image :jm_isMutable_0)
             (do
-            (JR/invoke @l_canvasSurface :jm_translate_2 (JR/idiv (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_originalImage :jm_getWidth_0)))) 2) (JR/idiv (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_originalImage :jm_getHeight_0)))) 2))
-            (JR/invoke @l_canvasSurface :jm_clear_0)
-            (JR/invoke @l_canvasSurface :jm_translate_2 (JR/idiv (JR/invoke @l_originalImage :jm_getWidth_0) 2) (JR/idiv (JR/invoke @l_originalImage :jm_getHeight_0) 2))
-            (JR/invoke this :jm_rotateImageCanvasSurface_4 @l_originalImage @l_image @l_canvasSurface @l_totalAngle))
+            (JR/invoke l_canvasSurface :jm_translate_2 (JR/idiv (int (JR/unchecked-negate (JR/c2i (JR/invoke l_originalImage :jm_getWidth_0)))) 2) (JR/idiv (int (JR/unchecked-negate (JR/c2i (JR/invoke l_originalImage :jm_getHeight_0)))) 2))
+            (JR/invoke l_canvasSurface :jm_clear_0)
+            (JR/invoke l_canvasSurface :jm_translate_2 (JR/idiv (JR/invoke l_originalImage :jm_getWidth_0) 2) (JR/idiv (JR/invoke l_originalImage :jm_getHeight_0) 2))
+            (JR/invoke this :jm_rotateImageCanvasSurface_4 l_originalImage l_image l_canvasSurface l_totalAngle))
             (do
             nil))))
-(JR/signature 'ImageRotationUtil :jm_rotateImageCanvasSurfaceClear_4 "Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;Lplayn/core/Canvas;I" 'jm_rotateImageCanvasSurfaceClear_4)
+(JR/signature 'ImageRotationUtil :jm_rotateImageCanvasSurfaceClear_4 "Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;Lplayn/core/CoreCanvas;I" 'jm_rotateImageCanvasSurfaceClear_4)
 
     
 (defn jm_rotateImageCanvasSurface_4 [this p_originalImage p_image p_canvasSurface p_totalAngle]
-  (let [ l_originalImage (volatile! p_originalImage) l_image (volatile! p_image) l_canvasSurface (volatile! p_canvasSurface) l_totalAngle (volatile! p_totalAngle)]
-        (if (JR/invoke @l_image :jm_isMutable_0)
+  (let [ l_originalImage p_originalImage l_image p_image l_canvasSurface p_canvasSurface l_totalAngle p_totalAngle]
+        (if (JR/invoke l_image :jm_isMutable_0)
             (do
-            (JR/invoke @l_canvasSurface :jm_rotate_1 (JR/f32 (java.lang.Math/toRadians (double @l_totalAngle))))
-            @l_image)
+            (JR/invoke l_canvasSurface :jm_rotate_1 (JR/f32 (java.lang.Math/toRadians (double l_totalAngle))))
+            l_image)
             (do
             nil))))
-(JR/signature 'ImageRotationUtil :jm_rotateImageCanvasSurface_4 "Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;Lplayn/core/Canvas;I" 'jm_rotateImageCanvasSurface_4)
+(JR/signature 'ImageRotationUtil :jm_rotateImageCanvasSurface_4 "Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;Lplayn/core/CoreCanvas;I" 'jm_rotateImageCanvasSurface_4)
 
     
 (defn jm_drawImage_3 [this p_originalImage p_image p_canvasSurface]
-  (let [ l_originalImage (volatile! p_originalImage) l_image (volatile! p_image) l_canvasSurface (volatile! p_canvasSurface) l_originalPlayNImage (volatile! nil) l_originalHTMLImage (volatile! nil)]
+  (let [ l_originalImage p_originalImage l_image p_image l_canvasSurface p_canvasSurface l_originalPlayNImage (volatile! nil) l_originalHTMLImage (volatile! nil)]
         (vreset! l_originalPlayNImage nil)
-        (if (JR/invoke @l_originalImage :jm_isMutable_0)
+        (if (JR/invoke l_originalImage :jm_isMutable_0)
             (do
-            (vreset! l_originalHTMLImage @l_originalImage)
+            (vreset! l_originalHTMLImage l_originalImage)
             (vreset! l_originalPlayNImage (JR/invoke @l_originalHTMLImage :jm_getImage_0)))
             (do
-            (vreset! l_originalHTMLImage @l_originalImage)
+            (vreset! l_originalHTMLImage l_originalImage)
             (vreset! l_originalPlayNImage (JR/invoke @l_originalHTMLImage :jm_getImage_0))))
-        (JR/invoke @l_canvasSurface :jm_draw_3 @l_originalPlayNImage (JR/idiv (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_originalImage :jm_getWidth_0)))) 2) (JR/idiv (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_originalImage :jm_getHeight_0)))) 2))))
-(JR/signature 'ImageRotationUtil :jm_drawImage_3 "Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;Lplayn/core/Canvas;" 'jm_drawImage_3)
+        (JR/invoke l_canvasSurface :jm_draw_3 @l_originalPlayNImage (JR/idiv (int (JR/unchecked-negate (JR/c2i (JR/invoke l_originalImage :jm_getWidth_0)))) 2) (JR/idiv (int (JR/unchecked-negate (JR/c2i (JR/invoke l_originalImage :jm_getHeight_0)))) 2))))
+(JR/signature 'ImageRotationUtil :jm_drawImage_3 "Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;Lplayn/core/CoreCanvas;" 'jm_drawImage_3)
 
     
 (defn jm_createRotatedImage_2 [this p_originalImage p_rotationInDegrees]
-  (let [ l_originalImage (volatile! p_originalImage) l_rotationInDegrees (volatile! p_rotationInDegrees) l_image (volatile! nil) l_rotatedImage (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'ImageCreationUtil :jm_getInstance_0) :jm_createImageWH_2 (JR/invoke @l_originalImage :jm_getWidth_0) (JR/invoke @l_originalImage :jm_getHeight_0)))
-        (vreset! l_rotatedImage (JR/invoke this :jm_rotateImage_3 @l_originalImage @l_image @l_rotationInDegrees))
+  (let [ l_originalImage p_originalImage l_rotationInDegrees p_rotationInDegrees l_image (volatile! nil) l_rotatedImage (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'ImageCreationUtil :jm_getInstance_0) :jm_createImageWH_2 (JR/invoke l_originalImage :jm_getWidth_0) (JR/invoke l_originalImage :jm_getHeight_0)))
+        (vreset! l_rotatedImage (JR/invoke this :jm_rotateImage_3 l_originalImage @l_image l_rotationInDegrees))
         (if (nil? @l_rotatedImage)
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Not Mutable"))))

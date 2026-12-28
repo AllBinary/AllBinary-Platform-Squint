@@ -43,20 +43,22 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
   (JR/fdefault this :commonStrings nil)
   (JR/fdefault this :inputAutomationBundleActivator nil)
   (JR/fdefault this :running false)
   (JR/fdefault this :fileBasicArrayList nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
   this)
 
     
 (defn jinit_1 [this p_inputAutomationBundleActivator]
-  (let [ l_inputAutomationBundleActivator (volatile! p_inputAutomationBundleActivator)]
+  (let [ l_inputAutomationBundleActivator p_inputAutomationBundleActivator]
     nil (jinitfields this)
-        (JR/fset this :inputAutomationBundleActivator @l_inputAutomationBundleActivator)
+        (JR/fset this :inputAutomationBundleActivator l_inputAutomationBundleActivator)
         (JR/fset this :fileBasicArrayList (BasicArrayListD/jnew_0)))
   this)
 
@@ -65,31 +67,33 @@
 
     
 (defn jm_setThread_1 [this p_thread]
-  (let [ l_thread (volatile! p_thread)]
+  (let [ l_thread p_thread]
         nil))
 (JR/signature 'InputAutomationNewBundleRunnable :jm_setThread_1 "Ljava/lang/Thread;" 'jm_setThread_1)
 
     
 (defn jm_isRunning_0 [this]
-  (JR/locking this (let []
-        (JR/fget this :running))))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn (JR/fget this :running))))))
 
     
 (defn jm_setRunning_1 [this p_running]
-  (JR/locking this (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running))))
+  (let [ l_running p_running]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/fset this :running l_running))))
 (JR/signature 'InputAutomationNewBundleRunnable :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_updateModules_0 [this]
   (let [ l_list (volatile! nil) l_size (volatile! nil) l_bundle (volatile! nil) l_index (volatile! nil)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "updateModules")
-        (vreset! l_list (JR/invoke this :jm_findNewModules_0))
+        (vreset! l_list (InputAutomationNewBundleRunnable/jm_findNewModules_0 this))
         (vreset! l_size (JR/invoke @l_list :jm_size_0))
         (vreset! l_bundle nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_bundle (JR/invoke this :jm_install_1 (JR/invoke @l_list :jm_get_1 @l_index)))
+            (vreset! l_bundle (InputAutomationNewBundleRunnable/jm_install_1 this (JR/invoke @l_list :jm_get_1 @l_index)))
             (if (some? @l_bundle)
                 (do
                 (JR/invoke @l_bundle :jm_start_1 (InputAutomationNewBundleRunnable/jstatic_MODULES_START_LEVEL))))))))
@@ -99,7 +103,7 @@
   (let [ l_hashMap (volatile! nil) l_jarFileBasicArrayList (volatile! nil) l_size (volatile! nil) l_file (volatile! nil) l_fileInputStream (volatile! nil) l_jarInputStream (volatile! nil) l_manifest (volatile! nil) l_symbolicName (volatile! nil) l_index (volatile! nil)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "getAllJarSymbolicNameHashMap")
         (vreset! l_hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (vreset! l_jarFileBasicArrayList (JR/invoke this :jm_getJarModuleFileBasicArrayList_0))
+        (vreset! l_jarFileBasicArrayList (InputAutomationNewBundleRunnable/jm_getJarModuleFileBasicArrayList_0 this))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Jar Module Files: ") (JR/s @l_jarFileBasicArrayList)) this "getAllJarSymbolicNameHashMap")
         (vreset! l_size (JR/invoke @l_jarFileBasicArrayList :jm_size_0))
         (vreset! l_file nil)
@@ -154,15 +158,15 @@
 
     
 (defn jm_isInstalled_1 [this p_symbolicName]
-  (let [ l_symbolicName (volatile! p_symbolicName) l_list (volatile! nil) l_size (volatile! nil) l_nextSymbolicName (volatile! nil) l_index (volatile! nil)](JR/method
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s @l_symbolicName)) this "isInstalled")
-        (vreset! l_list (JR/invoke this :jm_getInstalledJarSymbolicNameBasicArrayList_0))
+  (let [ l_symbolicName p_symbolicName l_list (volatile! nil) l_size (volatile! nil) l_nextSymbolicName (volatile! nil) l_index (volatile! nil)](JR/method
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s l_symbolicName)) this "isInstalled")
+        (vreset! l_list (InputAutomationNewBundleRunnable/jm_getInstalledJarSymbolicNameBasicArrayList_0 this))
         (vreset! l_size (JR/invoke @l_list :jm_size_0))
         (vreset! l_nextSymbolicName nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_nextSymbolicName (JR/invoke @l_list :jm_get_1 @l_index))
-            (if (== (JR/invoke @l_nextSymbolicName :jm_compareTo_1 @l_symbolicName) 0)
+            (if (== (JR/invoke @l_nextSymbolicName :jm_compareTo_1 l_symbolicName) 0)
                 (do
                 (JR/jreturn true)))))
         false)))
@@ -173,7 +177,7 @@
   (let [ l_vector (volatile! nil) l_hashMap (volatile! nil) l_set (volatile! nil) l_symbolicNameArray (volatile! nil) l_size (volatile! nil) l_symbolicName (volatile! nil) l_index (volatile! nil)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "findNewModules")
         (vreset! l_vector (BasicArrayListD/jnew_0))
-        (vreset! l_hashMap (JR/invoke this :jm_getAllJarSymbolicNameHashMap_0))
+        (vreset! l_hashMap (InputAutomationNewBundleRunnable/jm_getAllJarSymbolicNameHashMap_0 this))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "All: ") (JR/s @l_hashMap)) this "findNewModules")
         (vreset! l_set (JR/invoke @l_hashMap :jm_keySet_0))
         (vreset! l_symbolicNameArray (JR/invoke @l_set :jm_toArray_0))
@@ -181,17 +185,17 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_symbolicName (JR/aget* @l_symbolicNameArray @l_index))
-            (if (not (JR/invoke this :jm_isInstalled_1 @l_symbolicName))
+            (if (not (InputAutomationNewBundleRunnable/jm_isInstalled_1 this @l_symbolicName))
                 (do
                 (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_hashMap :jm_get_1 @l_symbolicName))))))
         @l_vector))
 
     
 (defn jm_install_1 [this p_url]
-  (let [ l_url (volatile! p_url) l_bundleContext (volatile! nil)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s @l_url)) this "install")
+  (let [ l_url p_url l_bundleContext (volatile! nil)]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s l_url)) this "install")
         (vreset! l_bundleContext (JR/scall 'InputAutomationBundleActivator :jm_getBundleContext_0))
-        (JR/invoke @l_bundleContext :jm_installBundle_1 (JR/to-string-of @l_url))))
+        (JR/invoke @l_bundleContext :jm_installBundle_1 (JR/to-string-of l_url))))
 (JR/signature 'InputAutomationNewBundleRunnable :jm_install_1 "Ljava/net/URL;" 'jm_install_1)
 
     
@@ -204,7 +208,7 @@
             (JR/jwhile true false (JR/invoke this :jm_isRunning_0)
                 (JR/invoke @l_timeHelper :jm_setStartTimeTNT_0)
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :ELAPSED)) (JR/s (JR/invoke @l_timeHelper :jm_getElapsedTNT_0))) this (JR/fget (JR/fget this :commonStrings) :RUN))
-                (JR/invoke this :jm_updateModules_0)
+                (InputAutomationNewBundleRunnable/jm_updateModules_0 this)
                 (JR/jbreak))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :END) this (JR/fget (JR/fget this :commonStrings) :RUN)))
             (catch :default jt (let [je (JR/caught jt)] (cond

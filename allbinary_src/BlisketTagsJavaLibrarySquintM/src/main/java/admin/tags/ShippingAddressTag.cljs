@@ -45,8 +45,8 @@
 
     
 (defn jm_setValue_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :value @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :value l_value)))
 (JR/signature 'ShippingAddressTag :jm_setValue_1 "Ljava/lang/String;" 'jm_setValue_1)
 
     
@@ -97,11 +97,11 @@
                     (do
                     (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/sget 'ShippingAddressData "SELECT")) 0)
                         (do
-                        (JR/invoke this :jm_set_0)
+                        (ShippingAddressTag/jm_set_0 this)
                         (JR/jreturn (JR/fget this :EVAL_BODY_INCLUDE)))
                         (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/sget 'ShippingAddressData "SETTOBILLINGADDRESS")) 0)
                         (do
-                        (JR/invoke this :jm_setToBillingAddress_0))
+                        (ShippingAddressTag/jm_setToBillingAddress_0 this))
                         (do
                         (JR/jreturn (JR/invoke-super 'TableTag this :jm_doStartTag_0)))))))))
             (JR/jreturn (JR/sget 'ShippingAddressTag "SKIP_BODY")))

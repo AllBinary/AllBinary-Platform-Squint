@@ -87,13 +87,13 @@
 
     
 (defn jm_load_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_commonStrings (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil) l_keyValuePersistance (volatile! nil) l_list (volatile! nil) l_hashtable (volatile! nil) l_anyType (volatile! nil) l_value (volatile! nil) l_e (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_commonStrings (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil) l_keyValuePersistance (volatile! nil) l_list (volatile! nil) l_hashtable (volatile! nil) l_anyType (volatile! nil) l_value (volatile! nil) l_e (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (try (do
             (vreset! l_smallIntegerSingletonFactory (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0))
             (vreset! l_keyValuePersistance (JR/scall 'GameConfigurationPersistanceSingleton :jm_getInstance_0))
             (JR/invoke @l_keyValuePersistance :jm_clear_0)
-            (JR/invoke @l_keyValuePersistance :jm_loadAll_1 @l_abeClientInformation)
+            (JR/invoke @l_keyValuePersistance :jm_loadAll_1 l_abeClientInformation)
             (vreset! l_list (JR/invoke @l_keyValuePersistance :jm_getIds_0))
             (if (> (JR/invoke @l_list :jm_size_0) 0)
                 (do
@@ -110,8 +110,8 @@
 
     
 (defn jm_setGameControlFidelity_1 [this p_gameControlFidelity]
-  (let [ l_gameControlFidelity (volatile! p_gameControlFidelity)]
-        (JR/fset this :gameControlFidelity @l_gameControlFidelity)))
+  (let [ l_gameControlFidelity p_gameControlFidelity]
+        (JR/fset this :gameControlFidelity l_gameControlFidelity)))
 (JR/signature 'GameConfigurationCentral :jm_setGameControlFidelity_1 "I" 'jm_setGameControlFidelity_1)
 
     

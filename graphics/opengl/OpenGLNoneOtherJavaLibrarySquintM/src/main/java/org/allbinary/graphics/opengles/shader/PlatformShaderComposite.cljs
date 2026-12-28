@@ -31,8 +31,8 @@
 
     
 (defn jinit_7 [this p_requiresOpenGLVersion p_shaderArray p_compositeShaderUpdater p_shaderInitializer p_modelViewProjection p_colorOpenGLProcessor p_vertexOpenGLProcessor]
-  (let [ l_requiresOpenGLVersion (volatile! p_requiresOpenGLVersion) l_shaderArray (volatile! p_shaderArray) l_compositeShaderUpdater (volatile! p_compositeShaderUpdater) l_shaderInitializer (volatile! p_shaderInitializer) l_modelViewProjection (volatile! p_modelViewProjection) l_colorOpenGLProcessor (volatile! p_colorOpenGLProcessor) l_vertexOpenGLProcessor (volatile! p_vertexOpenGLProcessor)]
-        (ShaderComposite/jinit_8 this @l_requiresOpenGLVersion @l_shaderArray @l_compositeShaderUpdater @l_shaderInitializer @l_modelViewProjection @l_colorOpenGLProcessor @l_vertexOpenGLProcessor (JR/scall 'NullOpenGLProcessorFactory :jm_getInstance_0)) (jinitfields this))
+  (let [ l_requiresOpenGLVersion p_requiresOpenGLVersion l_shaderArray p_shaderArray l_compositeShaderUpdater p_compositeShaderUpdater l_shaderInitializer p_shaderInitializer l_modelViewProjection p_modelViewProjection l_colorOpenGLProcessor p_colorOpenGLProcessor l_vertexOpenGLProcessor p_vertexOpenGLProcessor]
+        (ShaderComposite/jinit_8 this l_requiresOpenGLVersion l_shaderArray l_compositeShaderUpdater l_shaderInitializer l_modelViewProjection l_colorOpenGLProcessor l_vertexOpenGLProcessor (JR/scall 'NullOpenGLProcessorFactory :jm_getInstance_0)) (jinitfields this))
   this)
 
 (defn jnew_7 [p_requiresOpenGLVersion p_shaderArray p_compositeShaderUpdater p_shaderInitializer p_modelViewProjection p_colorOpenGLProcessor p_vertexOpenGLProcessor ]

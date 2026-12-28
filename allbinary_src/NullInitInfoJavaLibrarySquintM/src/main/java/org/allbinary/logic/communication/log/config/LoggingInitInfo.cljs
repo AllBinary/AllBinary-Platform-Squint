@@ -17,10 +17,13 @@
 
 (JR/register 'LoggingInitInfo nil '[])
 
+(def jsv_CLASS_LOCK_OBJECT (atom nil))
 (def jsv_logConfigInfoList (atom nil))
 (def jsv_hasRead (atom false))
 (def jclinit-state (atom 0))
 (declare jclinit)
+(defn jstatic_CLASS_LOCK_OBJECT [] (JR/ensure-init jclinit-state jclinit) @jsv_CLASS_LOCK_OBJECT)
+(defn jstatic_set_CLASS_LOCK_OBJECT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CLASS_LOCK_OBJECT v))
 (defn jstatic_logConfigInfoList [] (JR/ensure-init jclinit-state jclinit) @jsv_logConfigInfoList)
 (defn jstatic_set_logConfigInfoList [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_logConfigInfoList v))
 (defn jstatic_hasRead [] (JR/ensure-init jclinit-state jclinit) @jsv_hasRead)
@@ -28,6 +31,7 @@
 
 (defn jclinit_p1 []
   (let [this nil]
+    (reset! jsv_CLASS_LOCK_OBJECT (JR/jvm-new java.lang.Object))
     (reset! jsv_logConfigInfoList nil)
     (reset! jsv_hasRead false)
     nil))
@@ -49,37 +53,41 @@
 
     
 (defn jm_write_0 []
-  (JR/locking (JR/the-ns 'LoggingInitInfo) (let [this nil l_e (volatile! nil)]
-        (try (do
-            (LoggingInitInfo/jstatic_set_hasRead false))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/jthrow @l_e)) :else (throw jt))))))))
+  (let [this nil l_e (volatile! nil)]
+        (JR/locking (LoggingInitInfo/jstatic_CLASS_LOCK_OBJECT)
+            (try (do
+                (LoggingInitInfo/jstatic_set_hasRead false))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/jthrow @l_e)) :else (throw jt))))))))
 
     
 (defn jm_read_0 []
-  (JR/locking (JR/the-ns 'LoggingInitInfo) (let [this nil l_e (volatile! nil)]
-        (try (do
-            nil)
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/jthrow @l_e)) :else (throw jt))))))))
+  (let [this nil l_e (volatile! nil)]
+        (JR/locking (LoggingInitInfo/jstatic_CLASS_LOCK_OBJECT)
+            (try (do
+                nil)
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/jthrow @l_e)) :else (throw jt))))))))
 
     
 (defn jm_setHasRead_1 [p_value]
-  (JR/locking (JR/the-ns 'LoggingInitInfo) (let [this nil l_value (volatile! p_value)]
-        (LoggingInitInfo/jstatic_set_hasRead @l_value))))
+  (let [this nil l_value p_value]
+        (JR/locking (LoggingInitInfo/jstatic_CLASS_LOCK_OBJECT)
+            (LoggingInitInfo/jstatic_set_hasRead l_value))))
 
     
 (defn jm_updateIfNeeded_0 []
-  (JR/locking (JR/the-ns 'LoggingInitInfo) (let [this nil]
-        (if (not (LoggingInitInfo/jstatic_hasRead))
-            (do
-            (LoggingInitInfo/jm_read_0)
-            (LoggingInitInfo/jstatic_set_hasRead true)
-            (if (nil? (LoggingInitInfo/jstatic_logConfigInfoList))
+  (let [this nil]
+        (JR/locking (LoggingInitInfo/jstatic_CLASS_LOCK_OBJECT)
+            (if (not (LoggingInitInfo/jstatic_hasRead))
                 (do
-                (JR/jthrow (JR/jvm-new java.lang.Exception "Read Failed")))))))))
+                (LoggingInitInfo/jm_read_0)
+                (LoggingInitInfo/jstatic_set_hasRead true)
+                (if (nil? (LoggingInitInfo/jstatic_logConfigInfoList))
+                    (do
+                    (JR/jthrow (JR/jvm-new java.lang.Exception "Read Failed")))))))))
 
     
 (defn jm_isValid_0 [this]
@@ -92,8 +100,9 @@
 
     
 (defn jm_set_1 [p_logConfigInfoList]
-  (JR/locking (JR/the-ns 'LoggingInitInfo) (let [this nil l_logConfigInfoList (volatile! p_logConfigInfoList)]
-        (LoggingInitInfo/jstatic_set_logConfigInfoList @l_logConfigInfoList))))
+  (let [this nil l_logConfigInfoList p_logConfigInfoList]
+        (JR/locking (LoggingInitInfo/jstatic_CLASS_LOCK_OBJECT)
+            (LoggingInitInfo/jstatic_set_logConfigInfoList l_logConfigInfoList))))
 
     
 (defn jm_get_0 []

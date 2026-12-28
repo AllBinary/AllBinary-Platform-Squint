@@ -47,8 +47,8 @@
 
     
 (defn jm_updateAlpha_5 [this p_imageModifierUtil p_originalImage p_imageToShow p_index p_alpha]
-  (let [ l_imageModifierUtil (volatile! p_imageModifierUtil) l_originalImage (volatile! p_originalImage) l_imageToShow (volatile! p_imageToShow) l_index (volatile! p_index) l_alpha (volatile! p_alpha)]
-        (JR/invoke @l_imageModifierUtil :jm_setAlpha_4 @l_originalImage @l_imageToShow @l_index @l_alpha)))
+  (let [ l_imageModifierUtil p_imageModifierUtil l_originalImage p_originalImage l_imageToShow p_imageToShow l_index p_index l_alpha p_alpha]
+        (JR/invoke l_imageModifierUtil :jm_setAlpha_4 l_originalImage l_imageToShow l_index l_alpha)))
 (JR/signature 'AlphaProcessor :jm_updateAlpha_5 "Lorg/allbinary/media/image/ImageModifierUtil;Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;II" 'jm_updateAlpha_5)
 
 

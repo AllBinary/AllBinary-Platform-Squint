@@ -38,9 +38,9 @@
 
     
 (defn jinit_3 [this p_delay p_ownerLayerInterface p_gameInput]
-  (let [ l_delay (volatile! p_delay) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (BasicAI/jinit_2 this @l_ownerLayerInterface @l_gameInput) (jinitfields this)
-        (JR/fset this :delay @l_delay))
+  (let [ l_delay p_delay l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (BasicAI/jinit_2 this l_ownerLayerInterface l_gameInput) (jinitfields this)
+        (JR/fset this :delay l_delay))
   this)
 
 (defn jnew_3 [p_delay p_ownerLayerInterface p_gameInput ]
@@ -48,7 +48,7 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_timeFiredInterface (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_timeFiredInterface (volatile! nil)]
         (vreset! l_timeFiredInterface (JR/invoke this :jm_getOwnerLayerInterface_0))
         (if (and (JR/invoke (JR/fget this :maxFireDelayTimeHelper) :jm_isTime_1 (JR/fget (JR/scall 'GameTickTimeDelayHelperFactory :jm_getInstance_0) :startTime)) (< (JR/unchecked-add (JR/invoke @l_timeFiredInterface :jm_getLastFireTime_0) (JR/fget (JR/fget this :maxFireDelayTimeHelper) :delay)) (JR/invoke (JR/fget this :maxFireDelayTimeHelper) :jm_getStartTime_0)))
             (do

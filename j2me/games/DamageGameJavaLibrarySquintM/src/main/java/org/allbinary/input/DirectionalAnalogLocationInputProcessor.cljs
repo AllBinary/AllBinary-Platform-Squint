@@ -48,9 +48,9 @@
 
     
 (defn jinit_1 [this p_inputProcessorArray]
-  (let [ l_inputProcessorArray (volatile! p_inputProcessorArray) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_inputProcessorArray p_inputProcessorArray l_commonStrings (volatile! nil) l_e (volatile! nil)]
     (AnalogLocationInputProcessor/jinit_0 this) (jinitfields this)
-        (JR/fset this :inputProcessorArray @l_inputProcessorArray)
+        (JR/fset this :inputProcessorArray l_inputProcessorArray)
         (try (do
             (JR/fset this :leftGameKeyEvent (JR/invoke (JR/scall 'GameKeyEventFactory :jm_getInstance_0) :jm_getInstanceForInput_2 this (JR/fget (JR/fget this :gameKeyFactory) :LEFT)))
             (JR/fset this :rightGameKeyEvent (JR/invoke (JR/scall 'GameKeyEventFactory :jm_getInstance_0) :jm_getInstanceForInput_2 this (JR/fget (JR/fget this :gameKeyFactory) :RIGHT)))
@@ -69,32 +69,32 @@
 
     
 (defn jm_process_2 [this p_allbinaryLayerManager p_analogLocationInput]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_analogLocationInput (volatile! p_analogLocationInput) l_customGPoint (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_leftTrigger (volatile! nil) l_rightTrigger (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_analogLocationInput p_analogLocationInput l_customGPoint (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_leftTrigger (volatile! nil) l_rightTrigger (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_customGPoint nil)
-            (vreset! l_customGPoint (JR/invoke @l_analogLocationInput :jm_getCustomGPoint_0))
+            (vreset! l_customGPoint (JR/invoke l_analogLocationInput :jm_getCustomGPoint_0))
             (vreset! l_x (JR/invoke @l_customGPoint :jm_getX_0))
             (vreset! l_y (JR/invoke @l_customGPoint :jm_getY_0))
-            (vreset! l_leftTrigger (JR/invoke @l_analogLocationInput :jm_getLeftTrigger_0))
-            (vreset! l_rightTrigger (JR/invoke @l_analogLocationInput :jm_getRightTrigger_0))
+            (vreset! l_leftTrigger (JR/invoke l_analogLocationInput :jm_getLeftTrigger_0))
+            (vreset! l_rightTrigger (JR/invoke l_analogLocationInput :jm_getRightTrigger_0))
             (if (< @l_x 0)
                 (do
-                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :leftGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 @l_allbinaryLayerManager (JR/fget this :leftGameKeyEvent) @l_x))
+                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :leftGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 l_allbinaryLayerManager (JR/fget this :leftGameKeyEvent) @l_x))
                 (if (> @l_x 0)
                 (do
-                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :rightGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 @l_allbinaryLayerManager (JR/fget this :rightGameKeyEvent) @l_x))))
+                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :rightGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 l_allbinaryLayerManager (JR/fget this :rightGameKeyEvent) @l_x))))
             (if (< @l_y 0)
                 (do
-                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :downGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 @l_allbinaryLayerManager (JR/fget this :downGameKeyEvent) @l_y))
+                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :downGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 l_allbinaryLayerManager (JR/fget this :downGameKeyEvent) @l_y))
                 (if (> @l_y 0)
                 (do
-                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :upGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 @l_allbinaryLayerManager (JR/fget this :upGameKeyEvent) @l_y))))
+                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :upGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 l_allbinaryLayerManager (JR/fget this :upGameKeyEvent) @l_y))))
             (if (> @l_leftTrigger 0)
                 (do
-                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :leftTriggerGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 @l_allbinaryLayerManager (JR/fget this :leftTriggerGameKeyEvent) @l_leftTrigger)))
+                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :leftTriggerGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 l_allbinaryLayerManager (JR/fget this :leftTriggerGameKeyEvent) @l_leftTrigger)))
             (if (> @l_rightTrigger 0)
                 (do
-                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :rightTriggerGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 @l_allbinaryLayerManager (JR/fget this :rightTriggerGameKeyEvent) @l_rightTrigger))))
+                (JR/invoke (JR/aget* (JR/fget this :inputProcessorArray) (JR/invoke (JR/fget this :rightTriggerGameKeyEvent) :jm_getKey_0)) :jm_processAnalog_3 l_allbinaryLayerManager (JR/fget this :rightTriggerGameKeyEvent) @l_rightTrigger))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

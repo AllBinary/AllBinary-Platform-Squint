@@ -45,10 +45,10 @@
 
     
 (defn jinit_2 [this p_text p_basicColor]
-  (let [ l_text (volatile! p_text) l_basicColor (volatile! p_basicColor)]
+  (let [ l_text p_text l_basicColor p_basicColor]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :text @l_text)
-        (JR/fset this :basicColor @l_basicColor))
+        (JR/fset this :text l_text)
+        (JR/fset this :basicColor l_basicColor))
   this)
 
 (defn jnew_2 [p_text p_basicColor ]
@@ -56,8 +56,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :topScoresWidth (JR/ishr (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :text)) 1))
         (JR/fset this :fontHeight (JR/invoke @l_font :jm_getHeight_0))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
@@ -65,17 +65,17 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_width (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
+  (let [ l_graphics p_graphics l_width (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
         (vreset! l_width (JR/aget* (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLast_0) (JR/fget (JR/fget this :displayInfoSingleton) :WIDTH)))
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (JR/invoke this :jm_getBasicColorP_0) :jm_intValue_0))
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :text) (int (JR/unchecked-subtract (JR/ishr @l_width 1) (JR/fget this :topScoresWidth))) (JR/fget this :fontHeight) (JR/fget this :anchor))))
+        (JR/invoke l_graphics :jm_setColor_1 (JR/invoke (SimpleTextPaintable/jm_getBasicColorP_0 this) :jm_intValue_0))
+        (JR/invoke l_graphics :jm_drawString_4 (JR/fget this :text) (int (JR/unchecked-subtract (JR/ishr @l_width 1) (JR/fget this :topScoresWidth))) (JR/fget this :fontHeight) (JR/fget this :anchor))))
 (JR/signature 'SimpleTextPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/fset this :basicColor @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/fset this :basicColor l_basicColor)))
 (JR/signature 'SimpleTextPaintable :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
@@ -85,8 +85,8 @@
 
     
 (defn jm_setText_1 [this p_text]
-  (let [ l_text (volatile! p_text)]
-        (JR/fset this :text @l_text)
+  (let [ l_text p_text]
+        (JR/fset this :text l_text)
         (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
 (JR/signature 'SimpleTextPaintable :jm_setText_1 "Ljava/lang/String;" 'jm_setText_1)
 

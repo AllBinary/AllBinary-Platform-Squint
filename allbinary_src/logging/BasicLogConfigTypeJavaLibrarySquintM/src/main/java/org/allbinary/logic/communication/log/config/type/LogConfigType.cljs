@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_name p_description]
-  (let [ l_name (volatile! p_name) l_description (volatile! p_description)]
+  (let [ l_name p_name l_description p_description]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :description @l_description))
+        (JR/fset this :name l_name)
+        (JR/fset this :description l_description))
   this)
 
 (defn jnew_2 [p_name p_description ]
@@ -54,14 +54,14 @@
 
     
 (defn jm_setName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :name @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :name l_value)))
 (JR/signature 'LogConfigType :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_setDescription_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :description @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :description l_value)))
 (JR/signature 'LogConfigType :jm_setDescription_1 "Ljava/lang/String;" 'jm_setDescription_1)
 
 

@@ -35,7 +35,7 @@
 (defn jinit_0 [this]
   (let []
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0))
+        (InputAutomationTypeJPanel/jm_initComponents_0 this))
   this)
 
 (defn jnew_0 []
@@ -48,8 +48,8 @@
 
     
 (defn jm_setInputAutomationTypeJComboBox_1 [this p_inputAutomationTypeJComboBox]
-  (let [ l_inputAutomationTypeJComboBox (volatile! p_inputAutomationTypeJComboBox)]
-        (JR/fset this :inputAutomationTypeJComboBox @l_inputAutomationTypeJComboBox)))
+  (let [ l_inputAutomationTypeJComboBox p_inputAutomationTypeJComboBox]
+        (JR/fset this :inputAutomationTypeJComboBox l_inputAutomationTypeJComboBox)))
 (JR/signature 'InputAutomationTypeJPanel :jm_setInputAutomationTypeJComboBox_1 "Ljavax/swing/JComboBox;" 'jm_setInputAutomationTypeJComboBox_1)
 
     

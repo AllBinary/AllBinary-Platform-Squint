@@ -120,9 +120,9 @@
 
     
 (defn jinit_1_oLjavax_servlet_http_HttpServletRequest_ [this p_request]
-  (let [ l_request (volatile! p_request)]
+  (let [ l_request p_request]
     nil (jinitfields this)
-        (JR/invoke this :jm_getFormData_1 (JR/invoke (RequestParams/jnew_1 @l_request) :jm_toHashMap_0))
+        (StoreFront/jm_getFormData_1 this (JR/invoke (RequestParams/jnew_1 l_request) :jm_toHashMap_0))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "TWB- needs update for adding and updating context configuration - currently defaults to admin context config" this "StoreFront")))
@@ -138,10 +138,10 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_domDocumentString (volatile! nil) l_document (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_domDocumentString (volatile! nil) l_document (volatile! nil)]
     nil (jinitfields this)
-        (JR/invoke this :jm_getFormData_1 @l_hashMap)
-        (vreset! l_domDocumentString (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :CONFIGURATION)))
+        (StoreFront/jm_getFormData_1 this l_hashMap)
+        (vreset! l_domDocumentString (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :CONFIGURATION)))
         (if (nil? @l_domDocumentString)
             (do
             (vreset! l_document (JR/scall 'DomDocumentHelper :jm_create_1 @l_domDocumentString))
@@ -150,8 +150,8 @@
 
     
 (defn jm_isColumn_1 [this p_columnName]
-  (let [ l_columnName (volatile! p_columnName)]
-        (if (or (== (JR/invoke @l_columnName :jm_compareTo_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)) 0) (== (JR/invoke @l_columnName :jm_compareTo_1 (JR/sget 'UserData "MAINEMAIL")) 0))
+  (let [ l_columnName p_columnName]
+        (if (or (== (JR/invoke l_columnName :jm_compareTo_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)) 0) (== (JR/invoke l_columnName :jm_compareTo_1 (JR/sget 'UserData "MAINEMAIL")) 0))
             (do
             true)
             (do
@@ -160,68 +160,68 @@
 
     
 (defn jm_createPath_2 [this p_key p_hashMap]
-  (let [ l_key (volatile! p_key) l_hashMap (volatile! p_hashMap)]
-        (AbPath/jnew_2 (JR/invoke this :jm_create_3 (JR/fget this :EMPTY_STRING) @l_key @l_hashMap) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
+  (let [ l_key p_key l_hashMap p_hashMap]
+        (AbPath/jnew_2 (StoreFront/jm_create_3 this (JR/fget this :EMPTY_STRING) l_key l_hashMap) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
 (JR/signature 'StoreFront :jm_createPath_2 "Ljava/lang/String;Ljava/util/HashMap;" 'jm_createPath_2)
 
     
 (defn jm_createPath_3 [this p_append p_key p_hashMap]
-  (let [ l_append (volatile! p_append) l_key (volatile! p_key) l_hashMap (volatile! p_hashMap)]
-        (AbPath/jnew_2 (JR/invoke this :jm_create_3 @l_append @l_key @l_hashMap) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
+  (let [ l_append p_append l_key p_key l_hashMap p_hashMap]
+        (AbPath/jnew_2 (StoreFront/jm_create_3 this l_append l_key l_hashMap) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
 (JR/signature 'StoreFront :jm_createPath_3 "Ljava/lang/String;Ljava/lang/String;Ljava/util/HashMap;" 'jm_createPath_3)
 
     
 (defn jm_get_2 [this p_key p_hashMap]
-  (let [ l_key (volatile! p_key) l_hashMap (volatile! p_hashMap)]
-        (JR/invoke this :jm_create_3 (JR/fget this :EMPTY_STRING) @l_key @l_hashMap)))
+  (let [ l_key p_key l_hashMap p_hashMap]
+        (StoreFront/jm_create_3 this (JR/fget this :EMPTY_STRING) l_key l_hashMap)))
 (JR/signature 'StoreFront :jm_get_2 "Ljava/lang/String;Ljava/util/HashMap;" 'jm_get_2)
 
     
 (defn jm_create_3 [this p_append p_key p_hashMap]
-  (let [ l_append (volatile! p_append) l_key (volatile! p_key) l_hashMap (volatile! p_hashMap) l_path (volatile! nil)]
-        (vreset! l_path (JR/invoke @l_hashMap :jm_get_1 @l_key))
+  (let [ l_append p_append l_key p_key l_hashMap p_hashMap l_path (volatile! nil)]
+        (vreset! l_path (JR/invoke l_hashMap :jm_get_1 l_key))
         (if (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_path)
             (do
             (JR/fget this :EMPTY_STRING))
             (do
-            (if (JR/invoke this :jm_isColumn_1 @l_path)
+            (if (StoreFront/jm_isColumn_1 this @l_path)
                 (do
-                (str (JR/s (JR/invoke @l_hashMap :jm_get_1 @l_path)) (JR/s @l_append)))
+                (str (JR/s (JR/invoke l_hashMap :jm_get_1 @l_path)) (JR/s l_append)))
                 (do
                 @l_path))))))
 (JR/signature 'StoreFront :jm_create_3 "Ljava/lang/String;Ljava/lang/String;Ljava/util/HashMap;" 'jm_create_3)
 
     
 (defn jm_getFormData_1 [this p_storeHashMap]
-  (let [ l_storeHashMap (volatile! p_storeHashMap) l_storeFrontData (volatile! nil)]
+  (let [ l_storeHashMap p_storeHashMap l_storeFrontData (volatile! nil)]
         (vreset! l_storeFrontData (JR/scall 'StoreFrontData :jm_getInstance_0))
-        (JR/fset this :name (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :NAME)))
-        (JR/fset this :basketName (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :NAME)))
-        (JR/fset this :homeHostName (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :HOMEHOSTNAME)))
-        (JR/fset this :homeHostNamePath (JR/invoke this :jm_createPath_2 (JR/fget @l_storeFrontData :HOMEHOSTNAMEPATH) @l_storeHashMap))
-        (JR/fset this :hostName (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :HOSTNAME)))
-        (JR/fset this :hostNamePath (JR/invoke this :jm_createPath_2 (JR/fget @l_storeFrontData :HOSTNAMEPATH) @l_storeHashMap))
-        (JR/fset this :testHomeHostName (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTHOMEHOSTNAME)))
-        (JR/fset this :testHomeHostNamePath (JR/invoke this :jm_createPath_2 (JR/fget @l_storeFrontData :TESTHOMEHOSTNAMEPATH) @l_storeHashMap))
-        (JR/fset this :testHostName (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTHOSTNAME)))
-        (JR/fset this :testHostNamePath (JR/invoke this :jm_createPath_2 (JR/fget @l_storeFrontData :TESTHOSTNAMEPATH) @l_storeHashMap))
-        (JR/fset this :imagePath (JR/invoke this :jm_createPath_3 (StoreFront/jstatic_RESOURCES) (JR/fget @l_storeFrontData :IMAGEPATH) @l_storeHashMap))
-        (JR/fset this :staticPath (JR/invoke this :jm_createPath_3 (str (JR/s " Products") (JR/s (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))) (JR/fget @l_storeFrontData :STATICPATH) @l_storeHashMap))
-        (JR/fset this :categoryPath (JR/invoke this :jm_createPath_3 (StoreFront/jstatic_RESOURCES) (JR/fget @l_storeFrontData :CATEGORYPATH) @l_storeHashMap))
-        (JR/fset this :inventoryControl (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :INVENTORYCONTROL)))
-        (JR/fset this :subStores (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :SUBSTORES)))
-        (JR/fset this :tagLocation (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TAGLOCATION)))
-        (JR/fset this :packageLocation (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :PACKAGELOCATION)))
-        (JR/fset this :ftp (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :FTP)))
-        (JR/fset this :ftpPath (JR/invoke this :jm_createPath_2 (JR/fget @l_storeFrontData :FTPPATH) @l_storeHashMap))
-        (JR/fset this :ftpUserName (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :FTPUSERNAME)))
-        (JR/fset this :ftpPassword (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :FTPPASSWORD)))
-        (JR/fset this :testFtp (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTFTP)))
-        (JR/fset this :testFtpPath (JR/invoke this :jm_createPath_2 (JR/fget @l_storeFrontData :TESTFTPPATH) @l_storeHashMap))
-        (JR/fset this :testFtpUserName (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTFTPUSERNAME)))
-        (JR/fset this :testFtpPassword (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTFTPPASSWORD)))
-        (JR/fset this :timeCreated (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED)))
-        (JR/fset this :lastModified (JR/invoke @l_storeHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :LASTMODIFIED)))))
+        (JR/fset this :name (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :NAME)))
+        (JR/fset this :basketName (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :NAME)))
+        (JR/fset this :homeHostName (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :HOMEHOSTNAME)))
+        (JR/fset this :homeHostNamePath (StoreFront/jm_createPath_2 this (JR/fget @l_storeFrontData :HOMEHOSTNAMEPATH) l_storeHashMap))
+        (JR/fset this :hostName (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :HOSTNAME)))
+        (JR/fset this :hostNamePath (StoreFront/jm_createPath_2 this (JR/fget @l_storeFrontData :HOSTNAMEPATH) l_storeHashMap))
+        (JR/fset this :testHomeHostName (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTHOMEHOSTNAME)))
+        (JR/fset this :testHomeHostNamePath (StoreFront/jm_createPath_2 this (JR/fget @l_storeFrontData :TESTHOMEHOSTNAMEPATH) l_storeHashMap))
+        (JR/fset this :testHostName (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTHOSTNAME)))
+        (JR/fset this :testHostNamePath (StoreFront/jm_createPath_2 this (JR/fget @l_storeFrontData :TESTHOSTNAMEPATH) l_storeHashMap))
+        (JR/fset this :imagePath (StoreFront/jm_createPath_3 this (StoreFront/jstatic_RESOURCES) (JR/fget @l_storeFrontData :IMAGEPATH) l_storeHashMap))
+        (JR/fset this :staticPath (StoreFront/jm_createPath_3 this (str (JR/s " Products") (JR/s (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))) (JR/fget @l_storeFrontData :STATICPATH) l_storeHashMap))
+        (JR/fset this :categoryPath (StoreFront/jm_createPath_3 this (StoreFront/jstatic_RESOURCES) (JR/fget @l_storeFrontData :CATEGORYPATH) l_storeHashMap))
+        (JR/fset this :inventoryControl (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :INVENTORYCONTROL)))
+        (JR/fset this :subStores (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :SUBSTORES)))
+        (JR/fset this :tagLocation (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TAGLOCATION)))
+        (JR/fset this :packageLocation (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :PACKAGELOCATION)))
+        (JR/fset this :ftp (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :FTP)))
+        (JR/fset this :ftpPath (StoreFront/jm_createPath_2 this (JR/fget @l_storeFrontData :FTPPATH) l_storeHashMap))
+        (JR/fset this :ftpUserName (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :FTPUSERNAME)))
+        (JR/fset this :ftpPassword (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :FTPPASSWORD)))
+        (JR/fset this :testFtp (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTFTP)))
+        (JR/fset this :testFtpPath (StoreFront/jm_createPath_2 this (JR/fget @l_storeFrontData :TESTFTPPATH) l_storeHashMap))
+        (JR/fset this :testFtpUserName (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTFTPUSERNAME)))
+        (JR/fset this :testFtpPassword (JR/invoke l_storeHashMap :jm_get_1 (JR/fget @l_storeFrontData :TESTFTPPASSWORD)))
+        (JR/fset this :timeCreated (JR/invoke l_storeHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED)))
+        (JR/fset this :lastModified (JR/invoke l_storeHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :LASTMODIFIED)))))
 (JR/signature 'StoreFront :jm_getFormData_1 "Ljava/util/HashMap;" 'jm_getFormData_1)
 
     
@@ -629,170 +629,170 @@
 
     
 (defn jm_setName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :name @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :name l_value)))
 (JR/signature 'StoreFront :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_setBasketName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :basketName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :basketName l_value)))
 (JR/signature 'StoreFront :jm_setBasketName_1 "Ljava/lang/String;" 'jm_setBasketName_1)
 
     
 (defn jm_setHomeHostName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :homeHostName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :homeHostName l_value)))
 (JR/signature 'StoreFront :jm_setHomeHostName_1 "Ljava/lang/String;" 'jm_setHomeHostName_1)
 
     
 (defn jm_setHomeHostNamePath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :homeHostNamePath (AbPath/jnew_2 @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+  (let [ l_value p_value]
+        (JR/fset this :homeHostNamePath (AbPath/jnew_2 l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
 (JR/signature 'StoreFront :jm_setHomeHostNamePath_1 "Ljava/lang/String;" 'jm_setHomeHostNamePath_1)
 
     
 (defn jm_setHostName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :hostName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :hostName l_value)))
 (JR/signature 'StoreFront :jm_setHostName_1 "Ljava/lang/String;" 'jm_setHostName_1)
 
     
 (defn jm_setHostNamePath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :hostNamePath (AbPath/jnew_2 @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+  (let [ l_value p_value]
+        (JR/fset this :hostNamePath (AbPath/jnew_2 l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
 (JR/signature 'StoreFront :jm_setHostNamePath_1 "Ljava/lang/String;" 'jm_setHostNamePath_1)
 
     
 (defn jm_setTestHomeHostName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testHomeHostName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :testHomeHostName l_value)))
 (JR/signature 'StoreFront :jm_setTestHomeHostName_1 "Ljava/lang/String;" 'jm_setTestHomeHostName_1)
 
     
 (defn jm_setTestHomeHostNamePath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testHomeHostNamePath (AbPath/jnew_2 @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+  (let [ l_value p_value]
+        (JR/fset this :testHomeHostNamePath (AbPath/jnew_2 l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
 (JR/signature 'StoreFront :jm_setTestHomeHostNamePath_1 "Ljava/lang/String;" 'jm_setTestHomeHostNamePath_1)
 
     
 (defn jm_setTestHostName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testHostName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :testHostName l_value)))
 (JR/signature 'StoreFront :jm_setTestHostName_1 "Ljava/lang/String;" 'jm_setTestHostName_1)
 
     
 (defn jm_setTestHostNamePath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testHostNamePath (AbPath/jnew_2 @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+  (let [ l_value p_value]
+        (JR/fset this :testHostNamePath (AbPath/jnew_2 l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
 (JR/signature 'StoreFront :jm_setTestHostNamePath_1 "Ljava/lang/String;" 'jm_setTestHostNamePath_1)
 
     
 (defn jm_setImagePath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :imagePath (AbPath/jnew_2 @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+  (let [ l_value p_value]
+        (JR/fset this :imagePath (AbPath/jnew_2 l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
 (JR/signature 'StoreFront :jm_setImagePath_1 "Ljava/lang/String;" 'jm_setImagePath_1)
 
     
 (defn jm_setStaticPath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :staticPath (AbPath/jnew_2 @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+  (let [ l_value p_value]
+        (JR/fset this :staticPath (AbPath/jnew_2 l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
 (JR/signature 'StoreFront :jm_setStaticPath_1 "Ljava/lang/String;" 'jm_setStaticPath_1)
 
     
 (defn jm_setCategoryPath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :categoryPath (AbPath/jnew_2 @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+  (let [ l_value p_value]
+        (JR/fset this :categoryPath (AbPath/jnew_2 l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
 (JR/signature 'StoreFront :jm_setCategoryPath_1 "Ljava/lang/String;" 'jm_setCategoryPath_1)
 
     
 (defn jm_setSubStores_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :subStores @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :subStores l_value)))
 (JR/signature 'StoreFront :jm_setSubStores_1 "Ljava/lang/String;" 'jm_setSubStores_1)
 
     
 (defn jm_setTagLocation_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :tagLocation @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :tagLocation l_value)))
 (JR/signature 'StoreFront :jm_setTagLocation_1 "Ljava/lang/String;" 'jm_setTagLocation_1)
 
     
 (defn jm_setPackageLocation_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :packageLocation @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :packageLocation l_value)))
 (JR/signature 'StoreFront :jm_setPackageLocation_1 "Ljava/lang/String;" 'jm_setPackageLocation_1)
 
     
 (defn jm_setInventoryControl_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :inventoryControl @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :inventoryControl l_value)))
 (JR/signature 'StoreFront :jm_setInventoryControl_1 "Ljava/lang/String;" 'jm_setInventoryControl_1)
 
     
 (defn jm_getPackageLocation_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :packageLocation @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :packageLocation l_value)))
 (JR/signature 'StoreFront :jm_getPackageLocation_1 "Ljava/lang/String;" 'jm_getPackageLocation_1)
 
     
 (defn jm_setFtp_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :ftp @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :ftp l_value)))
 (JR/signature 'StoreFront :jm_setFtp_1 "Ljava/lang/String;" 'jm_setFtp_1)
 
     
 (defn jm_setFtpUserName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :ftpUserName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :ftpUserName l_value)))
 (JR/signature 'StoreFront :jm_setFtpUserName_1 "Ljava/lang/String;" 'jm_setFtpUserName_1)
 
     
 (defn jm_setFtpPassword_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :ftpPassword @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :ftpPassword l_value)))
 (JR/signature 'StoreFront :jm_setFtpPassword_1 "Ljava/lang/String;" 'jm_setFtpPassword_1)
 
     
 (defn jm_setTestFtp_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testFtp @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :testFtp l_value)))
 (JR/signature 'StoreFront :jm_setTestFtp_1 "Ljava/lang/String;" 'jm_setTestFtp_1)
 
     
 (defn jm_setTestFtpUserName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testFtpUserName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :testFtpUserName l_value)))
 (JR/signature 'StoreFront :jm_setTestFtpUserName_1 "Ljava/lang/String;" 'jm_setTestFtpUserName_1)
 
     
 (defn jm_setTestFtpPassword_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testFtpPassword @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :testFtpPassword l_value)))
 (JR/signature 'StoreFront :jm_setTestFtpPassword_1 "Ljava/lang/String;" 'jm_setTestFtpPassword_1)
 
     
 (defn jm_setTimeCreated_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :timeCreated @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :timeCreated l_value)))
 (JR/signature 'StoreFront :jm_setTimeCreated_1 "Ljava/lang/String;" 'jm_setTimeCreated_1)
 
     
 (defn jm_setLastModified_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :lastModified @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :lastModified l_value)))
 (JR/signature 'StoreFront :jm_setLastModified_1 "Ljava/lang/String;" 'jm_setLastModified_1)
 
     
 (defn jm_setFtpPath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :ftpPath (AbPath/jnew_2 @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+  (let [ l_value p_value]
+        (JR/fset this :ftpPath (AbPath/jnew_2 l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
 (JR/signature 'StoreFront :jm_setFtpPath_1 "Ljava/lang/String;" 'jm_setFtpPath_1)
 
     
 (defn jm_setTestFtpPath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :testFtpPath (AbPath/jnew_2 @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+  (let [ l_value p_value]
+        (JR/fset this :testFtpPath (AbPath/jnew_2 l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
 (JR/signature 'StoreFront :jm_setTestFtpPath_1 "Ljava/lang/String;" 'jm_setTestFtpPath_1)
 
     
@@ -812,9 +812,9 @@
 
     
 (defn jm_install_2 [this p_current p_total]
-  (let [ l_current (volatile! p_current) l_total (volatile! p_total) l_stringBuffer (volatile! nil) l_viewPath (volatile! nil) l_fromDirectoryAbPath (volatile! nil) l_fromSpecialDirectoryAbPath (volatile! nil) l_toDirectoryAbPath (volatile! nil) l_viewTotal (volatile! nil) l_installTotal (volatile! nil) l_file (volatile! nil) l_halfViewTotal (volatile! nil) l_e (volatile! nil)]
+  (let [ l_current p_current l_total p_total l_stringBuffer (volatile! nil) l_viewPath (volatile! nil) l_fromDirectoryAbPath (volatile! nil) l_fromSpecialDirectoryAbPath (volatile! nil) l_toDirectoryAbPath (volatile! nil) l_viewTotal (volatile! nil) l_installTotal (volatile! nil) l_file (volatile! nil) l_halfViewTotal (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (if (not (JR/invoke this :jm_createDirectories_0))
+            (if (not (StoreFront/jm_createDirectories_0 this))
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception "Unable to create store directories"))))
             (vreset! l_stringBuffer (StringMaker/jnew_0))
@@ -836,32 +836,32 @@
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getName_0))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
             (vreset! l_toDirectoryAbPath (AbPath/jnew_2 (JR/to-string-of @l_stringBuffer) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
-            (if (== @l_current 0)
+            (if (== l_current 0)
                 (do
                 (if (not (JR/invoke (JR/fget this :directory) :jm_create_1 @l_toDirectoryAbPath))
                     (do
                     (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Unable to create store view directory: ") (JR/s (JR/to-string-of @l_toDirectoryAbPath)))))))))
-            (vreset! l_viewTotal (JR/idiv (JR/imul @l_total 85) 100))
-            (vreset! l_installTotal (JR/idiv (JR/imul @l_total 93) 100))
-            (if (< @l_current @l_viewTotal)
+            (vreset! l_viewTotal (JR/idiv (JR/imul l_total 85) 100))
+            (vreset! l_installTotal (JR/idiv (JR/imul l_total 93) 100))
+            (if (< l_current @l_viewTotal)
                 (do
                 (vreset! l_file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 @l_fromSpecialDirectoryAbPath))
                 (if (JR/invoke @l_file :jm_isDirectory_0)
                     (do
                     (vreset! l_halfViewTotal (JR/idiv @l_viewTotal 2))
-                    (if (< @l_current @l_halfViewTotal)
+                    (if (< l_current @l_halfViewTotal)
                         (do
-                        (JR/invoke this :jm_installViews_4 @l_fromSpecialDirectoryAbPath @l_toDirectoryAbPath @l_current @l_halfViewTotal))
-                        (if (< @l_current @l_viewTotal)
+                        (StoreFront/jm_installViews_4 this @l_fromSpecialDirectoryAbPath @l_toDirectoryAbPath l_current @l_halfViewTotal))
+                        (if (< l_current @l_viewTotal)
                         (do
-                        (JR/invoke this :jm_installViews_4 @l_fromDirectoryAbPath @l_toDirectoryAbPath (int (JR/unchecked-subtract @l_current @l_halfViewTotal)) (int (JR/unchecked-subtract @l_viewTotal @l_halfViewTotal)))))))
+                        (StoreFront/jm_installViews_4 this @l_fromDirectoryAbPath @l_toDirectoryAbPath (int (JR/unchecked-subtract l_current @l_halfViewTotal)) (int (JR/unchecked-subtract @l_viewTotal @l_halfViewTotal)))))))
                     (do
-                    (JR/invoke this :jm_installViews_4 @l_fromDirectoryAbPath @l_toDirectoryAbPath @l_current @l_viewTotal))))
-                (if (< @l_current @l_installTotal)
+                    (StoreFront/jm_installViews_4 this @l_fromDirectoryAbPath @l_toDirectoryAbPath l_current @l_viewTotal))))
+                (if (< l_current @l_installTotal)
                 (do
-                (JR/invoke this :jm_installResources_3 @l_fromDirectoryAbPath (int (JR/unchecked-subtract @l_current @l_viewTotal)) (int (JR/unchecked-subtract @l_installTotal @l_viewTotal))))
+                (StoreFront/jm_installResources_3 this @l_fromDirectoryAbPath (int (JR/unchecked-subtract l_current @l_viewTotal)) (int (JR/unchecked-subtract @l_installTotal @l_viewTotal))))
                 (do
-                (JR/invoke this :jm_installMedia_3 @l_fromDirectoryAbPath (int (JR/unchecked-subtract @l_current @l_installTotal)) (int (JR/unchecked-subtract @l_total @l_installTotal)))))))
+                (StoreFront/jm_installMedia_3 this @l_fromDirectoryAbPath (int (JR/unchecked-subtract l_current @l_installTotal)) (int (JR/unchecked-subtract l_total @l_installTotal)))))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGSERROR))
@@ -872,15 +872,15 @@
 
     
 (defn jm_installViews_4 [this p_fromDirectoryAbPath p_toDirectoryAbPath p_current p_total]
-  (let [ l_fromDirectoryAbPath (volatile! p_fromDirectoryAbPath) l_toDirectoryAbPath (volatile! p_toDirectoryAbPath) l_current (volatile! p_current) l_total (volatile! p_total)]
-        (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_copyDirectoryPortion_6 @l_fromDirectoryAbPath @l_toDirectoryAbPath true false @l_current @l_total)))
+  (let [ l_fromDirectoryAbPath p_fromDirectoryAbPath l_toDirectoryAbPath p_toDirectoryAbPath l_current p_current l_total p_total]
+        (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_copyDirectoryPortion_6 l_fromDirectoryAbPath l_toDirectoryAbPath true false l_current l_total)))
 (JR/signature 'StoreFront :jm_installViews_4 "Lorg/allbinary/logic/io/path/AbPath;Lorg/allbinary/logic/io/path/AbPath;II" 'jm_installViews_4)
 
     
 (defn jm_installResources_3 [this p_fromDirectoryAbPath p_current p_total]
-  (let [ l_fromDirectoryAbPath (volatile! p_fromDirectoryAbPath) l_current (volatile! p_current) l_total (volatile! p_total) l_stringBuffer (volatile! nil) l_installCategoryAbPath (volatile! nil) l_categoryAbPath (volatile! nil)]
+  (let [ l_fromDirectoryAbPath p_fromDirectoryAbPath l_current p_current l_total p_total l_stringBuffer (volatile! nil) l_installCategoryAbPath (volatile! nil) l_categoryAbPath (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_fromDirectoryAbPath))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_fromDirectoryAbPath))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
         (JR/invoke @l_stringBuffer :jm_append_1 "Resources")
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
@@ -891,21 +891,21 @@
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getCategoryPath_0))
         (vreset! l_categoryAbPath (AbPath/jnew_2 (JR/to-string-of @l_stringBuffer) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
-        (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_copyDirectoryPortion_6 @l_installCategoryAbPath @l_categoryAbPath true false @l_current @l_total)))
+        (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_copyDirectoryPortion_6 @l_installCategoryAbPath @l_categoryAbPath true false l_current l_total)))
 (JR/signature 'StoreFront :jm_installResources_3 "Lorg/allbinary/logic/io/path/AbPath;II" 'jm_installResources_3)
 
     
 (defn jm_installMedia_3 [this p_fromDirectoryAbPath p_current p_total]
-  (let [ l_fromDirectoryAbPath (volatile! p_fromDirectoryAbPath) l_current (volatile! p_current) l_total (volatile! p_total) l_stringBuffer (volatile! nil) l_viewStoreImagesDirectoryAbPath (volatile! nil) l_storeAbPath (volatile! nil)]
+  (let [ l_fromDirectoryAbPath p_fromDirectoryAbPath l_current p_current l_total p_total l_stringBuffer (volatile! nil) l_viewStoreImagesDirectoryAbPath (volatile! nil) l_storeAbPath (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_fromDirectoryAbPath))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_fromDirectoryAbPath))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'FREEBLISKET_PATH_GLOBALS :jm_getInstance_0) :TEMPLATEPATH))
         (JR/invoke @l_stringBuffer :jm_append_1 "images")
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
         (vreset! l_viewStoreImagesDirectoryAbPath (AbPath/jnew_2 (JR/to-string-of @l_stringBuffer) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
         (vreset! l_storeAbPath (AbPath/jnew_2 (str (JR/s (JR/scall 'URLGLOBALS :jm_getWebappPath_0)) (JR/s (JR/invoke this :jm_getCurrentHomeHostNamePath_0))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
-        (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_copyDirectoryPortion_6 @l_viewStoreImagesDirectoryAbPath @l_storeAbPath true false @l_current @l_total)))
+        (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_copyDirectoryPortion_6 @l_viewStoreImagesDirectoryAbPath @l_storeAbPath true false l_current l_total)))
 (JR/signature 'StoreFront :jm_installMedia_3 "Lorg/allbinary/logic/io/path/AbPath;II" 'jm_installMedia_3)
 
     
@@ -992,8 +992,8 @@
 
     
 (defn jm_setContextConfigurationInterface_1 [this p_contextConfigurationInterface]
-  (let [ l_contextConfigurationInterface (volatile! p_contextConfigurationInterface)]
-        (JR/fset this :contextConfigurationInterface @l_contextConfigurationInterface)))
+  (let [ l_contextConfigurationInterface p_contextConfigurationInterface]
+        (JR/fset this :contextConfigurationInterface l_contextConfigurationInterface)))
 (JR/signature 'StoreFront :jm_setContextConfigurationInterface_1 "Lorg/allbinary/business/context/configuration/ContextConfigurationInterface;" 'jm_setContextConfigurationInterface_1)
 
 

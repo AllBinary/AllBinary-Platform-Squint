@@ -59,8 +59,8 @@
 
     
 (defn jm_setRows_1 [this p_rows]
-  (let [ l_rows (volatile! p_rows)]
-        (JR/fset this :rows @l_rows)))
+  (let [ l_rows p_rows]
+        (JR/fset this :rows l_rows)))
 (JR/signature 'ImageUnifierProperties :jm_setRows_1 "Ljava/lang/Integer;" 'jm_setRows_1)
 
     
@@ -70,8 +70,8 @@
 
     
 (defn jm_setColumns_1 [this p_columns]
-  (let [ l_columns (volatile! p_columns)]
-        (JR/fset this :columns @l_columns)))
+  (let [ l_columns p_columns]
+        (JR/fset this :columns l_columns)))
 (JR/signature 'ImageUnifierProperties :jm_setColumns_1 "Ljava/lang/Integer;" 'jm_setColumns_1)
 
     
@@ -81,8 +81,8 @@
 
     
 (defn jm_setImageUnifierCell_1 [this p_imageUnifierCell]
-  (let [ l_imageUnifierCell (volatile! p_imageUnifierCell)]
-        (JR/fset this :imageUnifierCell @l_imageUnifierCell)))
+  (let [ l_imageUnifierCell p_imageUnifierCell]
+        (JR/fset this :imageUnifierCell l_imageUnifierCell)))
 (JR/signature 'ImageUnifierProperties :jm_setImageUnifierCell_1 "Lorg/allbinary/media/image/ImageUnifierCell;" 'jm_setImageUnifierCell_1)
 
 

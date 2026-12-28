@@ -35,9 +35,9 @@
 
     
 (defn jinit_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (KeyPressesAI/jinit_3 this @l_hashtable @l_ownerLayerInterface @l_gameInput) (jinitfields this)
-        (JR/invoke this :jm_update_0))
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (KeyPressesAI/jinit_3 this l_hashtable l_ownerLayerInterface l_gameInput) (jinitfields this)
+        (MultiKeyPressesAI/jm_update_0 this))
   this)
 
 (defn jnew_3 [p_hashtable p_ownerLayerInterface p_gameInput ]
@@ -45,7 +45,7 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager]
         nil))
 (JR/signature 'MultiKeyPressesAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
@@ -77,7 +77,7 @@
         (if (JR/invoke (JR/fget this :toggleTimeHelper) :jm_isTime_1 (JR/fget (JR/fget this :gameTickTimeDelayHelper) :startTime))
             (do
             (JR/invoke-super 'KeyPressesAI this :jm_toggle_0)
-            (JR/invoke this :jm_update_0)))))
+            (MultiKeyPressesAI/jm_update_0 this)))))
 
     
 (defn jm_disable_0 [this]
@@ -85,7 +85,7 @@
         (if (JR/invoke (JR/fget this :toggleTimeHelper) :jm_isTime_1 (JR/fget (JR/fget this :gameTickTimeDelayHelper) :startTime))
             (do
             (JR/invoke-super 'KeyPressesAI this :jm_disable_0)
-            (JR/invoke this :jm_update_0)))))
+            (MultiKeyPressesAI/jm_update_0 this)))))
 
     
 (defn jm_enable_0 [this]
@@ -93,7 +93,7 @@
         (if (JR/invoke (JR/fget this :toggleTimeHelper) :jm_isTime_1 (JR/fget (JR/fget this :gameTickTimeDelayHelper) :startTime))
             (do
             (JR/invoke-super 'KeyPressesAI this :jm_enable_0)
-            (JR/invoke this :jm_update_0)))))
+            (MultiKeyPressesAI/jm_update_0 this)))))
 
 
 

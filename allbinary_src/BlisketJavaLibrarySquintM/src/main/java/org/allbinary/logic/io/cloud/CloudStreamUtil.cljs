@@ -49,8 +49,8 @@
 
     
 (defn jm_getFile_1 [this p_file]
-  (let [ l_file (volatile! p_file) l_inputStream (volatile! nil) l_available (volatile! nil)]
-        (vreset! l_inputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 @l_file))
+  (let [ l_file p_file l_inputStream (volatile! nil) l_available (volatile! nil)]
+        (vreset! l_inputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 l_file))
         (vreset! l_available (JR/invoke @l_inputStream :jm_available_0))
         (if (> @l_available 0)
             (do
@@ -62,8 +62,8 @@
 
     
 (defn jm_getFileAnyWhere_1 [this p_file]
-  (let [ l_file (volatile! p_file) l_inputStream (volatile! nil) l_available (volatile! nil)]
-        (vreset! l_inputStream (AbFileLocalInputStream/jnew_1 @l_file))
+  (let [ l_file p_file l_inputStream (volatile! nil) l_available (volatile! nil)]
+        (vreset! l_inputStream (AbFileLocalInputStream/jnew_1 l_file))
         (vreset! l_available (JR/invoke @l_inputStream :jm_available_0))
         (if (> @l_available 0)
             (do
@@ -71,7 +71,7 @@
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Local File Bytes: ") (JR/s @l_available)) this "processRequest()"))))
             (do
-            (vreset! l_inputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 @l_file))
+            (vreset! l_inputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 l_file))
             (vreset! l_available (JR/invoke @l_inputStream :jm_available_0))
             (if (> @l_available 0)
                 (do
@@ -83,8 +83,8 @@
 
     
 (defn jm_getFileLocal_1 [this p_file]
-  (let [ l_file (volatile! p_file) l_inputStream (volatile! nil) l_available (volatile! nil)]
-        (vreset! l_inputStream (AbFileLocalInputStream/jnew_1 @l_file))
+  (let [ l_file p_file l_inputStream (volatile! nil) l_available (volatile! nil)]
+        (vreset! l_inputStream (AbFileLocalInputStream/jnew_1 l_file))
         (vreset! l_available (JR/invoke @l_inputStream :jm_available_0))
         (if (> @l_available 0)
             (do

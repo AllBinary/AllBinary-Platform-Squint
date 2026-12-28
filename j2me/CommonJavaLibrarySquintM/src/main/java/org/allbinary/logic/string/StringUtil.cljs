@@ -62,8 +62,8 @@
 
     
 (defn jm_getNonNull_1 [this p_string]
-  (let [ l_string (volatile! p_string)]
-        @l_string))
+  (let [ l_string p_string]
+        l_string))
 (JR/signature 'StringUtil :jm_getNonNull_1 "Ljava/lang/String;" 'jm_getNonNull_1)
 
     
@@ -73,12 +73,12 @@
 
     
 (defn jm_count_2 [this p_string p_aChar]
-  (let [ l_string (volatile! p_string) l_aChar (volatile! p_aChar) l_count (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_string p_string l_aChar p_aChar l_count (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (vreset! l_count 0)
-        (vreset! l_size (JR/slength @l_string))
+        (vreset! l_size (JR/slength l_string))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (if (== (JR/c2i (JR/char-at @l_string @l_index)) (JR/c2i @l_aChar))
+            (if (== (JR/c2i (JR/char-at l_string @l_index)) (JR/c2i l_aChar))
                 (do
                 (JR/vinc l_count 1 :int false)))))
         @l_count))
@@ -86,10 +86,10 @@
 
     
 (defn jm_toString_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (if (some? @l_anyType)
+  (let [ l_anyType p_anyType]
+        (if (some? l_anyType)
             (do
-            (JR/to-string-of @l_anyType))
+            (JR/to-string-of l_anyType))
             (do
             (JR/fget this :NULL_STRING)))))
 (JR/signature 'StringUtil :jm_toString_1 "Ljava/lang/Object;" 'jm_toString_1)

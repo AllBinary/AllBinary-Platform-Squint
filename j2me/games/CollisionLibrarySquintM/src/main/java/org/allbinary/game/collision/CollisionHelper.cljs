@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_sourceLayerInterface]
-  (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface)]
+  (let [ l_sourceLayerInterface p_sourceLayerInterface]
     nil (jinitfields this)
-        (JR/fset this :sourceLayerInterface @l_sourceLayerInterface))
+        (JR/fset this :sourceLayerInterface l_sourceLayerInterface))
   this)
 
 (defn jnew_1 [p_sourceLayerInterface ]
@@ -42,7 +42,7 @@
 
     
 (defn jm_isCollidable_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
+  (let [ l_layerInterface p_layerInterface]
         true))
 (JR/signature 'CollisionHelper :jm_isCollidable_1 "Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_isCollidable_1)
 
@@ -53,8 +53,8 @@
 
     
 (defn jm_setOwnerLayerInterface_1 [this p_sourceLayerInterface]
-  (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface)]
-        (JR/fset this :sourceLayerInterface @l_sourceLayerInterface)))
+  (let [ l_sourceLayerInterface p_sourceLayerInterface]
+        (JR/fset this :sourceLayerInterface l_sourceLayerInterface)))
 (JR/signature 'CollisionHelper :jm_setOwnerLayerInterface_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_setOwnerLayerInterface_1)
 
 

@@ -45,14 +45,14 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_statesFile (volatile! nil) l_lineReader (volatile! nil) l_option (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_node (volatile! nil) l_statesFile (volatile! nil) l_lineReader (volatile! nil) l_option (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'StreetAddressData "STATES")))
+            (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'StreetAddressData "STATES")))
             (vreset! l_statesFile (str (JR/s (str (JR/s (JR/scall 'URLGLOBALS :jm_getMainPath_0)) (JR/s (JR/fget (JR/scall 'FREEBLISKET_PATH_GLOBALS :jm_getInstance_0) :LINEDATAPATH)))) (JR/s "states.txt")))
             (vreset! l_lineReader (LineReader/jnew_1 @l_statesFile))
             (JR/jwhile false false (JR/invoke @l_lineReader :jm_hasNext_0)
                 (vreset! l_option (JR/invoke @l_lineReader :jm_next_0))
-                (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'StreetAddressData "STATE") @l_option)))
+                (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'StreetAddressData "STATE") @l_option)))
             (JR/jreturn @l_node))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

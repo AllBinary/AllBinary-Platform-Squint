@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_categoryPropertiesInterface]
-  (let [ l_categoryPropertiesInterface (volatile! p_categoryPropertiesInterface)]
-        (CategoryPropertiesView/jinit_1 this @l_categoryPropertiesInterface) (jinitfields this))
+  (let [ l_categoryPropertiesInterface p_categoryPropertiesInterface]
+        (CategoryPropertiesView/jinit_1 this l_categoryPropertiesInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_categoryPropertiesInterface ]
@@ -66,7 +66,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'CategoryPropertiesValidationView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

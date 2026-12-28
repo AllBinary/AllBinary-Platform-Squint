@@ -50,56 +50,56 @@
 
     
 (defn jm_getString_1 [this p_keyCode]
-  (let [ l_keyCode (volatile! p_keyCode)]
-        (JR/scall 'PCGameKey :jm_getString_1 @l_keyCode)))
+  (let [ l_keyCode p_keyCode]
+        (JR/scall 'PCGameKey :jm_getString_1 l_keyCode)))
 (JR/signature 'PlatformKeyFactory :jm_getString_1 "I" 'jm_getString_1)
 
     
 (defn jm_isSubmission_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isSubmission_1 @l_input)))
+  (let [ l_input p_input]
+        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isSubmission_1 l_input)))
 (JR/signature 'PlatformKeyFactory :jm_isSubmission_1 "Lorg/allbinary/game/input/Input;" 'jm_isSubmission_1)
 
     
 (defn jm_isDelete_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isDelete_1 @l_input)))
+  (let [ l_input p_input]
+        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isDelete_1 l_input)))
 (JR/signature 'PlatformKeyFactory :jm_isDelete_1 "Lorg/allbinary/game/input/Input;" 'jm_isDelete_1)
 
     
 (defn jm_isBackSpace_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isBackSpace_1 @l_input)))
+  (let [ l_input p_input]
+        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isBackSpace_1 l_input)))
 (JR/signature 'PlatformKeyFactory :jm_isBackSpace_1 "Lorg/allbinary/game/input/Input;" 'jm_isBackSpace_1)
 
     
 (defn jm_isUp_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isUp_1 @l_input)))
+  (let [ l_input p_input]
+        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isUp_1 l_input)))
 (JR/signature 'PlatformKeyFactory :jm_isUp_1 "Lorg/allbinary/game/input/Input;" 'jm_isUp_1)
 
     
 (defn jm_isDown_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isDown_1 @l_input)))
+  (let [ l_input p_input]
+        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isDown_1 l_input)))
 (JR/signature 'PlatformKeyFactory :jm_isDown_1 "Lorg/allbinary/game/input/Input;" 'jm_isDown_1)
 
     
 (defn jm_isEnter_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isEnter_1 @l_input)))
+  (let [ l_input p_input]
+        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isEnter_1 l_input)))
 (JR/signature 'PlatformKeyFactory :jm_isEnter_1 "Lorg/allbinary/game/input/Input;" 'jm_isEnter_1)
 
     
 (defn jm_isLeft_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isLeft_1 @l_input)))
+  (let [ l_input p_input]
+        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isLeft_1 l_input)))
 (JR/signature 'PlatformKeyFactory :jm_isLeft_1 "Lorg/allbinary/game/input/Input;" 'jm_isLeft_1)
 
     
 (defn jm_isRight_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isRight_1 @l_input)))
+  (let [ l_input p_input]
+        (JR/invoke (JR/scall 'PCKeyFactory :jm_getInstance_0) :jm_isRight_1 l_input)))
 (JR/signature 'PlatformKeyFactory :jm_isRight_1 "Lorg/allbinary/game/input/Input;" 'jm_isRight_1)
 
 

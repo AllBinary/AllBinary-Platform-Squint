@@ -65,9 +65,9 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (JR/invoke-super 'SelectionHudPaintable this :jm_updateMeasurement_1 @l_graphics)
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (JR/invoke-super 'SelectionHudPaintable this :jm_updateMeasurement_1 l_graphics)
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :charHeight (JR/invoke @l_font :jm_getHeight_0))
         (JR/fset this :charWidth (JR/scall 'MyFontProcessor :jm_defaultCharWidth_1 @l_font))))
 (JR/signature 'UpgradableRTSLayerHudPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
@@ -113,18 +113,18 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke-super 'SelectionHudPaintable this :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/fget this :rtsLayerCompositePaintableLateInit) :jm_paint_1 @l_graphics)
-        (JR/invoke @l_graphics :jm_drawChars_6 (JR/fget this :percentCompleteArray) 0 (JR/fget this :currentTotalDigits) (JR/add (JR/fget this :imageX) (JR/fget this :percentCompleteX)) (JR/fget this :costY) 0)
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :PERCENT) (JR/fget this :percentCompleteX2) (JR/fget this :costY) 0)
-        (JR/invoke (JR/invoke this :jm_getAnimationInterface_0) :jm_paintXY_3 @l_graphics (JR/fget this :imageX) (JR/fget this :y))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke-super 'SelectionHudPaintable this :jm_paint_1 l_graphics)
+        (JR/invoke (JR/fget this :rtsLayerCompositePaintableLateInit) :jm_paint_1 l_graphics)
+        (JR/invoke l_graphics :jm_drawChars_6 (JR/fget this :percentCompleteArray) 0 (JR/fget this :currentTotalDigits) (JR/add (JR/fget this :imageX) (JR/fget this :percentCompleteX)) (JR/fget this :costY) 0)
+        (JR/invoke l_graphics :jm_drawString_4 (JR/fget this :PERCENT) (JR/fget this :percentCompleteX2) (JR/fget this :costY) 0)
+        (JR/invoke (JR/invoke this :jm_getAnimationInterface_0) :jm_paintXY_3 l_graphics (JR/fget this :imageX) (JR/fget this :y))))
 (JR/signature 'UpgradableRTSLayerHudPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_setRtsLayer_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/fset this :rtsLayer @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/fset this :rtsLayer l_rtsLayer)))
 (JR/signature 'UpgradableRTSLayerHudPaintable :jm_setRtsLayer_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_setRtsLayer_1)
 
     

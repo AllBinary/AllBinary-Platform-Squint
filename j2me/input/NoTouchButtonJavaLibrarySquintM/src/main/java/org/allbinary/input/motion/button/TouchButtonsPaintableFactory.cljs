@@ -38,7 +38,7 @@
 
     
 (defn jm_getInstance_1 [p_basicColor]
-  (let [this nil l_basicColor (volatile! p_basicColor)]
+  (let [this nil l_basicColor p_basicColor]
         (Paintable/jnew_0)))
 
 

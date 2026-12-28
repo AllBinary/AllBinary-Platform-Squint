@@ -33,8 +33,8 @@
 
     
 (defn jinit_3 [this p_currentPoints p_basicColor p_animationBehavior]
-  (let [ l_currentPoints (volatile! p_currentPoints) l_basicColor (volatile! p_basicColor) l_animationBehavior (volatile! p_animationBehavior)]
-        (VectorAnimation/jinit_3 this @l_currentPoints @l_basicColor @l_animationBehavior) (jinitfields this))
+  (let [ l_currentPoints p_currentPoints l_basicColor p_basicColor l_animationBehavior p_animationBehavior]
+        (VectorAnimation/jinit_3 this l_currentPoints l_basicColor l_animationBehavior) (jinitfields this))
   this)
 
 (defn jnew_3 [p_currentPoints p_basicColor p_animationBehavior ]

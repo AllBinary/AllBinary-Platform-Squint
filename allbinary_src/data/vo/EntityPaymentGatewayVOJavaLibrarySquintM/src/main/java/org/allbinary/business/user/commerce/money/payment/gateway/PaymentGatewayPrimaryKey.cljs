@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_storeName p_gatewayName]
-  (let [ l_storeName (volatile! p_storeName) l_gatewayName (volatile! p_gatewayName)]
+  (let [ l_storeName p_storeName l_gatewayName p_gatewayName]
     nil (jinitfields this)
-        (JR/invoke this :jm_setStoreName_1 @l_storeName)
-        (JR/invoke this :jm_setName_1 @l_gatewayName))
+        (JR/invoke this :jm_setStoreName_1 l_storeName)
+        (JR/invoke this :jm_setName_1 l_gatewayName))
   this)
 
 (defn jnew_2 [p_storeName p_gatewayName ]
@@ -49,8 +49,8 @@
 
     
 (defn jm_setStoreName_1 [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName)]
-        (JR/fset this :storeName @l_storeName)))
+  (let [ l_storeName p_storeName]
+        (JR/fset this :storeName l_storeName)))
 (JR/signature 'PaymentGatewayPrimaryKey :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
@@ -60,8 +60,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'PaymentGatewayPrimaryKey :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     

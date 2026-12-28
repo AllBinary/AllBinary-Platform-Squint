@@ -43,8 +43,8 @@
 
     
 (defn jm_setStatus_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :status @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :status l_value)))
 (JR/signature 'DateRangeOrderHistoryTag :jm_setStatus_1 "Ljava/lang/String;" 'jm_setStatus_1)
 
     

@@ -68,14 +68,17 @@
 
     
 (defn jm_setDisplay_1 [this p_newDisplay]
-  (let [ l_newDisplay (volatile! p_newDisplay) l_title (volatile! nil) l_display (volatile! nil)]
+  (let [ l_newDisplay p_newDisplay l_title (volatile! nil) l_display (volatile! nil)]
         (vreset! l_title (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
-        (if (not (JR/eq @l_newDisplay (JR/sget 'NullCanvas "NULL_CANVAS")))
+        (if (not (JR/eq l_newDisplay (JR/sget 'NullCanvas "NULL_CANVAS")))
             (do
-            (vreset! l_title (JR/invoke @l_newDisplay :jm_getTitle_0))
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :SETTING_)) :jm_append_1 @l_title) :jm_append_1 (JR/fget this :_DISPLAY_)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_newDisplay))) this (JR/fget this :SET_DISPLAY))))
+            (vreset! l_title (JR/invoke l_newDisplay :jm_getTitle_0))
+            (if (nil? @l_title)
+                (do
+                (vreset! l_title (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :SETTING_)) :jm_append_1 @l_title) :jm_append_1 (JR/fget this :_DISPLAY_)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 l_newDisplay))) this (JR/fget this :SET_DISPLAY))))
         (vreset! l_display (JR/invoke this :jm_getDisplay_0))
-        (JR/invoke @l_display :jm_setCurrent_1 @l_newDisplay)))
+        (JR/invoke @l_display :jm_setCurrent_1 l_newDisplay)))
 (JR/signature 'AllBinaryMidlet :jm_setDisplay_1 "Ljavax/microedition/lcdui/Displayable;" 'jm_setDisplay_1)
 
     
@@ -90,8 +93,8 @@
 
     
 (defn jm_setDestroyed_1 [this p_destroyed]
-  (let [ l_destroyed (volatile! p_destroyed)]
-        (JR/fset this :midletDestroyed @l_destroyed)))
+  (let [ l_destroyed p_destroyed]
+        (JR/fset this :midletDestroyed l_destroyed)))
 (JR/signature 'AllBinaryMidlet :jm_setDestroyed_1 "Z" 'jm_setDestroyed_1)
 
     
@@ -111,13 +114,13 @@
 
     
 (defn jm_destroyAppInRunnable_2 [this p_unconditional p_isProgress]
-  (let [ l_unconditional (volatile! p_unconditional) l_isProgress (volatile! p_isProgress)]
+  (let [ l_unconditional p_unconditional l_isProgress p_isProgress]
         nil))
 (JR/signature 'AllBinaryMidlet :jm_destroyAppInRunnable_2 "ZZ" 'jm_destroyAppInRunnable_2)
 
     
 (defn jm_destroyApp_1 [this p_unconditional]
-  (let [ l_unconditional (volatile! p_unconditional) l_METHOD_NAME (volatile! nil) l_e (volatile! nil)]
+  (let [ l_unconditional p_unconditional l_METHOD_NAME (volatile! nil) l_e (volatile! nil)]
         (vreset! l_METHOD_NAME "AllBinaryMidlet::destroyApp")
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this @l_METHOD_NAME)
@@ -130,9 +133,9 @@
 
     
 (defn jm_setStartStateHashtable_1 [this p_hashtable]
-  (let [ l_hashtable (volatile! p_hashtable)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_hashtable))) this "setStartStateHashtable")
-        (JR/fset this :hashtable @l_hashtable)))
+  (let [ l_hashtable p_hashtable]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 l_hashtable))) this "setStartStateHashtable")
+        (JR/fset this :hashtable l_hashtable)))
 (JR/signature 'AllBinaryMidlet :jm_setStartStateHashtable_1 "Lorg/allbinary/util/ABHashtable;" 'jm_setStartStateHashtable_1)
 
     
@@ -149,7 +152,7 @@
 
     
 (defn jm_commandAction_2 [this p_command p_displayable]
-  (let [ l_command (volatile! p_command) l_displayable (volatile! p_displayable)]
+  (let [ l_command p_command l_displayable p_displayable]
         nil))
 (JR/signature 'AllBinaryMidlet :jm_commandAction_2 "Ljavax/microedition/lcdui/Command;Ljavax/microedition/lcdui/Displayable;" 'jm_commandAction_2)
 

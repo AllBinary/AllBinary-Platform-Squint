@@ -38,9 +38,9 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/fset this :category @l_name))
+        (JR/fset this :category l_name))
   this)
 
 (declare jinit_1_oLjava_lang_String_ jinit_1_oLorg_w3c_dom_Node_ jinit_1_oLjava_util_HashMap_)
@@ -52,16 +52,16 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
     nil (jinitfields this)
-        (JR/fset this :category (JR/scall 'CategoryUtil :jm_getNameFromNode_1 @l_node)))
+        (JR/fset this :category (JR/scall 'CategoryUtil :jm_getNameFromNode_1 l_node)))
   this)
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_categoryPropertiesHashMap]
-  (let [ l_categoryPropertiesHashMap (volatile! p_categoryPropertiesHashMap)]
+  (let [ l_categoryPropertiesHashMap p_categoryPropertiesHashMap]
     nil (jinitfields this)
-        (JR/fset this :category (JR/new-string (JR/invoke @l_categoryPropertiesHashMap :jm_get_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME)))))
+        (JR/fset this :category (JR/new-string (JR/invoke l_categoryPropertiesHashMap :jm_get_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME)))))
   this)
 
     
@@ -86,11 +86,11 @@
 
     
 (defn jm_getPath_1 [this p_categoryHierarchyInterface]
-  (let [ l_categoryHierarchyInterface (volatile! p_categoryHierarchyInterface) l_abPathData (volatile! nil) l_pathStringBuffer (volatile! nil) l_list (volatile! nil) l_nextParentCategoryInterface (volatile! nil) l_depthIndex (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_categoryHierarchyInterface p_categoryHierarchyInterface l_abPathData (volatile! nil) l_pathStringBuffer (volatile! nil) l_list (volatile! nil) l_nextParentCategoryInterface (volatile! nil) l_depthIndex (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (vreset! l_abPathData (JR/scall 'AbPathData :jm_getInstance_0))
         (vreset! l_pathStringBuffer (StringMaker/jnew_0))
         (vreset! l_list (BasicArrayListD/jnew_0))
-        (vreset! l_nextParentCategoryInterface (JR/invoke @l_categoryHierarchyInterface :jm_getParent_0))
+        (vreset! l_nextParentCategoryInterface (JR/invoke l_categoryHierarchyInterface :jm_getParent_0))
         (if (not (JR/eq this (JR/invoke @l_nextParentCategoryInterface :jm_getProperties_0)))
             (do
             (vreset! l_depthIndex 0)
@@ -137,8 +137,8 @@
 
     
 (defn jm_setValue_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :category @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :category l_value)))
 (JR/signature 'CategoryProperties :jm_setValue_1 "Ljava/lang/String;" 'jm_setValue_1)
 
     
@@ -171,7 +171,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'CategoryProperties :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

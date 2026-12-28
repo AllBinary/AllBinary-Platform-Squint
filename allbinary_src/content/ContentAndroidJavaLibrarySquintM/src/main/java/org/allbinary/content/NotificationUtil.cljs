@@ -60,10 +60,10 @@
 
     
 (defn jm_notify_3 [this p_command p_resource p_message]
-  (let [ l_command (volatile! p_command) l_resource (volatile! p_resource) l_message (volatile! p_message) l_context (volatile! nil) l_intent (volatile! nil) l_integer (volatile! nil) l_FLAG_IMMUTABLE (volatile! nil) l_SDK_VERSION (volatile! nil) l_pendingIntent (volatile! nil) l_commonStrings (volatile! nil)](JR/method
+  (let [ l_command p_command l_resource p_resource l_message p_message l_context (volatile! nil) l_intent (volatile! nil) l_integer (volatile! nil) l_FLAG_IMMUTABLE (volatile! nil) l_SDK_VERSION (volatile! nil) l_pendingIntent (volatile! nil) l_commonStrings (volatile! nil)](JR/method
         (vreset! l_context (JR/invoke (JR/scall 'ResourceUtil :jm_getInstance_0) :jm_getContext_0))
-        (vreset! l_intent (JR/invoke (JR/scall 'CommandUriAction :jm_getInstance_0) :jm_getIntent_1 @l_command))
-        (vreset! l_integer (JR/invoke (JR/scall 'ResourceUtil :jm_getInstance_0) :jm_getResourceId_1 @l_resource))
+        (vreset! l_intent (JR/invoke (JR/scall 'CommandUriAction :jm_getInstance_0) :jm_getIntent_1 l_command))
+        (vreset! l_integer (JR/invoke (JR/scall 'ResourceUtil :jm_getInstance_0) :jm_getResourceId_1 l_resource))
         (vreset! l_FLAG_IMMUTABLE (JR/ishl 1 26))
         (vreset! l_SDK_VERSION (JR/invoke (JR/scall 'AndroidInfoFactory :jm_getInstance_0) :jm_getVersion_0))
         (vreset! l_pendingIntent (JR/scall 'PendingIntent :jm_getActivity_4 @l_context 0 @l_intent (if (> @l_SDK_VERSION 22) @l_FLAG_IMMUTABLE 0)))
@@ -72,7 +72,7 @@
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :NOT_IMPLEMENTED))
             (JR/jreturn)))
-        (JR/invoke (JR/fget this :notificationBuilder) :jm_build_5 @l_context @l_command @l_message @l_integer @l_pendingIntent))))
+        (JR/invoke (JR/fget this :notificationBuilder) :jm_build_5 @l_context l_command l_message @l_integer @l_pendingIntent))))
 (JR/signature 'NotificationUtil :jm_notify_3 "Ljavax/microedition/lcdui/Command;Ljava/lang/String;Ljava/lang/String;" 'jm_notify_3)
 
 

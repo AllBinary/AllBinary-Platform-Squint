@@ -40,21 +40,21 @@
 
     
 (defn jm_addPlayer_1 [this p_playerInputId]
-  (let [ l_playerInputId (volatile! p_playerInputId) l_analogLocationInput (volatile! nil)]
+  (let [ l_playerInputId p_playerInputId l_analogLocationInput (volatile! nil)]
         (vreset! l_analogLocationInput (JR/sget 'AnalogLocationInput "NULL_ANALOG_LOCATION_INPUT"))
-        (if (< @l_playerInputId (JR/invoke (JR/fget this :list) :jm_size_0))
+        (if (< l_playerInputId (JR/invoke (JR/fget this :list) :jm_size_0))
             (do
-            (vreset! l_analogLocationInput (JR/invoke (JR/fget this :list) :jm_get_1 @l_playerInputId))))
+            (vreset! l_analogLocationInput (JR/invoke (JR/fget this :list) :jm_get_1 l_playerInputId))))
         (if (JR/eq @l_analogLocationInput (JR/sget 'AnalogLocationInput "NULL_ANALOG_LOCATION_INPUT"))
             (do
-            (vreset! l_analogLocationInput (AnalogLocationInput/jnew_1 @l_playerInputId))
+            (vreset! l_analogLocationInput (AnalogLocationInput/jnew_1 l_playerInputId))
             (JR/invoke (JR/fget this :list) :jm_add_1 @l_analogLocationInput)))))
 (JR/signature 'AnalogLocationInputFactory :jm_addPlayer_1 "I" 'jm_addPlayer_1)
 
     
 (defn jm_getInstanceForPlayer_1 [this p_playerInputId]
-  (let [ l_playerInputId (volatile! p_playerInputId)]
-        (JR/invoke (JR/fget this :list) :jm_get_1 @l_playerInputId)))
+  (let [ l_playerInputId p_playerInputId]
+        (JR/invoke (JR/fget this :list) :jm_get_1 l_playerInputId)))
 (JR/signature 'AnalogLocationInputFactory :jm_getInstanceForPlayer_1 "I" 'jm_getInstanceForPlayer_1)
 
     

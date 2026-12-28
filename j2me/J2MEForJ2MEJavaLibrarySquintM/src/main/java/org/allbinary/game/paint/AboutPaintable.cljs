@@ -48,16 +48,16 @@
 
     
 (defn jm_getInstance_2 [p_info p_developers]
-  (let [this nil l_info (volatile! p_info) l_developers (volatile! p_developers)]
-        (AboutPaintable/jnew_2 @l_info @l_developers)))
+  (let [this nil l_info p_info l_developers p_developers]
+        (AboutPaintable/jnew_2 l_info l_developers)))
 
     
 (defn jinit_2 [this p_info p_developers]
-  (let [ l_info (volatile! p_info) l_developers (volatile! p_developers)]
+  (let [ l_info p_info l_developers p_developers]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :info @l_info)
+        (JR/fset this :info l_info)
         (JR/fset this :infoBeginWidth (JR/anew "INT" 1 (JR/alen (JR/fget this :info))))
-        (JR/fset this :developers @l_developers)
+        (JR/fset this :developers l_developers)
         (JR/fset this :developersBeginWidth (JR/anew "INT" 1 (JR/alen (JR/fget this :developers)))))
   this)
 
@@ -66,8 +66,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil) l_infoSize (volatile! nil) l_index (volatile! nil) l_size (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil) l_infoSize (volatile! nil) l_index (volatile! nil) l_size (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :charHeight (JR/invoke @l_font :jm_getHeight_0))
         (JR/fset this :aboutBeginWidth (JR/ishr (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :ABOUT)) 1))
         (vreset! l_infoSize (JR/alen (JR/fget this :info)))
@@ -88,18 +88,18 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_halfWidth (volatile! nil) l_infoSize (volatile! nil) l_index (volatile! nil) l_size (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
+  (let [ l_graphics p_graphics l_halfWidth (volatile! nil) l_infoSize (volatile! nil) l_index (volatile! nil) l_size (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
         (vreset! l_halfWidth (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHalfWidth_0))
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :ABOUT) (int (JR/unchecked-subtract @l_halfWidth (JR/fget this :aboutBeginWidth))) (JR/imul 2 (JR/fget this :charHeight)) (JR/fget this :anchor))
+        (JR/invoke l_graphics :jm_drawString_4 (JR/fget this :ABOUT) (int (JR/unchecked-subtract @l_halfWidth (JR/fget this :aboutBeginWidth))) (JR/imul 2 (JR/fget this :charHeight)) (JR/fget this :anchor))
         (vreset! l_infoSize (JR/alen (JR/fget this :info)))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_infoSize) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke @l_graphics :jm_drawString_4 (JR/aget* (JR/fget this :info) @l_index) (int (JR/unchecked-subtract @l_halfWidth (JR/aget* (JR/fget this :infoBeginWidth) @l_index))) (JR/imul (int (JR/unchecked-add 4 @l_index)) (JR/fget this :charHeight)) (JR/fget this :anchor))))
+            (JR/invoke l_graphics :jm_drawString_4 (JR/aget* (JR/fget this :info) @l_index) (int (JR/unchecked-subtract @l_halfWidth (JR/aget* (JR/fget this :infoBeginWidth) @l_index))) (JR/imul (int (JR/unchecked-add 4 @l_index)) (JR/fget this :charHeight)) (JR/fget this :anchor))))
         (vreset! l_size (JR/alen (JR/fget this :developers)))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke @l_graphics :jm_drawString_4 (JR/aget* (JR/fget this :developers) @l_index) (int (JR/unchecked-subtract @l_halfWidth (JR/aget* (JR/fget this :developersBeginWidth) @l_index))) (JR/imul (int (JR/unchecked-add (int (JR/unchecked-add 5 @l_infoSize)) @l_index)) (JR/fget this :charHeight)) (JR/fget this :anchor))))))
+            (JR/invoke l_graphics :jm_drawString_4 (JR/aget* (JR/fget this :developers) @l_index) (int (JR/unchecked-subtract @l_halfWidth (JR/aget* (JR/fget this :developersBeginWidth) @l_index))) (JR/imul (int (JR/unchecked-add (int (JR/unchecked-add 5 @l_infoSize)) @l_index)) (JR/fget this :charHeight)) (JR/fget this :anchor))))))
 (JR/signature 'AboutPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

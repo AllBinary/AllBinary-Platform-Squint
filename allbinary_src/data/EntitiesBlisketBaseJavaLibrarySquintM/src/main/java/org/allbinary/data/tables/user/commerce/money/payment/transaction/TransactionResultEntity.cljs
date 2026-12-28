@@ -45,11 +45,11 @@
 
     
 (defn jm_remove_2 [this p_userName p_orderNumber]
-  (let [ l_userName (volatile! p_userName) l_orderNumber (volatile! p_orderNumber) l_whereHashMap (volatile! nil) l_e (volatile! nil)]
+  (let [ l_userName p_userName l_orderNumber p_orderNumber l_whereHashMap (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_whereHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'OrderData "ID") @l_orderNumber)
-            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'UserData "USERNAME") @l_userName)
+            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'OrderData "ID") l_orderNumber)
+            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'UserData "USERNAME") l_userName)
             (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_1 @l_whereHashMap)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
@@ -63,12 +63,12 @@
 
     
 (defn jm_add_3 [this p_userName p_orderNumber p_transactionResultInterface]
-  (let [ l_userName (volatile! p_userName) l_orderNumber (volatile! p_orderNumber) l_transactionResultInterface (volatile! p_transactionResultInterface) l_values (volatile! nil) l_calendar (volatile! nil) l_time (volatile! nil) l_e (volatile! nil)]
+  (let [ l_userName p_userName l_orderNumber p_orderNumber l_transactionResultInterface p_transactionResultInterface l_values (volatile! nil) l_calendar (volatile! nil) l_time (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_values (BasicArrayListD/jnew_0))
-            (JR/invoke @l_values :jm_add_1 @l_orderNumber)
-            (JR/invoke @l_values :jm_add_1 @l_userName)
-            (JR/invoke @l_values :jm_addAllList_1 (JR/invoke @l_transactionResultInterface :jm_getValues_0))
+            (JR/invoke @l_values :jm_add_1 l_orderNumber)
+            (JR/invoke @l_values :jm_add_1 l_userName)
+            (JR/invoke @l_values :jm_addAllList_1 (JR/invoke l_transactionResultInterface :jm_getValues_0))
             (vreset! l_calendar (java.util.Calendar/getInstance))
             (vreset! l_time (JR/to-string-of (long (JR/invoke @l_calendar :jm_getTimeInMillis_0))))
             (JR/invoke @l_values :jm_add_1 @l_time)
@@ -86,11 +86,11 @@
 
     
 (defn jm_getTransactionResultInterface_1 [this p_orderNumber]
-  (let [ l_orderNumber (volatile! p_orderNumber) l_resultHashMap (volatile! nil) l_updateKeyAndValue (volatile! nil) l_transactionResult (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_orderNumber p_orderNumber l_resultHashMap (volatile! nil) l_updateKeyAndValue (volatile! nil) l_transactionResult (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_resultHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
             (vreset! l_updateKeyAndValue (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_updateKeyAndValue :jm_put_2 (JR/sget 'OrderData "ID") @l_orderNumber)
+            (JR/invoke @l_updateKeyAndValue :jm_put_2 (JR/sget 'OrderData "ID") l_orderNumber)
             (vreset! l_resultHashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_updateKeyAndValue))
             (if (some? @l_resultHashMap)
                 (do
@@ -129,7 +129,7 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (TransactionResultEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_dropTable_0 [this]

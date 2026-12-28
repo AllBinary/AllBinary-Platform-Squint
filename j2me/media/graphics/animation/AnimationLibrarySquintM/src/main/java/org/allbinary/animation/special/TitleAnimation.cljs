@@ -48,21 +48,21 @@
 
     
 (defn jm_createAnimation_6 [p_animationInterfaceArray p_basicColorArray p_dxArray p_dyArray p_y p_width]
-  (let [this nil l_animationInterfaceArray (volatile! p_animationInterfaceArray) l_basicColorArray (volatile! p_basicColorArray) l_dxArray (volatile! p_dxArray) l_dyArray (volatile! p_dyArray) l_y (volatile! p_y) l_width (volatile! p_width)]
-        (TitleAnimation/jnew_7 @l_animationInterfaceArray @l_basicColorArray @l_dxArray @l_dyArray @l_y @l_width (IndexedAnimationBehavior/jnew_2 1 250))))
+  (let [this nil l_animationInterfaceArray p_animationInterfaceArray l_basicColorArray p_basicColorArray l_dxArray p_dxArray l_dyArray p_dyArray l_y p_y l_width p_width]
+        (TitleAnimation/jnew_7 l_animationInterfaceArray l_basicColorArray l_dxArray l_dyArray l_y l_width (IndexedAnimationBehavior/jnew_2 1 250))))
 
     
 (defn jinit_7 [this p_animationInterfaceArray p_basicColorArray p_dxArray p_dyArray p_y p_width p_animationBehavior]
-  (let [ l_animationInterfaceArray (volatile! p_animationInterfaceArray) l_basicColorArray (volatile! p_basicColorArray) l_dxArray (volatile! p_dxArray) l_dyArray (volatile! p_dyArray) l_y (volatile! p_y) l_width (volatile! p_width) l_animationBehavior (volatile! p_animationBehavior)]
-        (SpecialAnimation/jinit_1 this @l_animationBehavior) (jinitfields this)
+  (let [ l_animationInterfaceArray p_animationInterfaceArray l_basicColorArray p_basicColorArray l_dxArray p_dxArray l_dyArray p_dyArray l_y p_y l_width p_width l_animationBehavior p_animationBehavior]
+        (SpecialAnimation/jinit_1 this l_animationBehavior) (jinitfields this)
         (JR/fset this :lastFrameStartTime (JR/invoke (JR/fget this :systemWrapper) :jm_currentTimeMillis_0))
-        (JR/fset this :animationInterfaceArray @l_animationInterfaceArray)
+        (JR/fset this :animationInterfaceArray l_animationInterfaceArray)
         (JR/fset this :sizeP (JR/alen (JR/fget this :animationInterfaceArray)))
-        (JR/fset this :basicColorArray @l_basicColorArray)
-        (JR/fset this :dxArray @l_dxArray)
-        (JR/fset this :dyArray @l_dyArray)
-        (JR/fset this :y @l_y)
-        (JR/fset this :widthP @l_width)
+        (JR/fset this :basicColorArray l_basicColorArray)
+        (JR/fset this :dxArray l_dxArray)
+        (JR/fset this :dyArray l_dyArray)
+        (JR/fset this :y l_y)
+        (JR/fset this :widthP l_width)
         (JR/invoke this :jm_reset_0))
   this)
 
@@ -95,7 +95,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'TitleAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
@@ -116,10 +116,10 @@
 
     
 (defn jm_setFrame_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame) l_index (volatile! nil)]
+  (let [ l_frame p_frame l_index (volatile! nil)]
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/fget this :sizeP)) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_setFrame_1 @l_frame)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_setFrame_1 l_frame)))))
 (JR/signature 'TitleAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
@@ -143,14 +143,14 @@
 
     
 (defn jm_paintFrameXY_4 [this p_graphics p_frame p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_frame (volatile! p_frame) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke this :jm_setFrame_1 @l_frame)
-        (JR/invoke this :jm_paintXY_3 @l_graphics @l_x @l_y)))
+  (let [ l_graphics p_graphics l_frame p_frame l_x p_x l_y p_y]
+        (JR/invoke this :jm_setFrame_1 l_frame)
+        (JR/invoke this :jm_paintXY_3 l_graphics l_x l_y)))
 (JR/signature 'TitleAnimation :jm_paintFrameXY_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintFrameXY_4)
 
     
 (defn jm_paintXY_3 [this p_graphics p_ax p_ay]
-  (let [ l_graphics (volatile! p_graphics) l_ax (volatile! p_ax) l_ay (volatile! p_ay) l_x (volatile! nil) l_deltaX (volatile! nil) l_deltaY (volatile! nil) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_ax p_ax l_ay p_ay l_x (volatile! nil) l_deltaX (volatile! nil) l_deltaY (volatile! nil) l_index (volatile! nil)]
         (vreset! l_x 0)
         (if (not (== (JR/fget this :widthP) java.lang.Integer/MIN_VALUE))
             (do
@@ -163,8 +163,8 @@
             (vreset! l_deltaY (int (JR/unchecked-add (JR/aget* (JR/fget this :dyArray) @l_index) (JR/fget this :y))))
             (if (not (JR/eq (JR/aget* (JR/fget this :basicColorArray) @l_index) (JR/fget this :CLEAR_COLOR)))
                 (do
-                (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/aget* (JR/fget this :basicColorArray) @l_index))))
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_paintXY_3 @l_graphics @l_deltaX @l_deltaY)))))
+                (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 l_graphics (JR/aget* (JR/fget this :basicColorArray) @l_index))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_paintXY_3 l_graphics @l_deltaX @l_deltaY)))))
 (JR/signature 'TitleAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

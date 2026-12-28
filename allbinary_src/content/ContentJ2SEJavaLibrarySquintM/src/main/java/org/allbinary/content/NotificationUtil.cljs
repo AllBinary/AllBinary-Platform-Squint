@@ -49,14 +49,14 @@
 
     
 (defn jm_notify_3 [this p_command p_resource p_message]
-  (let [ l_command (volatile! p_command) l_resource (volatile! p_resource) l_message (volatile! p_message) l_context (volatile! nil) l_intent (volatile! nil) l_integer (volatile! nil) l_notification (volatile! nil) l_pendingIntent (volatile! nil)]
+  (let [ l_command p_command l_resource p_resource l_message p_message l_context (volatile! nil) l_intent (volatile! nil) l_integer (volatile! nil) l_notification (volatile! nil) l_pendingIntent (volatile! nil)]
         (vreset! l_context (JR/invoke (JR/scall 'ResourceUtil :jm_getInstance_0) :jm_getContext_0))
-        (vreset! l_intent (JR/invoke (JR/scall 'CommandUriAction :jm_getInstance_0) :jm_getIntent_1 @l_command))
-        (vreset! l_integer (JR/invoke (JR/scall 'ResourceUtil :jm_getInstance_0) :jm_getResourceId_1 @l_resource))
-        (vreset! l_notification (Notification/jnew_3 (JR/invoke @l_integer :jm_intValue_0) @l_message (java.lang.System/currentTimeMillis)))
+        (vreset! l_intent (JR/invoke (JR/scall 'CommandUriAction :jm_getInstance_0) :jm_getIntent_1 l_command))
+        (vreset! l_integer (JR/invoke (JR/scall 'ResourceUtil :jm_getInstance_0) :jm_getResourceId_1 l_resource))
+        (vreset! l_notification (Notification/jnew_3 (JR/invoke @l_integer :jm_intValue_0) l_message (java.lang.System/currentTimeMillis)))
         (vreset! l_pendingIntent (JR/scall 'PendingIntent :jm_getActivity_4 @l_context 0 @l_intent 0))
-        (JR/invoke @l_notification :jm_setLatestEventInfo_4 @l_context (JR/invoke @l_command :jm_getLabel_0) @l_message @l_pendingIntent)
-        (JR/invoke (JR/fget this :notificationManager) :jm_notify_2 (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 @l_command) @l_notification)))
+        (JR/invoke @l_notification :jm_setLatestEventInfo_4 @l_context (JR/invoke l_command :jm_getLabel_0) l_message @l_pendingIntent)
+        (JR/invoke (JR/fget this :notificationManager) :jm_notify_2 (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 l_command) @l_notification)))
 (JR/signature 'NotificationUtil :jm_notify_3 "Ljavax/microedition/lcdui/Command;Ljava/lang/String;Ljava/lang/String;" 'jm_notify_3)
 
 

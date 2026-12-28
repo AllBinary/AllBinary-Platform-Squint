@@ -36,12 +36,12 @@
 
     
 (defn jinit_4 [this p_id p_name p_gameInfo p_score]
-  (let [ l_id (volatile! p_id) l_name (volatile! p_name) l_gameInfo (volatile! p_gameInfo) l_score (volatile! p_score)]
+  (let [ l_id p_id l_name p_name l_gameInfo p_gameInfo l_score p_score]
     nil (jinitfields this)
-        (JR/fset this :id @l_id)
-        (JR/fset this :name @l_name)
-        (JR/fset this :gameInfo @l_gameInfo)
-        (JR/fset this :score @l_score)
+        (JR/fset this :id l_id)
+        (JR/fset this :name l_name)
+        (JR/fset this :gameInfo l_gameInfo)
+        (JR/fset this :score l_score)
         (JR/fset this :scoreString (JR/s (JR/fget this :score))))
   this)
 
@@ -84,8 +84,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'HighScore :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     

@@ -39,13 +39,13 @@
 
     
 (defn jinit_4 [this p_name p_otherName p_value p_frameFactor]
-  (let [ l_name (volatile! p_name) l_otherName (volatile! p_otherName) l_value (volatile! p_value) l_frameFactor (volatile! p_frameFactor)]
+  (let [ l_name p_name l_otherName p_otherName l_value p_value l_frameFactor p_frameFactor]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :otherName @l_otherName)
-        (JR/fset this :value @l_value)
-        (JR/fset this :frameFactor @l_frameFactor)
-        (JR/aset* (Direction/jstatic_directionArray) @l_value this))
+        (JR/fset this :name l_name)
+        (JR/fset this :otherName l_otherName)
+        (JR/fset this :value l_value)
+        (JR/fset this :frameFactor l_frameFactor)
+        (JR/aset* (Direction/jstatic_directionArray) l_value this))
   this)
 
 (defn jnew_4 [p_name p_otherName p_value p_frameFactor ]
@@ -53,8 +53,8 @@
 
     
 (defn jm_getInstance_1 [p_direction]
-  (let [this nil l_direction (volatile! p_direction)]
-        (JR/aget* (Direction/jstatic_directionArray) @l_direction)))
+  (let [this nil l_direction p_direction]
+        (JR/aget* (Direction/jstatic_directionArray) l_direction)))
 
     
 (defn jm_getValue_0 [this]

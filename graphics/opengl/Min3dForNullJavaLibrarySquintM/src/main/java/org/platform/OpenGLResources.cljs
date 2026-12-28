@@ -40,31 +40,31 @@
 
     
 (defn jm_isExcluded_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'OpenGLResources :jm_isExcluded_1 "Ljava/lang/String;" 'jm_isExcluded_1)
 
     
 (defn jm_getIdentifier_3 [this p_name p_defType p_defPackage]
-  (let [ l_name (volatile! p_name) l_defType (volatile! p_defType) l_defPackage (volatile! p_defPackage)]
+  (let [ l_name p_name l_defType p_defType l_defPackage p_defPackage]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'OpenGLResources :jm_getIdentifier_3 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;" 'jm_getIdentifier_3)
 
     
 (defn jm_openRawResource_1 [this p_id]
-  (let [ l_id (volatile! p_id)]
+  (let [ l_id p_id]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'OpenGLResources :jm_openRawResource_1 "I" 'jm_openRawResource_1)
 
     
 (defn jm_openRawResourceFromName_1 [this p_resourceName]
-  (let [ l_resourceName (volatile! p_resourceName)]
+  (let [ l_resourceName p_resourceName]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'OpenGLResources :jm_openRawResourceFromName_1 "Ljava/lang/String;" 'jm_openRawResourceFromName_1)
 
     
 (defn jm_getResourceAsStream_1 [this p_resourceName]
-  (let [ l_resourceName (volatile! p_resourceName)]
+  (let [ l_resourceName p_resourceName]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'OpenGLResources :jm_getResourceAsStream_1 "Ljava/lang/String;" 'jm_getResourceAsStream_1)
 

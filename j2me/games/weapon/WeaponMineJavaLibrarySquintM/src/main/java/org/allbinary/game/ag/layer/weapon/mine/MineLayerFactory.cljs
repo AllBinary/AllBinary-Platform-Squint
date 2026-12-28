@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_viewPositionFactoryInterface]
-  (let [ l_viewPositionFactoryInterface (volatile! p_viewPositionFactoryInterface)]
+  (let [ l_viewPositionFactoryInterface p_viewPositionFactoryInterface]
     nil (jinitfields this)
-        (JR/fset this :viewPositionFactoryInterface @l_viewPositionFactoryInterface))
+        (JR/fset this :viewPositionFactoryInterface l_viewPositionFactoryInterface))
   this)
 
 (defn jnew_1 [p_viewPositionFactoryInterface ]

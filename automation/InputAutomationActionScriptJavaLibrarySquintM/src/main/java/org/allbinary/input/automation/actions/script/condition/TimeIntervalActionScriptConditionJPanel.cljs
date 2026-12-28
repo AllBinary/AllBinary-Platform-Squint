@@ -43,12 +43,12 @@
 
     
 (defn jinit_1 [this p_timeIntervalActionScriptConditionInterface]
-  (let [ l_timeIntervalActionScriptConditionInterface (volatile! p_timeIntervalActionScriptConditionInterface)]
+  (let [ l_timeIntervalActionScriptConditionInterface p_timeIntervalActionScriptConditionInterface]
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_initComponents_0)
-        (JR/fset this :timeIntervalActionScriptConditionInterface @l_timeIntervalActionScriptConditionInterface)
-        (JR/invoke this :jm_set_0))
+        (TimeIntervalActionScriptConditionJPanel/jm_initComponents_0 this)
+        (JR/fset this :timeIntervalActionScriptConditionInterface l_timeIntervalActionScriptConditionInterface)
+        (TimeIntervalActionScriptConditionJPanel/jm_set_0 this))
   this)
 
 (defn jnew_1 [p_timeIntervalActionScriptConditionInterface ]
@@ -73,8 +73,8 @@
 
     
 (defn jm_setTimeIntervalJTextField_1 [this p_timeIntervalJTextField]
-  (let [ l_timeIntervalJTextField (volatile! p_timeIntervalJTextField)]
-        (JR/fset this :timeIntervalJTextField @l_timeIntervalJTextField)))
+  (let [ l_timeIntervalJTextField p_timeIntervalJTextField]
+        (JR/fset this :timeIntervalJTextField l_timeIntervalJTextField)))
 (JR/signature 'TimeIntervalActionScriptConditionJPanel :jm_setTimeIntervalJTextField_1 "Ljavax/swing/JTextField;" 'jm_setTimeIntervalJTextField_1)
 
     
@@ -84,8 +84,8 @@
 
     
 (defn jm_setTimeIntervalActionJDialog_1 [this p_timeIntervalActionJDialog]
-  (let [ l_timeIntervalActionJDialog (volatile! p_timeIntervalActionJDialog)]
-        (JR/fset this :timeIntervalActionJDialog @l_timeIntervalActionJDialog)))
+  (let [ l_timeIntervalActionJDialog p_timeIntervalActionJDialog]
+        (JR/fset this :timeIntervalActionJDialog l_timeIntervalActionJDialog)))
 (JR/signature 'TimeIntervalActionScriptConditionJPanel :jm_setTimeIntervalActionJDialog_1 "Ljavax/swing/JDialog;" 'jm_setTimeIntervalActionJDialog_1)
 
     
@@ -101,9 +101,9 @@
         (JR/invoke (JR/fget this :timeIntervalActionJDialog) :jm_setMinimumSize_1 (JR/jvm-new java.awt.Dimension 250 150))
         (JR/invoke (JR/fget this :titleJLabel) :jm_setText_1 "Time Interval Condition Options")
         (JR/invoke (JR/fget this :okJButton) :jm_setText_1 "OK")
-        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_okJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_okJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel2) :jm_setText_1 "Time (ms):")
         (vreset! l_timeIntervalActionJDialogLayout (JR/jvm-new javax.swing.GroupLayout (JR/invoke (JR/fget this :timeIntervalActionJDialog) :jm_getContentPane_0)))
         (JR/invoke (JR/invoke (JR/fget this :timeIntervalActionJDialog) :jm_getContentPane_0) :jm_setLayout_1 @l_timeIntervalActionJDialogLayout)
@@ -111,9 +111,9 @@
         (JR/invoke @l_timeIntervalActionJDialogLayout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_timeIntervalActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_timeIntervalActionJDialogLayout :jm_createSequentialGroup_0) :jm_addContainerGap_0) :jm_addComponent_1 (JR/fget this :titleJLabel)) :jm_addGap_3 20 20 20) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_timeIntervalActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_1 (JR/fget this :jLabel2)) :jm_addComponent_4 (JR/fget this :timeIntervalJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE)) :jm_addGap_3 15 15 15) :jm_addComponent_1 (JR/fget this :okJButton)) :jm_addContainerGap_0)))
         (JR/invoke this :jm_setMinimumSize_1 (JR/jvm-new java.awt.Dimension 100 0))
         (JR/invoke (JR/fget this :timeIntervalActionJButton) :jm_setText_1 "Edit")
-        (JR/invoke (JR/fget this :timeIntervalActionJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_timeIntervalActionJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :timeIntervalActionJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_timeIntervalActionJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel1) :jm_setText_1 "Time Interval:")
         (vreset! l_layout (JR/jvm-new javax.swing.GroupLayout this))
         (JR/invoke this :jm_setLayout_1 @l_layout)
@@ -122,14 +122,14 @@
 
     
 (defn jm_okJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_update_0)
+  (let [ l_evt p_evt]
+        (TimeIntervalActionScriptConditionJPanel/jm_update_0 this)
         (JR/invoke (JR/invoke this :jm_getTimeIntervalActionJDialog_0) :jm_setVisible_1 false)))
 (JR/signature 'TimeIntervalActionScriptConditionJPanel :jm_okJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_okJButtonActionPerformed_1)
 
     
 (defn jm_timeIntervalActionJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/invoke this :jm_getTimeIntervalActionJDialog_0) :jm_setVisible_1 true)))
 (JR/signature 'TimeIntervalActionScriptConditionJPanel :jm_timeIntervalActionJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_timeIntervalActionJButtonActionPerformed_1)
 

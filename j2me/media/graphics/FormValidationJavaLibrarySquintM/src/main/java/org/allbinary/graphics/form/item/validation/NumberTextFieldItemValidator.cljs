@@ -35,12 +35,12 @@
 
     
 (defn jinit_4 [this p_textFieldItem p_maxChars p_min p_max]
-  (let [ l_textFieldItem (volatile! p_textFieldItem) l_maxChars (volatile! p_maxChars) l_min (volatile! p_min) l_max (volatile! p_max)]
+  (let [ l_textFieldItem p_textFieldItem l_maxChars p_maxChars l_min p_min l_max p_max]
     (ValidatorBase/jinit_0 this) (jinitfields this)
-        (JR/fset this :textFieldItem @l_textFieldItem)
-        (JR/fset this :min @l_min)
-        (JR/fset this :max @l_max)
-        (JR/fset this :maxChars @l_maxChars))
+        (JR/fset this :textFieldItem l_textFieldItem)
+        (JR/fset this :min l_min)
+        (JR/fset this :max l_max)
+        (JR/fset this :maxChars l_maxChars))
   this)
 
 (defn jnew_4 [p_textFieldItem p_maxChars p_min p_max ]
@@ -48,13 +48,13 @@
 
     
 (defn jm_isNumberValid_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :TRUE)))
 (JR/signature 'NumberTextFieldItemValidator :jm_isNumberValid_1 "Ljava/lang/Integer;" 'jm_isNumberValid_1)
 
     
 (defn jm_toNumberVector_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         (BasicArrayListD/jnew_0)))
 (JR/signature 'NumberTextFieldItemValidator :jm_toNumberVector_1 "Ljava/lang/Integer;" 'jm_toNumberVector_1)
 

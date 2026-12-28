@@ -48,22 +48,22 @@
 
     
 (defn jm_getHashMapAsArray_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_objectArray (volatile! nil)]
-        (vreset! l_objectArray (JR/invoke (JR/invoke @l_hashMap :jm_keySet_0) :jm_toArray_0))
+  (let [ l_hashMap p_hashMap l_objectArray (volatile! nil)]
+        (vreset! l_objectArray (JR/invoke (JR/invoke l_hashMap :jm_keySet_0) :jm_toArray_0))
         @l_objectArray))
 (JR/signature 'J2SEUtil :jm_getHashMapAsArray_1 "Ljava/util/HashMap;" 'jm_getHashMapAsArray_1)
 
     
 (defn jm_getMapAsArray_1 [this p_map]
-  (let [ l_map (volatile! p_map) l_objectArray (volatile! nil)]
-        (vreset! l_objectArray (JR/invoke (JR/invoke @l_map :jm_keySet_0) :jm_toArray_0))
+  (let [ l_map p_map l_objectArray (volatile! nil)]
+        (vreset! l_objectArray (JR/invoke (JR/invoke l_map :jm_keySet_0) :jm_toArray_0))
         @l_objectArray))
 (JR/signature 'J2SEUtil :jm_getMapAsArray_1 "Ljava/util/Map;" 'jm_getMapAsArray_1)
 
     
 (defn jm_getSetAsArray_1 [this p_set]
-  (let [ l_set (volatile! p_set) l_objectArray (volatile! nil)]
-        (vreset! l_objectArray (JR/invoke @l_set :jm_toArray_0))
+  (let [ l_set p_set l_objectArray (volatile! nil)]
+        (vreset! l_objectArray (JR/invoke l_set :jm_toArray_0))
         @l_objectArray))
 (JR/signature 'J2SEUtil :jm_getSetAsArray_1 "Ljava/util/Set;" 'jm_getSetAsArray_1)
 

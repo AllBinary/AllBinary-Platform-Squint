@@ -39,11 +39,11 @@
 
     
 (defn jinit_2 [this p_propertiesHashMap p_pageContext]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext)]
-        (AbContext/jinit_2 this @l_propertiesHashMap @l_pageContext) (jinitfields this)
-        (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0))
-        (JR/fset this :xslFile (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :TEMPLATEFILENAME)))
-        (JR/invoke this :jm_getFormData_0))
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext]
+        (AbContext/jinit_2 this l_propertiesHashMap l_pageContext) (jinitfields this)
+        (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0))
+        (JR/fset this :xslFile (JR/invoke l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :TEMPLATEFILENAME)))
+        (StaticPagesRequestHelper/jm_getFormData_0 this))
   this)
 
 (defn jnew_2 [p_propertiesHashMap p_pageContext ]
@@ -86,7 +86,7 @@
             (vreset! l_contentType (JR/invoke (JR/scall 'AcceptableResponseGenerator :jm_getInstance_0) :jm_get_1 (JR/fget this :request)))
             (vreset! l_searchRequest (SearchRequest/jnew_6 nil (JR/fget this :searchParams) (JR/fget this :xslFile) @l_contentType (JR/invoke this :jm_getPropertiesHashMap_0) (JR/invoke this :jm_getPageContext_0)))
             (vreset! l_success (JR/invoke (JR/scall 'ProductListingFactory :jm_getInstance_1 @l_searchRequest) :jm_generateAll_1 (JR/fget this :storeName)))
-            (JR/invoke this :jm_email_0)
+            (StaticPagesRequestHelper/jm_email_0 this)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGS))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_success this "generateStaticPages()")))

@@ -41,7 +41,7 @@
 
     
 (defn jm_getInstance_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
         (JR/jthrow (JR/jvm-new java.lang.Exception "This Factory Does Not"))))
 (JR/signature 'NoCacheableFactory :jm_getInstance_1 "Ljava/lang/Object;" 'jm_getInstance_1)
 

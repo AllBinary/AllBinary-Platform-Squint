@@ -42,15 +42,15 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'GameKeyFromMotionGestureEventListener :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onCompleteMotionGestureInputEvent_1 [this p_completeMotionGestureInputEvent]
-  (let [ l_completeMotionGestureInputEvent (volatile! p_completeMotionGestureInputEvent) l_gameKeyCompleteMotionGestureInputEvent (volatile! nil) l_gameKeyEvent (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_completeMotionGestureInputEvent p_completeMotionGestureInputEvent l_gameKeyCompleteMotionGestureInputEvent (volatile! nil) l_gameKeyEvent (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_gameKeyCompleteMotionGestureInputEvent @l_completeMotionGestureInputEvent)
+            (vreset! l_gameKeyCompleteMotionGestureInputEvent l_completeMotionGestureInputEvent)
             (vreset! l_gameKeyEvent (JR/invoke @l_gameKeyCompleteMotionGestureInputEvent :jm_getGameKeyEvent_0))
             (if (not (JR/eq @l_gameKeyEvent (JR/fget this :previousGameKeyEvent)))
                 (do

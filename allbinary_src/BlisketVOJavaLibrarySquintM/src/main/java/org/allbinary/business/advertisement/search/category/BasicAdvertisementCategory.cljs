@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_categoryId]
-  (let [ l_categoryId (volatile! p_categoryId)]
+  (let [ l_categoryId p_categoryId]
     nil (jinitfields this)
-        (JR/fset this :categoryId @l_categoryId))
+        (JR/fset this :categoryId l_categoryId))
   this)
 
 (defn jnew_1 [p_categoryId ]

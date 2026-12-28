@@ -38,12 +38,12 @@
 
     
 (defn jm_wrapFiles_1 [p_files]
-  (let [this nil l_files (volatile! p_files) l_abFileArray (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_files p_files l_abFileArray (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_abFileArray (JR/anew "Object" 1 (JR/alen @l_files)))
-            (do (vreset! l_index (int (JR/unchecked-subtract (JR/alen @l_files) 1)))
+            (vreset! l_abFileArray (JR/anew "Object" 1 (JR/alen l_files)))
+            (do (vreset! l_index (int (JR/unchecked-subtract (JR/alen l_files) 1)))
                 (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-                (JR/aset* @l_abFileArray @l_index (AbFile/jnew_1 (JR/aget* @l_files @l_index)))))
+                (JR/aset* @l_abFileArray @l_index (AbFile/jnew_1 (JR/aget* l_files @l_index)))))
             (JR/jreturn @l_abFileArray))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -52,9 +52,9 @@
 
     
 (defn jm_wrapFile_1 [p_file]
-  (let [this nil l_file (volatile! p_file) l_e (volatile! nil)](JR/method
+  (let [this nil l_file p_file l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (AbFile/jnew_1 @l_file)))
+            (JR/jreturn (AbFile/jnew_1 l_file)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_putSE_4 "Exception Wrapping File" "FileWrapperUtil" "wrapFile" @l_e)

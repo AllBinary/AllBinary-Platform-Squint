@@ -34,11 +34,11 @@
 
     
 (defn jinit_4 [this p_column p_row p_columns p_rows]
-  (let [ l_column (volatile! p_column) l_row (volatile! p_row) l_columns (volatile! p_columns) l_rows (volatile! p_rows)]
+  (let [ l_column p_column l_row p_row l_columns p_columns l_rows p_rows]
     (V/jinit_0 this) (jinitfields this)
-        (JR/fset this :column @l_column)
-        (JR/fset this :row @l_row)
-        (JR/fset this :id (int (JR/unchecked-add (JR/imul @l_row @l_columns) @l_column))))
+        (JR/fset this :column l_column)
+        (JR/fset this :row l_row)
+        (JR/fset this :id (int (JR/unchecked-add (JR/imul l_row l_columns) l_column))))
   this)
 
 (defn jnew_4 [p_column p_row p_columns p_rows ]
@@ -61,18 +61,18 @@
 
     
 (defn jm_toStringCellPosition_1 [p_basicGeographicMapCellPosition]
-  (let [this nil l_basicGeographicMapCellPosition (volatile! p_basicGeographicMapCellPosition)]
-        (CellPosition/jm_toStringColRow_2 (JR/invoke @l_basicGeographicMapCellPosition :jm_getColumn_0) (JR/invoke @l_basicGeographicMapCellPosition :jm_getRow_0))))
+  (let [this nil l_basicGeographicMapCellPosition p_basicGeographicMapCellPosition]
+        (CellPosition/jm_toStringColRow_2 (JR/invoke l_basicGeographicMapCellPosition :jm_getColumn_0) (JR/invoke l_basicGeographicMapCellPosition :jm_getRow_0))))
 
     
 (defn jm_toStringColRow_2 [p_i_column p_i_row]
-  (let [this nil l_i_column (volatile! p_i_column) l_i_row (volatile! p_i_row) l_stringBuffer (volatile! nil) l_commonSeps (volatile! nil)]
+  (let [this nil l_i_column p_i_column l_i_row p_i_row l_stringBuffer (volatile! nil) l_commonSeps (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (vreset! l_commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :PARENTHESIS_OPEN))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 @l_i_column)
+        (JR/invoke @l_stringBuffer :jm_appendint_1 l_i_column)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :COMMA))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 @l_i_row)
+        (JR/invoke @l_stringBuffer :jm_appendint_1 l_i_row)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :PARENTHESIS_CLOSE))
         (JR/to-string-of @l_stringBuffer)))
 

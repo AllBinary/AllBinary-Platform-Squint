@@ -39,11 +39,11 @@
 
     
 (defn jinit_2 [this p_tileTypeToTileIdsMap p_maxTileId]
-  (let [ l_tileTypeToTileIdsMap (volatile! p_tileTypeToTileIdsMap) l_maxTileId (volatile! p_maxTileId) l_commonStrings (volatile! nil) l_basicTopViewGeographicMapStrings (volatile! nil) l_geographicMapCellTypeFactory (volatile! nil) l_geographicMapCellTypeArray (volatile! nil) l_type (volatile! nil) l_BLOCK_CELL_TYPE (volatile! nil) l_OFF_MAP_CELL_TYPE (volatile! nil) l_FLOOR_CELL_TYPE (volatile! nil) l_DOOR_CELL_TYPE (volatile! nil) l_STAIRS_UP_CELL_TYPE (volatile! nil) l_STAIRS_DOWN_CELL_TYPE (volatile! nil) l_OTHER_CELL_TYPE (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_idsWithTypeList (volatile! nil) l_key (volatile! nil) l_basicPlatormGeographicMapCellType (volatile! nil) l_index (volatile! nil)]
+  (let [ l_tileTypeToTileIdsMap p_tileTypeToTileIdsMap l_maxTileId p_maxTileId l_commonStrings (volatile! nil) l_basicTopViewGeographicMapStrings (volatile! nil) l_geographicMapCellTypeFactory (volatile! nil) l_geographicMapCellTypeArray (volatile! nil) l_type (volatile! nil) l_BLOCK_CELL_TYPE (volatile! nil) l_OFF_MAP_CELL_TYPE (volatile! nil) l_FLOOR_CELL_TYPE (volatile! nil) l_DOOR_CELL_TYPE (volatile! nil) l_STAIRS_UP_CELL_TYPE (volatile! nil) l_STAIRS_DOWN_CELL_TYPE (volatile! nil) l_OTHER_CELL_TYPE (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_idsWithTypeList (volatile! nil) l_key (volatile! nil) l_basicPlatormGeographicMapCellType (volatile! nil) l_index (volatile! nil)]
     (GeographicMapCellTypeFactory/jinit_0 this) (jinitfields this)
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :START) this (JR/fget @l_commonStrings :CONSTRUCTOR))
-        (JR/fset this :maxTileId @l_maxTileId)
+        (JR/fset this :maxTileId l_maxTileId)
         (vreset! l_basicTopViewGeographicMapStrings (JR/scall 'BasicTopViewGeographicMapStrings :jm_getInstance_0))
         (vreset! l_geographicMapCellTypeFactory (JR/scall 'GeographicMapCellTypeFactory :jm_getInstance_0))
         (vreset! l_geographicMapCellTypeArray (JR/invoke @l_geographicMapCellTypeFactory :jm_getGeographicMapCellTypeArray_0))
@@ -60,7 +60,7 @@
         (vreset! l_STAIRS_UP_CELL_TYPE @l_BLOCK_CELL_TYPE)
         (vreset! l_STAIRS_DOWN_CELL_TYPE @l_BLOCK_CELL_TYPE)
         (vreset! l_OTHER_CELL_TYPE @l_BLOCK_CELL_TYPE)
-        (vreset! l_keyArray (JR/invoke (JR/scall 'HashtableUtil :jm_getInstance_0) :jm_getKeysAsArray_1 @l_tileTypeToTileIdsMap))
+        (vreset! l_keyArray (JR/invoke (JR/scall 'HashtableUtil :jm_getInstance_0) :jm_getKeysAsArray_1 l_tileTypeToTileIdsMap))
         (vreset! l_size (JR/alen @l_keyArray))
         (vreset! l_idsWithTypeList nil)
         (vreset! l_key nil)
@@ -68,7 +68,7 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_key (JR/aget* @l_keyArray @l_index))
-            (vreset! l_idsWithTypeList (JR/invoke @l_tileTypeToTileIdsMap :jm_get_1 @l_key))
+            (vreset! l_idsWithTypeList (JR/invoke l_tileTypeToTileIdsMap :jm_get_1 @l_key))
             (if (JR/sequals @l_key (JR/fget @l_basicTopViewGeographicMapStrings :WALL))
                 (do
                 (vreset! l_basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType/jnew_3 (JR/fget @l_basicTopViewGeographicMapStrings :WALL) @l_idsWithTypeList 1000))
@@ -138,8 +138,8 @@
 
     
 (defn jm_isPath_1 [this p_cellType]
-  (let [ l_cellType (volatile! p_cellType)](JR/method
-        (if (JR/invoke (JR/fget this :FLOOR_CELL_TYPE) :jm_isType_1 @l_cellType)
+  (let [ l_cellType p_cellType](JR/method
+        (if (JR/invoke (JR/fget this :FLOOR_CELL_TYPE) :jm_isType_1 l_cellType)
             (do
             (JR/jreturn true)))
         false)))

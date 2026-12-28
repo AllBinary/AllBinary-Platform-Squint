@@ -34,9 +34,9 @@
 
     
 (defn jinit_2 [this p_speedBasicDecimal p_customGravity]
-  (let [ l_speedBasicDecimal (volatile! p_speedBasicDecimal) l_customGravity (volatile! p_customGravity)]
-        (BasicConstantVelocityMovement/jinit_2 this @l_speedBasicDecimal (VelocityProperties/jnew_2 (JR/i32 (JR/invoke @l_speedBasicDecimal :jm_getUnscaled_0)) (JR/i32 (JR/invoke @l_speedBasicDecimal :jm_getUnscaled_0)))) (jinitfields this)
-        (JR/fset this :customGravity @l_customGravity))
+  (let [ l_speedBasicDecimal p_speedBasicDecimal l_customGravity p_customGravity]
+        (BasicConstantVelocityMovement/jinit_2 this l_speedBasicDecimal (VelocityProperties/jnew_2 (JR/i32 (JR/invoke l_speedBasicDecimal :jm_getUnscaled_0)) (JR/i32 (JR/invoke l_speedBasicDecimal :jm_getUnscaled_0)))) (jinitfields this)
+        (JR/fset this :customGravity l_customGravity))
   this)
 
 (defn jnew_2 [p_speedBasicDecimal p_customGravity ]
@@ -44,8 +44,8 @@
 
     
 (defn jm_process_1 [this p_layer]
-  (let [ l_layer (volatile! p_layer) l_velocityProperties (volatile! nil)]
-        (JR/invoke-super 'BasicConstantVelocityMovement this :jm_process_1 @l_layer)
+  (let [ l_layer p_layer l_velocityProperties (volatile! nil)]
+        (JR/invoke-super 'BasicConstantVelocityMovement this :jm_process_1 l_layer)
         (JR/invoke (JR/fget this :gravityUtil) :jm_process_2 (JR/invoke this :jm_getVelocityProperties_0) (JR/fget this :customGravity))
         (vreset! l_velocityProperties (JR/invoke this :jm_getVelocityProperties_0))
         (JR/invoke @l_velocityProperties :jm_limitMaxYForwardVelocity_0)))

@@ -45,15 +45,15 @@
 
     
 (defn jm_setXsl_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :xslFile @l_value)
+  (let [ l_value p_value]
+        (JR/fset this :xslFile l_value)
         (JR/invoke this :jm_setTemplateFile_1 (JR/fget this :xslFile))))
 (JR/signature 'ValidationTransformTag :jm_setXsl_1 "Ljava/lang/String;" 'jm_setXsl_1)
 
     
 (defn jm_setLogic_1 [this p_logic]
-  (let [ l_logic (volatile! p_logic)]
-        (JR/fset this :logic @l_logic)))
+  (let [ l_logic p_logic]
+        (JR/fset this :logic l_logic)))
 (JR/signature 'ValidationTransformTag :jm_setLogic_1 "Z" 'jm_setLogic_1)
 
     
@@ -102,7 +102,7 @@
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_request :jm_getRequestURI_0))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
             (JR/invoke this :jm_setHelper_0)
-            (if (JR/invoke this :jm_isValid_0)
+            (if (ValidationTransformTag/jm_isValid_0 this)
                 (do
                 (JR/invoke-super 'TransformTag this :jm_doStartTag_0)
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
@@ -119,7 +119,7 @@
                     (do
                     (JR/jreturn (JR/sget 'ValidationTransformTag "SKIP_BODY")))))
                 (do
-                (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_validationInfo_0))
+                (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (ValidationTransformTag/jm_validationInfo_0 this))
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                     (do
                     (vreset! l_stringBuffer (StringMaker/jnew_0))

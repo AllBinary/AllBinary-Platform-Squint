@@ -35,9 +35,9 @@
 
     
 (defn jinit_1 [this p_paymentMethod]
-  (let [ l_paymentMethod (volatile! p_paymentMethod)]
+  (let [ l_paymentMethod p_paymentMethod]
     nil (jinitfields this)
-        (JR/invoke this :jm_init_1 @l_paymentMethod))
+        (BasicPaymentType/jm_init_1 this l_paymentMethod))
   this)
 
 (defn jnew_1 [p_paymentMethod ]
@@ -45,11 +45,11 @@
 
     
 (defn jinit_3 [this p_paymentMethod p_paymentGatewayInterfaceFactoryInterface p_paymentGatewayDomNodeFactoryInterface]
-  (let [ l_paymentMethod (volatile! p_paymentMethod) l_paymentGatewayInterfaceFactoryInterface (volatile! p_paymentGatewayInterfaceFactoryInterface) l_paymentGatewayDomNodeFactoryInterface (volatile! p_paymentGatewayDomNodeFactoryInterface)]
+  (let [ l_paymentMethod p_paymentMethod l_paymentGatewayInterfaceFactoryInterface p_paymentGatewayInterfaceFactoryInterface l_paymentGatewayDomNodeFactoryInterface p_paymentGatewayDomNodeFactoryInterface]
     nil (jinitfields this)
-        (JR/invoke this :jm_init_1 @l_paymentMethod)
-        (JR/fset this :paymentGatewayInterfaceFactoryInterface @l_paymentGatewayInterfaceFactoryInterface)
-        (JR/fset this :paymentGatewayDomNodeFactoryInterface @l_paymentGatewayDomNodeFactoryInterface))
+        (BasicPaymentType/jm_init_1 this l_paymentMethod)
+        (JR/fset this :paymentGatewayInterfaceFactoryInterface l_paymentGatewayInterfaceFactoryInterface)
+        (JR/fset this :paymentGatewayDomNodeFactoryInterface l_paymentGatewayDomNodeFactoryInterface))
   this)
 
 (defn jnew_3 [p_paymentMethod p_paymentGatewayInterfaceFactoryInterface p_paymentGatewayDomNodeFactoryInterface ]
@@ -57,15 +57,15 @@
 
     
 (defn jm_init_1 [this p_paymentMethod]
-  (let [ l_paymentMethod (volatile! p_paymentMethod) l_hashMap (volatile! nil) l_UNDERSCORE (volatile! nil) l_replace (volatile! nil)]
+  (let [ l_paymentMethod p_paymentMethod l_hashMap (volatile! nil) l_UNDERSCORE (volatile! nil) l_replace (volatile! nil)]
         (vreset! l_hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (vreset! l_UNDERSCORE "_")
         (JR/invoke @l_hashMap :jm_put_2 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE) @l_UNDERSCORE)
         (JR/invoke @l_hashMap :jm_put_2 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :EXTENSION_SEP) @l_UNDERSCORE)
         (JR/invoke @l_hashMap :jm_put_2 "-" @l_UNDERSCORE)
         (vreset! l_replace (Replace/jnew_1 @l_hashMap))
-        (JR/fset this :name (JR/invoke @l_replace :jm_all_1 @l_paymentMethod))
-        (JR/fset this :value @l_paymentMethod)
+        (JR/fset this :name (JR/invoke @l_replace :jm_all_1 l_paymentMethod))
+        (JR/fset this :value l_paymentMethod)
         (JR/invoke (JR/scall 'BasicPaymentTypeUtil :jm_getInstance_0) :jm_add_1 this)))
 (JR/signature 'BasicPaymentType :jm_init_1 "Ljava/lang/String;" 'jm_init_1)
 

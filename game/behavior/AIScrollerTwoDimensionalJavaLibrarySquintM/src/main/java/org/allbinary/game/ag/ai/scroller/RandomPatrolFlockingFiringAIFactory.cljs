@@ -38,11 +38,11 @@
 
     
 (defn jm_getInstance_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput) l_artificialIntelligenceInterface (volatile! nil)]
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput l_artificialIntelligenceInterface (volatile! nil)]
         (vreset! l_artificialIntelligenceInterface (JR/anew "Object" 1 2))
-        (JR/aset* @l_artificialIntelligenceInterface 0 (RandomPatrolAI/jnew_3 @l_hashtable @l_ownerLayerInterface @l_gameInput))
-        (JR/aset* @l_artificialIntelligenceInterface 1 (TimedFireAI/jnew_3 1800 @l_ownerLayerInterface @l_gameInput))
-        (ArrayAI/jnew_3 @l_artificialIntelligenceInterface @l_ownerLayerInterface @l_gameInput)))
+        (JR/aset* @l_artificialIntelligenceInterface 0 (RandomPatrolAI/jnew_3 l_hashtable l_ownerLayerInterface l_gameInput))
+        (JR/aset* @l_artificialIntelligenceInterface 1 (TimedFireAI/jnew_3 1800 l_ownerLayerInterface l_gameInput))
+        (ArrayAI/jnew_3 @l_artificialIntelligenceInterface l_ownerLayerInterface l_gameInput)))
 (JR/signature 'RandomPatrolFlockingFiringAIFactory :jm_getInstance_3 "Lorg/allbinary/util/ABHashtable;Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/input/GameInput;" 'jm_getInstance_3)
 
 

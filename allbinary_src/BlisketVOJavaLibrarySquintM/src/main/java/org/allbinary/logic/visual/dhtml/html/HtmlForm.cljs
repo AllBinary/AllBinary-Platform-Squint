@@ -50,9 +50,9 @@
 
     
 (defn jinit_1 [this p_action]
-  (let [ l_action (volatile! p_action)]
+  (let [ l_action p_action]
     nil (jinitfields this)
-        (JR/fset this :action @l_action)
+        (JR/fset this :action l_action)
         (JR/fset this :inputs (BasicArrayListD/jnew_0)))
   this)
 
@@ -71,14 +71,14 @@
 
     
 (defn jm_addInput_1 [this p_htmlInput]
-  (let [ l_htmlInput (volatile! p_htmlInput)]
-        (JR/invoke (JR/fget this :inputs) :jm_add_1 @l_htmlInput)))
+  (let [ l_htmlInput p_htmlInput]
+        (JR/invoke (JR/fget this :inputs) :jm_add_1 l_htmlInput)))
 (JR/signature 'HtmlForm :jm_addInput_1 "Lorg/allbinary/logic/visual/dhtml/html/input/HtmlInput;" 'jm_addInput_1)
 
     
 (defn jm_addTable_1 [this p_htmlTable]
-  (let [ l_htmlTable (volatile! p_htmlTable)]
-        (JR/invoke (JR/fget this :inputs) :jm_add_1 @l_htmlTable)))
+  (let [ l_htmlTable p_htmlTable]
+        (JR/invoke (JR/fget this :inputs) :jm_add_1 l_htmlTable)))
 (JR/signature 'HtmlForm :jm_addTable_1 "Lorg/allbinary/logic/visual/dhtml/html/table/HtmlTable;" 'jm_addTable_1)
 
     

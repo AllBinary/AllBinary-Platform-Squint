@@ -49,10 +49,10 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
-        (JR/invoke this :jm_setName_1 (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'UserEmailEventConfigurationData "NAME")))
-        (JR/invoke this :jm_setEventListenerClassPath_1 (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'UserEmailEventConfigurationData "LISTENER_CLASSPATH")))
+        (JR/invoke this :jm_setName_1 (JR/invoke l_hashMap :jm_get_1 (JR/sget 'UserEmailEventConfigurationData "NAME")))
+        (JR/invoke this :jm_setEventListenerClassPath_1 (JR/invoke l_hashMap :jm_get_1 (JR/sget 'UserEmailEventConfigurationData "LISTENER_CLASSPATH")))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Log: ") (JR/s (JR/invoke this :jm_log_0))) this " Constructor"))))
@@ -68,8 +68,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'UserEmailEventConfiguration :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
@@ -79,8 +79,8 @@
 
     
 (defn jm_setEventListenerClassPath_1 [this p_eventListenerClassPath]
-  (let [ l_eventListenerClassPath (volatile! p_eventListenerClassPath)]
-        (JR/fset this :eventListenerClassPath @l_eventListenerClassPath)))
+  (let [ l_eventListenerClassPath p_eventListenerClassPath]
+        (JR/fset this :eventListenerClassPath l_eventListenerClassPath)))
 (JR/signature 'UserEmailEventConfiguration :jm_setEventListenerClassPath_1 "Ljava/lang/String;" 'jm_setEventListenerClassPath_1)
 
     

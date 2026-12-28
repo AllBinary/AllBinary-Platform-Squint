@@ -45,14 +45,14 @@
 
     
 (defn jinit_18 [this p_remoteInfo p_parentLayer p_advancedRTSProperties p_groupInterface p_rootName p_name p_healthInterface p_rtsFormInput p_animationInterfaceFactoryInterface p_emptyAnimationInterfaceFactoryInterface p_baseAnimationInterfaceFactoryInterface p_buildAnimationInterfaceFactoryInterface p_verticleBuildAnimationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface p_rectangle p_x p_y p_viewPosition]
-  (let [ l_remoteInfo (volatile! p_remoteInfo) l_parentLayer (volatile! p_parentLayer) l_advancedRTSProperties (volatile! p_advancedRTSProperties) l_groupInterface (volatile! p_groupInterface) l_rootName (volatile! p_rootName) l_name (volatile! p_name) l_healthInterface (volatile! p_healthInterface) l_rtsFormInput (volatile! p_rtsFormInput) l_animationInterfaceFactoryInterface (volatile! p_animationInterfaceFactoryInterface) l_emptyAnimationInterfaceFactoryInterface (volatile! p_emptyAnimationInterfaceFactoryInterface) l_baseAnimationInterfaceFactoryInterface (volatile! p_baseAnimationInterfaceFactoryInterface) l_buildAnimationInterfaceFactoryInterface (volatile! p_buildAnimationInterfaceFactoryInterface) l_verticleBuildAnimationInterfaceFactoryInterface (volatile! p_verticleBuildAnimationInterfaceFactoryInterface) l_proceduralAnimationInterfaceFactoryInterface (volatile! p_proceduralAnimationInterfaceFactoryInterface) l_rectangle (volatile! p_rectangle) l_x (volatile! p_x) l_y (volatile! p_y) l_viewPosition (volatile! p_viewPosition)]
-        (RTSLayer/jinit_16 this @l_remoteInfo @l_groupInterface @l_rootName @l_name @l_healthInterface @l_rtsFormInput @l_animationInterfaceFactoryInterface @l_emptyAnimationInterfaceFactoryInterface @l_baseAnimationInterfaceFactoryInterface @l_buildAnimationInterfaceFactoryInterface @l_verticleBuildAnimationInterfaceFactoryInterface @l_proceduralAnimationInterfaceFactoryInterface @l_rectangle @l_x @l_y @l_viewPosition) (jinitfields this)
+  (let [ l_remoteInfo p_remoteInfo l_parentLayer p_parentLayer l_advancedRTSProperties p_advancedRTSProperties l_groupInterface p_groupInterface l_rootName p_rootName l_name p_name l_healthInterface p_healthInterface l_rtsFormInput p_rtsFormInput l_animationInterfaceFactoryInterface p_animationInterfaceFactoryInterface l_emptyAnimationInterfaceFactoryInterface p_emptyAnimationInterfaceFactoryInterface l_baseAnimationInterfaceFactoryInterface p_baseAnimationInterfaceFactoryInterface l_buildAnimationInterfaceFactoryInterface p_buildAnimationInterfaceFactoryInterface l_verticleBuildAnimationInterfaceFactoryInterface p_verticleBuildAnimationInterfaceFactoryInterface l_proceduralAnimationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface l_rectangle p_rectangle l_x p_x l_y p_y l_viewPosition p_viewPosition]
+        (RTSLayer/jinit_16 this l_remoteInfo l_groupInterface l_rootName l_name l_healthInterface l_rtsFormInput l_animationInterfaceFactoryInterface l_emptyAnimationInterfaceFactoryInterface l_baseAnimationInterfaceFactoryInterface l_buildAnimationInterfaceFactoryInterface l_verticleBuildAnimationInterfaceFactoryInterface l_proceduralAnimationInterfaceFactoryInterface l_rectangle l_x l_y l_viewPosition) (jinitfields this)
         (JR/invoke this :jm_setVisible_1 false)
         (JR/invoke this :jm_setWaypointBehavior_1 (WaypointBehaviorBase/jnew_0))
-        (JR/fset this :shakeListener (JR/fget @l_advancedRTSProperties :shakeListener))
-        (JR/fset this :vibration (JR/fget @l_advancedRTSProperties :vibration))
-        (JR/fset this :duration (JR/fget @l_advancedRTSProperties :duration))
-        (JR/invoke this :jm_setParentLayer_1 @l_parentLayer))
+        (JR/fset this :shakeListener (JR/fget l_advancedRTSProperties :shakeListener))
+        (JR/fset this :vibration (JR/fget l_advancedRTSProperties :vibration))
+        (JR/fset this :duration (JR/fget l_advancedRTSProperties :duration))
+        (JR/invoke this :jm_setParentLayer_1 l_parentLayer))
   this)
 
 (defn jnew_18 [p_remoteInfo p_parentLayer p_advancedRTSProperties p_groupInterface p_rootName p_name p_healthInterface p_rtsFormInput p_animationInterfaceFactoryInterface p_emptyAnimationInterfaceFactoryInterface p_baseAnimationInterfaceFactoryInterface p_buildAnimationInterfaceFactoryInterface p_verticleBuildAnimationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface p_rectangle p_x p_y p_viewPosition ]
@@ -60,15 +60,15 @@
 
     
 (defn jm_updateWaypointBehavior_1 [this p_geographicMapInterface]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface)]
-        (JR/invoke-super 'RTSLayer this :jm_updateWaypointBehavior_1 @l_geographicMapInterface)
+  (let [ l_geographicMapInterface p_geographicMapInterface]
+        (JR/invoke-super 'RTSLayer this :jm_updateWaypointBehavior_1 l_geographicMapInterface)
         (JR/invoke (JR/invoke (JR/invoke this :jm_getWaypointBehavior_0) :jm_getWaypoint_0) :jm_setAllBinaryGameLayerManager_1 (JR/fget this :allBinaryGameLayerManagerP))))
 (JR/signature 'AdvancedRTSGameLayer :jm_updateWaypointBehavior_1 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_updateWaypointBehavior_1)
 
     
 (defn jm_initVisibility_1 [this p_rtsPlayerLayerInterface]
-  (let [ l_rtsPlayerLayerInterface (volatile! p_rtsPlayerLayerInterface) l_advancedRTSPlayerLayerInterface (volatile! nil)]
-        (vreset! l_advancedRTSPlayerLayerInterface @l_rtsPlayerLayerInterface)
+  (let [ l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface l_advancedRTSPlayerLayerInterface (volatile! nil)]
+        (vreset! l_advancedRTSPlayerLayerInterface l_rtsPlayerLayerInterface)
         (if (or (JR/invoke @l_advancedRTSPlayerLayerInterface :jm_isLocalPlayer_0) (JR/eq (JR/invoke @l_advancedRTSPlayerLayerInterface :jm_getGameType_0) (JR/fget (JR/scall 'GameTypeFactory :jm_getInstance_0) :BOT)))
             (do
             (JR/invoke this :jm_setVisible_1 true))
@@ -78,16 +78,16 @@
 
     
 (defn jm_construct_1 [this p_rtsPlayerLayerInterface]
-  (let [ l_rtsPlayerLayerInterface (volatile! p_rtsPlayerLayerInterface)]
-        (JR/invoke-super 'RTSLayer this :jm_construct_1 @l_rtsPlayerLayerInterface)
-        (JR/invoke this :jm_initVisibility_1 @l_rtsPlayerLayerInterface)
+  (let [ l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface]
+        (JR/invoke-super 'RTSLayer this :jm_construct_1 l_rtsPlayerLayerInterface)
+        (JR/invoke this :jm_initVisibility_1 l_rtsPlayerLayerInterface)
         (JR/invoke (JR/scall 'BuildingEventHandler :jm_getInstance_0) :jm_addListenerInterface_1 (JR/invoke (JR/invoke this :jm_getWaypointBehavior_0) :jm_getWaypoint_0))))
 (JR/signature 'AdvancedRTSGameLayer :jm_construct_1 "Lorg/allbinary/game/layer/RTSPlayerLayerInterface;" 'jm_construct_1)
 
     
 (defn jm_setDestroyed_1 [this p_destroyed]
-  (let [ l_destroyed (volatile! p_destroyed)]
-        (JR/invoke-super 'RTSLayer this :jm_setDestroyed_1 @l_destroyed)
+  (let [ l_destroyed p_destroyed]
+        (JR/invoke-super 'RTSLayer this :jm_setDestroyed_1 l_destroyed)
         (if (JR/invoke this :jm_isDestroyed_0)
             (do
             (JR/invoke (JR/scall 'BuildingEventHandler :jm_getInstance_0) :jm_removeListener_1 (JR/invoke (JR/invoke this :jm_getWaypointBehavior_0) :jm_getWaypoint_0))
@@ -103,8 +103,8 @@
 
     
 (defn jm_setParentLayer_1 [this p_parentLayer]
-  (let [ l_parentLayer (volatile! p_parentLayer)]
-        (JR/fset this :parentLayer @l_parentLayer)))
+  (let [ l_parentLayer p_parentLayer]
+        (JR/fset this :parentLayer l_parentLayer)))
 (JR/signature 'AdvancedRTSGameLayer :jm_setParentLayer_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_setParentLayer_1)
 
     
@@ -114,8 +114,8 @@
 
     
 (defn jm_setWaypointBehavior_1 [this p_unitWaypointHelper]
-  (let [ l_unitWaypointHelper (volatile! p_unitWaypointHelper)]
-        (JR/fset this :waypointBehaviorBase @l_unitWaypointHelper)))
+  (let [ l_unitWaypointHelper p_unitWaypointHelper]
+        (JR/fset this :waypointBehaviorBase l_unitWaypointHelper)))
 (JR/signature 'AdvancedRTSGameLayer :jm_setWaypointBehavior_1 "Lorg/allbinary/game/layer/WaypointBehaviorBase;" 'jm_setWaypointBehavior_1)
 
     
@@ -154,9 +154,9 @@
 
     
 (defn jm_buildingChase_2 [this p_allbinaryLayer p_cellPosition]
-  (let [ l_allbinaryLayer (volatile! p_allbinaryLayer) l_cellPosition (volatile! p_cellPosition) l_geographicMapCellPosition (volatile! nil) l_buildingDirection (volatile! nil) l_angleInfo (volatile! nil) l_angle (volatile! nil) l_gameKeyEventFactory (volatile! nil)](JR/method
+  (let [ l_allbinaryLayer p_allbinaryLayer l_cellPosition p_cellPosition l_geographicMapCellPosition (volatile! nil) l_buildingDirection (volatile! nil) l_angleInfo (volatile! nil) l_angle (volatile! nil) l_gameKeyEventFactory (volatile! nil)](JR/method
         (vreset! l_geographicMapCellPosition (JR/invoke this :jm_getCurrentGeographicMapCellPosition_0))
-        (vreset! l_buildingDirection (JR/invoke (JR/scall 'GeographicMapDirectionUtil :jm_getInstance_0) :jm_getDirectionFromCellPositionToAdjacentCellPosition_2 @l_geographicMapCellPosition @l_cellPosition))
+        (vreset! l_buildingDirection (JR/invoke (JR/scall 'GeographicMapDirectionUtil :jm_getInstance_0) :jm_getDirectionFromCellPositionToAdjacentCellPosition_2 @l_geographicMapCellPosition l_cellPosition))
         (vreset! l_angleInfo (JR/invoke (JR/invoke this :jm_getRotationAnimationInterface_0) :jm_getAngleInfoP_0))
         (vreset! l_angle (JR/invoke (JR/scall 'FrameUtil :jm_getInstance_0) :jm_adjustAngleToFrameAngle_1 (int (JR/unchecked-add (JR/invoke @l_angleInfo :jm_getAngle_0) 90))))
         (vreset! l_gameKeyEventFactory (JR/scall 'GameKeyEventFactory :jm_getInstance_0))
@@ -239,11 +239,11 @@
 
     
 (defn jm_setSelected_1 [this p_selected]
-  (let [ l_selected (volatile! p_selected)]
-        (JR/invoke-super 'RTSLayer this :jm_setSelected_1 @l_selected)
+  (let [ l_selected p_selected]
+        (JR/invoke-super 'RTSLayer this :jm_setSelected_1 l_selected)
         (if (JR/fget this :debug)
             (do
-            (if @l_selected
+            (if l_selected
                 (do
                 (JR/fset this :waypointLogHelperP (JR/scall 'WaypointSelectedLogHelper :jm_getInstance_0))
                 (JR/fset this :waypoint2LogHelperP (JR/scall 'Waypoint2SelectedLogHelper :jm_getInstance_0))
@@ -256,9 +256,9 @@
 
     
 (defn jm_onDestroyed_1 [this p_destroyedEvent]
-  (let [ l_destroyedEvent (volatile! p_destroyedEvent) l_layerInterface (volatile! nil) l_waypoint (volatile! nil) l_e (volatile! nil)]
+  (let [ l_destroyedEvent p_destroyedEvent l_layerInterface (volatile! nil) l_waypoint (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_layerInterface (JR/invoke @l_destroyedEvent :jm_getLayerInterface_0))
+            (vreset! l_layerInterface (JR/invoke l_destroyedEvent :jm_getLayerInterface_0))
             (if (JR/eq @l_layerInterface this)
                 (do
                 (JR/invoke (JR/scall 'DestroyedEventHandler :jm_getInstance_0) :jm_removeListener_1 this)

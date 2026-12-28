@@ -49,9 +49,9 @@
 
     
 (defn jm_getFiles_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_files (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_path p_path l_files (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_1 (JR/scall 'AbFile :jm_createAbFile_1 @l_path)))
+            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_1 (JR/scall 'AbFile :jm_createAbFile_1 l_path)))
             (JR/jreturn @l_files))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -62,15 +62,15 @@
 
     
 (defn jm_getFiles_2_oLjava_lang_String_ALjava_lang_String_ [this p_path p_includeExtensions]
-  (let [ l_path (volatile! p_path) l_includeExtensions (volatile! p_includeExtensions) l_includeExtensionBasicArrayList (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_path p_path l_includeExtensions p_includeExtensions l_includeExtensionBasicArrayList (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_includeExtensionBasicArrayList (BasicArrayListD/jnew_0))
-            (vreset! l_size (JR/alen @l_includeExtensions))
+            (vreset! l_size (JR/alen l_includeExtensions))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-                (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 (JR/aget* @l_includeExtensions @l_index))))
+                (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 (JR/aget* l_includeExtensions @l_index))))
             (vreset! l_visitorFileFilter (VisitorFileFilter/jnew_1 (DirectoryOrIncludeFileExtensionBooleanFileVisitor/jnew_1 @l_includeExtensionBasicArrayList)))
-            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 @l_path)))
+            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 l_path)))
             (JR/jreturn @l_files))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -85,12 +85,12 @@
 
     
 (defn jm_getFiles_2_oLjava_lang_String_Ljava_lang_String_ [this p_path p_includeExtension]
-  (let [ l_path (volatile! p_path) l_includeExtension (volatile! p_includeExtension) l_includeExtensionBasicArrayList (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_path p_path l_includeExtension p_includeExtension l_includeExtensionBasicArrayList (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_includeExtensionBasicArrayList (BasicArrayListD/jnew_0))
-            (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 @l_includeExtension)
+            (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 l_includeExtension)
             (vreset! l_visitorFileFilter (VisitorFileFilter/jnew_1 (DirectoryOrIncludeFileExtensionBooleanFileVisitor/jnew_1 @l_includeExtensionBasicArrayList)))
-            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 @l_path)))
+            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 l_path)))
             (JR/jreturn @l_files))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -101,12 +101,12 @@
 
     
 (defn jm_getFiles_3 [this p_path p_pathIncludes p_includeExtension]
-  (let [ l_path (volatile! p_path) l_pathIncludes (volatile! p_pathIncludes) l_includeExtension (volatile! p_includeExtension) l_includeExtensionBasicArrayList (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_path p_path l_pathIncludes p_pathIncludes l_includeExtension p_includeExtension l_includeExtensionBasicArrayList (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_includeExtensionBasicArrayList (BasicArrayListD/jnew_0))
-            (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 @l_includeExtension)
-            (vreset! l_visitorFileFilter (VisitorFileFilter/jnew_1 (DirectoryOrIncludeFileExtensionBooleanFileVisitor/jnew_2 @l_includeExtensionBasicArrayList @l_pathIncludes)))
-            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 @l_path)))
+            (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 l_includeExtension)
+            (vreset! l_visitorFileFilter (VisitorFileFilter/jnew_1 (DirectoryOrIncludeFileExtensionBooleanFileVisitor/jnew_2 @l_includeExtensionBasicArrayList l_pathIncludes)))
+            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 l_path)))
             (JR/jreturn @l_files))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -117,15 +117,15 @@
 
     
 (defn jm_getTrackedFiles_2_oLjava_lang_String_ALjava_lang_String_ [this p_path p_includeExtensions]
-  (let [ l_path (volatile! p_path) l_includeExtensions (volatile! p_includeExtensions) l_includeExtensionBasicArrayList (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_path p_path l_includeExtensions p_includeExtensions l_includeExtensionBasicArrayList (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_includeExtensionBasicArrayList (BasicArrayListD/jnew_0))
-            (vreset! l_size (JR/alen @l_includeExtensions))
+            (vreset! l_size (JR/alen l_includeExtensions))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-                (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 (JR/aget* @l_includeExtensions @l_index))))
+                (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 (JR/aget* l_includeExtensions @l_index))))
             (vreset! l_visitorFileFilter (VisitorFileFilter/jnew_1 (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor/jnew_1 @l_includeExtensionBasicArrayList)))
-            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 @l_path)))
+            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 l_path)))
             (JR/jreturn @l_files))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -140,12 +140,12 @@
 
     
 (defn jm_getTrackedFiles_2_oLjava_lang_String_Ljava_lang_String_ [this p_path p_includeExtension]
-  (let [ l_path (volatile! p_path) l_includeExtension (volatile! p_includeExtension) l_includeExtensionBasicArrayList (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_path p_path l_includeExtension p_includeExtension l_includeExtensionBasicArrayList (volatile! nil) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_includeExtensionBasicArrayList (BasicArrayListD/jnew_0))
-            (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 @l_includeExtension)
+            (JR/invoke @l_includeExtensionBasicArrayList :jm_add_1 l_includeExtension)
             (vreset! l_visitorFileFilter (VisitorFileFilter/jnew_1 (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor/jnew_1 @l_includeExtensionBasicArrayList)))
-            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 @l_path)))
+            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 l_path)))
             (JR/jreturn @l_files))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -156,10 +156,10 @@
 
     
 (defn jm_getDirectories_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_path p_path l_visitorFileFilter (volatile! nil) l_files (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_visitorFileFilter (VisitorFileFilter/jnew_1 (DirectoryBooleanFileVisitor/jnew_0)))
-            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 @l_path)))
+            (vreset! l_files (JR/invoke (JR/fget this :subDirectory) :jm_search_2 @l_visitorFileFilter (JR/scall 'AbFile :jm_createAbFile_1 l_path)))
             (JR/jreturn @l_files))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

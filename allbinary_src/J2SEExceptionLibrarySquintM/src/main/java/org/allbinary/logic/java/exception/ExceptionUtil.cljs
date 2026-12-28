@@ -57,12 +57,12 @@
 
     
 (defn jm_getStackTrace_1 [this p_e]
-  (let [ l_e (volatile! p_e) l_byteArrayOutputStream (volatile! nil) l_printStream (volatile! nil) l_output (volatile! nil)](JR/method
-        (if (some? @l_e)
+  (let [ l_e p_e l_byteArrayOutputStream (volatile! nil) l_printStream (volatile! nil) l_output (volatile! nil)](JR/method
+        (if (some? l_e)
             (do
             (vreset! l_byteArrayOutputStream (JR/jvm-new java.io.ByteArrayOutputStream))
             (vreset! l_printStream (JR/jvm-new java.io.PrintStream @l_byteArrayOutputStream))
-            (JR/invoke @l_e :jm_printStackTrace_1 @l_printStream)
+            (JR/invoke l_e :jm_printStackTrace_1 @l_printStream)
             (vreset! l_output (JR/to-string-of @l_byteArrayOutputStream))
             (JR/jreturn (JR/new-string @l_output))))
         (JR/fget this :NONE))))

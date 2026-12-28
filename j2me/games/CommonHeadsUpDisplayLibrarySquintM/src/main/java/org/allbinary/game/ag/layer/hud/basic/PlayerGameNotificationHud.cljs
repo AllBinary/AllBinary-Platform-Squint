@@ -59,8 +59,8 @@
 
     
 (defn jinit_4 [this p_location p_direction p_bufferZone p_basicColor]
-  (let [ l_location (volatile! p_location) l_direction (volatile! p_direction) l_bufferZone (volatile! p_bufferZone) l_basicColor (volatile! p_basicColor) l_gameNotificationEventHandler (volatile! nil)]
-        (GameNotificationHud/jinit_4 this @l_location @l_direction @l_bufferZone @l_basicColor) (jinitfields this)
+  (let [ l_location p_location l_direction p_direction l_bufferZone p_bufferZone l_basicColor p_basicColor l_gameNotificationEventHandler (volatile! nil)]
+        (GameNotificationHud/jinit_4 this l_location l_direction l_bufferZone l_basicColor) (jinitfields this)
         (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 0))
         (vreset! l_gameNotificationEventHandler (JR/scall 'GameNotificationEventHandler :jm_getInstance_0))
         (JR/invoke @l_gameNotificationEventHandler :jm_removeAllListeners_0)
@@ -72,10 +72,10 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil) l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_graphics p_graphics l_font (volatile! nil) l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'GameNotificationHud this :jm_updateMeasurement_1 @l_graphics)
-            (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+            (JR/invoke-super 'GameNotificationHud this :jm_updateMeasurement_1 l_graphics)
+            (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
             (JR/fset this :width (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :string)))
             (JR/invoke (JR/fget this :processor) :jm_process_0)
             (JR/fset this :processor (JR/scall 'Processor :jm_getInstance_0)))
@@ -88,26 +88,26 @@
 
     
 (defn jm_getPoint_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         (JR/fset this :point (JR/scall 'CustomGPoint :jm_getInstance3_2 0 0))
-        (JR/invoke (JR/fget this :point) :jm_setX_1 @l_x)
-        (JR/invoke (JR/fget this :point) :jm_setY_1 @l_y)
+        (JR/invoke (JR/fget this :point) :jm_setX_1 l_x)
+        (JR/invoke (JR/fget this :point) :jm_setY_1 l_y)
         (JR/fget this :point)))
 (JR/signature 'PlayerGameNotificationHud :jm_getPoint_2 "II" 'jm_getPoint_2)
 
     
 (defn jm_add_4 [this p_string p_seconds p_basicColor p_permanent]
-  (let [ l_string (volatile! p_string) l_seconds (volatile! p_seconds) l_basicColor (volatile! p_basicColor) l_permanent (volatile! p_permanent)]
-        (if (JR/invoke @l_permanent :jm_booleanValue_0)
+  (let [ l_string p_string l_seconds p_seconds l_basicColor p_basicColor l_permanent p_permanent]
+        (if (JR/invoke l_permanent :jm_booleanValue_0)
             (do
-            (if (not (JR/eq (JR/fget this :lastString) @l_string))
+            (if (not (JR/eq (JR/fget this :lastString) l_string))
                 (do
-                (JR/fset this :lastString @l_string)
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :PERMANENT_GAME_NOTIFICATION)) :jm_append_1 @l_string)) this (JR/fget (JR/fget this :commonStrings) :ADD))))
-            (JR/invoke (JR/fget this :permanentGameNotification) :jm_add_3 @l_string @l_seconds @l_basicColor)
+                (JR/fset this :lastString l_string)
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :PERMANENT_GAME_NOTIFICATION)) :jm_append_1 l_string)) this (JR/fget (JR/fget this :commonStrings) :ADD))))
+            (JR/invoke (JR/fget this :permanentGameNotification) :jm_add_3 l_string l_seconds l_basicColor)
             (JR/invoke (JR/fget this :circularIndexUtil) :jm_setSize_1 (JR/invoke (JR/fget this :permanentGameNotification) :jm_getSize_0)))
             (do
-            (JR/invoke (JR/fget this :gameNotification) :jm_add_3 @l_string @l_seconds @l_basicColor)))))
+            (JR/invoke (JR/fget this :gameNotification) :jm_add_3 l_string l_seconds l_basicColor)))))
 (JR/signature 'PlayerGameNotificationHud :jm_add_4 "Ljava/lang/String;Ljava/lang/Integer;Lorg/allbinary/graphics/color/BasicColor;Ljava/lang/Boolean;" 'jm_add_4)
 
     
@@ -123,10 +123,10 @@
                 (JR/fset this :offsetY 0)))
             (if (> (JR/invoke (JR/fget this :gameNotification) :jm_getSize_0) 0)
                 (do
-                (JR/invoke this :jm_setAndRemove_0))
+                (PlayerGameNotificationHud/jm_setAndRemove_0 this))
                 (if (> (JR/invoke (JR/fget this :permanentGameNotification) :jm_getSize_0) 0)
                 (do
-                (JR/invoke this :jm_setNextUnremoveable_0))
+                (PlayerGameNotificationHud/jm_setNextUnremoveable_0 this))
                 (do
                 (JR/fset this :string (JR/fget this :EMPTY_STRING)))))))))
 
@@ -134,7 +134,8 @@
 (defn jm_setAndRemove_0 [this]
   (let []
         (JR/fset this :string (JR/invoke (JR/fget (JR/fget this :gameNotification) :stringList) :jm_removeAt_1 0))
-        (JR/fset this :processor (JR/fget this :setAndRemoveProcessor))))
+        (JR/fset this :processor (JR/fget this :setAndRemoveProcessor))
+        (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
 
     
 (defn jm_setAndRemoveProcess_0 [this]
@@ -155,7 +156,8 @@
   (let [ l_index (volatile! nil)]
         (vreset! l_index (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0))
         (JR/fset this :string (JR/aget* (JR/fget (JR/fget (JR/fget this :permanentGameNotification) :stringList) :objectArray) @l_index))
-        (JR/fset this :processor (JR/fget this :nextUnremoveableProcessor))))
+        (JR/fset this :processor (JR/fget this :nextUnremoveableProcessor))
+        (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
 
     
 (defn jm_setNextUnremoveableProcess_0 [this]
@@ -177,9 +179,9 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
-        (JR/invoke-super 'GameNotificationHud this :jm_paintString_2 @l_graphics (JR/fget this :string))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
+        (JR/invoke-super 'GameNotificationHud this :jm_paintString_2 l_graphics (JR/fget this :string))))
 (JR/signature 'PlayerGameNotificationHud :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

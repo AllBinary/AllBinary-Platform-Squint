@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_3 [p_animationInterface p_width p_height]
-  (let [this nil l_animationInterface (volatile! p_animationInterface) l_width (volatile! p_width) l_height (volatile! p_height)]
-        (IconLayer/jnew_3 @l_animationInterface @l_width @l_height)))
+  (let [this nil l_animationInterface p_animationInterface l_width p_width l_height p_height]
+        (IconLayer/jnew_3 l_animationInterface l_width l_height)))
 
 
 

@@ -42,7 +42,7 @@
 
     
 (defn jm_shutdown_1 [p_soundsFactoryInterface]
-  (let [this nil l_soundsFactoryInterface (volatile! p_soundsFactoryInterface) l_logUtil (volatile! nil)]
+  (let [this nil l_soundsFactoryInterface p_soundsFactoryInterface l_logUtil (volatile! nil)]
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (JR/invoke @l_logUtil :jm_putF_3 "No Media Shutdown for Android Process" (AllBinaryMediaManagerShutdown/jstatic_instance) "shutdown")))
 

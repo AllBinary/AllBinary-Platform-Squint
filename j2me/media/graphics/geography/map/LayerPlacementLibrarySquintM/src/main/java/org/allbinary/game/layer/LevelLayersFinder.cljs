@@ -49,15 +49,15 @@
 
     
 (defn jm_get_1 [this p_hashtable]
-  (let [ l_hashtable (volatile! p_hashtable) l_smallIntegerSingletonFactory (volatile! nil) l_list (volatile! nil) l_enumeration (volatile! nil) l_layerHashtableCanBeNull (volatile! nil) l_integerCanBeNull (volatile! nil) l_cachedIntegerCanBeNull (volatile! nil)]
+  (let [ l_hashtable p_hashtable l_smallIntegerSingletonFactory (volatile! nil) l_list (volatile! nil) l_enumeration (volatile! nil) l_layerHashtableCanBeNull (volatile! nil) l_integerCanBeNull (volatile! nil) l_cachedIntegerCanBeNull (volatile! nil)]
         (vreset! l_smallIntegerSingletonFactory (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0))
         (vreset! l_list (BasicArrayListD/jnew_0))
-        (vreset! l_enumeration (JR/invoke @l_hashtable :jm_keys_0))
+        (vreset! l_enumeration (JR/invoke l_hashtable :jm_keys_0))
         (vreset! l_layerHashtableCanBeNull nil)
         (vreset! l_integerCanBeNull nil)
         (vreset! l_cachedIntegerCanBeNull nil)
         (JR/jwhile false false (JR/invoke (JR/fget this :enumerationUtil) :jm_hasMoreElements_1 @l_enumeration)
-            (vreset! l_layerHashtableCanBeNull (JR/invoke @l_hashtable :jm_get_1 (JR/invoke (JR/fget this :enumerationUtil) :jm_nextElement_1 @l_enumeration)))
+            (vreset! l_layerHashtableCanBeNull (JR/invoke l_hashtable :jm_get_1 (JR/invoke (JR/fget this :enumerationUtil) :jm_nextElement_1 @l_enumeration)))
             (vreset! l_integerCanBeNull (JR/invoke @l_layerHashtableCanBeNull :jm_get_1 (JR/sget 'Layer "ID")))
             (vreset! l_cachedIntegerCanBeNull (JR/invoke @l_smallIntegerSingletonFactory :jm_getAt_1 (JR/invoke @l_integerCanBeNull :jm_intValue_0)))
             (if (not (JR/invoke @l_list :jm_contains_1 @l_cachedIntegerCanBeNull))

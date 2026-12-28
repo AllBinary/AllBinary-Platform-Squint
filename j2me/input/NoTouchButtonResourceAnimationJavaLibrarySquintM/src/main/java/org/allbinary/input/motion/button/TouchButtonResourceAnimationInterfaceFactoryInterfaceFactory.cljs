@@ -36,8 +36,8 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (BaseResourceAnimationInterfaceFactoryInterfaceFactory/jinit_4 this @l_name (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0) (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0) (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0)) (jinitfields this))
+  (let [ l_name p_name]
+        (BaseResourceAnimationInterfaceFactoryInterfaceFactory/jinit_4 this l_name (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0) (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0) (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0)) (jinitfields this))
   this)
 
 (defn jnew_1 [p_name ]
@@ -45,28 +45,28 @@
 
     
 (defn jm_init_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
-        (JR/invoke this :jm_initImageCache_2 (JR/scall 'ImageCacheFactory :jm_getInstance_0) @l_level)))
+  (let [ l_level p_level]
+        (JR/invoke this :jm_initImageCache_2 (JR/scall 'ImageCacheFactory :jm_getInstance_0) l_level)))
 (JR/signature 'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :jm_init_1 "I" 'jm_init_1)
 
     
 (defn jm_initImageCache_2 [this p_imageCache p_level]
-  (let [ l_imageCache (volatile! p_imageCache) l_level (volatile! p_level)](JR/method
+  (let [ l_imageCache p_imageCache l_level p_level](JR/method
         (if (JR/invoke this :jm_isInitialized_0)
             (do
             (JR/jreturn)))
-        (JR/invoke-super 'BaseResourceAnimationInterfaceFactoryInterfaceFactory this :jm_init_1 @l_level))))
+        (JR/invoke-super 'BaseResourceAnimationInterfaceFactoryInterfaceFactory this :jm_init_1 l_level))))
 (JR/signature 'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :jm_initImageCache_2 "Lorg/allbinary/image/ImageCache;I" 'jm_initImageCache_2)
 
     
 (defn jm_isLoadingLevel_1 [this p_level]
-  (let [ l_level (volatile! p_level) l_resourceLoadingLevelFactory (volatile! nil)]
+  (let [ l_level p_level l_resourceLoadingLevelFactory (volatile! nil)]
         (vreset! l_resourceLoadingLevelFactory (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0))
-        (if (== @l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_TOUCH) :jm_getLevel_0))
+        (if (== l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_TOUCH) :jm_getLevel_0))
             (do
             true)
             (do
-            (JR/invoke-super 'BaseResourceAnimationInterfaceFactoryInterfaceFactory this :jm_isLoadingLevel_1 @l_level)))))
+            (JR/invoke-super 'BaseResourceAnimationInterfaceFactoryInterfaceFactory this :jm_isLoadingLevel_1 l_level)))))
 (JR/signature 'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :jm_isLoadingLevel_1 "I" 'jm_isLoadingLevel_1)
 
     

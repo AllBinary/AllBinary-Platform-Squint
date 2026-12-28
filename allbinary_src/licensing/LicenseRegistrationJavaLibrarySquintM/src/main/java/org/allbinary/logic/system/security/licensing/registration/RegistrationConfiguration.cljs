@@ -48,7 +48,7 @@
         (try (do
             (if (JR/invoke (JR/scall 'FileFactory :jm_getInstance_0) :jm_isFile_1 (JR/fget this :FILE))
                 (do
-                (JR/invoke this :jm_read_0))
+                (RegistrationConfiguration/jm_read_0 this))
                 (do
                 (JR/invoke this :jm_write_0))))
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -95,8 +95,8 @@
 
     
 (defn jm_setRegistrationCode_1 [this p_registrationCode]
-  (let [ l_registrationCode (volatile! p_registrationCode)]
-        (JR/fset this :registrationCode @l_registrationCode)))
+  (let [ l_registrationCode p_registrationCode]
+        (JR/fset this :registrationCode l_registrationCode)))
 (JR/signature 'RegistrationConfiguration :jm_setRegistrationCode_1 "Ljava/lang/String;" 'jm_setRegistrationCode_1)
 
     

@@ -43,10 +43,10 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_vector (volatile! nil) l_childNode (volatile! nil) l_value (volatile! nil) l_time (volatile! nil) l_keyString (volatile! nil) l_index (volatile! nil)]
-        (BasicProfileActionScriptInput/jinit_2 this (KeyboardActionScriptInput/jstatic_NAME) @l_node) (jinitfields this)
+  (let [ l_node p_node l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_vector (volatile! nil) l_childNode (volatile! nil) l_value (volatile! nil) l_time (volatile! nil) l_keyString (volatile! nil) l_index (volatile! nil)]
+        (BasicProfileActionScriptInput/jinit_2 this (KeyboardActionScriptInput/jstatic_NAME) l_node) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'KeyboardActionScriptInputData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'KeyboardActionScriptInputData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
         (if (some? @l_actionNode)
             (do
             (vreset! l_nodeList (JR/invoke @l_actionNode :jm_getChildNodes_0))
@@ -107,8 +107,8 @@
 
     
 (defn jm_setDelayBetweenKeys_1 [this p_delayBetweenKeys]
-  (let [ l_delayBetweenKeys (volatile! p_delayBetweenKeys)]
-        (JR/fset this :delayBetweenKeys @l_delayBetweenKeys)))
+  (let [ l_delayBetweenKeys p_delayBetweenKeys]
+        (JR/fset this :delayBetweenKeys l_delayBetweenKeys)))
 (JR/signature 'KeyboardActionScriptInput :jm_setDelayBetweenKeys_1 "I" 'jm_setDelayBetweenKeys_1)
 
     
@@ -118,8 +118,8 @@
 
     
 (defn jm_setPress_1 [this p_press]
-  (let [ l_press (volatile! p_press)]
-        (JR/fset this :press @l_press)))
+  (let [ l_press p_press]
+        (JR/fset this :press l_press)))
 (JR/signature 'KeyboardActionScriptInput :jm_setPress_1 "Z" 'jm_setPress_1)
 
     
@@ -129,8 +129,8 @@
 
     
 (defn jm_setRelease_1 [this p_release]
-  (let [ l_release (volatile! p_release)]
-        (JR/fset this :release @l_release)))
+  (let [ l_release p_release]
+        (JR/fset this :release l_release)))
 (JR/signature 'KeyboardActionScriptInput :jm_setRelease_1 "Z" 'jm_setRelease_1)
 
     
@@ -151,11 +151,11 @@
 
     
 (defn jm_setKeyArray_1 [this p_keyArray]
-  (let [ l_keyArray (volatile! p_keyArray)]
-        (if (some? @l_keyArray)
+  (let [ l_keyArray p_keyArray]
+        (if (some? l_keyArray)
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s (JR/alen @l_keyArray))) this "setKeyArray")))
-        (JR/fset this :keyArray @l_keyArray)))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s (JR/alen l_keyArray))) this "setKeyArray")))
+        (JR/fset this :keyArray l_keyArray)))
 (JR/signature 'KeyboardActionScriptInput :jm_setKeyArray_1 "[Ljava/lang/Integer;" 'jm_setKeyArray_1)
 
     
@@ -170,19 +170,19 @@
 
     
 (defn jm_setText_1 [this p_text]
-  (let [ l_text (volatile! p_text) l_integerArray (volatile! nil)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s @l_text)) this "setText")
-        (vreset! l_integerArray (JR/invoke this :jm_integerArrayValue_1 @l_text))
+  (let [ l_text p_text l_integerArray (volatile! nil)]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s l_text)) this "setText")
+        (vreset! l_integerArray (KeyboardActionScriptInput/jm_integerArrayValue_1 this l_text))
         (JR/invoke this :jm_setKeyArray_1 @l_integerArray)))
 (JR/signature 'KeyboardActionScriptInput :jm_setText_1 "Ljava/lang/String;" 'jm_setText_1)
 
     
 (defn jm_getText_1 [p_integerArray]
-  (let [this nil l_integerArray (volatile! p_integerArray) l_index (volatile! nil) l_stringBuffer (volatile! nil) l_nextInteger (volatile! nil)]
+  (let [this nil l_integerArray p_integerArray l_index (volatile! nil) l_stringBuffer (volatile! nil) l_nextInteger (volatile! nil)]
         (vreset! l_index 0)
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (JR/jwhile false false (< @l_index (JR/alen @l_integerArray))
-            (vreset! l_nextInteger (JR/aget* @l_integerArray @l_index))
+        (JR/jwhile false false (< @l_index (JR/alen l_integerArray))
+            (vreset! l_nextInteger (JR/aget* l_integerArray @l_index))
             (if (JR/scall 'KeyUtil :jm_isNormallyDisplayed_1 @l_nextInteger)
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 (java.awt.event.KeyEvent/getKeyText @l_nextInteger)))
@@ -193,20 +193,20 @@
 
     
 (defn jm_integerArrayValue_1 [this p_text]
-  (let [ l_text (volatile! p_text) l_vector (volatile! nil) l_index (volatile! nil) l_aChar (volatile! nil) l_endIndex (volatile! nil) l_nextCharString (volatile! nil) l_integerArray (volatile! nil)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s @l_text)) this "integerArrayValue")
+  (let [ l_text p_text l_vector (volatile! nil) l_index (volatile! nil) l_aChar (volatile! nil) l_endIndex (volatile! nil) l_nextCharString (volatile! nil) l_integerArray (volatile! nil)]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START)) (JR/s l_text)) this "integerArrayValue")
         (vreset! l_vector (BasicArrayListD/jnew_0))
         (vreset! l_index 0)
-        (JR/jwhile false true (< @l_index (JR/slength @l_text))
-            (vreset! l_aChar (JR/char-at @l_text @l_index))
+        (JR/jwhile false true (< @l_index (JR/slength l_text))
+            (vreset! l_aChar (JR/char-at l_text @l_index))
             (if (== (JR/c2i @l_aChar) (JR/c2i \&))
                 (do
-                (if (== (JR/c2i (JR/char-at @l_text (int (JR/unchecked-add @l_index 1)))) (JR/c2i \#))
+                (if (== (JR/c2i (JR/char-at l_text (int (JR/unchecked-add @l_index 1)))) (JR/c2i \#))
                     (do
-                    (vreset! l_endIndex (JR/invoke @l_text :jm_indexOf_2 \; (int (JR/unchecked-add @l_index 1))))
+                    (vreset! l_endIndex (JR/invoke l_text :jm_indexOf_2 \; (int (JR/unchecked-add @l_index 1))))
                     (if (not (== @l_endIndex (int (JR/unchecked-negate (JR/c2i 1)))))
                         (do
-                        (vreset! l_nextCharString (JR/invoke @l_text :jm_substring_2 (int (JR/unchecked-add @l_index 2)) @l_endIndex))
+                        (vreset! l_nextCharString (JR/invoke l_text :jm_substring_2 (int (JR/unchecked-add @l_index 2)) @l_endIndex))
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :NEXT)) (JR/s " Char String: "))) (JR/s @l_nextCharString)) this "integerArrayValue")
                         (JR/invoke @l_vector :jm_add_1 (JR/s (JR/invoke @l_nextCharString :jm_substring_2 @l_index (JR/slength @l_nextCharString))))
                         (vreset! l_index (int (JR/unchecked-add (int (JR/unchecked-add @l_index (JR/slength @l_nextCharString))) 3)))
@@ -232,15 +232,15 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptInput this :jm_toXmlNode_1 @l_document))
-        (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/sget 'KeyboardActionScriptInputData "NAME") (JR/invoke this :jm_toHashMap_0)))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptInput this :jm_toXmlNode_1 l_document))
+        (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/sget 'KeyboardActionScriptInputData "NAME") (JR/invoke this :jm_toHashMap_0)))
         @l_node))
 (JR/signature 'KeyboardActionScriptInput :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     
 (defn jm_process_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
+  (let [ l_frame p_frame]
         (JR/scall 'KeyboardInputAutomationProcessor :jm_process_1 this)))
 (JR/signature 'KeyboardActionScriptInput :jm_process_1 "Ljava/lang/Long;" 'jm_process_1)
 

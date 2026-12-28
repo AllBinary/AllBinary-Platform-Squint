@@ -44,12 +44,12 @@
 
     
 (defn jinit_2 [this p_initFileName p_read]
-  (let [ l_initFileName (volatile! p_initFileName) l_read (volatile! p_read)]
+  (let [ l_initFileName p_initFileName l_read p_read]
         (DbConnectionInfo/jinit_0 this) (jinitfields this)
-        (JR/fset this :initFileName @l_initFileName)
-        (if @l_read
+        (JR/fset this :initFileName l_initFileName)
+        (if l_read
             (do
-            (JR/invoke this :jm_updateIfNeeded_0))
+            (DbInitInfo/jm_updateIfNeeded_0 this))
             (do
             (JR/invoke this :jm_setHasRead_1 true))))
   this)
@@ -141,8 +141,8 @@
 
     
 (defn jm_setHasRead_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :hasRead @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :hasRead l_value)))
 (JR/signature 'DbInitInfo :jm_setHasRead_1 "Z" 'jm_setHasRead_1)
 
     
@@ -152,7 +152,7 @@
             (if (not (JR/fget this :hasRead))
                 (do
                 (JR/fset this :hasRead true)
-                (JR/invoke this :jm_load_0))))
+                (DbInitInfo/jm_load_0 this))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRELOADERERROR))
@@ -162,7 +162,7 @@
     
 (defn jm_getName_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (DbInitInfo/jm_updateIfNeeded_0 this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRELOADER))
             (do
             (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s "Name: ") (JR/s (JR/invoke-super 'DbConnectionInfo this :jm_getName_0))) this "getName")))
@@ -171,7 +171,7 @@
     
 (defn jm_getUserName_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (DbInitInfo/jm_updateIfNeeded_0 this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRELOADER))
             (do
             (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s "Name: ") (JR/s (JR/invoke-super 'DbConnectionInfo this :jm_getUserName_0))) this "getUserName")))
@@ -180,25 +180,25 @@
     
 (defn jm_getPassword_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (DbInitInfo/jm_updateIfNeeded_0 this)
         (JR/invoke-super 'DbConnectionInfo this :jm_getPassword_0)))
 
     
 (defn jm_getSchema_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (DbInitInfo/jm_updateIfNeeded_0 this)
         (JR/invoke-super 'DbConnectionInfo this :jm_getSchema_0)))
 
     
 (defn jm_getServer_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (DbInitInfo/jm_updateIfNeeded_0 this)
         (JR/invoke-super 'DbConnectionInfo this :jm_getServer_0)))
 
     
 (defn jm_getPort_0 [this]
   (let []
-        (JR/invoke this :jm_updateIfNeeded_0)
+        (DbInitInfo/jm_updateIfNeeded_0 this)
         (JR/invoke-super 'DbConnectionInfo this :jm_getPort_0)))
 
 

@@ -62,38 +62,38 @@
 
     
 (defn jm_createImage2_7 [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached]
-  (let [ l_imageCache (volatile! p_imageCache) l_originalImage (volatile! p_originalImage) l_scaleNominatorX (volatile! p_scaleNominatorX) l_scaleDenominatorX (volatile! p_scaleDenominatorX) l_scaleNominatorY (volatile! p_scaleNominatorY) l_scaleDenominatorY (volatile! p_scaleDenominatorY) l_cached (volatile! p_cached)]
-        (JR/invoke this :jm_createImage3_8 @l_imageCache @l_originalImage @l_scaleNominatorX @l_scaleDenominatorX @l_scaleNominatorY @l_scaleDenominatorY @l_cached true)))
+  (let [ l_imageCache p_imageCache l_originalImage p_originalImage l_scaleNominatorX p_scaleNominatorX l_scaleDenominatorX p_scaleDenominatorX l_scaleNominatorY p_scaleNominatorY l_scaleDenominatorY p_scaleDenominatorY l_cached p_cached]
+        (JR/invoke this :jm_createImage3_8 l_imageCache l_originalImage l_scaleNominatorX l_scaleDenominatorX l_scaleNominatorY l_scaleDenominatorY l_cached true)))
 (JR/signature 'ImageScaleUtil :jm_createImage2_7 "Lorg/allbinary/image/ImageCache;Ljavax/microedition/lcdui/Image;FFFFZ" 'jm_createImage2_7)
 
     
 (defn jm_createImage3_8 [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached p_mutable]
-  (let [ l_imageCache (volatile! p_imageCache) l_originalImage (volatile! p_originalImage) l_scaleNominatorX (volatile! p_scaleNominatorX) l_scaleDenominatorX (volatile! p_scaleDenominatorX) l_scaleNominatorY (volatile! p_scaleNominatorY) l_scaleDenominatorY (volatile! p_scaleDenominatorY) l_cached (volatile! p_cached) l_mutable (volatile! p_mutable) l_width (volatile! nil) l_height (volatile! nil) l_scaleX (volatile! nil) l_scaleY (volatile! nil) l_scaledImage (volatile! nil)](JR/method
+  (let [ l_imageCache p_imageCache l_originalImage p_originalImage l_scaleNominatorX p_scaleNominatorX l_scaleDenominatorX p_scaleDenominatorX l_scaleNominatorY p_scaleNominatorY l_scaleDenominatorY p_scaleDenominatorY l_cached p_cached l_mutable p_mutable l_width (volatile! nil) l_height (volatile! nil) l_scaleX (volatile! nil) l_scaleY (volatile! nil) l_scaledImage (volatile! nil)](JR/method
         (if (not (JR/invoke (JR/fget this :features) :jm_isFeature_1 (JR/fget (JR/fget this :gameFeatureFactory) :POST_IMAGE_LOADING_MODIFICATION)))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget this :NO_COPY) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-            (JR/jreturn @l_originalImage)))
-        (vreset! l_width (JR/invoke @l_originalImage :jm_getWidth_0))
-        (vreset! l_height (JR/invoke @l_originalImage :jm_getHeight_0))
-        (vreset! l_scaleX (/ (double @l_scaleNominatorX) @l_scaleDenominatorX))
-        (vreset! l_scaleY (/ (double @l_scaleNominatorY) @l_scaleDenominatorY))
-        (vreset! l_scaledImage (JR/invoke (JR/fget this :imageCopyUtil) :jm_createImageWH_4 @l_originalImage (JR/d2i (* @l_scaleX (JR/f32 @l_width))) (JR/d2i (* @l_scaleY (JR/f32 @l_height))) @l_mutable))
+            (JR/jreturn l_originalImage)))
+        (vreset! l_width (JR/invoke l_originalImage :jm_getWidth_0))
+        (vreset! l_height (JR/invoke l_originalImage :jm_getHeight_0))
+        (vreset! l_scaleX (/ (double l_scaleNominatorX) l_scaleDenominatorX))
+        (vreset! l_scaleY (/ (double l_scaleNominatorY) l_scaleDenominatorY))
+        (vreset! l_scaledImage (JR/invoke (JR/fget this :imageCopyUtil) :jm_createImageWH_4 l_originalImage (JR/d2i (* @l_scaleX (JR/f32 @l_width))) (JR/d2i (* @l_scaleY (JR/f32 @l_height))) l_mutable))
         @l_scaledImage)))
 (JR/signature 'ImageScaleUtil :jm_createImage3_8 "Lorg/allbinary/image/ImageCache;Ljavax/microedition/lcdui/Image;FFFFZZ" 'jm_createImage3_8)
 
     
 (defn jm_scale2_8 [this p_originalImage p_originalImageArray p_ximageToShowArray p_unused p_scaleX p_scaleY p_maxScaleX p_maxScaleY]
-  (let [ l_originalImage (volatile! p_originalImage) l_originalImageArray (volatile! p_originalImageArray) l_ximageToShowArray (volatile! p_ximageToShowArray) l_unused (volatile! p_unused) l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY) l_maxScaleX (volatile! p_maxScaleX) l_maxScaleY (volatile! p_maxScaleY)]
-        (JR/invoke this :jm_scale_9 @l_originalImage @l_originalImageArray @l_ximageToShowArray @l_unused @l_scaleX @l_scaleY @l_maxScaleX @l_maxScaleY true)))
+  (let [ l_originalImage p_originalImage l_originalImageArray p_originalImageArray l_ximageToShowArray p_ximageToShowArray l_unused p_unused l_scaleX p_scaleX l_scaleY p_scaleY l_maxScaleX p_maxScaleX l_maxScaleY p_maxScaleY]
+        (JR/invoke this :jm_scale_9 l_originalImage l_originalImageArray l_ximageToShowArray l_unused l_scaleX l_scaleY l_maxScaleX l_maxScaleY true)))
 (JR/signature 'ImageScaleUtil :jm_scale2_8 "Ljavax/microedition/lcdui/Image;[Ljavax/microedition/lcdui/Image;[Ljavax/microedition/lcdui/Image;IFFFF" 'jm_scale2_8)
 
     
 (defn jm_scale_9 [this p_originalImage p_originalImageArray p_ximageToShowArray p_unused p_scaleX p_scaleY p_maxScaleX p_maxScaleY p_mutable]
-  (let [ l_originalImage (volatile! p_originalImage) l_originalImageArray (volatile! p_originalImageArray) l_ximageToShowArray (volatile! p_ximageToShowArray) l_unused (volatile! p_unused) l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY) l_maxScaleX (volatile! p_maxScaleX) l_maxScaleY (volatile! p_maxScaleY) l_mutable (volatile! p_mutable) l_width (volatile! nil) l_height (volatile! nil) l_scaledImage (volatile! nil)]
-        (vreset! l_width (JR/invoke @l_originalImage :jm_getWidth_0))
-        (vreset! l_height (JR/invoke @l_originalImage :jm_getHeight_0))
-        (vreset! l_scaledImage (JR/invoke (JR/fget this :imageCopyUtil) :jm_createImageWH_4 @l_originalImage (JR/d2i (* @l_scaleX (JR/f32 @l_width))) (JR/d2i (* @l_scaleY (JR/f32 @l_height))) @l_mutable))
-        (JR/aset* @l_originalImageArray 0 @l_scaledImage)))
+  (let [ l_originalImage p_originalImage l_originalImageArray p_originalImageArray l_ximageToShowArray p_ximageToShowArray l_unused p_unused l_scaleX p_scaleX l_scaleY p_scaleY l_maxScaleX p_maxScaleX l_maxScaleY p_maxScaleY l_mutable p_mutable l_width (volatile! nil) l_height (volatile! nil) l_scaledImage (volatile! nil)]
+        (vreset! l_width (JR/invoke l_originalImage :jm_getWidth_0))
+        (vreset! l_height (JR/invoke l_originalImage :jm_getHeight_0))
+        (vreset! l_scaledImage (JR/invoke (JR/fget this :imageCopyUtil) :jm_createImageWH_4 l_originalImage (JR/d2i (* l_scaleX (JR/f32 @l_width))) (JR/d2i (* l_scaleY (JR/f32 @l_height))) l_mutable))
+        (JR/aset* l_originalImageArray 0 @l_scaledImage)))
 (JR/signature 'ImageScaleUtil :jm_scale_9 "Ljavax/microedition/lcdui/Image;[Ljavax/microedition/lcdui/Image;[Ljavax/microedition/lcdui/Image;IFFFFZ" 'jm_scale_9)
 
 

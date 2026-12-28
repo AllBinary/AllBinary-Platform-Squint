@@ -47,8 +47,8 @@
 
     
 (defn jm_paint_4 [this p_graphics p_point p_nextPoint p_tiledLayer]
-  (let [ l_graphics (volatile! p_graphics) l_point (volatile! p_point) l_nextPoint (volatile! p_nextPoint) l_tiledLayer (volatile! p_tiledLayer)]
-        (JR/invoke @l_graphics :jm_drawLine_4 (JR/invoke @l_nextPoint :jm_getX_0) (JR/invoke @l_nextPoint :jm_getY_0) (JR/invoke @l_point :jm_getX_0) (JR/invoke @l_point :jm_getY_0))))
+  (let [ l_graphics p_graphics l_point p_point l_nextPoint p_nextPoint l_tiledLayer p_tiledLayer]
+        (JR/invoke l_graphics :jm_drawLine_4 (JR/invoke l_nextPoint :jm_getX_0) (JR/invoke l_nextPoint :jm_getY_0) (JR/invoke l_point :jm_getX_0) (JR/invoke l_point :jm_getY_0))))
 (JR/signature 'LinePathAnimation :jm_paint_4 "Ljavax/microedition/lcdui/Graphics;Lorg/allbinary/graphics/GPoint;Lorg/allbinary/graphics/GPoint;Lorg/allbinary/layer/Layer;" 'jm_paint_4)
 
 

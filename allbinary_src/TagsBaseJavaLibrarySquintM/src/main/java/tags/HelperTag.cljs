@@ -35,12 +35,12 @@
 
     
 (defn jinit_1 [this p_tagHelperFactoryInterface]
-  (let [ l_tagHelperFactoryInterface (volatile! p_tagHelperFactoryInterface)]
+  (let [ l_tagHelperFactoryInterface p_tagHelperFactoryInterface]
     (PropertiesTag/jinit_0 this) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
-        (JR/fset this :tagHelperFactoryInterface @l_tagHelperFactoryInterface))
+        (JR/fset this :tagHelperFactoryInterface l_tagHelperFactoryInterface))
   this)
 
 (defn jnew_1 [p_tagHelperFactoryInterface ]

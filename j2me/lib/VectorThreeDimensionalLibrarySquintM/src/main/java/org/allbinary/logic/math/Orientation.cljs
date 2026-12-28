@@ -45,19 +45,19 @@
 
     
 (defn jm_getInstance_3 [p_yaw p_pitch p_roll]
-  (let [this nil l_yaw (volatile! p_yaw) l_pitch (volatile! p_pitch) l_roll (volatile! p_roll)]
-        (JR/invoke (JR/fget (Orientation/jstatic_SINGLETON) :yaw) :jm_setint_1 @l_yaw)
-        (JR/invoke (JR/fget (Orientation/jstatic_SINGLETON) :pitch) :jm_setint_1 @l_pitch)
-        (JR/invoke (JR/fget (Orientation/jstatic_SINGLETON) :roll) :jm_setint_1 @l_roll)
+  (let [this nil l_yaw p_yaw l_pitch p_pitch l_roll p_roll]
+        (JR/invoke (JR/fget (Orientation/jstatic_SINGLETON) :yaw) :jm_setint_1 l_yaw)
+        (JR/invoke (JR/fget (Orientation/jstatic_SINGLETON) :pitch) :jm_setint_1 l_pitch)
+        (JR/invoke (JR/fget (Orientation/jstatic_SINGLETON) :roll) :jm_setint_1 l_roll)
         (Orientation/jstatic_SINGLETON)))
 
     
 (defn jinit_3 [this p_yaw p_pitch p_roll]
-  (let [ l_yaw (volatile! p_yaw) l_pitch (volatile! p_pitch) l_roll (volatile! p_roll)]
+  (let [ l_yaw p_yaw l_pitch p_pitch l_roll p_roll]
     nil (jinitfields this)
-        (JR/invoke (JR/fget this :yaw) :jm_setint_1 @l_yaw)
-        (JR/invoke (JR/fget this :pitch) :jm_setint_1 @l_pitch)
-        (JR/invoke (JR/fget this :roll) :jm_setint_1 @l_roll))
+        (JR/invoke (JR/fget this :yaw) :jm_setint_1 l_yaw)
+        (JR/invoke (JR/fget this :pitch) :jm_setint_1 l_pitch)
+        (JR/invoke (JR/fget this :roll) :jm_setint_1 l_roll))
   this)
 
 (defn jnew_3 [p_yaw p_pitch p_roll ]

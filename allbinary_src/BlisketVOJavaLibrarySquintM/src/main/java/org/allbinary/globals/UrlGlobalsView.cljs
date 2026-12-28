@@ -41,10 +41,10 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil) l_node (volatile! nil)]
+  (let [ l_document p_document l_hashMap (volatile! nil) l_node (volatile! nil)]
         (vreset! l_hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (JR/invoke @l_hashMap :jm_put_2 (JR/sget 'UrlGlobalsData "WEBAPPPATH") (JR/scall 'URLGLOBALS :jm_getWebappPath_0))
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'UrlGlobalsData "NAME") @l_hashMap))
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'UrlGlobalsData "NAME") @l_hashMap))
         @l_node))
 (JR/signature 'UrlGlobalsView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

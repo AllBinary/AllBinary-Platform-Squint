@@ -44,44 +44,44 @@
 
     
 (defn jm_processRequest_2 [this p_request p_response]
-  (let [ l_request (volatile! p_request) l_response (volatile! p_response) l_isError (volatile! nil) l_inputStream (volatile! nil) l_filePath (volatile! nil) l_hashMap (volatile! nil) l_authenticationHelper (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_request p_request l_response p_response l_isError (volatile! nil) l_inputStream (volatile! nil) l_filePath (volatile! nil) l_hashMap (volatile! nil) l_authenticationHelper (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_isError false)
         (vreset! l_inputStream nil)
         (try (do
-            (JR/invoke (JR/scall 'BlisketServletUtil :jm_getInstance_0) :jm_init_1 @l_request)
-            (JR/fset this :requestHashMap (JR/invoke (MultipartRequestParams/jnew_1 @l_request) :jm_toHashMap_0))
+            (JR/invoke (JR/scall 'BlisketServletUtil :jm_getInstance_0) :jm_init_1 l_request)
+            (JR/fset this :requestHashMap (JR/invoke (MultipartRequestParams/jnew_1 l_request) :jm_toHashMap_0))
             (vreset! l_filePath (JR/invoke (JR/fget this :requestHashMap) :jm_get_1 (JR/fget (JR/scall 'FileUploadData :jm_getInstance_0) :UPLOAD_TO_FILE_PATH)))
             (if (nil? @l_filePath)
                 (do
                 (vreset! l_isError true)
-                (JR/invoke @l_response :jm_sendError_1 javax.servlet.http.HttpServletResponse/SC_NOT_FOUND)
+                (JR/invoke l_response :jm_sendError_1 javax.servlet.http.HttpServletResponse/SC_NOT_FOUND)
                 (JR/jreturn)))
             (vreset! l_hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (vreset! l_authenticationHelper (JR/invoke (AuthenticationHelperFactory/jnew_0) :jm_getInstance_2 @l_hashMap @l_request))
+            (vreset! l_authenticationHelper (JR/invoke (AuthenticationHelperFactory/jnew_0) :jm_getInstance_2 @l_hashMap l_request))
             (if (JR/invoke @l_authenticationHelper :jm_isAuthenticated_0)
                 (do
                 (if (JR/invoke (JR/scall 'AuthenticationHelperUtil :jm_getInstance_0) :jm_isAuthorized_2 @l_authenticationHelper @l_filePath)
                     (do
-                    (JR/invoke this :jm_saveFile_1 @l_filePath)
-                    (JR/invoke @l_response :jm_setContentType_1 "text/plain")
-                    (JR/invoke (JR/invoke @l_response :jm_getOutputStream_0) :jm_write_1 (JR/invoke "OK!" :jm_getBytes_0)))
+                    (UploadFileServlet/jm_saveFile_1 this @l_filePath)
+                    (JR/invoke l_response :jm_setContentType_1 "text/plain")
+                    (JR/invoke (JR/invoke l_response :jm_getOutputStream_0) :jm_write_1 (JR/invoke "OK!" :jm_getBytes_0)))
                     (do
                     (vreset! l_isError true)
-                    (JR/invoke @l_response :jm_sendError_2 javax.servlet.http.HttpServletResponse/SC_UNAUTHORIZED "You are not Authorized"))))
+                    (JR/invoke l_response :jm_sendError_2 javax.servlet.http.HttpServletResponse/SC_UNAUTHORIZED "You are not Authorized"))))
                 (do
                 (vreset! l_isError true)
-                (JR/invoke @l_response :jm_sendError_2 javax.servlet.http.HttpServletResponse/SC_UNAUTHORIZED "Please Login"))))
+                (JR/invoke l_response :jm_sendError_2 javax.servlet.http.HttpServletResponse/SC_UNAUTHORIZED "Please Login"))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEWERROR))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "processRequest()" @l_e)))
             (vreset! l_isError true)
-            (JR/invoke @l_response :jm_sendError_1 javax.servlet.http.HttpServletResponse/SC_NOT_FOUND)) :else (throw jt))))
+            (JR/invoke l_response :jm_sendError_1 javax.servlet.http.HttpServletResponse/SC_NOT_FOUND)) :else (throw jt))))
             (finally
             (if (not @l_isError)
                 (do
-                (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_close_1 (JR/invoke @l_response :jm_getOutputStream_0))))
+                (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_close_1 (JR/invoke l_response :jm_getOutputStream_0))))
             (if (not (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_close_1 @l_inputStream))
                 (do
                 nil)))))))
@@ -124,14 +124,14 @@
 
     
 (defn jm_doGet_2 [this p_request p_response]
-  (let [ l_request (volatile! p_request) l_response (volatile! p_response)]
-        (JR/invoke this :jm_processRequest_2 @l_request @l_response)))
+  (let [ l_request p_request l_response p_response]
+        (JR/invoke this :jm_processRequest_2 l_request l_response)))
 (JR/signature 'UploadFileServlet :jm_doGet_2 "Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;" 'jm_doGet_2)
 
     
 (defn jm_doPost_2 [this p_request p_response]
-  (let [ l_request (volatile! p_request) l_response (volatile! p_response)]
-        (JR/invoke this :jm_processRequest_2 @l_request @l_response)))
+  (let [ l_request p_request l_response p_response]
+        (JR/invoke this :jm_processRequest_2 l_request l_response)))
 (JR/signature 'UploadFileServlet :jm_doPost_2 "Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;" 'jm_doPost_2)
 
     

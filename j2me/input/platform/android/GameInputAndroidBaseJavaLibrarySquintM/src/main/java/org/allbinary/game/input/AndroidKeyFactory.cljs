@@ -266,11 +266,11 @@
 
     
 (defn jm_isSubmission_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :ENTER))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :ENTER))
             (do
             (JR/jreturn true))
-            (if (JR/eq @l_input (JR/fget this :DPAD_CENTER))
+            (if (JR/eq l_input (JR/fget this :DPAD_CENTER))
             (do
             (JR/jreturn true))))
         false)))
@@ -278,14 +278,14 @@
 
     
 (defn jm_isDelete_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
+  (let [ l_input p_input]
         false))
 (JR/signature 'AndroidKeyFactory :jm_isDelete_1 "Lorg/allbinary/game/input/Input;" 'jm_isDelete_1)
 
     
 (defn jm_isBackSpace_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :DEL))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :DEL))
             (do
             (JR/jreturn true)))
         false)))
@@ -293,8 +293,8 @@
 
     
 (defn jm_isLeft_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :DPAD_LEFT))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :DPAD_LEFT))
             (do
             (JR/jreturn true)))
         false)))
@@ -302,8 +302,8 @@
 
     
 (defn jm_isRight_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :DPAD_RIGHT))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :DPAD_RIGHT))
             (do
             (JR/jreturn true)))
         false)))
@@ -311,8 +311,8 @@
 
     
 (defn jm_isUp_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :DPAD_UP))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :DPAD_UP))
             (do
             (JR/jreturn true)))
         false)))
@@ -320,8 +320,8 @@
 
     
 (defn jm_isDown_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :DPAD_DOWN))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :DPAD_DOWN))
             (do
             (JR/jreturn true)))
         false)))
@@ -329,14 +329,14 @@
 
     
 (defn jm_isEnter_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :DPAD_CENTER))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :DPAD_CENTER))
             (do
             (JR/jreturn true))
-            (if (JR/eq @l_input (JR/fget this :ENTER))
+            (if (JR/eq l_input (JR/fget this :ENTER))
             (do
             (JR/jreturn true))
-            (if (JR/eq @l_input (JR/fget this :CALL))
+            (if (JR/eq l_input (JR/fget this :CALL))
             (do
             (JR/jreturn true)))))
         false)))

@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -43,16 +43,16 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_usersNode (volatile! nil) l_size (volatile! nil) l_userInterface (volatile! nil) l_node (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_usersNode (volatile! nil) l_size (volatile! nil) l_userInterface (volatile! nil) l_node (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_usersNode (JR/invoke @l_document :jm_createElement_1 (JR/sget 'UsersData "NAME")))
+            (vreset! l_usersNode (JR/invoke l_document :jm_createElement_1 (JR/sget 'UsersData "NAME")))
             (vreset! l_size (JR/invoke (JR/fget this :userVector) :jm_size_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_userInterface (JR/invoke (JR/fget this :userVector) :jm_get_1 @l_index))
                 (if (some? @l_userInterface)
                     (do
-                    (vreset! l_node (JR/invoke (UserDomNode/jnew_1 @l_userInterface) :jm_toXmlNode_1 @l_document))
+                    (vreset! l_node (JR/invoke (UserDomNode/jnew_1 @l_userInterface) :jm_toXmlNode_1 l_document))
                     (JR/invoke @l_usersNode :jm_appendChild_1 @l_node))
                     (do
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "UserHelper" this "toXmlNode")))))

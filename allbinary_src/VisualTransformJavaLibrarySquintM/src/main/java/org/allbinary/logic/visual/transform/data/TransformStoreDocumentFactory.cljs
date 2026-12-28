@@ -41,13 +41,13 @@
 
     
 (defn jm_getInstance_2 [p_pageContext p_weblisketSession]
-  (let [this nil l_pageContext (volatile! p_pageContext) l_weblisketSession (volatile! p_weblisketSession)]
-        (TransformStoreDocument/jnew_2 @l_pageContext @l_weblisketSession)))
+  (let [this nil l_pageContext p_pageContext l_weblisketSession p_weblisketSession]
+        (TransformStoreDocument/jnew_2 l_pageContext l_weblisketSession)))
 
     
 (defn jm_getInstance_1 [p_searchRequest]
-  (let [this nil l_searchRequest (volatile! p_searchRequest)]
-        (TransformStoreDocument/jnew_1 @l_searchRequest)))
+  (let [this nil l_searchRequest p_searchRequest]
+        (TransformStoreDocument/jnew_1 l_searchRequest)))
 
 
 

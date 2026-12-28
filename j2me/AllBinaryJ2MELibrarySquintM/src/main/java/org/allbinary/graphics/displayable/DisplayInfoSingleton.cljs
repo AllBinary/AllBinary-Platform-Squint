@@ -150,23 +150,23 @@
 
     
 (defn jm_setScaleLargestTo_1 [this p_scaleLargestTo]
-  (let [ l_scaleLargestTo (volatile! p_scaleLargestTo)]
-        (JR/fset this :scaleLargestTo (JR/f32 @l_scaleLargestTo))))
+  (let [ l_scaleLargestTo p_scaleLargestTo]
+        (JR/fset this :scaleLargestTo (JR/f32 l_scaleLargestTo))))
 (JR/signature 'DisplayInfoSingleton :jm_setScaleLargestTo_1 "I" 'jm_setScaleLargestTo_1)
 
     
 (defn jm_setLastSize_3 [this p_aLastWidth p_aLastHeight p_reason]
-  (let [ l_aLastWidth (volatile! p_aLastWidth) l_aLastHeight (volatile! p_aLastHeight) l_reason (volatile! p_reason)]
-        (if (or (not (== (JR/aget* (JR/fget this :full) (JR/fget this :WIDTH)) @l_aLastWidth)) (not (== (JR/aget* (JR/fget this :full) (JR/fget this :HEIGHT)) @l_aLastHeight)))
+  (let [ l_aLastWidth p_aLastWidth l_aLastHeight p_aLastHeight l_reason p_reason]
+        (if (or (not (== (JR/aget* (JR/fget this :full) (JR/fget this :WIDTH)) l_aLastWidth)) (not (== (JR/aget* (JR/fget this :full) (JR/fget this :HEIGHT)) l_aLastHeight)))
             (do
-            (JR/invoke this :jm_setLastSizeForce_3 @l_aLastWidth @l_aLastHeight @l_reason)))))
+            (DisplayInfoSingleton/jm_setLastSizeForce_3 this l_aLastWidth l_aLastHeight l_reason)))))
 (JR/signature 'DisplayInfoSingleton :jm_setLastSize_3 "IILjava/lang/String;" 'jm_setLastSize_3)
 
     
 (defn jm_setLastSizeForce_3 [this p_aLastWidth p_aLastHeight p_reason]
-  (let [ l_aLastWidth (volatile! p_aLastWidth) l_aLastHeight (volatile! p_aLastHeight) l_reason (volatile! p_reason) l_stringMaker (volatile! nil) l_aFullWidth (volatile! nil) l_aFullHeight (volatile! nil) l_operatingSystemInterface (volatile! nil)]
+  (let [ l_aLastWidth (volatile! p_aLastWidth) l_aLastHeight (volatile! p_aLastHeight) l_reason p_reason l_stringMaker (volatile! nil) l_aFullWidth (volatile! nil) l_aFullHeight (volatile! nil) l_operatingSystemInterface (volatile! nil)]
         (vreset! l_stringMaker (StringMaker/jnew_0))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 @l_reason)) this (JR/fget this :SET_LAST_SIZE_METHOD_NAME))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 l_reason)) this (JR/fget this :SET_LAST_SIZE_METHOD_NAME))
         (vreset! l_aFullWidth @l_aLastWidth)
         (vreset! l_aFullHeight @l_aLastHeight)
         (JR/invoke @l_stringMaker :jm_delete_2 0 (JR/invoke @l_stringMaker :jm_length_0))
@@ -223,8 +223,8 @@
 
     
 (defn jm_isPortraitWH_2 [this p_lastWidth p_lastHeight]
-  (let [ l_lastWidth (volatile! p_lastWidth) l_lastHeight (volatile! p_lastHeight)]
-        (if (> @l_lastHeight @l_lastWidth)
+  (let [ l_lastWidth p_lastWidth l_lastHeight p_lastHeight]
+        (if (> l_lastHeight l_lastWidth)
             (do
             true)
             (do
@@ -238,12 +238,12 @@
 
     
 (defn jm_add_1 [this p_reason]
-  (let [ l_reason (volatile! p_reason) l_stringMaker (volatile! nil)]
+  (let [ l_reason p_reason l_stringMaker (volatile! nil)]
         (vreset! l_stringMaker (StringMaker/jnew_0))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/fget this :REASON)) :jm_append_1 @l_reason)) this (JR/fget this :FIRE_METHOD_NAME))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/fget this :REASON)) :jm_append_1 l_reason)) this (JR/fget this :FIRE_METHOD_NAME))
         (JR/invoke @l_stringMaker :jm_delete_2 0 (JR/invoke @l_stringMaker :jm_length_0))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/invoke this :jm_toStringAppend_1 @l_stringMaker) this (JR/fget this :FIRE_METHOD_NAME))
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_reason)))
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_reason)))
 (JR/signature 'DisplayInfoSingleton :jm_add_1 "Ljava/lang/String;" 'jm_add_1)
 
     
@@ -273,13 +273,13 @@
 
     
 (defn jm_update_2 [this p_displayable p_reason]
-  (let [ l_displayable (volatile! p_displayable) l_reason (volatile! p_reason) l_aLastWidth (volatile! nil) l_aLastHeight (volatile! nil) l_aFullWidth (volatile! nil) l_aFullHeight (volatile! nil) l_stringMaker (volatile! nil) l_features (volatile! nil) l_openGLFeatureFactory (volatile! nil) l_operatingSystemInterface (volatile! nil)]
-        (vreset! l_aLastWidth (JR/invoke @l_displayable :jm_getWidth_0))
-        (vreset! l_aLastHeight (JR/invoke @l_displayable :jm_getHeight_0))
+  (let [ l_displayable p_displayable l_reason p_reason l_aLastWidth (volatile! nil) l_aLastHeight (volatile! nil) l_aFullWidth (volatile! nil) l_aFullHeight (volatile! nil) l_stringMaker (volatile! nil) l_features (volatile! nil) l_openGLFeatureFactory (volatile! nil) l_operatingSystemInterface (volatile! nil)]
+        (vreset! l_aLastWidth (JR/invoke l_displayable :jm_getWidth_0))
+        (vreset! l_aLastHeight (JR/invoke l_displayable :jm_getHeight_0))
         (vreset! l_aFullWidth @l_aLastWidth)
         (vreset! l_aFullHeight @l_aLastHeight)
         (vreset! l_stringMaker (StringMaker/jnew_0))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 @l_reason) :jm_append_1 (JR/fget this :LAST_WIDTH)) :jm_appendint_1 @l_aLastWidth) :jm_append_1 (JR/fget this :LAST_HEIGHT)) :jm_appendint_1 @l_aLastHeight) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE)) :jm_append_1 (JR/to-string-of this))) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 l_reason) :jm_append_1 (JR/fget this :LAST_WIDTH)) :jm_appendint_1 @l_aLastWidth) :jm_append_1 (JR/fget this :LAST_HEIGHT)) :jm_appendint_1 @l_aLastHeight) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE)) :jm_append_1 (JR/to-string-of this))) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
         (if (and (> @l_aLastWidth 0) (> @l_aLastHeight 0))
             (do
             (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
@@ -346,34 +346,34 @@
 
     
 (defn jm_toStringAppend_1 [this p_stringBuffer]
-  (let [ l_stringBuffer (volatile! p_stringBuffer)]
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :DISPLAY_INFO))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :FULL))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :WIDTH_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :full) (JR/fget this :WIDTH)))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :FULL))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :HEIGHT_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :full) (JR/fget this :HEIGHT)))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :LAST))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :WIDTH_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :last) (JR/fget this :WIDTH)))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :LAST))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :HEIGHT_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :last) (JR/fget this :HEIGHT)))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :LAST_HALF))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :WIDTH_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :lastHalf) (JR/fget this :WIDTH)))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :LAST_HALF))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :HEIGHT_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :lastHalf) (JR/fget this :HEIGHT)))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (if (JR/invoke this :jm_isPortrait_0) (JR/fget this :PORTRAIT) (JR/fget this :LANDSCAPE)))
-        (JR/to-string-of @l_stringBuffer)))
+  (let [ l_stringBuffer p_stringBuffer]
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget this :DISPLAY_INFO))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget this :FULL))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :WIDTH_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :full) (JR/fget this :WIDTH)))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget this :FULL))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :HEIGHT_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :full) (JR/fget this :HEIGHT)))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget this :LAST))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :WIDTH_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :last) (JR/fget this :WIDTH)))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget this :LAST))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :HEIGHT_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :last) (JR/fget this :HEIGHT)))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget this :LAST_HALF))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :WIDTH_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :lastHalf) (JR/fget this :WIDTH)))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget this :LAST_HALF))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonLabels) :HEIGHT_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/aget* (JR/fget this :lastHalf) (JR/fget this :HEIGHT)))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (if (JR/invoke this :jm_isPortrait_0) (JR/fget this :PORTRAIT) (JR/fget this :LANDSCAPE)))
+        (JR/to-string-of l_stringBuffer)))
 (JR/signature 'DisplayInfoSingleton :jm_toStringAppend_1 "Lorg/allbinary/logic/string/StringMaker;" 'jm_toStringAppend_1)
 
     
@@ -428,17 +428,17 @@
 
     
 (defn jm_setCustom_2 [this p_width p_height]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height)]
-        (JR/aset* (JR/fget this :last) (JR/fget this :CUSTOM_WIDTH) @l_width)
+  (let [ l_width p_width l_height p_height]
+        (JR/aset* (JR/fget this :last) (JR/fget this :CUSTOM_WIDTH) l_width)
         (JR/aset* (JR/fget this :lastHalf) (JR/fget this :CUSTOM_WIDTH) (JR/ishr (JR/aget* (JR/fget this :last) (JR/fget this :CUSTOM_WIDTH)) 1))
-        (JR/aset* (JR/fget this :last) (JR/fget this :CUSTOM_HEIGHT) @l_height)
+        (JR/aset* (JR/fget this :last) (JR/fget this :CUSTOM_HEIGHT) l_height)
         (JR/aset* (JR/fget this :lastHalf) (JR/fget this :CUSTOM_HEIGHT) (JR/ishr (JR/aget* (JR/fget this :last) (JR/fget this :CUSTOM_HEIGHT)) 1))))
 (JR/signature 'DisplayInfoSingleton :jm_setCustom_2 "II" 'jm_setCustom_2)
 
     
 (defn jm_setScalableListener_1 [this p_scalableListener]
-  (let [ l_scalableListener (volatile! p_scalableListener)]
-        (JR/fset this :scalableListener @l_scalableListener)))
+  (let [ l_scalableListener p_scalableListener]
+        (JR/fset this :scalableListener l_scalableListener)))
 (JR/signature 'DisplayInfoSingleton :jm_setScalableListener_1 "Lorg/allbinary/graphics/displayable/BaseScalable;" 'jm_setScalableListener_1)
 
     
@@ -458,8 +458,8 @@
 
     
 (defn jm_setOffset_2 [this p_left p_top]
-  (let [ l_left (volatile! p_left) l_top (volatile! p_top)]
-        (JR/fset this :left @l_left)))
+  (let [ l_left p_left l_top p_top]
+        (JR/fset this :left l_left)))
 (JR/signature 'DisplayInfoSingleton :jm_setOffset_2 "II" 'jm_setOffset_2)
 
     

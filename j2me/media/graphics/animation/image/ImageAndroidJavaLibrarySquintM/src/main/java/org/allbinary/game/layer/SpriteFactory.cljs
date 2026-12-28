@@ -49,8 +49,8 @@
 
     
 (defn jm_createSprite_3 [this p_image p_frameWidth p_frameHeight]
-  (let [ l_image (volatile! p_image) l_frameWidth (volatile! p_frameWidth) l_frameHeight (volatile! p_frameHeight)]
-        (Sprite/jnew_5 @l_image @l_frameWidth @l_frameHeight (JR/idiv (JR/invoke @l_image :jm_getWidth_0) @l_frameWidth) (JR/idiv (JR/invoke @l_image :jm_getHeight_0) @l_frameHeight))))
+  (let [ l_image p_image l_frameWidth p_frameWidth l_frameHeight p_frameHeight]
+        (Sprite/jnew_5 l_image l_frameWidth l_frameHeight (JR/idiv (JR/invoke l_image :jm_getWidth_0) l_frameWidth) (JR/idiv (JR/invoke l_image :jm_getHeight_0) l_frameHeight))))
 (JR/signature 'SpriteFactory :jm_createSprite_3 "Ljavax/microedition/lcdui/Image;II" 'jm_createSprite_3)
 
 

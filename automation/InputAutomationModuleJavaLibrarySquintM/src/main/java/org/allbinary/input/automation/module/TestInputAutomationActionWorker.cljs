@@ -34,10 +34,10 @@
 
     
 (defn jinit_4 [this p_sleep p_inputAutomationActionInterface p_imageComparatorConstraintsInterface p_motionRectangleConstraintsInterface]
-  (let [ l_sleep (volatile! p_sleep) l_inputAutomationActionInterface (volatile! p_inputAutomationActionInterface) l_imageComparatorConstraintsInterface (volatile! p_imageComparatorConstraintsInterface) l_motionRectangleConstraintsInterface (volatile! p_motionRectangleConstraintsInterface)]
-        (AbstractInputAutomationWorker/jinit_1 this @l_inputAutomationActionInterface) (jinitfields this)
+  (let [ l_sleep p_sleep l_inputAutomationActionInterface p_inputAutomationActionInterface l_imageComparatorConstraintsInterface p_imageComparatorConstraintsInterface l_motionRectangleConstraintsInterface p_motionRectangleConstraintsInterface]
+        (AbstractInputAutomationWorker/jinit_1 this l_inputAutomationActionInterface) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "BasicTestAttackWorder" this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/fset this :sleep @l_sleep))
+        (JR/fset this :sleep l_sleep))
   this)
 
 (defn jnew_4 [p_sleep p_inputAutomationActionInterface p_imageComparatorConstraintsInterface p_motionRectangleConstraintsInterface ]

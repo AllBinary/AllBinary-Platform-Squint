@@ -34,9 +34,9 @@
 
     
 (defn jinit_2 [this p_layerManager p_crud]
-  (let [ l_layerManager (volatile! p_layerManager) l_crud (volatile! p_crud)]
-        (AllBinaryEventObject/jinit_1 this @l_layerManager) (jinitfields this)
-        (JR/fset this :crud @l_crud))
+  (let [ l_layerManager p_layerManager l_crud p_crud]
+        (AllBinaryEventObject/jinit_1 this l_layerManager) (jinitfields this)
+        (JR/fset this :crud l_crud))
   this)
 
 (defn jnew_2 [p_layerManager p_crud ]
@@ -49,8 +49,8 @@
 
     
 (defn jm_setLayerInterface_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
-        (JR/fset this :layerInterface @l_layerInterface)))
+  (let [ l_layerInterface p_layerInterface]
+        (JR/fset this :layerInterface l_layerInterface)))
 (JR/signature 'LayerManagerEvent :jm_setLayerInterface_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_setLayerInterface_1)
 
     

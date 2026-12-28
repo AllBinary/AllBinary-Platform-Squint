@@ -46,7 +46,7 @@
         (try (do
             (if (JR/invoke (JR/scall 'FileFactory :jm_getInstance_0) :jm_isFile_1 (JR/fget this :FILE))
                 (do
-                (JR/invoke this :jm_read_0))
+                (ApplicationConfiguration/jm_read_0 this))
                 (do
                 (JR/invoke this :jm_write_0))))
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -127,11 +127,11 @@
 
     
 (defn jm_update_1 [this p_gameFeature]
-  (let [ l_gameFeature (volatile! p_gameFeature) l_features (volatile! nil)]
-        (if (JR/eq @l_gameFeature (JR/fget (JR/scall 'MainFeatureFactory :jm_getInstance_0) :FULL_SCREEN))
+  (let [ l_gameFeature p_gameFeature l_features (volatile! nil)]
+        (if (JR/eq l_gameFeature (JR/fget (JR/scall 'MainFeatureFactory :jm_getInstance_0) :FULL_SCREEN))
             (do
             (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
-            (if (JR/invoke @l_features :jm_isFeature_1 @l_gameFeature)
+            (if (JR/invoke @l_features :jm_isFeature_1 l_gameFeature)
                 (do
                 (if (not (JR/invoke this :jm_isFullscreen_0))
                     (do
@@ -146,8 +146,8 @@
 
     
 (defn jm_setFullscreen_1 [this p_fullscreen]
-  (let [ l_fullscreen (volatile! p_fullscreen)]
-        (JR/fset this :fullscreen @l_fullscreen)))
+  (let [ l_fullscreen p_fullscreen]
+        (JR/fset this :fullscreen l_fullscreen)))
 (JR/signature 'ApplicationConfiguration :jm_setFullscreen_1 "Z" 'jm_setFullscreen_1)
 
     
@@ -157,8 +157,8 @@
 
     
 (defn jm_setShowTitleBar_1 [this p_showTitleBar]
-  (let [ l_showTitleBar (volatile! p_showTitleBar)]
-        (JR/fset this :showTitleBar @l_showTitleBar)))
+  (let [ l_showTitleBar p_showTitleBar]
+        (JR/fset this :showTitleBar l_showTitleBar)))
 (JR/signature 'ApplicationConfiguration :jm_setShowTitleBar_1 "Z" 'jm_setShowTitleBar_1)
 
     
@@ -168,8 +168,8 @@
 
     
 (defn jm_setProgressBarView_1 [this p_progressBarView]
-  (let [ l_progressBarView (volatile! p_progressBarView)]
-        (JR/fset this :progressBarView @l_progressBarView)))
+  (let [ l_progressBarView p_progressBarView]
+        (JR/fset this :progressBarView l_progressBarView)))
 (JR/signature 'ApplicationConfiguration :jm_setProgressBarView_1 "Z" 'jm_setProgressBarView_1)
 
     

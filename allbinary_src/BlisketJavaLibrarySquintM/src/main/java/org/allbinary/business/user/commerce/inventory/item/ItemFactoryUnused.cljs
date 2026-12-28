@@ -41,8 +41,8 @@
 
     
 (defn jm_getInstance_1_oLjava_util_HashMap_ [p_hashMap]
-  (let [this nil l_hashMap (volatile! p_hashMap)]
-        (Item/jnew_1 @l_hashMap)))
+  (let [this nil l_hashMap p_hashMap]
+        (Item/jnew_1 l_hashMap)))
 
 (declare jm_getInstance_1_oLjava_util_HashMap_ jm_getInstance_1_oLjavax_servlet_http_HttpServletRequest_)
 (defn jm_getInstance_1 [& jargs]
@@ -50,8 +50,8 @@
 
     
 (defn jm_getInstance_1_oLjavax_servlet_http_HttpServletRequest_ [p_request]
-  (let [this nil l_request (volatile! p_request)]
-        (Item/jnew_1 (JR/invoke (RequestParams/jnew_1 @l_request) :jm_toHashMap_0))))
+  (let [this nil l_request p_request]
+        (Item/jnew_1 (JR/invoke (RequestParams/jnew_1 l_request) :jm_toHashMap_0))))
 
 
 

@@ -45,12 +45,12 @@
 
     
 (defn jinit_4 [this p_before p_type p_name p_after]
-  (let [ l_before (volatile! p_before) l_type (volatile! p_type) l_name (volatile! p_name) l_after (volatile! p_after)]
+  (let [ l_before p_before l_type p_type l_name p_name l_after p_after]
     (HtmlTag/jinit_0 this) (jinitfields this)
-        (JR/fset this :before @l_before)
-        (JR/fset this :type @l_type)
-        (JR/fset this :name @l_name)
-        (JR/fset this :after @l_after))
+        (JR/fset this :before l_before)
+        (JR/fset this :type l_type)
+        (JR/fset this :name l_name)
+        (JR/fset this :after l_after))
   this)
 
 (defn jnew_4 [p_before p_type p_name p_after ]

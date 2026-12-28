@@ -55,13 +55,13 @@
 
     
 (defn jm_setValue_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         (JR/jthrow (JR/jvm-new java.lang.Exception "No Value Allowed"))))
 (JR/signature 'RootCategoryPropertiesAbstract :jm_setValue_1 "Ljava/lang/String;" 'jm_setValue_1)
 
     
 (defn jm_setRootFilePath_1_oLorg_allbinary_logic_io_path_AbPath_ [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'RootCategoryPropertiesAbstract :jm_setRootFilePath_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_setRootFilePath_1_oLorg_allbinary_logic_io_path_AbPath_)
 
@@ -71,7 +71,7 @@
 
     
 (defn jm_setRootFilePath_1_oLjava_lang_String_ [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         (JR/jthrow (JR/jvm-new java.lang.Exception "No Value Allowed"))))
 (JR/signature 'RootCategoryPropertiesAbstract :jm_setRootFilePath_1 "Ljava/lang/String;" 'jm_setRootFilePath_1_oLjava_lang_String_)
 
@@ -92,13 +92,13 @@
 
     
 (defn jm_getWebAppPath_1 [this p_categoryHierarchyInterface]
-  (let [ l_categoryHierarchyInterface (volatile! p_categoryHierarchyInterface)]
+  (let [ l_categoryHierarchyInterface p_categoryHierarchyInterface]
         (JR/jthrow (JR/jvm-new java.lang.Exception "Not Root"))))
 (JR/signature 'RootCategoryPropertiesAbstract :jm_getWebAppPath_1 "Lorg/allbinary/business/category/hierarchy/CategoryHierarchyInterface;" 'jm_getWebAppPath_1)
 
     
 (defn jm_getPath_1 [this p_categoryHierarchyInterface]
-  (let [ l_categoryHierarchyInterface (volatile! p_categoryHierarchyInterface)]
+  (let [ l_categoryHierarchyInterface p_categoryHierarchyInterface]
         (JR/scall 'AbPath :jm_createAbPath_0)))
 (JR/signature 'RootCategoryPropertiesAbstract :jm_getPath_1 "Lorg/allbinary/business/category/hierarchy/CategoryHierarchyInterface;" 'jm_getPath_1)
 
@@ -133,7 +133,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'RootCategoryPropertiesAbstract :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

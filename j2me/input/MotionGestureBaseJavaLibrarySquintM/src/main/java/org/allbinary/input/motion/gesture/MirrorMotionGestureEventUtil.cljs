@@ -46,13 +46,13 @@
 
     
 (defn jm_mirrorVerticle_2 [this p_motionGestureEvent p_halfWidth]
-  (let [ l_motionGestureEvent (volatile! p_motionGestureEvent) l_halfWidth (volatile! p_halfWidth) l_event (volatile! nil) l_previousNewX (volatile! nil) l_currentNewX (volatile! nil) l_pointFactory (volatile! nil) l_mirroredPreviousPoint (volatile! nil) l_mirroredCurrentPoint (volatile! nil)]
-        (vreset! l_event (JR/invoke (JR/fget this :motionEventCircularPool) :jm_getInstance_1 (JR/invoke @l_motionGestureEvent :jm_getMotionGesture_0)))
-        (vreset! l_previousNewX (JR/invoke this :jm_getNewX_2 (JR/invoke (JR/invoke @l_motionGestureEvent :jm_getPreviousPoint_0) :jm_getX_0) @l_halfWidth))
-        (vreset! l_currentNewX (JR/invoke this :jm_getNewX_2 (JR/invoke (JR/invoke @l_motionGestureEvent :jm_getCurrentPoint_0) :jm_getX_0) @l_halfWidth))
+  (let [ l_motionGestureEvent p_motionGestureEvent l_halfWidth p_halfWidth l_event (volatile! nil) l_previousNewX (volatile! nil) l_currentNewX (volatile! nil) l_pointFactory (volatile! nil) l_mirroredPreviousPoint (volatile! nil) l_mirroredCurrentPoint (volatile! nil)]
+        (vreset! l_event (JR/invoke (JR/fget this :motionEventCircularPool) :jm_getInstance_1 (JR/invoke l_motionGestureEvent :jm_getMotionGesture_0)))
+        (vreset! l_previousNewX (JR/invoke this :jm_getNewX_2 (JR/invoke (JR/invoke l_motionGestureEvent :jm_getPreviousPoint_0) :jm_getX_0) l_halfWidth))
+        (vreset! l_currentNewX (JR/invoke this :jm_getNewX_2 (JR/invoke (JR/invoke l_motionGestureEvent :jm_getCurrentPoint_0) :jm_getX_0) l_halfWidth))
         (vreset! l_pointFactory (JR/scall 'PointFactory :jm_getInstance_0))
-        (vreset! l_mirroredPreviousPoint (JR/invoke @l_pointFactory :jm_createXY_2 @l_previousNewX (JR/invoke (JR/invoke @l_motionGestureEvent :jm_getPreviousPoint_0) :jm_getY_0)))
-        (vreset! l_mirroredCurrentPoint (JR/invoke @l_pointFactory :jm_createXY_2 @l_currentNewX (JR/invoke (JR/invoke @l_motionGestureEvent :jm_getCurrentPoint_0) :jm_getY_0)))
+        (vreset! l_mirroredPreviousPoint (JR/invoke @l_pointFactory :jm_createXY_2 @l_previousNewX (JR/invoke (JR/invoke l_motionGestureEvent :jm_getPreviousPoint_0) :jm_getY_0)))
+        (vreset! l_mirroredCurrentPoint (JR/invoke @l_pointFactory :jm_createXY_2 @l_currentNewX (JR/invoke (JR/invoke l_motionGestureEvent :jm_getCurrentPoint_0) :jm_getY_0)))
         (JR/invoke @l_event :jm_setPreviousPoint_1 @l_mirroredPreviousPoint)
         (JR/invoke @l_event :jm_setCurrentPoint_1 @l_mirroredCurrentPoint)
         @l_event))
@@ -60,13 +60,13 @@
 
     
 (defn jm_getNewX_2 [this p_x p_halfWidth]
-  (let [ l_x (volatile! p_x) l_halfWidth (volatile! p_halfWidth) l_newX (volatile! nil)]
+  (let [ l_x p_x l_halfWidth p_halfWidth l_newX (volatile! nil)]
         (vreset! l_newX 0)
-        (if (> @l_x @l_halfWidth)
+        (if (> l_x l_halfWidth)
             (do
-            (vreset! l_newX (int (JR/unchecked-subtract @l_halfWidth (int (JR/unchecked-subtract @l_x @l_halfWidth))))))
+            (vreset! l_newX (int (JR/unchecked-subtract l_halfWidth (int (JR/unchecked-subtract l_x l_halfWidth))))))
             (do
-            (vreset! l_newX (int (JR/unchecked-add @l_halfWidth (int (JR/unchecked-subtract @l_halfWidth @l_x)))))))
+            (vreset! l_newX (int (JR/unchecked-add l_halfWidth (int (JR/unchecked-subtract l_halfWidth l_x)))))))
         @l_newX))
 (JR/signature 'MirrorMotionGestureEventUtil :jm_getNewX_2 "II" 'jm_getNewX_2)
 

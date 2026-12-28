@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :workFlowsVector (JR/invoke (JR/invoke (JR/scall 'WorkFlowEntityFactory :jm_getInstance_0) :jm_create2_0) :jm_get_1 (JR/invoke (JR/invoke this :jm_getWeblisketSession_0) :jm_getStoreName_0))))
   this)
 
@@ -62,9 +62,9 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_size (volatile! nil) l_workFlowInterface (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_node (volatile! nil) l_size (volatile! nil) l_workFlowInterface (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :WORKFLOWS)))
+            (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :WORKFLOWS)))
             (vreset! l_size (JR/invoke (JR/fget this :workFlowsVector) :jm_size_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))

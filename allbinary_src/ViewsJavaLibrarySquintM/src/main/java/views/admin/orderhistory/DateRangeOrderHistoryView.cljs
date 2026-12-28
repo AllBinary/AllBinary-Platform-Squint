@@ -65,10 +65,10 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :request (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0))
-        (JR/invoke this :jm_getFormData_0))
+        (DateRangeOrderHistoryView/jm_getFormData_0 this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -113,7 +113,7 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_stringBuffer (volatile! nil) l_node (volatile! nil) l_orderHistoryVector (volatile! nil) l_size (volatile! nil) l_orderHistory (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_stringBuffer (volatile! nil) l_node (volatile! nil) l_orderHistoryVector (volatile! nil) l_size (volatile! nil) l_orderHistory (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
                 (do
@@ -124,7 +124,7 @@
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :toDate))
                 (JR/invoke @l_stringBuffer :jm_append_1 ") and status")
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "view")))
-            (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'OrderData "ORDERS")))
+            (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'OrderData "ORDERS")))
             (if (and (some? (JR/fget this :preprocessing)) (== (JR/invoke (JR/fget this :preprocessing) :jm_compareTo_1 (JR/fget this :ON)) 0))
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
@@ -135,7 +135,7 @@
                 (do (vreset! l_index 0)
                     (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                     (vreset! l_orderHistory (JR/invoke @l_orderHistoryVector :jm_get_1 @l_index))
-                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 @l_document))))))
+                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 l_document))))))
             (if (and (some? (JR/fget this :shipped)) (== (JR/invoke (JR/fget this :shipped) :jm_compareTo_1 (JR/fget this :ON)) 0))
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
@@ -146,7 +146,7 @@
                 (do (vreset! l_index 0)
                     (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                     (vreset! l_orderHistory (JR/invoke @l_orderHistoryVector :jm_get_1 @l_index))
-                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 @l_document))))))
+                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 l_document))))))
             (if (and (some? (JR/fget this :partiallyShipped)) (== (JR/invoke (JR/fget this :partiallyShipped) :jm_compareTo_1 (JR/fget this :ON)) 0))
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
@@ -157,7 +157,7 @@
                 (do (vreset! l_index 0)
                     (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                     (vreset! l_orderHistory (JR/invoke @l_orderHistoryVector :jm_get_1 @l_index))
-                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 @l_document))))))
+                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 l_document))))))
             (if (and (some? (JR/fget this :processing)) (== (JR/invoke (JR/fget this :processing) :jm_compareTo_1 (JR/fget this :ON)) 0))
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
@@ -168,7 +168,7 @@
                 (do (vreset! l_index 0)
                     (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                     (vreset! l_orderHistory (JR/invoke @l_orderHistoryVector :jm_get_1 @l_index))
-                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 @l_document))))))
+                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 l_document))))))
             (if (and (some? (JR/fget this :cancelled)) (== (JR/invoke (JR/fget this :cancelled) :jm_compareTo_1 (JR/fget this :ON)) 0))
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
@@ -179,13 +179,13 @@
                 (do (vreset! l_index 0)
                     (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                     (vreset! l_orderHistory (JR/invoke @l_orderHistoryVector :jm_get_1 @l_index))
-                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 @l_document))))))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'OrderHistoryData "PREPROCESSINGNAME") (JR/sget 'OrderHistoryData "PREPROCESSING")))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'OrderHistoryData "PROCESSINGNAME") (JR/sget 'OrderHistoryData "PROCESSING")))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'OrderHistoryData "CANCELLEDNAME") (JR/sget 'OrderHistoryData "CANCELLED")))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'OrderHistoryData "PARTIALLYSHIPPEDNAME") (JR/sget 'OrderHistoryData "PARTIALLYSHIPPED")))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'OrderHistoryData "SHIPPEDNAME") (JR/sget 'OrderHistoryData "SHIPPED")))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'GLOBALS2 "VIEWNAME") (JR/sget 'GLOBALS2 "VIEW")))
+                    (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_orderHistory :jm_toXmlNode_1 l_document))))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'OrderHistoryData "PREPROCESSINGNAME") (JR/sget 'OrderHistoryData "PREPROCESSING")))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'OrderHistoryData "PROCESSINGNAME") (JR/sget 'OrderHistoryData "PROCESSING")))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'OrderHistoryData "CANCELLEDNAME") (JR/sget 'OrderHistoryData "CANCELLED")))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'OrderHistoryData "PARTIALLYSHIPPEDNAME") (JR/sget 'OrderHistoryData "PARTIALLYSHIPPED")))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'OrderHistoryData "SHIPPEDNAME") (JR/sget 'OrderHistoryData "SHIPPED")))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'GLOBALS2 "VIEWNAME") (JR/sget 'GLOBALS2 "VIEW")))
             (JR/jreturn @l_node))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -270,7 +270,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'DateRangeOrderHistoryView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

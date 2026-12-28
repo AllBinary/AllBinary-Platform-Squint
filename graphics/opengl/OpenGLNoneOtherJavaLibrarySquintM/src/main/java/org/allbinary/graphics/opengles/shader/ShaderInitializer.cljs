@@ -49,7 +49,7 @@
 
     
 (defn jm_init_3 [this p_gl p_shader p_attributeArray]
-  (let [ l_gl (volatile! p_gl) l_shader (volatile! p_shader) l_attributeArray (volatile! p_attributeArray)]
+  (let [ l_gl p_gl l_shader p_shader l_attributeArray p_attributeArray]
         (int (JR/unchecked-negate (JR/c2i 1)))))
 (JR/signature 'ShaderInitializer :jm_init_3 "Ljavax/microedition/khronos/opengles/GL10;[Lorg/allbinary/graphics/opengles/shader/Shader;[Ljava/lang/String;" 'jm_init_3)
 

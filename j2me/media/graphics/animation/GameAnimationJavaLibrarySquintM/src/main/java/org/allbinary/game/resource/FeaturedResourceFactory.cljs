@@ -65,17 +65,17 @@
 
     
 (defn jm_init_1 [this p_level]
-  (let [ l_level (volatile! p_level) l_size (volatile! nil) l_featureInterface (volatile! nil) l_isLoadingLevel (volatile! nil) l_isFeature (volatile! nil) l_index (volatile! nil) l_features (volatile! nil) l_graphicsFeatureFactory (volatile! nil) l_stringBuffer (volatile! nil)]
+  (let [ l_level p_level l_size (volatile! nil) l_featureInterface (volatile! nil) l_isLoadingLevel (volatile! nil) l_isFeature (volatile! nil) l_index (volatile! nil) l_features (volatile! nil) l_graphicsFeatureFactory (volatile! nil) l_stringBuffer (volatile! nil)]
         (vreset! l_size (JR/invoke (JR/fget this :list) :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_featureInterface (JR/aget* (JR/fget (JR/fget this :list) :objectArray) @l_index))
-            (vreset! l_isLoadingLevel (JR/invoke @l_featureInterface :jm_isLoadingLevel_1 @l_level))
+            (vreset! l_isLoadingLevel (JR/invoke @l_featureInterface :jm_isLoadingLevel_1 l_level))
             (vreset! l_isFeature (JR/invoke @l_featureInterface :jm_isFeature_0))
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :GAME_FEATURE_CONTROLLED)) :jm_append_1 (JR/to-string-of @l_featureInterface)) :jm_append_1 (JR/fget this :IS_LOADING_LEVEL_LABEL)) :jm_append_1 (JR/invoke (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0) :jm_getLevelString_1 @l_level)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON_SEP)) :jm_appendboolean_1 @l_isLoadingLevel) :jm_append_1 (JR/fget this :IS_FEATURE)) :jm_appendboolean_1 @l_isFeature)) this (JR/fget (JR/fget this :commonStrings) :INIT))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :GAME_FEATURE_CONTROLLED)) :jm_append_1 (JR/to-string-of @l_featureInterface)) :jm_append_1 (JR/fget this :IS_LOADING_LEVEL_LABEL)) :jm_append_1 (JR/invoke (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0) :jm_getLevelString_1 l_level)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON_SEP)) :jm_appendboolean_1 @l_isLoadingLevel) :jm_append_1 (JR/fget this :IS_FEATURE)) :jm_appendboolean_1 @l_isFeature)) this (JR/fget (JR/fget this :commonStrings) :INIT))
             (if (and @l_isLoadingLevel @l_isFeature)
                 (do
-                (JR/invoke @l_featureInterface :jm_init_1 @l_level)))))
+                (JR/invoke @l_featureInterface :jm_init_1 l_level)))))
         (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
         (vreset! l_graphicsFeatureFactory (JR/scall 'GraphicsFeatureFactory :jm_getInstance_0))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
@@ -105,9 +105,9 @@
 
     
 (defn jm_add_1 [this p_featureInterface]
-  (let [ l_featureInterface (volatile! p_featureInterface)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_featureInterface))) this (JR/fget (JR/fget this :commonStrings) :ADD))
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_featureInterface)))
+  (let [ l_featureInterface p_featureInterface]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 l_featureInterface))) this (JR/fget (JR/fget this :commonStrings) :ADD))
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_featureInterface)))
 (JR/signature 'FeaturedResourceFactory :jm_add_1 "Lorg/allbinary/game/configuration/feature/GameFeatureControlledInterface;" 'jm_add_1)
 
     

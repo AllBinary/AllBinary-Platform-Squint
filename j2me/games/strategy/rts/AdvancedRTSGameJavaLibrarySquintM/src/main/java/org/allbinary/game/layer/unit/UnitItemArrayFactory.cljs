@@ -40,9 +40,9 @@
 
     
 (defn jinit_1 [this p_resources]
-  (let [ l_resources (volatile! p_resources)]
+  (let [ l_resources p_resources]
     nil (jinitfields this)
-        (JR/fset this :resources @l_resources))
+        (JR/fset this :resources l_resources))
   this)
 
 (defn jnew_1 [p_resources ]
@@ -50,21 +50,21 @@
 
     
 (defn jm_createFlagItem_2 [this p_flagResources p_layerInterfaceFactoryInterface]
-  (let [ l_flagResources (volatile! p_flagResources) l_layerInterfaceFactoryInterface (volatile! p_layerInterfaceFactoryInterface) l_name (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_name (JR/fget @l_flagResources :NAME))
+  (let [ l_flagResources p_flagResources l_layerInterfaceFactoryInterface p_layerInterfaceFactoryInterface l_name (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_name (JR/fget l_flagResources :NAME))
         (vreset! l_index (JR/invoke @l_name :jm_indexOf_1 (JR/fget (JR/fget this :commonSeps) :SPACE)))
         (if (>= @l_index 0)
             (do
             (vreset! l_name (JR/invoke @l_name :jm_substring_1 @l_index))))
-        (JR/invoke this :jm_createNamedFlagItem_3 @l_flagResources @l_name @l_layerInterfaceFactoryInterface)))
+        (JR/invoke this :jm_createNamedFlagItem_3 l_flagResources @l_name l_layerInterfaceFactoryInterface)))
 (JR/signature 'UnitItemArrayFactory :jm_createFlagItem_2 "Lorg/allbinary/game/layer/waypoint/FlagGameResources;Lorg/allbinary/layer/LayerInterfaceFactoryInterface;" 'jm_createFlagItem_2)
 
     
 (defn jm_createNamedFlagItem_3 [this p_flagResources p_name p_layerInterfaceFactoryInterface]
-  (let [ l_flagResources (volatile! p_flagResources) l_name (volatile! p_name) l_layerInterfaceFactoryInterface (volatile! p_layerInterfaceFactoryInterface) l_IMAGE_CACHE (volatile! nil) l_image (volatile! nil) l_item (volatile! nil)]
+  (let [ l_flagResources p_flagResources l_name p_name l_layerInterfaceFactoryInterface p_layerInterfaceFactoryInterface l_IMAGE_CACHE (volatile! nil) l_image (volatile! nil) l_item (volatile! nil)]
         (vreset! l_IMAGE_CACHE (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0))
-        (vreset! l_image (JR/invoke @l_IMAGE_CACHE :jm_getWithKey_1 (JR/fget @l_flagResources :RESOURCE_ICON)))
-        (vreset! l_item (LayerInterfaceFactoryImageItem/jnew_7 @l_name @l_image (JR/sget 'ImageItem "LAYOUT_DEFAULT") (JR/fget @l_flagResources :NAME) (JR/fget this :basicColor) (JR/afrom "Object" 1 [(RTSLayerTextAnimation/jnew_2 (JR/fget (JR/scall 'RTSGameStrings :jm_getInstance_0) :DRAGGABLE) @l_image)]) @l_layerInterfaceFactoryInterface))
+        (vreset! l_image (JR/invoke @l_IMAGE_CACHE :jm_getWithKey_1 (JR/fget l_flagResources :RESOURCE_ICON)))
+        (vreset! l_item (LayerInterfaceFactoryImageItem/jnew_7 l_name @l_image (JR/sget 'ImageItem "LAYOUT_DEFAULT") (JR/fget l_flagResources :NAME) (JR/fget this :basicColor) (JR/afrom "Object" 1 [(RTSLayerTextAnimation/jnew_2 (JR/fget (JR/scall 'RTSGameStrings :jm_getInstance_0) :DRAGGABLE) @l_image)]) l_layerInterfaceFactoryInterface))
         @l_item))
 (JR/signature 'UnitItemArrayFactory :jm_createNamedFlagItem_3 "Lorg/allbinary/game/layer/waypoint/FlagGameResources;Ljava/lang/String;Lorg/allbinary/layer/LayerInterfaceFactoryInterface;" 'jm_createNamedFlagItem_3)
 
@@ -80,10 +80,10 @@
 
     
 (defn jm_indexOf_1 [this p_basicGameResources]
-  (let [ l_basicGameResources (volatile! p_basicGameResources) l_index (volatile! nil)](JR/method
+  (let [ l_basicGameResources p_basicGameResources l_index (volatile! nil)](JR/method
         (do (vreset! l_index (int (JR/unchecked-subtract (JR/alen (JR/fget this :resources)) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (if (JR/eq (JR/aget* (JR/fget this :resources) @l_index) @l_basicGameResources)
+            (if (JR/eq (JR/aget* (JR/fget this :resources) @l_index) l_basicGameResources)
                 (do
                 (JR/jreturn @l_index)))))
         (int (JR/unchecked-negate (JR/c2i 1))))))

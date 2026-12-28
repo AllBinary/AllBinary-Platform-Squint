@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_displayable]
-  (let [ l_displayable (volatile! p_displayable)]
+  (let [ l_displayable p_displayable]
     (Processor/jinit_0 this) (jinitfields this)
-        (JR/fset this :displayable @l_displayable))
+        (JR/fset this :displayable l_displayable))
   this)
 
 (defn jnew_1 [p_displayable ]

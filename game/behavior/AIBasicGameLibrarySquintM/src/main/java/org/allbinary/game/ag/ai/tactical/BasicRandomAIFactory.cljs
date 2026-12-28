@@ -38,13 +38,13 @@
 
     
 (defn jm_getInstance_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput) l_visitor (volatile! nil) l_inputProbability (volatile! nil)]
-        (vreset! l_visitor (JR/invoke @l_hashtable :jm_get_1 (JR/sget 'BasicAI "AI_VISITOR")))
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput l_visitor (volatile! nil) l_inputProbability (volatile! nil)]
+        (vreset! l_visitor (JR/invoke l_hashtable :jm_get_1 (JR/sget 'BasicAI "AI_VISITOR")))
         (if (nil? @l_visitor)
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "No Visitor Provided"))))
-        (vreset! l_inputProbability (JR/invoke @l_hashtable :jm_get_1 (JR/sget 'InputProbability "INPUT_PROBABILITY")))
-        (BasicRandomAI/jnew_4 @l_ownerLayerInterface @l_gameInput @l_inputProbability @l_visitor)))
+        (vreset! l_inputProbability (JR/invoke l_hashtable :jm_get_1 (JR/sget 'InputProbability "INPUT_PROBABILITY")))
+        (BasicRandomAI/jnew_4 l_ownerLayerInterface l_gameInput @l_inputProbability @l_visitor)))
 (JR/signature 'BasicRandomAIFactory :jm_getInstance_3 "Lorg/allbinary/util/ABHashtable;Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/input/GameInput;" 'jm_getInstance_3)
 
 

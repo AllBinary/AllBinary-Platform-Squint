@@ -51,25 +51,25 @@
 
     
 (defn jm_putL_1 [this p_log]
-  (let [ l_log (volatile! p_log)]
+  (let [ l_log p_log]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LogUtil :jm_putL_1 "Lorg/allbinary/logic/communication/log/Log;" 'jm_putL_1)
 
     
 (defn jm_putF_3 [this p_specialMessage p_anyType p_functionName]
-  (let [ l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName)]
+  (let [ l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName]
         nil))
 (JR/signature 'LogUtil :jm_putF_3 "Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;" 'jm_putF_3)
 
     
 (defn jm_putFS_3 [this p_specialMessage p_className p_functionName]
-  (let [ l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName)]
+  (let [ l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName]
         nil))
 (JR/signature 'LogUtil :jm_putFS_3 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;" 'jm_putFS_3)
 
     
 (defn jm_put_4 [this p_specialMessage p_anyType p_functionName p_exception]
-  (let [ l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception)]
+  (let [ l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LogUtil :jm_put_4 "Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;" 'jm_put_4)
 

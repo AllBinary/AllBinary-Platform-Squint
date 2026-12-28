@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (NoTemplateTransformInfoObjectConfig/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (NoTemplateTransformInfoObjectConfig/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -42,8 +42,8 @@
 
     
 (defn jinit_2 [this p_transformInfoInterface p_document]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_document (volatile! p_document)]
-        (NoTemplateTransformInfoObjectConfig/jinit_2 this @l_transformInfoInterface @l_document) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_document p_document]
+        (NoTemplateTransformInfoObjectConfig/jinit_2 this l_transformInfoInterface l_document) (jinitfields this)
         (JR/invoke this :jm_setDocument_1 (JR/invoke this :jm_generate_1 (JR/invoke this :jm_toXmlDoc_0))))
   this)
 
@@ -52,8 +52,8 @@
 
     
 (defn jinit_3 [this p_transformInfoInterface p_name p_type]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_name (volatile! p_name) l_type (volatile! p_type)]
-        (NoTemplateTransformInfoObjectConfig/jinit_3 this @l_transformInfoInterface @l_name @l_type) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_name p_name l_type p_type]
+        (NoTemplateTransformInfoObjectConfig/jinit_3 this l_transformInfoInterface l_name l_type) (jinitfields this)
         (JR/invoke this :jm_setDocument_1 (JR/invoke this :jm_generate_1 (JR/invoke this :jm_toXmlDoc_0))))
   this)
 
@@ -62,10 +62,10 @@
 
     
 (defn jm_set_1 [this p_aParentViewName]
-  (let [ l_aParentViewName (volatile! p_aParentViewName) l_document (volatile! nil) l_parentComponentsNodeList (volatile! nil) l_objectConfigNode (volatile! nil) l_parentComponentsNode (volatile! nil) l_transformInfoDomNodeView (volatile! nil) l_componentNode (volatile! nil)]
+  (let [ l_aParentViewName p_aParentViewName l_document (volatile! nil) l_parentComponentsNodeList (volatile! nil) l_objectConfigNode (volatile! nil) l_parentComponentsNode (volatile! nil) l_transformInfoDomNodeView (volatile! nil) l_componentNode (volatile! nil)]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Setting: ") (JR/s @l_aParentViewName)) this "set()")))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Setting: ") (JR/s l_aParentViewName)) this "set()")))
         (vreset! l_document (JR/invoke this :jm_toXmlDoc_0))
         (vreset! l_parentComponentsNodeList (JR/invoke @l_document :jm_getElementsByTagName_1 (JR/fget (JR/scall 'TransformInfosData :jm_getInstance_0) :NAME)))
         (if (and (some? @l_parentComponentsNodeList) (> (JR/invoke @l_parentComponentsNodeList :jm_getLength_0) 0))
@@ -77,7 +77,7 @@
             (if (some? @l_componentNode)
                 (do
                 (JR/invoke @l_document :jm_removeChild_1 @l_componentNode)))
-            (JR/invoke (JR/invoke @l_parentComponentsNodeList :jm_item_1 0) :jm_appendChild_1 (JR/invoke (TransformInfoDomNodeView/jnew_1 @l_aParentViewName) :jm_toXmlNode_1 @l_document)))
+            (JR/invoke (JR/invoke @l_parentComponentsNodeList :jm_item_1 0) :jm_appendChild_1 (JR/invoke (TransformInfoDomNodeView/jnew_1 l_aParentViewName) :jm_toXmlNode_1 @l_document)))
             (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
                 (do
@@ -85,7 +85,7 @@
             (vreset! l_objectConfigNode (JR/invoke (JR/invoke @l_document :jm_getElementsByTagName_1 (JR/fget (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0) :NAME)) :jm_item_1 0))
             (vreset! l_parentComponentsNode (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'TransformInfosData :jm_getInstance_0) :NAME)))
             (JR/invoke @l_objectConfigNode :jm_appendChild_1 @l_parentComponentsNode)
-            (vreset! l_transformInfoDomNodeView (TransformInfoDomNodeView/jnew_1 @l_aParentViewName))
+            (vreset! l_transformInfoDomNodeView (TransformInfoDomNodeView/jnew_1 l_aParentViewName))
             (JR/invoke @l_parentComponentsNode :jm_appendChild_1 (JR/invoke @l_transformInfoDomNodeView :jm_toXmlNode_1 @l_document))))))
 (JR/signature 'InsertTemplateCustomizerTransformInfoObjectConfig :jm_set_1 "Ljava/lang/String;" 'jm_set_1)
 

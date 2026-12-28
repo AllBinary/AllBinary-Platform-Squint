@@ -56,11 +56,11 @@
 
     
 (defn jm_getInstance_1 [this p_operatingSystemInterface]
-  (let [ l_operatingSystemInterface (volatile! p_operatingSystemInterface) l_e (volatile! nil)]
+  (let [ l_operatingSystemInterface p_operatingSystemInterface l_e (volatile! nil)]
         (try (do
             (if (JR/eq (JR/fget this :hardwareInterface) (JR/scall 'NoHardware :jm_getInstance_0))
                 (do
-                (JR/fset this :hardwareInterface (JR/invoke (JR/scall 'HardwareFactory :jm_getInstance_0) :jm_getInstance_1 @l_operatingSystemInterface))))
+                (JR/fset this :hardwareInterface (JR/invoke (JR/scall 'HardwareFactory :jm_getInstance_0) :jm_getInstance_1 l_operatingSystemInterface))))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Found Hardware" this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

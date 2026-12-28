@@ -69,8 +69,8 @@
 
     
 (defn jm_add_1 [this p_layerInterfaceFactoryInterface]
-  (let [ l_layerInterfaceFactoryInterface (volatile! p_layerInterfaceFactoryInterface)]
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_layerInterfaceFactoryInterface)))
+  (let [ l_layerInterfaceFactoryInterface p_layerInterfaceFactoryInterface]
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_layerInterfaceFactoryInterface)))
 (JR/signature 'DropLayerFactory :jm_add_1 "Lorg/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface;" 'jm_add_1)
 
     

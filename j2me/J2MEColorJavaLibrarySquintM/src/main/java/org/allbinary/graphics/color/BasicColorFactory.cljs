@@ -105,27 +105,27 @@
 
     
 (defn jm_createInstance_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (BasicColor/jnew_3 (JR/fget (JR/scall 'BasicColorUtil :jm_getInstance_0) :ALPHA) @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
+  (let [ l_value p_value]
+        (BasicColor/jnew_3 (JR/fget (JR/scall 'BasicColorUtil :jm_getInstance_0) :ALPHA) l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
 (JR/signature 'BasicColorFactory :jm_createInstance_1 "I" 'jm_createInstance_1)
 
     
 (defn jm_createInstanceA_2 [this p_alphaValue p_value]
-  (let [ l_alphaValue (volatile! p_alphaValue) l_value (volatile! p_value)]
-        (BasicColor/jnew_3 @l_alphaValue @l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
+  (let [ l_alphaValue p_alphaValue l_value p_value]
+        (BasicColor/jnew_3 l_alphaValue l_value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
 (JR/signature 'BasicColorFactory :jm_createInstanceA_2 "II" 'jm_createInstanceA_2)
 
     
 (defn jm_createInstanceAN_3 [this p_alphaValue p_value p_name]
-  (let [ l_alphaValue (volatile! p_alphaValue) l_value (volatile! p_value) l_name (volatile! p_name)]
-        (BasicColor/jnew_3 @l_alphaValue @l_value @l_name)))
+  (let [ l_alphaValue p_alphaValue l_value p_value l_name p_name]
+        (BasicColor/jnew_3 l_alphaValue l_value l_name)))
 (JR/signature 'BasicColorFactory :jm_createInstanceAN_3 "IILjava/lang/String;" 'jm_createInstanceAN_3)
 
     
 (defn jm_createInstanceARGB_5 [this p_alphaValue p_r p_g p_b p_name]
-  (let [ l_alphaValue (volatile! p_alphaValue) l_r (volatile! p_r) l_g (volatile! p_g) l_b (volatile! p_b) l_name (volatile! p_name) l_ALPHA_MASK (volatile! nil)]
+  (let [ l_alphaValue p_alphaValue l_r p_r l_g p_g l_b p_b l_name p_name l_ALPHA_MASK (volatile! nil)]
         (vreset! l_ALPHA_MASK (int 0xFF000000))
-        (BasicColor/jnew_3 @l_alphaValue (int (JR/unchecked-add (int (JR/unchecked-add (int (JR/unchecked-add (bit-and (JR/ishl @l_alphaValue 24) @l_ALPHA_MASK) (bit-and (JR/ishl @l_r 16) (int 0x00FF0000)))) (bit-and (JR/ishl @l_g 8) (int 0x0000FF00)))) (bit-and @l_b (int 0x000000FF)))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
+        (BasicColor/jnew_3 l_alphaValue (int (JR/unchecked-add (int (JR/unchecked-add (int (JR/unchecked-add (bit-and (JR/ishl l_alphaValue 24) @l_ALPHA_MASK) (bit-and (JR/ishl l_r 16) (int 0x00FF0000)))) (bit-and (JR/ishl l_g 8) (int 0x0000FF00)))) (bit-and l_b (int 0x000000FF)))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
 (JR/signature 'BasicColorFactory :jm_createInstanceARGB_5 "IIIILjava/lang/String;" 'jm_createInstanceARGB_5)
 
 

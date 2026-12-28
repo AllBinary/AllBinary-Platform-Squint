@@ -45,9 +45,9 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values) l_e (volatile! nil)]
+  (let [ l_values p_values l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)
+            (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget this :INSERT)))))
@@ -60,10 +60,10 @@
 
     
 (defn jm_get_2 [this p_userName p_id]
-  (let [ l_userName (volatile! p_userName) l_id (volatile! p_id) l_row (volatile! nil) l_quoteRequestHashMap (volatile! nil)]
+  (let [ l_userName p_userName l_id p_id l_row (volatile! nil) l_quoteRequestHashMap (volatile! nil)]
         (vreset! l_row (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_row :jm_put_2 (JR/sget 'UserData "USERNAME") @l_userName)
-        (JR/invoke @l_row :jm_put_2 (JR/fget (JR/scall 'QuoteRequestData :jm_getInstance_0) :ID) (JR/s @l_id))
+        (JR/invoke @l_row :jm_put_2 (JR/sget 'UserData "USERNAME") l_userName)
+        (JR/invoke @l_row :jm_put_2 (JR/fget (JR/scall 'QuoteRequestData :jm_getInstance_0) :ID) (JR/s l_id))
         (vreset! l_quoteRequestHashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_row))
         (if (some? @l_quoteRequestHashMap)
             (do
@@ -74,15 +74,15 @@
 
     
 (defn jm_getIds_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName)]
-        (JR/invoke-super 'AbSqlBean this :jm_getColumnWhere_3 (JR/fget (JR/scall 'QuoteRequestData :jm_getInstance_0) :ID) (JR/sget 'UserData "USERNAME") @l_userName)))
+  (let [ l_userName p_userName]
+        (JR/invoke-super 'AbSqlBean this :jm_getColumnWhere_3 (JR/fget (JR/scall 'QuoteRequestData :jm_getInstance_0) :ID) (JR/sget 'UserData "USERNAME") l_userName)))
 (JR/signature 'QuoteRequestEntity :jm_getIds_1 "Ljava/lang/String;" 'jm_getIds_1)
 
     
 (defn jm_deleteWhere_2 [this p_key p_value]
-  (let [ l_key (volatile! p_key) l_value (volatile! p_value) l_e (volatile! nil)]
+  (let [ l_key p_key l_value p_value l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 @l_key @l_value)
+            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 l_key l_value)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this "deleteWhere"))))
@@ -124,7 +124,7 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (QuoteRequestEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_dropTable_0 [this]
@@ -134,8 +134,8 @@
 
     
 (defn jm_update_2 [this p_userName p_updatedValues]
-  (let [ l_userName (volatile! p_userName) l_updatedValues (volatile! p_updatedValues)]
-        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/sget 'UserData "USERNAME") @l_userName @l_updatedValues)))
+  (let [ l_userName p_userName l_updatedValues p_updatedValues]
+        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/sget 'UserData "USERNAME") l_userName l_updatedValues)))
 (JR/signature 'QuoteRequestEntity :jm_update_2 "Ljava/lang/String;Ljava/util/HashMap;" 'jm_update_2)
 
 

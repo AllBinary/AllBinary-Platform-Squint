@@ -47,7 +47,7 @@
 
     
 (defn jm_writeToParcel_2 [this p_dest p_flags]
-  (let [ l_dest (volatile! p_dest) l_flags (volatile! p_flags)]
+  (let [ l_dest p_dest l_flags p_flags]
         nil))
 (JR/signature 'NullParcelable :jm_writeToParcel_2 "Landroid/os/Parcel;I" 'jm_writeToParcel_2)
 

@@ -31,8 +31,8 @@
 
     
 (defn jinit_3 [this p_title p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_title (volatile! p_title) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (ProgressCanvas/jinit_3 this @l_title @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this))
+  (let [ l_title p_title l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (ProgressCanvas/jinit_3 this l_title l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this))
   this)
 
 (defn jnew_3 [p_title p_backgroundBasicColor p_foregroundBasicColor ]

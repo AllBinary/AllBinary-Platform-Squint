@@ -49,20 +49,20 @@
 
     
 (defn jm_calculateX_2 [this p_magnitude p_angle]
-  (let [ l_magnitude (volatile! p_magnitude) l_angle (volatile! p_angle)]
-        (JR/ldiv (JR/unchecked-multiply @l_magnitude (JR/invoke (JR/fget this :noDecimalTrigTable) :jm_cos_1 @l_angle)) 10)))
+  (let [ l_magnitude p_magnitude l_angle p_angle]
+        (JR/ldiv (JR/unchecked-multiply l_magnitude (JR/invoke (JR/fget this :noDecimalTrigTable) :jm_cos_1 l_angle)) 10)))
 (JR/signature 'AxisMathVectorUtil :jm_calculateX_2 "JI" 'jm_calculateX_2)
 
     
 (defn jm_calculateY_2 [this p_magnitude p_angle]
-  (let [ l_magnitude (volatile! p_magnitude) l_angle (volatile! p_angle)]
-        (JR/ldiv (JR/unchecked-multiply @l_magnitude (JR/invoke (JR/fget this :noDecimalTrigTable) :jm_sin_1 @l_angle)) 10)))
+  (let [ l_magnitude p_magnitude l_angle p_angle]
+        (JR/ldiv (JR/unchecked-multiply l_magnitude (JR/invoke (JR/fget this :noDecimalTrigTable) :jm_sin_1 l_angle)) 10)))
 (JR/signature 'AxisMathVectorUtil :jm_calculateY_2 "JI" 'jm_calculateY_2)
 
     
 (defn jm_calculateZ_2 [this p_magnitude p_otherAngle]
-  (let [ l_magnitude (volatile! p_magnitude) l_otherAngle (volatile! p_otherAngle)]
-        (JR/ldiv (JR/unchecked-multiply @l_magnitude (JR/invoke (JR/fget this :noDecimalTrigTable) :jm_sin_1 @l_otherAngle)) 10)))
+  (let [ l_magnitude p_magnitude l_otherAngle p_otherAngle]
+        (JR/ldiv (JR/unchecked-multiply l_magnitude (JR/invoke (JR/fget this :noDecimalTrigTable) :jm_sin_1 l_otherAngle)) 10)))
 (JR/signature 'AxisMathVectorUtil :jm_calculateZ_2 "JI" 'jm_calculateZ_2)
 
 

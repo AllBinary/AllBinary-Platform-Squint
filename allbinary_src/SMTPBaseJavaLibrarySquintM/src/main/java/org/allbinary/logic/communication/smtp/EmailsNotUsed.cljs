@@ -46,17 +46,17 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_size (volatile! nil) l_email (volatile! nil) l_emailNode (volatile! nil) l_index (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_node (volatile! nil) l_size (volatile! nil) l_email (volatile! nil) l_emailNode (volatile! nil) l_index (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PAYMENT))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "toXmlNode")))
-            (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'EmailData "NAME")))
+            (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'EmailData "NAME")))
             (vreset! l_size (JR/invoke (JR/fget this :emailInfoVector) :jm_size_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_email (JR/invoke (JR/fget this :emailInfoVector) :jm_get_1 @l_index))
-                (vreset! l_emailNode (JR/invoke @l_email :jm_toXmlNode_1 @l_document))
+                (vreset! l_emailNode (JR/invoke @l_email :jm_toXmlNode_1 l_document))
                 (if (some? @l_emailNode)
                     (do
                     (JR/invoke @l_node :jm_appendChild_1 @l_emailNode)))))
@@ -70,7 +70,7 @@
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "toXmlNode()" @l_e)))
             (vreset! l_error "Error Processing Order.  Please contact us if error persists.<p/>")
-            (JR/jreturn (JR/scall 'BasicErrorNodeUtil :jm_get_2 @l_document @l_error))) :else (throw jt))))))))
+            (JR/jreturn (JR/scall 'BasicErrorNodeUtil :jm_get_2 l_document @l_error))) :else (throw jt))))))))
 (JR/signature 'EmailsNotUsed :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
 

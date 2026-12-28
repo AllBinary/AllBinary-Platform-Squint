@@ -57,11 +57,11 @@
 
     
 (defn jinit_1 [this p_imageAnalysisResultsArray]
-  (let [ l_imageAnalysisResultsArray (volatile! p_imageAnalysisResultsArray) l_imageAnalysisResults (volatile! nil)]
+  (let [ l_imageAnalysisResultsArray p_imageAnalysisResultsArray l_imageAnalysisResults (volatile! nil)]
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0)
-        (vreset! l_imageAnalysisResults (JR/aget* @l_imageAnalysisResultsArray 0))
-        (JR/invoke this :jm_updateImageColorRangeResults_1 @l_imageAnalysisResults))
+        (ImageAnalysisResultsJPanel/jm_initComponents_0 this)
+        (vreset! l_imageAnalysisResults (JR/aget* l_imageAnalysisResultsArray 0))
+        (ImageAnalysisResultsJPanel/jm_updateImageColorRangeResults_1 this @l_imageAnalysisResults))
   this)
 
 (defn jnew_1 [p_imageAnalysisResultsArray ]
@@ -130,12 +130,12 @@
 
     
 (defn jm_updateImageColorRangeResults_1 [this p_imageAnalysisResults]
-  (let [ l_imageAnalysisResults (volatile! p_imageAnalysisResults) l_imageColorRangeResults (volatile! nil) l_imageColorResults (volatile! nil)]
-        (vreset! l_imageColorRangeResults (JR/invoke @l_imageAnalysisResults :jm_getImageColorRangeResults_0))
+  (let [ l_imageAnalysisResults p_imageAnalysisResults l_imageColorRangeResults (volatile! nil) l_imageColorResults (volatile! nil)]
+        (vreset! l_imageColorRangeResults (JR/invoke l_imageAnalysisResults :jm_getImageColorRangeResults_0))
         (JR/invoke (JR/fget this :matchingPixelsJTextField) :jm_setText_1 (JR/to-string-of (long (JR/invoke @l_imageColorRangeResults :jm_getMatchingPixelsChecked_0))))
         (JR/invoke (JR/fget this :totalPixelsJTextField) :jm_setText_1 (JR/to-string-of (long (JR/invoke @l_imageColorRangeResults :jm_getTotalPixelsChecked_0))))
         (JR/invoke (JR/fget this :percentMatchingJTextField) :jm_setText_1 (JR/to-string-of (double (JR/invoke @l_imageColorRangeResults :jm_getPercent_0))))
-        (vreset! l_imageColorResults (JR/invoke @l_imageAnalysisResults :jm_getImageColorResults_0))
+        (vreset! l_imageColorResults (JR/invoke l_imageAnalysisResults :jm_getImageColorResults_0))
         (JR/invoke (JR/fget this :avgRedJTextField) :jm_setText_1 (JR/to-string-of (double (JR/invoke (JR/invoke @l_imageColorResults :jm_getColorAverage_0) :jm_getAvgRed_0))))
         (JR/invoke (JR/fget this :avgGreenJTextField) :jm_setText_1 (JR/to-string-of (double (JR/invoke (JR/invoke @l_imageColorResults :jm_getColorAverage_0) :jm_getAvgGreen_0))))
         (JR/invoke (JR/fget this :avgBlueJTextField) :jm_setText_1 (JR/to-string-of (double (JR/invoke (JR/invoke @l_imageColorResults :jm_getColorAverage_0) :jm_getAvgBlue_0))))

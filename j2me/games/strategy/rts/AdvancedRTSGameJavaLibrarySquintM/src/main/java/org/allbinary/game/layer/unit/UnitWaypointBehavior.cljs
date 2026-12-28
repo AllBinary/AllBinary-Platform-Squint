@@ -62,15 +62,15 @@
 
     
 (defn jinit_2 [this p_associatedAdvancedRTSGameLayer p_fakeWaypoint]
-  (let [ l_associatedAdvancedRTSGameLayer (volatile! p_associatedAdvancedRTSGameLayer) l_fakeWaypoint (volatile! p_fakeWaypoint)]
+  (let [ l_associatedAdvancedRTSGameLayer p_associatedAdvancedRTSGameLayer l_fakeWaypoint p_fakeWaypoint]
     (WaypointBehaviorBase/jinit_0 this) (jinitfields this)
-        (JR/fset this :associatedAdvancedRTSGameLayer @l_associatedAdvancedRTSGameLayer)
+        (JR/fset this :associatedAdvancedRTSGameLayer l_associatedAdvancedRTSGameLayer)
         (JR/fset this :completeTimeDelayHelper (TimeDelayHelper/jnew_1 30000))
         (JR/fset this :targetList (BasicArrayListD/jnew_0))
         (JR/fset this :possibleTargetList (BasicArrayListD/jnew_0))
         (JR/invoke this :jm_setWaypointPathsList_1 (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0))
         (JR/fset this :currentGeographicMapCellHistoryP (GeographicMapCellHistory/jnew_0))
-        (JR/fset this :FAKE_WAYPOINT_LAYER @l_fakeWaypoint))
+        (JR/fset this :FAKE_WAYPOINT_LAYER l_fakeWaypoint))
   this)
 
 (defn jnew_2 [p_associatedAdvancedRTSGameLayer p_fakeWaypoint ]
@@ -78,48 +78,48 @@
 
     
 (defn jm_initRange_1 [this p_weaponRange]
-  (let [ l_weaponRange (volatile! p_weaponRange)]
-        (JR/fset this :longWeaponRange (JR/idiv @l_weaponRange 2))))
+  (let [ l_weaponRange p_weaponRange]
+        (JR/fset this :longWeaponRange (JR/idiv l_weaponRange 2))))
 (JR/signature 'UnitWaypointBehavior :jm_initRange_1 "I" 'jm_initRange_1)
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'UnitWaypointBehavior :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onWaypointEvent_1 [this p_event]
-  (let [ l_event (volatile! p_event) l_advancedRTSGameLayer (volatile! nil)]
-        (vreset! l_advancedRTSGameLayer (JR/invoke @l_event :jm_getRtsLayer_0))
+  (let [ l_event p_event l_advancedRTSGameLayer (volatile! nil)]
+        (vreset! l_advancedRTSGameLayer (JR/invoke l_event :jm_getRtsLayer_0))
         (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_onWaypointEvent_2 (JR/fget this :associatedAdvancedRTSGameLayer) @l_advancedRTSGameLayer)
         (if (JR/invoke (JR/fget this :associatedAdvancedRTSGameLayer) :jm_isSelected_0)
             (do
             (JR/invoke this :jm_addWaypointFromUser_1 @l_advancedRTSGameLayer))
             (if (JR/invoke @l_advancedRTSGameLayer :jm_shouldAddWaypointFromBuilding_0)
             (do
-            (JR/invoke this :jm_addWaypointFromBuilding_1 @l_advancedRTSGameLayer))))))
+            (UnitWaypointBehavior/jm_addWaypointFromBuilding_1 this @l_advancedRTSGameLayer))))))
 (JR/signature 'UnitWaypointBehavior :jm_onWaypointEvent_1 "Lorg/allbinary/game/layer/RTSLayerEvent;" 'jm_onWaypointEvent_1)
 
     
 (defn jm_addWaypointFromUser_1 [this p_advancedRTSGameLayer]
-  (let [ l_advancedRTSGameLayer (volatile! p_advancedRTSGameLayer)]
+  (let [ l_advancedRTSGameLayer p_advancedRTSGameLayer]
         nil))
 (JR/signature 'UnitWaypointBehavior :jm_addWaypointFromUser_1 "Lorg/allbinary/game/layer/AdvancedRTSGameLayer;" 'jm_addWaypointFromUser_1)
 
     
 (defn jm_addWaypointFromBuilding_1 [this p_advancedRTSGameLayer]
-  (let [ l_advancedRTSGameLayer (volatile! p_advancedRTSGameLayer)]
-        (if (or (JR/eq @l_advancedRTSGameLayer (JR/invoke (JR/scall 'PrimaryWaypointHelper :jm_getInstance_0) :jm_getWaypointLayer_0)) (JR/eq (JR/invoke @l_advancedRTSGameLayer :jm_getParentLayer_0) (JR/invoke (JR/fget this :associatedAdvancedRTSGameLayer) :jm_getParentLayer_0)))
+  (let [ l_advancedRTSGameLayer p_advancedRTSGameLayer]
+        (if (or (JR/eq l_advancedRTSGameLayer (JR/invoke (JR/scall 'PrimaryWaypointHelper :jm_getInstance_0) :jm_getWaypointLayer_0)) (JR/eq (JR/invoke l_advancedRTSGameLayer :jm_getParentLayer_0) (JR/invoke (JR/fget this :associatedAdvancedRTSGameLayer) :jm_getParentLayer_0)))
             (do
-            (if (not (JR/invoke (JR/fget this :targetList) :jm_contains_1 @l_advancedRTSGameLayer))
+            (if (not (JR/invoke (JR/fget this :targetList) :jm_contains_1 l_advancedRTSGameLayer))
                 (do
-                (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_addWaypointFromBuilding_2 (JR/fget this :associatedAdvancedRTSGameLayer) @l_advancedRTSGameLayer)
-                (if (JR/invoke @l_advancedRTSGameLayer :jm_isDestroyed_0)
+                (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_addWaypointFromBuilding_2 (JR/fget this :associatedAdvancedRTSGameLayer) l_advancedRTSGameLayer)
+                (if (JR/invoke l_advancedRTSGameLayer :jm_isDestroyed_0)
                     (do
-                    (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Trying to add a dead: ") (JR/s @l_advancedRTSGameLayer))))))
-                (JR/invoke (JR/fget this :targetList) :jm_add_1 @l_advancedRTSGameLayer)
-                (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_addWaypointFromBuildingList_3 (JR/fget this :associatedAdvancedRTSGameLayer) @l_advancedRTSGameLayer (JR/fget this :targetList))))))))
+                    (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Trying to add a dead: ") (JR/s l_advancedRTSGameLayer))))))
+                (JR/invoke (JR/fget this :targetList) :jm_add_1 l_advancedRTSGameLayer)
+                (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_addWaypointFromBuildingList_3 (JR/fget this :associatedAdvancedRTSGameLayer) l_advancedRTSGameLayer (JR/fget this :targetList))))))))
 (JR/signature 'UnitWaypointBehavior :jm_addWaypointFromBuilding_1 "Lorg/allbinary/game/layer/AdvancedRTSGameLayer;" 'jm_addWaypointFromBuilding_1)
 
     
@@ -129,15 +129,15 @@
 
     
 (defn jm_insertWaypoint_2 [this p_index p_rtsLayer]
-  (let [ l_index (volatile! p_index) l_rtsLayer (volatile! p_rtsLayer)](JR/method
-        (if (JR/invoke this :jm_canInsertWaypoint_2 @l_index @l_rtsLayer)
+  (let [ l_index p_index l_rtsLayer p_rtsLayer](JR/method
+        (if (JR/invoke this :jm_canInsertWaypoint_2 l_index l_rtsLayer)
             (do
-            (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_insertWaypoint_4 (JR/fget this :associatedAdvancedRTSGameLayer) @l_index @l_rtsLayer (JR/invoke this :jm_getName_0))
-            (if (JR/invoke @l_rtsLayer :jm_isDestroyed_0)
+            (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_insertWaypoint_4 (JR/fget this :associatedAdvancedRTSGameLayer) l_index l_rtsLayer (JR/invoke this :jm_getName_0))
+            (if (JR/invoke l_rtsLayer :jm_isDestroyed_0)
                 (do
-                (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Trying to add a dead: ") (JR/s @l_rtsLayer))))))
-            (JR/invoke (JR/fget this :targetList) :jm_addAt_2 @l_index @l_rtsLayer)
-            (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_insertWaypointList_5 (JR/fget this :associatedAdvancedRTSGameLayer) @l_index @l_rtsLayer (JR/invoke this :jm_getName_0) (JR/fget this :targetList))
+                (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Trying to add a dead: ") (JR/s l_rtsLayer))))))
+            (JR/invoke (JR/fget this :targetList) :jm_addAt_2 l_index l_rtsLayer)
+            (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_insertWaypointList_5 (JR/fget this :associatedAdvancedRTSGameLayer) l_index l_rtsLayer (JR/invoke this :jm_getName_0) (JR/fget this :targetList))
             (JR/jreturn true)))
         false)))
 (JR/signature 'UnitWaypointBehavior :jm_insertWaypoint_2 "ILorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;" 'jm_insertWaypoint_2)
@@ -154,35 +154,35 @@
 
     
 (defn jm_setRandomGeographicMapCellHistory_1 [this p_pathsList]
-  (let [ l_pathsList (volatile! p_pathsList) l_size (volatile! nil) l_geographicMapCellPositionBasicArrayList (volatile! nil)]
-        (vreset! l_size (JR/invoke @l_pathsList :jm_size_0))
-        (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_setRandomGeographicMapCellHistoryList_2 (JR/fget this :associatedAdvancedRTSGameLayer) @l_pathsList)
+  (let [ l_pathsList p_pathsList l_size (volatile! nil) l_geographicMapCellPositionBasicArrayList (volatile! nil)]
+        (vreset! l_size (JR/invoke l_pathsList :jm_size_0))
+        (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_setRandomGeographicMapCellHistoryList_2 (JR/fget this :associatedAdvancedRTSGameLayer) l_pathsList)
         (if (> @l_size 0)
             (do
-            (vreset! l_geographicMapCellPositionBasicArrayList (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getRandom_1 @l_pathsList))
+            (vreset! l_geographicMapCellPositionBasicArrayList (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getRandom_1 l_pathsList))
             (JR/invoke this :jm_setGeographicMapCellHistoryPath_1 @l_geographicMapCellPositionBasicArrayList)))))
 (JR/signature 'UnitWaypointBehavior :jm_setRandomGeographicMapCellHistory_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setRandomGeographicMapCellHistory_1)
 
     
 (defn jm_setGeographicMapCellHistoryPath_1 [this p_geographicMapCellPositionBasicArrayList]
-  (let [ l_geographicMapCellPositionBasicArrayList (volatile! p_geographicMapCellPositionBasicArrayList)]
+  (let [ l_geographicMapCellPositionBasicArrayList p_geographicMapCellPositionBasicArrayList]
         (JR/fset this :lastPathGeographicMapCellPosition (JR/sget 'SimpleGeographicMapCellPositionFactory "NULL_GEOGRAPHIC_MAP_CELL_POSITION"))
         (if (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :showMoreCaptionStates)
             (do
             (JR/invoke (JR/invoke (JR/fget this :associatedAdvancedRTSGameLayer) :jm_getCaptionAnimationHelper_0) :jm_update_2 (JR/fget (JR/fget this :unitWaypointStrings) :PATHING) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :GREEN))))
         (JR/invoke (JR/fget this :currentGeographicMapCellHistoryP) :jm_init_0)
-        (JR/invoke (JR/fget this :associatedAdvancedRTSGameLayer) :jm_init_2 (JR/fget this :currentGeographicMapCellHistoryP) @l_geographicMapCellPositionBasicArrayList)
+        (JR/invoke (JR/fget this :associatedAdvancedRTSGameLayer) :jm_init_2 (JR/fget this :currentGeographicMapCellHistoryP) l_geographicMapCellPositionBasicArrayList)
         (JR/invoke this :jm_setTrackingWaypoint_1 true)
         (JR/invoke (JR/invoke this :jm_getCompleteTimeDelayHelper_0) :jm_setStartTimeTNT_0)))
 (JR/signature 'UnitWaypointBehavior :jm_setGeographicMapCellHistoryPath_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setGeographicMapCellHistoryPath_1)
 
     
 (defn jm_canInsertWaypoint_2 [this p_index p_rtsLayer]
-  (let [ l_index (volatile! p_index) l_rtsLayer (volatile! p_rtsLayer)](JR/method
+  (let [ l_index p_index l_rtsLayer p_rtsLayer](JR/method
         (if (> (JR/invoke (JR/fget this :targetList) :jm_size_0) 4)
             (do
             nil)
-            (if (JR/invoke (JR/fget this :targetList) :jm_contains_1 @l_rtsLayer)
+            (if (JR/invoke (JR/fget this :targetList) :jm_contains_1 l_rtsLayer)
             (do
             nil)
             (do
@@ -192,22 +192,22 @@
 
     
 (defn jm_addBuildingChase_2 [this p_allbinaryLayer p_cellPosition]
-  (let [ l_allbinaryLayer (volatile! p_allbinaryLayer) l_cellPosition (volatile! p_cellPosition)]
+  (let [ l_allbinaryLayer p_allbinaryLayer l_cellPosition p_cellPosition]
         nil))
 (JR/signature 'UnitWaypointBehavior :jm_addBuildingChase_2 "Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_addBuildingChase_2)
 
     
 (defn jm_moveAwayFromBuilding_1 [this p_buildingLayer]
-  (let [ l_buildingLayer (volatile! p_buildingLayer) l_geographicMapCellPosition (volatile! nil) l_list (volatile! nil) l_pathsList (volatile! nil)]
+  (let [ l_buildingLayer p_buildingLayer l_geographicMapCellPosition (volatile! nil) l_list (volatile! nil) l_pathsList (volatile! nil)]
         (vreset! l_geographicMapCellPosition (JR/invoke (JR/fget this :associatedAdvancedRTSGameLayer) :jm_getCurrentGeographicMapCellPosition_0))
-        (vreset! l_list (JR/invoke (JR/fget @l_buildingLayer :geographicMapCellPositionAreaBase) :jm_getOccupyingGeographicMapCellPositionList_0))
+        (vreset! l_list (JR/invoke (JR/fget l_buildingLayer :geographicMapCellPositionAreaBase) :jm_getOccupyingGeographicMapCellPositionList_0))
         (if (JR/invoke @l_list :jm_contains_1 @l_geographicMapCellPosition)
             (do
             (if (JR/invoke this :jm_insertWaypoint_2 0 (JR/fget this :FAKE_WAYPOINT_LAYER))
                 (do
                 (JR/invoke (JR/fget (JR/fget this :associatedAdvancedRTSGameLayer) :waypointLogHelperP) :jm_moveAwayFromBuilding_1 (JR/fget this :associatedAdvancedRTSGameLayer))
                 (JR/invoke this :jm_setCurrentTargetLayerInterface_1 (JR/fget this :FAKE_WAYPOINT_LAYER))
-                (vreset! l_pathsList (JR/invoke @l_buildingLayer :jm_getMoveOutOfBuildAreaPath_1 @l_geographicMapCellPosition))
+                (vreset! l_pathsList (JR/invoke l_buildingLayer :jm_getMoveOutOfBuildAreaPath_1 @l_geographicMapCellPosition))
                 (JR/invoke (JR/fget this :associatedAdvancedRTSGameLayer) :jm_setClosestGeographicMapCellHistory_1 @l_pathsList)))))))
 (JR/signature 'UnitWaypointBehavior :jm_moveAwayFromBuilding_1 "Lorg/allbinary/game/layer/building/BuildingLayer;" 'jm_moveAwayFromBuilding_1)
 
@@ -250,14 +250,14 @@
 
     
 (defn jm_setMovingFromStopped_1 [this p_movingFromStopped]
-  (let [ l_movingFromStopped (volatile! p_movingFromStopped)]
-        (JR/fset this :movingFromStopped @l_movingFromStopped)))
+  (let [ l_movingFromStopped p_movingFromStopped]
+        (JR/fset this :movingFromStopped l_movingFromStopped)))
 (JR/signature 'UnitWaypointBehavior :jm_setMovingFromStopped_1 "Z" 'jm_setMovingFromStopped_1)
 
     
 (defn jm_setWaypointPathsList_1 [this p_waypointPathsList]
-  (let [ l_waypointPathsList (volatile! p_waypointPathsList)]
-        (JR/fset this :waypointPathsListP @l_waypointPathsList)))
+  (let [ l_waypointPathsList p_waypointPathsList]
+        (JR/fset this :waypointPathsListP l_waypointPathsList)))
 (JR/signature 'UnitWaypointBehavior :jm_setWaypointPathsList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setWaypointPathsList_1)
 
     
@@ -272,8 +272,8 @@
 
     
 (defn jm_setMoving_1 [this p_moving]
-  (let [ l_moving (volatile! p_moving)]
-        (JR/fset this :moving @l_moving)))
+  (let [ l_moving p_moving]
+        (JR/fset this :moving l_moving)))
 (JR/signature 'UnitWaypointBehavior :jm_setMoving_1 "Z" 'jm_setMoving_1)
 
     
@@ -288,8 +288,8 @@
 
     
 (defn jm_setLastPathGeographicMapCellPosition_1 [this p_lastPathGeographicMapCellPosition]
-  (let [ l_lastPathGeographicMapCellPosition (volatile! p_lastPathGeographicMapCellPosition)]
-        (JR/fset this :lastPathGeographicMapCellPosition @l_lastPathGeographicMapCellPosition)))
+  (let [ l_lastPathGeographicMapCellPosition p_lastPathGeographicMapCellPosition]
+        (JR/fset this :lastPathGeographicMapCellPosition l_lastPathGeographicMapCellPosition)))
 (JR/signature 'UnitWaypointBehavior :jm_setLastPathGeographicMapCellPosition_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_setLastPathGeographicMapCellPosition_1)
 
     
@@ -299,8 +299,8 @@
 
     
 (defn jm_setCurrentPathGeographicMapCellPosition_1 [this p_currentPathGeographicMapCellPosition]
-  (let [ l_currentPathGeographicMapCellPosition (volatile! p_currentPathGeographicMapCellPosition)]
-        (JR/fset this :currentPathGeographicMapCellPosition @l_currentPathGeographicMapCellPosition)))
+  (let [ l_currentPathGeographicMapCellPosition p_currentPathGeographicMapCellPosition]
+        (JR/fset this :currentPathGeographicMapCellPosition l_currentPathGeographicMapCellPosition)))
 (JR/signature 'UnitWaypointBehavior :jm_setCurrentPathGeographicMapCellPosition_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_setCurrentPathGeographicMapCellPosition_1)
 
     
@@ -310,8 +310,8 @@
 
     
 (defn jm_setSensorAction_1 [this p_sensorAction]
-  (let [ l_sensorAction (volatile! p_sensorAction)]
-        (JR/fset this :sensorAction @l_sensorAction)))
+  (let [ l_sensorAction p_sensorAction]
+        (JR/fset this :sensorAction l_sensorAction)))
 (JR/signature 'UnitWaypointBehavior :jm_setSensorAction_1 "Lorg/allbinary/game/layer/SensorAction;" 'jm_setSensorAction_1)
 
     
@@ -321,8 +321,8 @@
 
     
 (defn jm_setCurrentTargetLayerInterface_1 [this p_currentTargetLayerInterface]
-  (let [ l_currentTargetLayerInterface (volatile! p_currentTargetLayerInterface)]
-        (JR/fset this :currentTargetLayerInterfaceP @l_currentTargetLayerInterface)))
+  (let [ l_currentTargetLayerInterface p_currentTargetLayerInterface]
+        (JR/fset this :currentTargetLayerInterfaceP l_currentTargetLayerInterface)))
 (JR/signature 'UnitWaypointBehavior :jm_setCurrentTargetLayerInterface_1 "Lorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;" 'jm_setCurrentTargetLayerInterface_1)
 
     
@@ -332,8 +332,8 @@
 
     
 (defn jm_setCurrentTargetDistance_1 [this p_currentTargetDistance]
-  (let [ l_currentTargetDistance (volatile! p_currentTargetDistance)]
-        (JR/fset this :currentTargetDistance @l_currentTargetDistance)))
+  (let [ l_currentTargetDistance p_currentTargetDistance]
+        (JR/fset this :currentTargetDistance l_currentTargetDistance)))
 (JR/signature 'UnitWaypointBehavior :jm_setCurrentTargetDistance_1 "I" 'jm_setCurrentTargetDistance_1)
 
     
@@ -353,8 +353,8 @@
 
     
 (defn jm_setTrackingWaypoint_1 [this p_trackingWaypoint]
-  (let [ l_trackingWaypoint (volatile! p_trackingWaypoint)]
-        (JR/fset this :trackingWaypoint @l_trackingWaypoint)))
+  (let [ l_trackingWaypoint p_trackingWaypoint]
+        (JR/fset this :trackingWaypoint l_trackingWaypoint)))
 (JR/signature 'UnitWaypointBehavior :jm_setTrackingWaypoint_1 "Z" 'jm_setTrackingWaypoint_1)
 
 

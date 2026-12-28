@@ -41,17 +41,17 @@
 
     
 (defn jinit_1 [this p_fileName]
-  (let [ l_fileName (volatile! p_fileName) l_bytes (volatile! nil) l_e (volatile! nil)]
+  (let [ l_fileName p_fileName l_bytes (volatile! nil) l_e (volatile! nil)]
     nil (jinitfields this)
         (try (do
             (vreset! l_bytes (JR/anew "BYTE" 1 100000))
-            (JR/fset this :fileName @l_fileName)
-            (JR/fset this :idFile (AbFileInputStream/jnew_1 @l_fileName))
+            (JR/fset this :fileName l_fileName)
+            (JR/fset this :idFile (AbFileInputStream/jnew_1 l_fileName))
             (JR/invoke (JR/fget this :idFile) :jm_read_1 @l_bytes)
             (JR/fset this :string (JR/new-string @l_bytes)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s "File: ") (JR/s @l_fileName)) this "LineReader" @l_e)
+            (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s "File: ") (JR/s l_fileName)) this "LineReader" @l_e)
             (do
                 nil)) :else (throw jt))))))
   this)

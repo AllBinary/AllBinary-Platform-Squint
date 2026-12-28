@@ -42,37 +42,37 @@
 
     
 (defn jm_reduce_3 [this p_velocityProperties p_nominator p_denominator]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_nominator (volatile! p_nominator) l_denominator (volatile! p_denominator) l_basicDecimal (volatile! nil)]
-        (if (not (== (JR/invoke (JR/invoke @l_velocityProperties :jm_getVelocityXBasicDecimalP_0) :jm_getUnscaled_0) 0))
+  (let [ l_velocityProperties p_velocityProperties l_nominator p_nominator l_denominator p_denominator l_basicDecimal (volatile! nil)]
+        (if (not (== (JR/invoke (JR/invoke l_velocityProperties :jm_getVelocityXBasicDecimalP_0) :jm_getUnscaled_0) 0))
             (do
-            (vreset! l_basicDecimal (JR/invoke @l_velocityProperties :jm_getVelocityXBasicDecimalP_0))
-            (JR/invoke @l_basicDecimal :jm_multiplyint_1 @l_nominator)
-            (JR/invoke @l_basicDecimal :jm_divideint_1 @l_denominator)))
-        (if (not (== (JR/invoke (JR/invoke @l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_getUnscaled_0) 0))
+            (vreset! l_basicDecimal (JR/invoke l_velocityProperties :jm_getVelocityXBasicDecimalP_0))
+            (JR/invoke @l_basicDecimal :jm_multiplyint_1 l_nominator)
+            (JR/invoke @l_basicDecimal :jm_divideint_1 l_denominator)))
+        (if (not (== (JR/invoke (JR/invoke l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_getUnscaled_0) 0))
             (do
-            (vreset! l_basicDecimal (JR/invoke @l_velocityProperties :jm_getVelocityYBasicDecimalP_0))
-            (JR/invoke @l_basicDecimal :jm_multiplyint_1 @l_nominator)
-            (JR/invoke @l_basicDecimal :jm_divideint_1 @l_denominator)))))
+            (vreset! l_basicDecimal (JR/invoke l_velocityProperties :jm_getVelocityYBasicDecimalP_0))
+            (JR/invoke @l_basicDecimal :jm_multiplyint_1 l_nominator)
+            (JR/invoke @l_basicDecimal :jm_divideint_1 l_denominator)))))
 (JR/signature 'DragVelocityBehavior :jm_reduce_3 "Lorg/allbinary/game/physics/velocity/BasicVelocityProperties;II" 'jm_reduce_3)
 
     
 (defn jm_reduceX_3 [this p_velocityProperties p_nominator p_denominator]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_nominator (volatile! p_nominator) l_denominator (volatile! p_denominator) l_basicDecimal (volatile! nil)]
-        (vreset! l_basicDecimal (JR/invoke @l_velocityProperties :jm_getVelocityXBasicDecimalP_0))
+  (let [ l_velocityProperties p_velocityProperties l_nominator p_nominator l_denominator p_denominator l_basicDecimal (volatile! nil)]
+        (vreset! l_basicDecimal (JR/invoke l_velocityProperties :jm_getVelocityXBasicDecimalP_0))
         (if (not (== (JR/invoke @l_basicDecimal :jm_getUnscaled_0) 0))
             (do
-            (JR/invoke @l_basicDecimal :jm_multiplyint_1 @l_nominator)
-            (JR/invoke @l_basicDecimal :jm_divideint_1 @l_denominator)))))
+            (JR/invoke @l_basicDecimal :jm_multiplyint_1 l_nominator)
+            (JR/invoke @l_basicDecimal :jm_divideint_1 l_denominator)))))
 (JR/signature 'DragVelocityBehavior :jm_reduceX_3 "Lorg/allbinary/game/physics/velocity/BasicVelocityProperties;II" 'jm_reduceX_3)
 
     
 (defn jm_reduceY_3 [this p_velocityProperties p_nominator p_denominator]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_nominator (volatile! p_nominator) l_denominator (volatile! p_denominator) l_basicDecimal (volatile! nil)]
-        (if (not (== (JR/invoke (JR/invoke @l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_getUnscaled_0) 0))
+  (let [ l_velocityProperties p_velocityProperties l_nominator p_nominator l_denominator p_denominator l_basicDecimal (volatile! nil)]
+        (if (not (== (JR/invoke (JR/invoke l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_getUnscaled_0) 0))
             (do
-            (vreset! l_basicDecimal (JR/invoke @l_velocityProperties :jm_getVelocityYBasicDecimalP_0))
-            (JR/invoke @l_basicDecimal :jm_multiplyint_1 @l_nominator)
-            (JR/invoke @l_basicDecimal :jm_divideint_1 @l_denominator)))))
+            (vreset! l_basicDecimal (JR/invoke l_velocityProperties :jm_getVelocityYBasicDecimalP_0))
+            (JR/invoke @l_basicDecimal :jm_multiplyint_1 l_nominator)
+            (JR/invoke @l_basicDecimal :jm_divideint_1 l_denominator)))))
 (JR/signature 'DragVelocityBehavior :jm_reduceY_3 "Lorg/allbinary/game/physics/velocity/BasicVelocityProperties;II" 'jm_reduceY_3)
 
 

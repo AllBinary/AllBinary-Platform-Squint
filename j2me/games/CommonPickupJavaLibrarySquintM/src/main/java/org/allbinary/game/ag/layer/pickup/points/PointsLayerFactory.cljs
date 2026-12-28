@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
+  (let [ l_points p_points]
     nil (jinitfields this)
-        (JR/fset this :points @l_points))
+        (JR/fset this :points l_points))
   this)
 
 (defn jnew_1 [p_points ]

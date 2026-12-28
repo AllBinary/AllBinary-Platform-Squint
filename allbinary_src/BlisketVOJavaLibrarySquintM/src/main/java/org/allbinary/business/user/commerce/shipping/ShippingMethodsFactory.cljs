@@ -51,13 +51,13 @@
     
     
 (defn jinit_2 [this p_abeClientInformation p_storeFrontInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_storeFrontInterface (volatile! p_storeFrontInterface) l_stringBuffer (volatile! nil) l_sep (volatile! nil) l_abPath (volatile! nil) l_data (volatile! nil) l_nodeList (volatile! nil) l_node (volatile! nil) l_shippingMethodNodeChildren (volatile! nil) l_shippingMethodNameNode (volatile! nil) l_classNameNode (volatile! nil) l_shippingMethodClassName (volatile! nil) l_shippingMethodInterface (volatile! nil) l_defaultShippingMethodNameNode (volatile! nil) l_defaultShippingMethodNameNodeValue (volatile! nil) l_index (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_storeFrontInterface p_storeFrontInterface l_stringBuffer (volatile! nil) l_sep (volatile! nil) l_abPath (volatile! nil) l_data (volatile! nil) l_nodeList (volatile! nil) l_node (volatile! nil) l_shippingMethodNodeChildren (volatile! nil) l_shippingMethodNameNode (volatile! nil) l_classNameNode (volatile! nil) l_shippingMethodClassName (volatile! nil) l_shippingMethodInterface (volatile! nil) l_defaultShippingMethodNameNode (volatile! nil) l_defaultShippingMethodNameNodeValue (volatile! nil) l_index (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (vreset! l_sep (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'URLGLOBALS :jm_getMainPath_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'FREEBLISKET_PATH_GLOBALS :jm_getInstance_0) :XSLPATH))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_storeFrontInterface :jm_getName_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_storeFrontInterface :jm_getName_0))
         (JR/invoke @l_stringBuffer :jm_append_1 @l_sep)
         (JR/invoke @l_stringBuffer :jm_append_1 (ShippingMethodsFactory/jstatic_SHIPPINGMETHODSFILEPATHSTRING))
         (vreset! l_abPath (AbPath/jnew_2 (JR/to-string-of @l_stringBuffer) (ShippingMethodsFactory/jstatic_SHIPPINGMETHODSFILENAME)))
@@ -72,7 +72,7 @@
             (vreset! l_shippingMethodNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'ShippingMethodData "NAME") @l_shippingMethodNodeChildren))
             (vreset! l_classNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'DynamicObjectData "NAME") (JR/invoke @l_shippingMethodNameNode :jm_getChildNodes_0)))
             (vreset! l_shippingMethodClassName (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_classNameNode))
-            (vreset! l_shippingMethodInterface (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_2 @l_abeClientInformation @l_shippingMethodClassName))
+            (vreset! l_shippingMethodInterface (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_2 l_abeClientInformation @l_shippingMethodClassName))
             (JR/invoke (JR/fget this :shippingVector) :jm_add_1 @l_shippingMethodInterface)
             (vreset! l_defaultShippingMethodNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'ShippingMethodData "DEFAULT") (JR/invoke @l_shippingMethodNameNode :jm_getChildNodes_0)))
             (vreset! l_defaultShippingMethodNameNodeValue (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_defaultShippingMethodNameNode))

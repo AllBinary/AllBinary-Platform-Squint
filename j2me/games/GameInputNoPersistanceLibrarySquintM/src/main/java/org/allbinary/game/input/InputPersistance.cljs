@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (BasicPersitance/jinit_1 this @l_name) (jinitfields this))
+  (let [ l_name p_name]
+        (BasicPersitance/jinit_1 this l_name) (jinitfields this))
   this)
 
 (defn jnew_1 [p_name ]
@@ -43,8 +43,8 @@
 
     
 (defn jm_loadAll_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_recordStore (volatile! nil) l_recordEnum (volatile! nil) l_hashtable (volatile! nil) l_stringBuffer (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil) l_id (volatile! nil)]
-        (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation) true))
+  (let [ l_abeClientInformation p_abeClientInformation l_recordStore (volatile! nil) l_recordEnum (volatile! nil) l_hashtable (volatile! nil) l_stringBuffer (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil) l_id (volatile! nil)]
+        (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 l_abeClientInformation) true))
         (vreset! l_recordEnum (JR/invoke @l_recordStore :jm_enumerateRecords_3 (JR/sget 'NullRecordFilter "NULL_RECORD_FILTER") (JR/sget 'NullRecordComparator "NULL_RECORD_COMPARATOR") true))
         (vreset! l_hashtable nil)
         (vreset! l_stringBuffer (StringMaker/jnew_0))
@@ -62,18 +62,18 @@
 
     
 (defn jm_save_2 [this p_abeClientInformation p_hashtable]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_hashtable (volatile! p_hashtable) l_recordStore (volatile! nil) l_gameActionInput (volatile! nil) l_list (volatile! nil) l_input (volatile! nil) l_inputObjectArray (volatile! nil) l_size (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
-        (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :persistanceStrings) :NOT_SAVING)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_hashtable))) this (JR/fget (JR/fget this :commonStrings) :SAVE))
-        (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation) true))
+  (let [ l_abeClientInformation p_abeClientInformation l_hashtable p_hashtable l_recordStore (volatile! nil) l_gameActionInput (volatile! nil) l_list (volatile! nil) l_input (volatile! nil) l_inputObjectArray (volatile! nil) l_size (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
+        (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :persistanceStrings) :NOT_SAVING)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 l_hashtable))) this (JR/fget (JR/fget this :commonStrings) :SAVE))
+        (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 l_abeClientInformation) true))
         (vreset! l_gameActionInput nil)
         (vreset! l_list nil)
         (vreset! l_input nil)
-        (vreset! l_inputObjectArray (JR/invoke (JR/fget this :hashtableUtil) :jm_getKeysAsArray_1 @l_hashtable))
+        (vreset! l_inputObjectArray (JR/invoke (JR/fget this :hashtableUtil) :jm_getKeysAsArray_1 l_hashtable))
         (vreset! l_size (JR/alen @l_inputObjectArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_gameActionInput (JR/aget* @l_inputObjectArray @l_index))
-            (vreset! l_list (JR/invoke @l_hashtable :jm_get_1 (JR/aget* @l_inputObjectArray @l_index)))
+            (vreset! l_list (JR/invoke l_hashtable :jm_get_1 (JR/aget* @l_inputObjectArray @l_index)))
             (do (vreset! l_index2 0)
                 (JR/jfor false false (< @l_index2 (JR/invoke @l_list :jm_size_0)) (do (JR/vinc l_index2 1 :int false))
                 (vreset! l_input (JR/invoke @l_list :jm_get_1 @l_index2))))))

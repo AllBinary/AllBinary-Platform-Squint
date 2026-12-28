@@ -34,10 +34,10 @@
 
     
 (defn jinit_4 [this p_emailEventHandler p_userEmailEventNameData p_emailInfo p_attempts]
-  (let [ l_emailEventHandler (volatile! p_emailEventHandler) l_userEmailEventNameData (volatile! p_userEmailEventNameData) l_emailInfo (volatile! p_emailInfo) l_attempts (volatile! p_attempts)]
-        (JR/jsuper-init this 'java.util.EventObject [@l_emailEventHandler]) (jinitfields this)
-        (JR/fset this :userEmailEventNameData @l_userEmailEventNameData)
-        (JR/fset this :emailInfo @l_emailInfo))
+  (let [ l_emailEventHandler p_emailEventHandler l_userEmailEventNameData p_userEmailEventNameData l_emailInfo p_emailInfo l_attempts p_attempts]
+        (JR/jsuper-init this 'java.util.EventObject [l_emailEventHandler]) (jinitfields this)
+        (JR/fset this :userEmailEventNameData l_userEmailEventNameData)
+        (JR/fset this :emailInfo l_emailInfo))
   this)
 
 (defn jnew_4 [p_emailEventHandler p_userEmailEventNameData p_emailInfo p_attempts ]
@@ -55,8 +55,8 @@
 
     
 (defn jm_setAttempts_1 [this p_attempts]
-  (let [ l_attempts (volatile! p_attempts)]
-        (JR/fset this :attempts @l_attempts)))
+  (let [ l_attempts p_attempts]
+        (JR/fset this :attempts l_attempts)))
 (JR/signature 'EmailEvent :jm_setAttempts_1 "I" 'jm_setAttempts_1)
 
     

@@ -33,15 +33,15 @@
 
     
 (defn jinit_2 [this p_pageContext p_weblisketSession]
-  (let [ l_pageContext (volatile! p_pageContext) l_weblisketSession (volatile! p_weblisketSession) l_storeName (volatile! nil) l_e (volatile! nil)]
-        (TransformHttpRequestDocument/jinit_2 this @l_pageContext @l_weblisketSession) (jinitfields this)
+  (let [ l_pageContext p_pageContext l_weblisketSession p_weblisketSession l_storeName (volatile! nil) l_e (volatile! nil)]
+        (TransformHttpRequestDocument/jinit_2 this l_pageContext l_weblisketSession) (jinitfields this)
         (try (do
-            (vreset! l_storeName (JR/invoke @l_weblisketSession :jm_getStoreName_0))
+            (vreset! l_storeName (JR/invoke l_weblisketSession :jm_getStoreName_0))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Using Session StoreName: ") (JR/s @l_storeName)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
             (JR/invoke (JR/invoke this :jm_getBaseNode_0) :jm_appendChild_1 (JR/invoke (JR/scall 'StoreFrontViewFactory :jm_getInstance_1 @l_storeName) :jm_toXmlNode_1 (JR/invoke this :jm_getDoc_0)))
-            (JR/invoke (JR/invoke this :jm_getBaseNode_0) :jm_appendChild_1 (JR/invoke (RequestParams/jnew_1 (JR/invoke @l_pageContext :jm_getRequest_0)) :jm_toXmlNode_1 (JR/invoke this :jm_getDoc_0))))
+            (JR/invoke (JR/invoke this :jm_getBaseNode_0) :jm_appendChild_1 (JR/invoke (RequestParams/jnew_1 (JR/invoke l_pageContext :jm_getRequest_0)) :jm_toXmlNode_1 (JR/invoke this :jm_getDoc_0))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEWERROR))
@@ -55,11 +55,11 @@
 
     
 (defn jinit_1 [this p_searchRequest]
-  (let [ l_searchRequest (volatile! p_searchRequest) l_e (volatile! nil)]
-        (TransformHttpRequestDocument/jinit_1 this @l_searchRequest) (jinitfields this)
+  (let [ l_searchRequest p_searchRequest l_e (volatile! nil)]
+        (TransformHttpRequestDocument/jinit_1 this l_searchRequest) (jinitfields this)
         (try (do
-            (JR/invoke (JR/invoke this :jm_getBaseNode_0) :jm_appendChild_1 (JR/invoke (JR/scall 'StoreFrontViewFactory :jm_getInstance_1 (JR/invoke (JR/invoke @l_searchRequest :jm_getStoreFront_0) :jm_getName_0)) :jm_toXmlNode_1 (JR/invoke this :jm_getDoc_0)))
-            (JR/invoke (JR/invoke this :jm_getBaseNode_0) :jm_appendChild_1 (JR/invoke (JR/invoke @l_searchRequest :jm_getParams_0) :jm_getParamsNode_1 (JR/invoke this :jm_getDoc_0))))
+            (JR/invoke (JR/invoke this :jm_getBaseNode_0) :jm_appendChild_1 (JR/invoke (JR/scall 'StoreFrontViewFactory :jm_getInstance_1 (JR/invoke (JR/invoke l_searchRequest :jm_getStoreFront_0) :jm_getName_0)) :jm_toXmlNode_1 (JR/invoke this :jm_getDoc_0)))
+            (JR/invoke (JR/invoke this :jm_getBaseNode_0) :jm_appendChild_1 (JR/invoke (JR/invoke l_searchRequest :jm_getParams_0) :jm_getParamsNode_1 (JR/invoke this :jm_getDoc_0))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEWERROR))

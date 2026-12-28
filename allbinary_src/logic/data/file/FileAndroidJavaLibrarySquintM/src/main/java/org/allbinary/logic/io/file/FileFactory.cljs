@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_context]
-  (let [ l_context (volatile! p_context)]
+  (let [ l_context p_context]
     nil (jinitfields this)
-        (JR/fset this :context @l_context))
+        (JR/fset this :context l_context))
   this)
 
 (defn jnew_1 [p_context ]
@@ -51,9 +51,9 @@
 
     
 (defn jm_isFile_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_e (volatile! nil)](JR/method
+  (let [ l_path p_path l_e (volatile! nil)](JR/method
         (try (do
-            (JR/invoke (JR/fget this :context) :jm_openFileInput_1 @l_path)
+            (JR/invoke (JR/fget this :context) :jm_openFileInput_1 l_path)
             (JR/jreturn true))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.io.FileNotFoundException) (do (vreset! l_e je)
@@ -67,14 +67,14 @@
 
     
 (defn jm_getFile_1 [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath)]
-        (JR/scall 'AbFile :jm_createAbFileFromRawPath_1 @l_filePath)))
+  (let [ l_filePath p_filePath]
+        (JR/scall 'AbFile :jm_createAbFileFromRawPath_1 l_filePath)))
 (JR/signature 'FileFactory :jm_getFile_1 "Ljava/lang/String;" 'jm_getFile_1)
 
     
 (defn jm_getInstance_2 [this p_file p_childFilePath]
-  (let [ l_file (volatile! p_file) l_childFilePath (volatile! p_childFilePath)]
-        (JR/scall 'AbFile :jm_createAbFileWithChild_2 @l_file @l_childFilePath)))
+  (let [ l_file p_file l_childFilePath p_childFilePath]
+        (JR/scall 'AbFile :jm_createAbFileWithChild_2 l_file l_childFilePath)))
 (JR/signature 'FileFactory :jm_getInstance_2 "Lorg/allbinary/logic/io/file/AbFile;Ljava/lang/String;" 'jm_getInstance_2)
 
 

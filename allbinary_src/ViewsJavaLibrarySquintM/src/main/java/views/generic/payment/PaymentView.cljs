@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -42,16 +42,16 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_paymentNode (volatile! nil) l_paymentVector (volatile! nil) l_size (volatile! nil) l_payment (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_paymentNode (volatile! nil) l_paymentVector (volatile! nil) l_size (volatile! nil) l_payment (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_paymentNode (JR/invoke @l_document :jm_createElement_1 (JR/sget 'PaymentData "PAYMENT")))
-            (JR/invoke @l_document :jm_appendChild_1 @l_paymentNode)
+            (vreset! l_paymentNode (JR/invoke l_document :jm_createElement_1 (JR/sget 'PaymentData "PAYMENT")))
+            (JR/invoke l_document :jm_appendChild_1 @l_paymentNode)
             (vreset! l_paymentVector (JR/invoke (JR/invoke (JR/scall 'PaymentEntityFactory :jm_getInstance_0) :jm_getPaymentEntityInstance_0) :jm_get_1 (JR/invoke (JR/invoke this :jm_getWeblisketSession_0) :jm_getUserName_0)))
             (vreset! l_size (JR/invoke @l_paymentVector :jm_size_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_payment (JR/invoke @l_paymentVector :jm_get_1 @l_index))
-                (JR/invoke @l_paymentNode :jm_appendChild_1 (JR/invoke @l_payment :jm_toXmlNode_1 @l_document))))
+                (JR/invoke @l_paymentNode :jm_appendChild_1 (JR/invoke @l_payment :jm_toXmlNode_1 l_document))))
             (JR/jreturn @l_paymentNode))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

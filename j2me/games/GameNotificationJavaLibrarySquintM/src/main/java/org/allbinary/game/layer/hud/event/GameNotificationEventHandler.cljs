@@ -47,16 +47,17 @@
 
     
 (defn jm_removeAllListeners_0 [this]
-  (JR/locking this (let [ l_eventListenerInterface (volatile! nil) l_list (volatile! nil)]
-        (vreset! l_eventListenerInterface (JR/sget 'NullEventListener "NULL_EVENT_LISTENER"))
-        (vreset! l_list (JR/fget this :eventListenerInterfaceList))
-        (if (> (JR/invoke @l_list :jm_size_0) 0)
-            (do
-            (vreset! l_eventListenerInterface (JR/aget* (JR/fget @l_list :objectArray) 0))))
-        (JR/invoke-super 'BasicEventHandler this :jm_removeAllListeners_0)
-        (if (not (JR/eq @l_eventListenerInterface (JR/sget 'NullEventListener "NULL_EVENT_LISTENER")))
-            (do
-            (JR/invoke this :jm_addListenerInterface_1 @l_eventListenerInterface))))))
+  (let [ l_eventListenerInterface (volatile! nil) l_list (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (vreset! l_eventListenerInterface (JR/sget 'NullEventListener "NULL_EVENT_LISTENER"))
+            (vreset! l_list (JR/fget this :eventListenerInterfaceList))
+            (if (> (JR/invoke @l_list :jm_size_0) 0)
+                (do
+                (vreset! l_eventListenerInterface (JR/aget* (JR/fget @l_list :objectArray) 0))))
+            (JR/invoke-super 'BasicEventHandler this :jm_removeAllListeners_0)
+            (if (not (JR/eq @l_eventListenerInterface (JR/sget 'NullEventListener "NULL_EVENT_LISTENER")))
+                (do
+                (JR/invoke this :jm_addListenerInterface_1 @l_eventListenerInterface))))))
 
     
 (defn jm_getInstance_0 []
@@ -65,12 +66,12 @@
 
     
 (defn jm_process_2 [this p_eventObject p_eventListenerInterface]
-  (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface) l_gameNotificationListenerInterface (volatile! nil)](JR/method
+  (let [ l_eventObject p_eventObject l_eventListenerInterface p_eventListenerInterface l_gameNotificationListenerInterface (volatile! nil)](JR/method
         (if (not (JR/fget this :enabled))
             (do
             (JR/jreturn)))
-        (vreset! l_gameNotificationListenerInterface @l_eventListenerInterface)
-        (JR/invoke @l_gameNotificationListenerInterface :jm_onGameNotificationEvent_1 @l_eventObject))))
+        (vreset! l_gameNotificationListenerInterface l_eventListenerInterface)
+        (JR/invoke @l_gameNotificationListenerInterface :jm_onGameNotificationEvent_1 l_eventObject))))
 (JR/signature 'GameNotificationEventHandler :jm_process_2 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_process_2)
 
 

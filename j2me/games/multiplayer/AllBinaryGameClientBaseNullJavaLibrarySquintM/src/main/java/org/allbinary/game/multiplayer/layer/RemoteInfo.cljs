@@ -31,7 +31,7 @@
 
     
 (defn jinit_4 [this p_username p_actorSessionId p_playerInputId p_id]
-  (let [ l_username (volatile! p_username) l_actorSessionId (volatile! p_actorSessionId) l_playerInputId (volatile! p_playerInputId) l_id (volatile! p_id)]
+  (let [ l_username p_username l_actorSessionId p_actorSessionId l_playerInputId p_playerInputId l_id p_id]
     nil (jinitfields this)
         nil)
   this)

@@ -31,8 +31,8 @@
 
     
 (defn jinit_2 [this p_propertiesHashMap p_pageContext]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext)]
-        (BasicWorkFlow/jinit_2 this @l_propertiesHashMap @l_pageContext) (jinitfields this))
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext]
+        (BasicWorkFlow/jinit_2 this l_propertiesHashMap l_pageContext) (jinitfields this))
   this)
 
 (defn jnew_2 [p_propertiesHashMap p_pageContext ]

@@ -68,49 +68,49 @@
 
     
 (defn jm_fire_2 [this p_layerManager p_gameKeyEvent]
-  (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_layerManager p_layerManager l_gameKeyEvent p_gameKeyEvent]
         nil))
 (JR/signature 'SpecialGameInput :jm_fire_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_fire_2)
 
     
 (defn jm_special1_2 [this p_layerManager p_gameKeyEvent]
-  (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_layerManager p_layerManager l_gameKeyEvent p_gameKeyEvent]
         nil))
 (JR/signature 'SpecialGameInput :jm_special1_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special1_2)
 
     
 (defn jm_special2_2 [this p_layerManager p_gameKeyEvent]
-  (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_layerManager p_layerManager l_gameKeyEvent p_gameKeyEvent]
         nil))
 (JR/signature 'SpecialGameInput :jm_special2_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special2_2)
 
     
 (defn jm_special3_2 [this p_layerManager p_gameKeyEvent]
-  (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_layerManager p_layerManager l_gameKeyEvent p_gameKeyEvent]
         nil))
 (JR/signature 'SpecialGameInput :jm_special3_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special3_2)
 
     
 (defn jm_special4_2 [this p_layerManager p_gameKeyEvent]
-  (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_layerManager p_layerManager l_gameKeyEvent p_gameKeyEvent]
         nil))
 (JR/signature 'SpecialGameInput :jm_special4_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special4_2)
 
     
 (defn jm_special5_2 [this p_layerManager p_gameKeyEvent]
-  (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_layerManager p_layerManager l_gameKeyEvent p_gameKeyEvent]
         nil))
 (JR/signature 'SpecialGameInput :jm_special5_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special5_2)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'SpecialGameInput :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'SpecialGameInput :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 

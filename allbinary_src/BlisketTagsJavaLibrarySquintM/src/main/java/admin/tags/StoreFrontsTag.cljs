@@ -107,7 +107,7 @@
                     (vreset! l_storeFrontData (JR/scall 'StoreFrontData :jm_getInstance_0))
                     (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/fget @l_storeFrontData :SELECT)) 0)
                         (do
-                        (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_generateSelect_0)))
+                        (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (StoreFrontsTag/jm_generateSelect_0 this)))
                         (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/fget @l_storeFrontData :INSTALL)) 0)
                         (do
                         (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 "current" (JR/invoke this :jm_getCurrent_0))
@@ -115,10 +115,10 @@
                         (if (== (JR/invoke (JR/invoke this :jm_getCurrent_0) :jm_intValue_0) (JR/invoke (JR/invoke this :jm_getTotal_0) :jm_intValue_0))
                             (do
                             (JR/jreturn javax.servlet.jsp.tagext.TagSupport/EVAL_BODY_INCLUDE)))
-                        (JR/invoke this :jm_install_0))
+                        (StoreFrontsTag/jm_install_0 this))
                         (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/fget @l_storeFrontData :INSTALL_COMPLETE)) 0)
                         (do
-                        (JR/invoke this :jm_sendStoreCreatedEmails_0))
+                        (StoreFrontsTag/jm_sendStoreCreatedEmails_0 this))
                         (do
                         (JR/jreturn (JR/invoke-super 'TableTag this :jm_doStartTag_0))))))))))
             (JR/jreturn (JR/sget 'StoreFrontsTag "SKIP_BODY")))

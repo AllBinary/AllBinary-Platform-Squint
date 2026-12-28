@@ -50,9 +50,9 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node) l_titleTextNode (volatile! nil) l_valueNode (volatile! nil)]
+  (let [ l_node p_node l_titleTextNode (volatile! nil) l_valueNode (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_titleTextNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'TitleData :jm_getInstance_0) :TEXT) (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_titleTextNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'TitleData :jm_getInstance_0) :TEXT) (JR/invoke l_node :jm_getChildNodes_0)))
         (vreset! l_valueNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'DomData "VALUE") (JR/invoke @l_titleTextNode :jm_getChildNodes_0)))
         (JR/fset this :title (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_valueNode))
         (if (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 (JR/fget this :title))
@@ -72,12 +72,12 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "HashMap: ") (JR/s (JR/to-string-of @l_hashMap))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
-        (JR/invoke this :jm_getFormData_1 @l_hashMap))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "HashMap: ") (JR/s (JR/to-string-of l_hashMap))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
+        (JR/invoke this :jm_getFormData_1 l_hashMap))
   this)
 
     
@@ -87,8 +87,8 @@
 
     
 (defn jm_getFormData_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
-        (JR/fset this :title (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'TitleData :jm_getInstance_0) :TEXT)))
+  (let [ l_hashMap p_hashMap]
+        (JR/fset this :title (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'TitleData :jm_getInstance_0) :TEXT)))
         (if (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 (JR/fget this :title))
             (do
             (JR/fset this :title (TitleView/jstatic_NAME))))))
@@ -103,12 +103,12 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil)]
+  (let [ l_document p_document l_hashMap (volatile! nil)]
         (vreset! l_hashMap (JR/invoke this :jm_toHashMap_0))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "TitleView HashMap: ") (JR/s (JR/to-string-of @l_hashMap))) this "toXmlNode()")))
-        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/scall 'TitleData :jm_getInstance_0) :NAME) @l_hashMap)))
+        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/scall 'TitleData :jm_getInstance_0) :NAME) @l_hashMap)))
 (JR/signature 'TitleView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
 

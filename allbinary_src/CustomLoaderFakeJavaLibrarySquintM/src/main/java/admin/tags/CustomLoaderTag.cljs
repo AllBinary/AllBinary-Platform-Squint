@@ -45,14 +45,14 @@
 
     
 (defn jm_setCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
-        (JR/fset this :command @l_command)))
+  (let [ l_command p_command]
+        (JR/fset this :command l_command)))
 (JR/signature 'CustomLoaderTag :jm_setCommand_1 "Ljava/lang/String;" 'jm_setCommand_1)
 
     
 (defn jm_setWebappPath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :webappPath @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :webappPath l_value)))
 (JR/signature 'CustomLoaderTag :jm_setWebappPath_1 "Ljava/lang/String;" 'jm_setWebappPath_1)
 
     
@@ -79,7 +79,7 @@
                 (do
                 (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'GLOBALS2 "SET")) 0)
                     (do
-                    (JR/invoke this :jm_setCustomLoaderWebappPath_0)))))
+                    (CustomLoaderTag/jm_setCustomLoaderWebappPath_0 this)))))
             (JR/jreturn (JR/sget 'CustomLoaderTag "SKIP_BODY")))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'LicensingException) (do (vreset! l_e je)

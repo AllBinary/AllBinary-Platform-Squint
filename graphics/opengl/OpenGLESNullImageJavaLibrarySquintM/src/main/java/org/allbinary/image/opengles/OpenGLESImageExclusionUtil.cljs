@@ -49,7 +49,7 @@
 
     
 (defn jm_isCustomScaling_1 [this p_image]
-  (let [ l_image (volatile! p_image)]
+  (let [ l_image p_image]
         false))
 (JR/signature 'OpenGLESImageExclusionUtil :jm_isCustomScaling_1 "Ljavax/microedition/lcdui/Image;" 'jm_isCustomScaling_1)
 

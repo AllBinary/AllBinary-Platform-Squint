@@ -52,10 +52,10 @@
 
     
 (defn jm_addListener_1 [this p_gameLayer]
-  (let [ l_gameLayer (volatile! p_gameLayer)]
-        (if (not (JR/invoke (JR/fget this :list) :jm_contains_1 @l_gameLayer))
+  (let [ l_gameLayer p_gameLayer]
+        (if (not (JR/invoke (JR/fget this :list) :jm_contains_1 l_gameLayer))
             (do
-            (JR/invoke (JR/fget this :list) :jm_add_1 @l_gameLayer)))))
+            (JR/invoke (JR/fget this :list) :jm_add_1 l_gameLayer)))))
 (JR/signature 'GeographicMapEventHandler :jm_addListener_1 "Lorg/allbinary/game/layer/AllBinaryGameLayer;" 'jm_addListener_1)
 
     
@@ -66,9 +66,9 @@
 
     
 (defn jm_removeListener_1 [this p_eventListenerInterface]
-  (let [ l_eventListenerInterface (volatile! p_eventListenerInterface)]
-        (JR/invoke (JR/fget this :list) :jm_remove_1 @l_eventListenerInterface)
-        (JR/invoke-super 'BasicEventHandler this :jm_removeListener_1 @l_eventListenerInterface)))
+  (let [ l_eventListenerInterface p_eventListenerInterface]
+        (JR/invoke (JR/fget this :list) :jm_remove_1 l_eventListenerInterface)
+        (JR/invoke-super 'BasicEventHandler this :jm_removeListener_1 l_eventListenerInterface)))
 (JR/signature 'GeographicMapEventHandler :jm_removeListener_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_removeListener_1)
 
     

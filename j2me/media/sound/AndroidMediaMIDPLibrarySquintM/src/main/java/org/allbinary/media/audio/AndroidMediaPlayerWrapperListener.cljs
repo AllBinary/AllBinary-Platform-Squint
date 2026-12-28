@@ -33,12 +33,12 @@
 
     
 (defn jinit_1 [this p_androidMediaPlayerWrapper]
-  (let [ l_androidMediaPlayerWrapper (volatile! p_androidMediaPlayerWrapper) l_mediaPlayer (volatile! nil) l_e (volatile! nil)]
+  (let [ l_androidMediaPlayerWrapper p_androidMediaPlayerWrapper l_mediaPlayer (volatile! nil) l_e (volatile! nil)]
     nil (jinitfields this)
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-            (JR/fset this :androidMediaPlayerWrapper @l_androidMediaPlayerWrapper)
-            (vreset! l_mediaPlayer (JR/invoke @l_androidMediaPlayerWrapper :jm_getMediaPlayer_0))
+            (JR/fset this :androidMediaPlayerWrapper l_androidMediaPlayerWrapper)
+            (vreset! l_mediaPlayer (JR/invoke l_androidMediaPlayerWrapper :jm_getMediaPlayer_0))
             (JR/invoke @l_mediaPlayer :jm_setOnCompletionListener_1 (JR/fget this :mOnCompletionListener))
             (JR/invoke @l_mediaPlayer :jm_setOnBufferingUpdateListener_1 (JR/fget this :mOnBufferingUpdateListener))
             (JR/invoke @l_mediaPlayer :jm_setOnPreparedListener_1 (JR/fget this :mOnPreparedListener))
@@ -77,7 +77,7 @@
 
         
 (defn jm_onBufferingUpdate_2 [this p_mediaPlayer p_i]
-  (let [ l_mediaPlayer (volatile! p_mediaPlayer) l_i (volatile! p_i)]
+  (let [ l_mediaPlayer p_mediaPlayer l_i p_i]
             nil))
 (JR/signature 'AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener :jm_onBufferingUpdate_2 "Landroid/media/MediaPlayer;I" 'jm_onBufferingUpdate_2)
 
@@ -107,7 +107,7 @@
 
         
 (defn jm_onPrepared_1 [this p_mp]
-  (let [ l_mp (volatile! p_mp)]
+  (let [ l_mp p_mp]
             nil))
 (JR/signature 'AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener :jm_onPrepared_1 "Landroid/media/MediaPlayer;" 'jm_onPrepared_1)
 
@@ -137,7 +137,7 @@
 
         
 (defn jm_onError_3 [this p_mp p_what p_extra]
-  (let [ l_mp (volatile! p_mp) l_what (volatile! p_what) l_extra (volatile! p_extra)]
+  (let [ l_mp p_mp l_what p_what l_extra p_extra]
             false))
 (JR/signature 'AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener :jm_onError_3 "Landroid/media/MediaPlayer;II" 'jm_onError_3)
 
@@ -167,7 +167,7 @@
 
         
 (defn jm_onCompletion_1 [this p_mp]
-  (let [ l_mp (volatile! p_mp)]
+  (let [ l_mp p_mp]
             nil))
 (JR/signature 'AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener :jm_onCompletion_1 "Landroid/media/MediaPlayer;" 'jm_onCompletion_1)
 
@@ -193,9 +193,9 @@
 
         
 (defn jinit_1 [this p_androidMediaPlayerWrapperListener]
-  (let [ l_androidMediaPlayerWrapperListener (volatile! p_androidMediaPlayerWrapperListener)]
+  (let [ l_androidMediaPlayerWrapperListener p_androidMediaPlayerWrapperListener]
     (AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener/jinit_0 this) (jinitfields this)
-            (JR/fset this :androidMediaPlayerWrapperListener @l_androidMediaPlayerWrapperListener))
+            (JR/fset this :androidMediaPlayerWrapperListener l_androidMediaPlayerWrapperListener))
   this)
 
 (defn jnew_1 [jouter p_androidMediaPlayerWrapperListener ]
@@ -203,9 +203,9 @@
 
         
 (defn jm_onBufferingUpdate_2 [this p_mediaPlayer p_i]
-  (let [ l_mediaPlayer (volatile! p_mediaPlayer) l_i (volatile! p_i) l_logUtil (volatile! nil)]
+  (let [ l_mediaPlayer p_mediaPlayer l_i p_i l_logUtil (volatile! nil)]
             (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
-            (JR/invoke @l_logUtil :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Update buffer: ") :jm_appendint_1 @l_i) :jm_append_1 "%")) this (JR/fget this :ON_BUFFERING_UPDATE))
+            (JR/invoke @l_logUtil :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Update buffer: ") :jm_appendint_1 l_i) :jm_append_1 "%")) this (JR/fget this :ON_BUFFERING_UPDATE))
             (JR/invoke (JR/fget (JR/fget this :androidMediaPlayerWrapperListener) :androidMediaPlayerWrapper) :jm_update_1 (JR/sget 'PlayerListener "DEVICE_UNAVAILABLE"))))
 (JR/signature 'AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener :jm_onBufferingUpdate_2 "Landroid/media/MediaPlayer;I" 'jm_onBufferingUpdate_2)
 
@@ -231,9 +231,9 @@
 
         
 (defn jinit_1 [this p_androidMediaPlayerWrapperListener]
-  (let [ l_androidMediaPlayerWrapperListener (volatile! p_androidMediaPlayerWrapperListener)]
+  (let [ l_androidMediaPlayerWrapperListener p_androidMediaPlayerWrapperListener]
     (AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener/jinit_0 this) (jinitfields this)
-            (JR/fset this :androidMediaPlayerWrapperListener @l_androidMediaPlayerWrapperListener))
+            (JR/fset this :androidMediaPlayerWrapperListener l_androidMediaPlayerWrapperListener))
   this)
 
 (defn jnew_1 [jouter p_androidMediaPlayerWrapperListener ]
@@ -241,7 +241,7 @@
 
         
 (defn jm_onPrepared_1 [this p_mp]
-  (let [ l_mp (volatile! p_mp) l_logUtil (volatile! nil) l_commonStrings (volatile! nil)]
+  (let [ l_mp p_mp l_logUtil (volatile! nil) l_commonStrings (volatile! nil)]
             (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke @l_logUtil :jm_putF_3 (JR/fget @l_commonStrings :START) this (JR/fget this :ON_PREPARE))
@@ -270,9 +270,9 @@
 
         
 (defn jinit_1 [this p_androidMediaPlayerWrapperListener]
-  (let [ l_androidMediaPlayerWrapperListener (volatile! p_androidMediaPlayerWrapperListener)]
+  (let [ l_androidMediaPlayerWrapperListener p_androidMediaPlayerWrapperListener]
     (AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener/jinit_0 this) (jinitfields this)
-            (JR/fset this :androidMediaPlayerWrapperListener @l_androidMediaPlayerWrapperListener))
+            (JR/fset this :androidMediaPlayerWrapperListener l_androidMediaPlayerWrapperListener))
   this)
 
 (defn jnew_1 [jouter p_androidMediaPlayerWrapperListener ]
@@ -280,9 +280,9 @@
 
         
 (defn jm_onError_3 [this p_mp p_what p_extra]
-  (let [ l_mp (volatile! p_mp) l_what (volatile! p_what) l_extra (volatile! p_extra) l_logUtil (volatile! nil)]
+  (let [ l_mp p_mp l_what p_what l_extra p_extra l_logUtil (volatile! nil)]
             (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
-            (JR/invoke @l_logUtil :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 "What: ") :jm_appendint_1 @l_what) :jm_append_1 " Extra: ") :jm_appendint_1 @l_extra)) this (JR/fget this :ON_ERROR))
+            (JR/invoke @l_logUtil :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 "What: ") :jm_appendint_1 l_what) :jm_append_1 " Extra: ") :jm_appendint_1 l_extra)) this (JR/fget this :ON_ERROR))
             (JR/invoke (JR/fget (JR/fget this :androidMediaPlayerWrapperListener) :androidMediaPlayerWrapper) :jm_update_1 (JR/sget 'PlayerListener "ERROR"))
             true))
 (JR/signature 'AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener :jm_onError_3 "Landroid/media/MediaPlayer;II" 'jm_onError_3)
@@ -309,9 +309,9 @@
 
         
 (defn jinit_1 [this p_androidMediaPlayerWrapperListener]
-  (let [ l_androidMediaPlayerWrapperListener (volatile! p_androidMediaPlayerWrapperListener)]
+  (let [ l_androidMediaPlayerWrapperListener p_androidMediaPlayerWrapperListener]
     (AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener/jinit_0 this) (jinitfields this)
-            (JR/fset this :androidMediaPlayerWrapperListener @l_androidMediaPlayerWrapperListener))
+            (JR/fset this :androidMediaPlayerWrapperListener l_androidMediaPlayerWrapperListener))
   this)
 
 (defn jnew_1 [jouter p_androidMediaPlayerWrapperListener ]
@@ -319,7 +319,7 @@
 
         
 (defn jm_onCompletion_1 [this p_mp]
-  (let [ l_mp (volatile! p_mp) l_logUtil (volatile! nil) l_commonStrings (volatile! nil)]
+  (let [ l_mp p_mp l_logUtil (volatile! nil) l_commonStrings (volatile! nil)]
             (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke @l_logUtil :jm_putF_3 (JR/fget @l_commonStrings :START) this (JR/fget this :ON_COMPLETE))

@@ -31,7 +31,9 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :basicWeaponPart nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :basicWeaponPart (JR/sget 'BasicWeaponPart "NULL_BASIC_WEAPON_PART"))
   this)
 
@@ -44,15 +46,16 @@
 
     
 (defn jm_init_1 [this p_basicWeaponPartFactoryInterface]
-  (let [ l_basicWeaponPartFactoryInterface (volatile! p_basicWeaponPartFactoryInterface)]
-        (JR/fset this :basicWeaponPart (JR/invoke @l_basicWeaponPartFactoryInterface :jm_getInstance_0))))
+  (let [ l_basicWeaponPartFactoryInterface p_basicWeaponPartFactoryInterface]
+        (JR/fset this :basicWeaponPart (JR/invoke l_basicWeaponPartFactoryInterface :jm_getInstance_0))))
 (JR/signature 'BasicWeaponPartCircularPool :jm_init_1 "Lorg/allbinary/game/part/weapon/BasicWeaponPartFactoryInterface;" 'jm_init_1)
 
     
 (defn jm_getInstance_4 [this p_sourceLayerInterface p_weaponProperties p_scoreableInterface p_relativeRelationship]
-  (JR/locking this (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface) l_weaponProperties (volatile! p_weaponProperties) l_scoreableInterface (volatile! p_scoreableInterface) l_relativeRelationship (volatile! p_relativeRelationship)]
-        (JR/invoke (JR/fget this :basicWeaponPart) :jm_init_4 @l_sourceLayerInterface @l_weaponProperties @l_scoreableInterface @l_relativeRelationship)
-        (JR/fget this :basicWeaponPart))))
+  (let [ l_sourceLayerInterface p_sourceLayerInterface l_weaponProperties p_weaponProperties l_scoreableInterface p_scoreableInterface l_relativeRelationship p_relativeRelationship](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke (JR/fget this :basicWeaponPart) :jm_init_4 l_sourceLayerInterface l_weaponProperties l_scoreableInterface l_relativeRelationship)
+            (JR/jreturn (JR/fget this :basicWeaponPart))))))
 (JR/signature 'BasicWeaponPartCircularPool :jm_getInstance_4 "Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/combat/weapon/WeaponProperties;Lorg/allbinary/game/score/ScoreableInterface;Lorg/allbinary/graphics/RelativeRelationship;" 'jm_getInstance_4)
 
 

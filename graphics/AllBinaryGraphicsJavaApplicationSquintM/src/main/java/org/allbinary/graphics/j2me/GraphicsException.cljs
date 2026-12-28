@@ -35,11 +35,11 @@
 
     
 (defn jinit_3_oLjava_lang_String_Ljava_lang_Object_Ljava_lang_String_ [this p_msg p_obj p_method]
-  (let [ l_msg (volatile! p_msg) l_obj (volatile! p_obj) l_method (volatile! p_method) l_e (volatile! nil)]
-        (JR/jsuper-init this 'java.lang.Exception [@l_msg]) (jinitfields this)
+  (let [ l_msg p_msg l_obj p_obj l_method p_method l_e (volatile! nil)]
+        (JR/jsuper-init this 'java.lang.Exception [l_msg]) (jinitfields this)
         (try (do
-            (JR/invoke (JR/fget this :guiLog) :jm_showDialog_1 @l_msg)
-            (JR/invoke (JR/fget this :logUtil) :jm_put_4 @l_msg @l_obj @l_method this))
+            (JR/invoke (JR/fget this :guiLog) :jm_showDialog_1 l_msg)
+            (JR/invoke (JR/fget this :logUtil) :jm_put_4 l_msg l_obj l_method this))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             nil) :else (throw jt))))))
@@ -54,11 +54,11 @@
 
     
 (defn jinit_3_oLjava_lang_String_Ljava_lang_String_Ljava_lang_String_ [this p_msg p_className p_method]
-  (let [ l_msg (volatile! p_msg) l_className (volatile! p_className) l_method (volatile! p_method) l_e (volatile! nil)]
-        (JR/jsuper-init this 'java.lang.Exception [@l_msg]) (jinitfields this)
+  (let [ l_msg p_msg l_className p_className l_method p_method l_e (volatile! nil)]
+        (JR/jsuper-init this 'java.lang.Exception [l_msg]) (jinitfields this)
         (try (do
-            (JR/invoke (JR/fget this :guiLog) :jm_showDialog_1 @l_msg)
-            (JR/invoke (JR/fget this :logUtil) :jm_put_4 @l_msg @l_className @l_method this))
+            (JR/invoke (JR/fget this :guiLog) :jm_showDialog_1 l_msg)
+            (JR/invoke (JR/fget this :logUtil) :jm_put_4 l_msg l_className l_method this))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             nil) :else (throw jt))))))

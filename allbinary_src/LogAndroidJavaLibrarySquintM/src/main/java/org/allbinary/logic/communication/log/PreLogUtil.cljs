@@ -46,30 +46,30 @@
 
     
 (defn jm_put_3 [p_specialMessage p_anyType p_functionName]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName)]
-        (PreLogUtil/jm_putOE_4 @l_specialMessage @l_anyType @l_functionName (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))))
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName]
+        (PreLogUtil/jm_putOE_4 l_specialMessage l_anyType l_functionName (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))))
 
     
 (defn jm_putOE_4 [p_specialMessage p_anyType p_functionName p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_className (volatile! nil) l_actualClassName (volatile! nil) l_message (volatile! nil)]
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception l_className (volatile! nil) l_actualClassName (volatile! nil) l_message (volatile! nil)]
         (vreset! l_className (PreLogUtil/jstatic_LABEL))
-        (vreset! l_actualClassName (JR/class-name @l_anyType))
+        (vreset! l_actualClassName (JR/class-name l_anyType))
         (if (some? @l_actualClassName)
             (do
             (vreset! l_className @l_actualClassName)))
-        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
-        (JR/scall (JR/converted-symbol "android.util.Log") :jm_i_2 (PreLogUtil/jstatic_LABEL) @l_message)))
+        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className l_functionName l_specialMessage l_exception))
+        (JR/scall 'Log :jm_i_2 (PreLogUtil/jstatic_LABEL) @l_message)))
 
     
 (defn jm_putS_3 [p_specialMessage p_className p_functionName]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName)]
-        (PreLogUtil/jm_putSE_4 @l_specialMessage @l_className @l_functionName (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))))
+  (let [this nil l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName]
+        (PreLogUtil/jm_putSE_4 l_specialMessage l_className l_functionName (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))))
 
     
 (defn jm_putSE_4 [p_specialMessage p_className p_functionName p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_message (volatile! nil)]
-        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
-        (JR/scall (JR/converted-symbol "android.util.Log") :jm_i_2 @l_className @l_message)))
+  (let [this nil l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName l_exception p_exception l_message (volatile! nil)]
+        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 l_className l_functionName l_specialMessage l_exception))
+        (JR/scall 'Log :jm_i_2 l_className @l_message)))
 
 
 

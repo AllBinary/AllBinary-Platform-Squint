@@ -47,8 +47,9 @@
 
     
 (defn jm_isRunning_0 [this]
-  (JR/locking this (let []
-        false)))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn false)))))
 
 
 

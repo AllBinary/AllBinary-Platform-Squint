@@ -55,7 +55,7 @@
 
     
 (defn jm_getStackTrace_1 [this p_e]
-  (let [ l_e (volatile! p_e)]
+  (let [ l_e p_e]
         (if true
             (do
             nil))

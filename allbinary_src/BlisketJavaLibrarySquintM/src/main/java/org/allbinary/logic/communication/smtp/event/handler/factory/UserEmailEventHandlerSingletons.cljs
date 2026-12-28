@@ -58,21 +58,21 @@
 
     
 (defn jm_getInstance_3 [this p_abeClientInformation p_userEmailEventNameData p_userInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_userEmailEventNameData (volatile! p_userEmailEventNameData) l_userInterface (volatile! p_userInterface) l_userEmailEventHandler (volatile! nil) l_newUserEmailEventHandler (volatile! nil) l_vector (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_userEmailEventNameData p_userEmailEventNameData l_userInterface p_userInterface l_userEmailEventHandler (volatile! nil) l_newUserEmailEventHandler (volatile! nil) l_vector (volatile! nil)]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
-        (vreset! l_userEmailEventHandler (JR/invoke (JR/fget this :userEmailEventHandlerHashMap) :jm_get_1 @l_userEmailEventNameData))
+        (vreset! l_userEmailEventHandler (JR/invoke (JR/fget this :userEmailEventHandlerHashMap) :jm_get_1 l_userEmailEventNameData))
         (if (nil? @l_userEmailEventHandler)
             (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Creating New Named UserEmailEventHandler" this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
             (vreset! l_newUserEmailEventHandler (UserEmailEventHandler/jnew_0))
-            (vreset! l_vector (JR/scall 'EmailEventHandlerUtil :jm_getUserEmailEventListenerVector_3 @l_abeClientInformation @l_userEmailEventNameData @l_userInterface))
+            (vreset! l_vector (JR/scall 'EmailEventHandlerUtil :jm_getUserEmailEventListenerVector_3 l_abeClientInformation l_userEmailEventNameData l_userInterface))
             (JR/invoke @l_newUserEmailEventHandler :jm_addListener_1 @l_vector)
             (JR/invoke @l_newUserEmailEventHandler :jm_addListener_1 (LogUserEmailEventListenerModule/jnew_0))
-            (JR/invoke (JR/fget this :userEmailEventHandlerHashMap) :jm_put_2 @l_userEmailEventNameData @l_newUserEmailEventHandler)
+            (JR/invoke (JR/fget this :userEmailEventHandlerHashMap) :jm_put_2 l_userEmailEventNameData @l_newUserEmailEventHandler)
             @l_newUserEmailEventHandler)
             (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))

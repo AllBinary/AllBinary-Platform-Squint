@@ -20,9 +20,9 @@
 
     
 (defn jinit_1 [this p_url]
-  (let [ l_url (volatile! p_url)]
+  (let [ l_url p_url]
     nil (jinitfields this)
-        (JR/fset this :url (JR/jvm-new java.net.URL @l_url)))
+        (JR/fset this :url (JR/jvm-new java.net.URL l_url)))
   this)
 
 (defn jnew_1 [p_url ]
@@ -35,19 +35,19 @@
 
     
 (defn jm_setBasicAuthentication_2 [this p_user p_password]
-  (let [ l_user (volatile! p_user) l_password (volatile! p_password)]
+  (let [ l_user p_user l_password p_password]
         nil))
 (JR/signature 'XmlRpcClient :jm_setBasicAuthentication_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_setBasicAuthentication_2)
 
     
 (defn jm_execute_2 [this p_method p_params]
-  (let [ l_method (volatile! p_method) l_params (volatile! p_params)]
+  (let [ l_method p_method l_params p_params]
         (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT)))
 (JR/signature 'XmlRpcClient :jm_execute_2 "Ljava/lang/String;Lorg/allbinary/util/BasicArrayList;" 'jm_execute_2)
 
     
 (defn jm_executeWithCrypt_3 [this p_method p_params p_cryptInterface]
-  (let [ l_method (volatile! p_method) l_params (volatile! p_params) l_cryptInterface (volatile! p_cryptInterface)]
+  (let [ l_method p_method l_params p_params l_cryptInterface p_cryptInterface]
         (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT)))
 (JR/signature 'XmlRpcClient :jm_executeWithCrypt_3 "Ljava/lang/String;Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/init/crypt/jcehelper/CryptInterface;" 'jm_executeWithCrypt_3)
 

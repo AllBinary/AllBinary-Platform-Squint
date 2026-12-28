@@ -49,13 +49,13 @@
 
     
 (defn jm_getAt_1 [this p_angleIncrement]
-  (let [ l_angleIncrement (volatile! p_angleIncrement) l_halfAngleIncrement (volatile! nil) l_angleIncrementInfo (volatile! nil) l_angleIncrementInfoCanBeNull (volatile! nil)](JR/method
-        (vreset! l_halfAngleIncrement (JR/ishr @l_angleIncrement 1))
+  (let [ l_angleIncrement p_angleIncrement l_halfAngleIncrement (volatile! nil) l_angleIncrementInfo (volatile! nil) l_angleIncrementInfoCanBeNull (volatile! nil)](JR/method
+        (vreset! l_halfAngleIncrement (JR/ishr l_angleIncrement 1))
         (vreset! l_angleIncrementInfo nil)
         (vreset! l_angleIncrementInfoCanBeNull (JR/aget* (JR/fget this :angleIncrementInfo) @l_halfAngleIncrement))
         (if (nil? @l_angleIncrementInfoCanBeNull)
             (do
-            (vreset! l_angleIncrementInfo (AngleIncrementInfo/jnew_1 @l_angleIncrement))
+            (vreset! l_angleIncrementInfo (AngleIncrementInfo/jnew_1 l_angleIncrement))
             (JR/aset* (JR/fget this :angleIncrementInfo) @l_halfAngleIncrement @l_angleIncrementInfo)
             (JR/jreturn @l_angleIncrementInfo))
             (do

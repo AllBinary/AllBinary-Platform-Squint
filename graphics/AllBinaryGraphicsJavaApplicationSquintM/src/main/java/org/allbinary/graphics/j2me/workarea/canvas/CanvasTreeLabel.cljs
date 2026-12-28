@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_str]
-  (let [ l_str (volatile! p_str)]
+  (let [ l_str p_str]
     nil (jinitfields this)
-        (JR/fset this :label @l_str))
+        (JR/fset this :label l_str))
   this)
 
 (defn jnew_1 [p_str ]

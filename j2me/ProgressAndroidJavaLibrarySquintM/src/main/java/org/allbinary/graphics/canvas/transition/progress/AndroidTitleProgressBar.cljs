@@ -43,8 +43,8 @@
 
     
 (defn jinit_3 [this p_title p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_title (volatile! p_title) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (ProgressCanvas/jinit_3 this @l_title @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this))
+  (let [ l_title p_title l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (ProgressCanvas/jinit_3 this l_title l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this))
   this)
 
 (defn jnew_3 [p_title p_backgroundBasicColor p_foregroundBasicColor ]
@@ -52,8 +52,8 @@
 
     
 (defn jm_init_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity)]
-        (JR/fset this :progressActivity @l_activity)))
+  (let [ l_activity p_activity]
+        (JR/fset this :progressActivity l_activity)))
 (JR/signature 'AndroidTitleProgressBar :jm_init_1 "Lorg/allbinary/android/activity/ProgressActivityInterface;" 'jm_init_1)
 
     
@@ -89,10 +89,10 @@
 
     
 (defn jm_addPortion_3 [this p_value p_text p_index]
-  (let [ l_value (volatile! p_value) l_text (volatile! p_text) l_index (volatile! p_index) l_e (volatile! nil)]
+  (let [ l_value p_value l_text p_text l_index p_index l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'ProgressCanvas this :jm_addPortion_3 @l_value @l_text @l_index)
-            (JR/fset this :portion @l_value)
+            (JR/invoke-super 'ProgressCanvas this :jm_addPortion_3 l_value l_text l_index)
+            (JR/fset this :portion l_value)
             (JR/invoke (JR/fget this :progressActivity) :jm_runOnUiThread_1 (JR/fget this :progressDialogPortionSetProgressRunnable)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -101,10 +101,10 @@
 
     
 (defn jm_addNormalPortion_2 [this p_value p_text]
-  (let [ l_value (volatile! p_value) l_text (volatile! p_text) l_e (volatile! nil)]
+  (let [ l_value p_value l_text p_text l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'ProgressCanvas this :jm_addNormalPortion_2 @l_value @l_text)
-            (JR/fset this :portion @l_value)
+            (JR/invoke-super 'ProgressCanvas this :jm_addNormalPortion_2 l_value l_text)
+            (JR/fset this :portion l_value)
             (JR/invoke (JR/fget this :progressActivity) :jm_runOnUiThread_1 (JR/fget this :progressDialogPortionSetProgressRunnable)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -113,9 +113,9 @@
 
     
 (defn jm_setValue_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_e (volatile! nil)]
+  (let [ l_value p_value l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'ProgressCanvas this :jm_setValue_1 @l_value)
+            (JR/invoke-super 'ProgressCanvas this :jm_setValue_1 l_value)
             (JR/invoke (JR/fget this :progressActivity) :jm_runOnUiThread_1 (JR/fget this :progressDialogSetProgressRunnable)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -129,7 +129,7 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'AndroidTitleProgressBar :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
@@ -153,9 +153,9 @@
 
         
 (defn jinit_1 [this p_androidTitleProgressBar]
-  (let [ l_androidTitleProgressBar (volatile! p_androidTitleProgressBar)]
+  (let [ l_androidTitleProgressBar p_androidTitleProgressBar]
     nil (jinitfields this)
-            (JR/fset this :androidTitleProgressBar @l_androidTitleProgressBar))
+            (JR/fset this :androidTitleProgressBar l_androidTitleProgressBar))
   this)
 
 (defn jnew_1 [jouter p_androidTitleProgressBar ]
@@ -193,9 +193,9 @@
 
         
 (defn jinit_1 [this p_androidTitleProgressBar]
-  (let [ l_androidTitleProgressBar (volatile! p_androidTitleProgressBar)]
+  (let [ l_androidTitleProgressBar p_androidTitleProgressBar]
     nil (jinitfields this)
-            (JR/fset this :androidTitleProgressBar @l_androidTitleProgressBar))
+            (JR/fset this :androidTitleProgressBar l_androidTitleProgressBar))
   this)
 
 (defn jnew_1 [jouter p_androidTitleProgressBar ]
@@ -233,9 +233,9 @@
 
         
 (defn jinit_1 [this p_androidTitleProgressBar]
-  (let [ l_androidTitleProgressBar (volatile! p_androidTitleProgressBar)]
+  (let [ l_androidTitleProgressBar p_androidTitleProgressBar]
     nil (jinitfields this)
-            (JR/fset this :androidTitleProgressBar @l_androidTitleProgressBar))
+            (JR/fset this :androidTitleProgressBar l_androidTitleProgressBar))
   this)
 
 (defn jnew_1 [jouter p_androidTitleProgressBar ]
@@ -273,9 +273,9 @@
 
         
 (defn jinit_1 [this p_androidTitleProgressBar]
-  (let [ l_androidTitleProgressBar (volatile! p_androidTitleProgressBar)]
+  (let [ l_androidTitleProgressBar p_androidTitleProgressBar]
     nil (jinitfields this)
-            (JR/fset this :androidTitleProgressBar @l_androidTitleProgressBar))
+            (JR/fset this :androidTitleProgressBar l_androidTitleProgressBar))
   this)
 
 (defn jnew_1 [jouter p_androidTitleProgressBar ]

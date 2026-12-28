@@ -36,8 +36,8 @@
 
     
 (defn jinit_3 [this p_pickeUpLayerType p_iconLayer p_animationInterface]
-  (let [ l_pickeUpLayerType (volatile! p_pickeUpLayerType) l_iconLayer (volatile! p_iconLayer) l_animationInterface (volatile! p_animationInterface) l_list (volatile! nil)]
-        (PickedUpLayerInterfaceFactory/jinit_3 this @l_pickeUpLayerType @l_iconLayer @l_animationInterface) (jinitfields this)
+  (let [ l_pickeUpLayerType p_pickeUpLayerType l_iconLayer p_iconLayer l_animationInterface p_animationInterface l_list (volatile! nil)]
+        (PickedUpLayerInterfaceFactory/jinit_3 this l_pickeUpLayerType l_iconLayer l_animationInterface) (jinitfields this)
         (vreset! l_list (JR/invoke (JR/scall 'CountedPickedUpLayerInterfaceFactoryPool :jm_getInstance_0) :jm_getList_0))
         (JR/fset this :id (JR/invoke @l_list :jm_size_0))
         (JR/invoke @l_list :jm_add_1 this))
@@ -48,7 +48,7 @@
 
     
 (defn jm_getNextInstance_4 [this p_hashtable p_x p_y p_z]
-  (let [ l_hashtable (volatile! p_hashtable) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
+  (let [ l_hashtable p_hashtable l_x p_x l_y p_y l_z p_z]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED)))))
 (JR/signature 'CountedPickedUpLayerInterfaceFactory :jm_getNextInstance_4 "Lorg/allbinary/util/ABHashtable;III" 'jm_getNextInstance_4)
 

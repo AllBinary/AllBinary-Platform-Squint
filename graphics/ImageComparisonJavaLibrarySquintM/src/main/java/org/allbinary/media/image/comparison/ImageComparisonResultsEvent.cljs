@@ -32,9 +32,9 @@
 
     
 (defn jinit_2 [this p_anyType p_imageComparisonInfo]
-  (let [ l_anyType (volatile! p_anyType) l_imageComparisonInfo (volatile! p_imageComparisonInfo)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this)
-        (JR/invoke this :jm_setImageComparisonResult_1 @l_imageComparisonInfo))
+  (let [ l_anyType p_anyType l_imageComparisonInfo p_imageComparisonInfo]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this)
+        (JR/invoke this :jm_setImageComparisonResult_1 l_imageComparisonInfo))
   this)
 
 (defn jnew_2 [p_anyType p_imageComparisonInfo ]
@@ -47,8 +47,8 @@
 
     
 (defn jm_setImageComparisonResult_1 [this p_imageComparisonResult]
-  (let [ l_imageComparisonResult (volatile! p_imageComparisonResult)]
-        (JR/fset this :imageComparisonResult @l_imageComparisonResult)))
+  (let [ l_imageComparisonResult p_imageComparisonResult]
+        (JR/fset this :imageComparisonResult l_imageComparisonResult)))
 (JR/signature 'ImageComparisonResultsEvent :jm_setImageComparisonResult_1 "Lorg/allbinary/media/image/comparison/ImageComparisonResult;" 'jm_setImageComparisonResult_1)
 
 

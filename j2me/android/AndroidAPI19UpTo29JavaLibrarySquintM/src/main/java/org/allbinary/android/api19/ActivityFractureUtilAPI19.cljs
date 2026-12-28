@@ -47,8 +47,8 @@
 
     
 (defn jm_setFullScreen_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity) l_decorView (volatile! nil) l_visibility (volatile! nil)]
-        (vreset! l_decorView (JR/invoke (JR/invoke @l_activity :jm_getWindow_0) :jm_getDecorView_0))
+  (let [ l_activity p_activity l_decorView (volatile! nil) l_visibility (volatile! nil)]
+        (vreset! l_decorView (JR/invoke (JR/invoke l_activity :jm_getWindow_0) :jm_getDecorView_0))
         (vreset! l_visibility (bit-or (bit-or (JR/sget 'View "SYSTEM_UI_FLAG_IMMERSIVE_STICKY") (JR/sget 'View "SYSTEM_UI_FLAG_HIDE_NAVIGATION")) (JR/sget 'View "SYSTEM_UI_FLAG_FULLSCREEN")))
         (JR/invoke @l_decorView :jm_setSystemUiVisibility_1 @l_visibility)))
 (JR/signature 'ActivityFractureUtilAPI19 :jm_setFullScreen_1 "Landroid/app/Activity;" 'jm_setFullScreen_1)

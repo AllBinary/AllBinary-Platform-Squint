@@ -42,8 +42,8 @@
 
     
 (defn jm_init_1 [p_urlGlobalsInterface]
-  (let [this nil l_urlGlobalsInterface (volatile! p_urlGlobalsInterface)]
-        (URLGLOBALS/jstatic_set_urlGlobalsInterface @l_urlGlobalsInterface)))
+  (let [this nil l_urlGlobalsInterface p_urlGlobalsInterface]
+        (URLGLOBALS/jstatic_set_urlGlobalsInterface l_urlGlobalsInterface)))
 
     
 (defn jm_isTestingMode_0 []

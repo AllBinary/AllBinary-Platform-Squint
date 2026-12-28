@@ -36,10 +36,10 @@
 
     
 (defn jinit_2 [this p_costFromStart p_costToGoal]
-  (let [ l_costFromStart (volatile! p_costFromStart) l_costToGoal (volatile! p_costToGoal)]
+  (let [ l_costFromStart p_costFromStart l_costToGoal p_costToGoal]
     nil (jinitfields this)
-        (JR/fset this :costFromStartP @l_costFromStart)
-        (JR/fset this :costToEndP @l_costToGoal)
+        (JR/fset this :costFromStartP l_costFromStart)
+        (JR/fset this :costToEndP l_costToGoal)
         (JR/invoke this :jm_setCalculatedTotalCost_0))
   this)
 
@@ -48,14 +48,14 @@
 
     
 (defn jm_setCostToEnd_1 [this p_costToEnd]
-  (let [ l_costToEnd (volatile! p_costToEnd)]
-        (JR/fset this :costToEndP @l_costToEnd)))
+  (let [ l_costToEnd p_costToEnd]
+        (JR/fset this :costToEndP l_costToEnd)))
 (JR/signature 'PathFindingNodeCostInfo :jm_setCostToEnd_1 "J" 'jm_setCostToEnd_1)
 
     
 (defn jm_setTotalCost_1 [this p_totalCost]
-  (let [ l_totalCost (volatile! p_totalCost)]
-        (JR/fset this :totalCostP @l_totalCost)))
+  (let [ l_totalCost p_totalCost]
+        (JR/fset this :totalCostP l_totalCost)))
 (JR/signature 'PathFindingNodeCostInfo :jm_setTotalCost_1 "J" 'jm_setTotalCost_1)
 
     
@@ -68,23 +68,23 @@
 
     
 (defn jm_setCostFromStart_1 [this p_cost]
-  (let [ l_cost (volatile! p_cost)]
-        (JR/fset this :costFromStartP @l_cost)))
+  (let [ l_cost p_cost]
+        (JR/fset this :costFromStartP l_cost)))
 (JR/signature 'PathFindingNodeCostInfo :jm_setCostFromStart_1 "J" 'jm_setCostFromStart_1)
 
     
 (defn jm_addCostFromStart_1 [this p_cost]
-  (let [ l_cost (volatile! p_cost)]
-        (JR/fset this :costFromStartP (JR/unchecked-add (JR/fget this :costFromStartP) @l_cost))))
+  (let [ l_cost p_cost]
+        (JR/fset this :costFromStartP (JR/unchecked-add (JR/fget this :costFromStartP) l_cost))))
 (JR/signature 'PathFindingNodeCostInfo :jm_addCostFromStart_1 "J" 'jm_addCostFromStart_1)
 
     
 (defn jm_compareTo_1 [this p_pathFindingNodeCostInfo]
-  (let [ l_pathFindingNodeCostInfo (volatile! p_pathFindingNodeCostInfo)](JR/method
-        (if (< (JR/fget this :totalCostP) (JR/fget @l_pathFindingNodeCostInfo :totalCostP))
+  (let [ l_pathFindingNodeCostInfo p_pathFindingNodeCostInfo](JR/method
+        (if (< (JR/fget this :totalCostP) (JR/fget l_pathFindingNodeCostInfo :totalCostP))
             (do
             (JR/jreturn (int (JR/unchecked-negate (JR/c2i 1)))))
-            (if (> (JR/fget this :totalCostP) (JR/fget @l_pathFindingNodeCostInfo :totalCostP))
+            (if (> (JR/fget this :totalCostP) (JR/fget l_pathFindingNodeCostInfo :totalCostP))
             (do
             (JR/jreturn 1))))
         0)))

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
+  (let [ l_transformInfoInterface p_transformInfoInterface]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface))
+        (JR/fset this :transformInfoInterface l_transformInfoInterface))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME) (JR/invoke (JR/fget this :transformInfoInterface) :jm_toHashMap_0))))
+  (let [ l_document p_document]
+        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME) (JR/invoke (JR/fget this :transformInfoInterface) :jm_toHashMap_0))))
 (JR/signature 'TransformInfoInterfaceView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
 

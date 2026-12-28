@@ -51,9 +51,9 @@
 
     
 (defn jm_create_2 [this p_outFilename p_fileBasicArrayList]
-  (let [ l_outFilename (volatile! p_outFilename) l_fileBasicArrayList (volatile! p_fileBasicArrayList) l_zipFile (volatile! nil) l_outputStream (volatile! nil) l_streamUtil (volatile! nil) l_stringBuffer (volatile! nil) l_byteArray (volatile! nil) l_fileInputStream (volatile! nil) l_size (volatile! nil) l_current (volatile! nil) l_file (volatile! nil) l_e (volatile! nil) l_i (volatile! nil)]
+  (let [ l_outFilename p_outFilename l_fileBasicArrayList p_fileBasicArrayList l_zipFile (volatile! nil) l_outputStream (volatile! nil) l_streamUtil (volatile! nil) l_stringBuffer (volatile! nil) l_byteArray (volatile! nil) l_fileInputStream (volatile! nil) l_size (volatile! nil) l_current (volatile! nil) l_file (volatile! nil) l_e (volatile! nil) l_i (volatile! nil)]
         (try (do
-            (vreset! l_zipFile (JR/scall 'AbFile :jm_createAbFile_1 @l_outFilename))
+            (vreset! l_zipFile (JR/scall 'AbFile :jm_createAbFile_1 l_outFilename))
             (if (JR/invoke @l_zipFile :jm_exists_0)
                 (do
                 (JR/invoke @l_zipFile :jm_delete_0)))
@@ -63,11 +63,11 @@
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (vreset! l_byteArray (JR/anew "BYTE" 1 16384))
             (vreset! l_fileInputStream nil)
-            (vreset! l_size (JR/invoke @l_fileBasicArrayList :jm_size_0))
+            (vreset! l_size (JR/invoke l_fileBasicArrayList :jm_size_0))
             (vreset! l_current 0)
             (do (vreset! l_i 0)
                 (JR/jfor false false (< @l_i @l_size) (do (JR/vinc l_i 1 :int false))
-                (vreset! l_file (JR/invoke @l_fileBasicArrayList :jm_get_1 @l_i))
+                (vreset! l_file (JR/invoke l_fileBasicArrayList :jm_get_1 @l_i))
                 (if (JR/invoke @l_file :jm_isDirectory_0)
                     (do
                     nil)
@@ -96,11 +96,11 @@
 
     
 (defn jm_unzip_3 [this p_path p_zipFile p_fileName]
-  (let [ l_path (volatile! p_path) l_zipFile (volatile! p_zipFile) l_fileName (volatile! p_fileName) l_buffer (volatile! nil) l_inputStream (volatile! nil) l_zipEntry (volatile! nil) l_stringBuffer (volatile! nil) l_fileUtil (volatile! nil) l_entryName (volatile! nil) l_entryFile (volatile! nil) l_dataOutputStream (volatile! nil)]
+  (let [ l_path p_path l_zipFile p_zipFile l_fileName p_fileName l_buffer (volatile! nil) l_inputStream (volatile! nil) l_zipEntry (volatile! nil) l_stringBuffer (volatile! nil) l_fileUtil (volatile! nil) l_entryName (volatile! nil) l_entryFile (volatile! nil) l_dataOutputStream (volatile! nil)]
         (vreset! l_buffer (JR/anew "BYTE" 1 16384))
         (vreset! l_inputStream nil)
         (try (do
-            (vreset! l_inputStream (JR/jvm-new java.util.zip.ZipInputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 @l_zipFile)))
+            (vreset! l_inputStream (JR/jvm-new java.util.zip.ZipInputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 l_zipFile)))
             (vreset! l_zipEntry nil)
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (vreset! l_fileUtil (JR/scall 'FileUtil :jm_getInstance_0))
@@ -110,7 +110,7 @@
                     (do
                     nil)
                     (do
-                    (vreset! l_entryFile (JR/scall 'AbFile :jm_createAbFile_1 (str (JR/s @l_path) (JR/s @l_entryName))))
+                    (vreset! l_entryFile (JR/scall 'AbFile :jm_createAbFile_1 (str (JR/s l_path) (JR/s @l_entryName))))
                     (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
                     (JR/invoke @l_stringBuffer :jm_append_1 "ZipEntry Name: ")
                     (JR/invoke @l_stringBuffer :jm_append_1 @l_entryName)

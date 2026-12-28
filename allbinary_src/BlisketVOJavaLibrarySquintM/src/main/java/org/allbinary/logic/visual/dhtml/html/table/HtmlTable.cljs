@@ -75,12 +75,12 @@
 
     
 (defn jinit_4 [this p_before p_cellpadding p_cellspacing p_after]
-  (let [ l_before (volatile! p_before) l_cellpadding (volatile! p_cellpadding) l_cellspacing (volatile! p_cellspacing) l_after (volatile! p_after)]
+  (let [ l_before p_before l_cellpadding p_cellpadding l_cellspacing p_cellspacing l_after p_after]
     (HtmlTag/jinit_0 this) (jinitfields this)
-        (JR/fset this :before @l_before)
-        (JR/fset this :cellpadding @l_cellpadding)
-        (JR/fset this :cellspacing @l_cellspacing)
-        (JR/fset this :after @l_after)
+        (JR/fset this :before l_before)
+        (JR/fset this :cellpadding l_cellpadding)
+        (JR/fset this :cellspacing l_cellspacing)
+        (JR/fset this :after l_after)
         (JR/fset this :htmlRowsVector (BasicArrayListD/jnew_0))
         (JR/invoke this :jm_addAttribute_2 (JR/fget this :BORDER) (JR/fget (JR/scall 'CommonPhoneStrings :jm_getInstance_0) :ZERO))
         (JR/invoke this :jm_addAttribute_2 (JR/fget this :CELLPADDING) (JR/fget this :cellpadding))
@@ -93,11 +93,11 @@
 
     
 (defn jm_addRow_1 [this p_htmlRow]
-  (let [ l_htmlRow (volatile! p_htmlRow)]
-        (if (< (JR/fget this :numberOfColumns) (JR/invoke @l_htmlRow :jm_getNumberOfColumns_0))
+  (let [ l_htmlRow p_htmlRow]
+        (if (< (JR/fget this :numberOfColumns) (JR/invoke l_htmlRow :jm_getNumberOfColumns_0))
             (do
-            (JR/fset this :numberOfColumns (JR/invoke @l_htmlRow :jm_getNumberOfColumns_0))))
-        (JR/invoke (JR/fget this :htmlRowsVector) :jm_add_1 @l_htmlRow)))
+            (JR/fset this :numberOfColumns (JR/invoke l_htmlRow :jm_getNumberOfColumns_0))))
+        (JR/invoke (JR/fget this :htmlRowsVector) :jm_add_1 l_htmlRow)))
 (JR/signature 'HtmlTable :jm_addRow_1 "Lorg/allbinary/logic/visual/dhtml/html/table/HtmlRow;" 'jm_addRow_1)
 
     

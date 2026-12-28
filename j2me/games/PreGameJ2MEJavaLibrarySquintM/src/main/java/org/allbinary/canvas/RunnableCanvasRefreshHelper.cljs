@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_runnableCanvas]
-  (let [ l_runnableCanvas (volatile! p_runnableCanvas)]
+  (let [ l_runnableCanvas p_runnableCanvas]
     (Processor/jinit_0 this) (jinitfields this)
-        (JR/fset this :runnableCanvas @l_runnableCanvas))
+        (JR/fset this :runnableCanvas l_runnableCanvas))
   this)
 
 (defn jnew_1 [p_runnableCanvas ]

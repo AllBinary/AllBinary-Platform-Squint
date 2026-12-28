@@ -41,7 +41,7 @@
 
     
 (defn jm_fillIn_1 [p_end]
-  (let [this nil l_end (volatile! p_end) l_frameStringBuffer (volatile! nil) l_commonPhoneStrings (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [this nil l_end p_end l_frameStringBuffer (volatile! nil) l_commonPhoneStrings (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (vreset! l_frameStringBuffer (StringMaker/jnew_0))
         (if (< (JR/invoke @l_frameStringBuffer :jm_length_0) (JR/sget 'LongData "MAX_LONG_LENGTH"))
             (do
@@ -50,7 +50,7 @@
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (JR/invoke @l_frameStringBuffer :jm_append_1 (JR/fget @l_commonPhoneStrings :ZERO))))))
-        (JR/invoke @l_frameStringBuffer :jm_append_1 @l_end)
+        (JR/invoke @l_frameStringBuffer :jm_append_1 l_end)
         (JR/to-string-of @l_frameStringBuffer)))
 
 

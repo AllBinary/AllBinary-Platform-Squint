@@ -35,10 +35,10 @@
 
     
 (defn jinit_2 [this p_parent p_geographicMapCellPosition]
-  (let [ l_parent (volatile! p_parent) l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_parent p_parent l_geographicMapCellPosition p_geographicMapCellPosition]
     nil (jinitfields this)
-        (JR/fset this :parent @l_parent)
-        (JR/invoke this :jm_setGeographicMapCellPositionP_1 @l_geographicMapCellPosition)
+        (JR/fset this :parent l_parent)
+        (JR/invoke this :jm_setGeographicMapCellPositionP_1 l_geographicMapCellPosition)
         (if (JR/eq (JR/fget this :geographicMapCellPosition) (JR/sget 'SimpleGeographicMapCellPositionFactory "NULL_GEOGRAPHIC_MAP_CELL_POSITION"))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "No GeographicMapCellPosition")))))
@@ -54,8 +54,8 @@
 
     
 (defn jm_setGeographicMapCellPositionP_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
-        (JR/fset this :geographicMapCellPosition @l_geographicMapCellPosition)))
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
+        (JR/fset this :geographicMapCellPosition l_geographicMapCellPosition)))
 (JR/signature 'PathFindingNode :jm_setGeographicMapCellPositionP_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_setGeographicMapCellPositionP_1)
 
     

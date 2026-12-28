@@ -36,9 +36,9 @@
 
     
 (defn jinit_3 [this p_animationInterface p_width p_height]
-  (let [ l_animationInterface (volatile! p_animationInterface) l_width (volatile! p_width) l_height (volatile! p_height)]
-        (AllBinaryLayer/jinit_3 this (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (Rectangle/jnew_3 (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO) @l_width @l_height) (JR/scall 'ViewPosition :jm_getInstanceD_0)) (jinitfields this)
-        (JR/fset this :animationInterface @l_animationInterface))
+  (let [ l_animationInterface p_animationInterface l_width p_width l_height p_height]
+        (AllBinaryLayer/jinit_3 this (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (Rectangle/jnew_3 (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO) l_width l_height) (JR/scall 'ViewPosition :jm_getInstanceD_0)) (jinitfields this)
+        (JR/fset this :animationInterface l_animationInterface))
   this)
 
 (defn jnew_3 [p_animationInterface p_width p_height ]
@@ -46,14 +46,14 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics (JR/fget this :x) (JR/fget this :y))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 l_graphics (JR/fget this :x) (JR/fget this :y))))
 (JR/signature 'IconLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :animationInterface) :jm_paintThreedXYZ_4 @l_graphics (JR/fget this :x) (JR/fget this :y) (JR/fget this :z))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :animationInterface) :jm_paintThreedXYZ_4 l_graphics (JR/fget this :x) (JR/fget this :y) (JR/fget this :z))))
 (JR/signature 'IconLayer :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
     

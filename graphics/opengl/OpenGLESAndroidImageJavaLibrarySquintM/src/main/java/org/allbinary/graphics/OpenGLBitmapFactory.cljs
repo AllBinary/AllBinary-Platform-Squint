@@ -37,20 +37,20 @@
 
     
 (defn jm_createBitmap_3 [this p_width p_height p_config]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height) l_config (volatile! p_config)]
-        (OpenGLBitmap/jnew_1 (JR/scall 'Bitmap :jm_createBitmap_3 @l_width @l_height (JR/fget @l_config :bitmapConfig)))))
+  (let [ l_width p_width l_height p_height l_config p_config]
+        (OpenGLBitmap/jnew_1 (JR/scall 'Bitmap :jm_createBitmap_3 l_width l_height (JR/fget l_config :bitmapConfig)))))
 (JR/signature 'OpenGLBitmapFactory :jm_createBitmap_3 "IILorg/allbinary/graphics/OpenGLBitmapConfig;" 'jm_createBitmap_3)
 
     
 (defn jm_decodeStream_1 [this p_inputStream]
-  (let [ l_inputStream (volatile! p_inputStream)]
-        (OpenGLBitmap/jnew_1 (JR/scall 'BitmapFactory :jm_decodeStream_1 @l_inputStream))))
+  (let [ l_inputStream p_inputStream]
+        (OpenGLBitmap/jnew_1 (JR/scall 'BitmapFactory :jm_decodeStream_1 l_inputStream))))
 (JR/signature 'OpenGLBitmapFactory :jm_decodeStream_1 "Ljava/io/InputStream;" 'jm_decodeStream_1)
 
     
 (defn jm_createBitmap_1 [this p_image]
-  (let [ l_image (volatile! p_image)]
-        (OpenGLBitmap/jnew_1 (JR/invoke @l_image :jm_getBitmap_0))))
+  (let [ l_image p_image]
+        (OpenGLBitmap/jnew_1 (JR/invoke l_image :jm_getBitmap_0))))
 (JR/signature 'OpenGLBitmapFactory :jm_createBitmap_1 "Ljavax/microedition/lcdui/Image;" 'jm_createBitmap_1)
 
 

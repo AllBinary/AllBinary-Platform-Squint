@@ -38,16 +38,16 @@
 
     
 (defn jm_add_1 [p_canvas]
-  (let [this nil l_canvas (volatile! p_canvas) l_gameCommandsFactory (volatile! nil)]
+  (let [this nil l_canvas p_canvas l_gameCommandsFactory (volatile! nil)]
         (vreset! l_gameCommandsFactory (JR/scall 'GameCommandsFactory :jm_getInstance_0))
-        (if (JR/scall 'AppletUtil :jm_isAppletLoader_1 @l_canvas)
+        (if (JR/scall 'AppletUtil :jm_isAppletLoader_1 l_canvas)
             (do
             nil)
             (if (JR/scall 'J2MEUtil :jm_isHTML_0)
             (do
             nil)
             (do
-            (JR/invoke @l_canvas :jm_addCommand_1 (JR/fget @l_gameCommandsFactory :EXIT_COMMAND)))))))
+            (JR/invoke l_canvas :jm_addCommand_1 (JR/fget @l_gameCommandsFactory :EXIT_COMMAND)))))))
 
 
 

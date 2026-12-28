@@ -43,7 +43,7 @@
   (let []
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_initComponents_0))
+        (GenericProfileActionScriptJPanel/jm_initComponents_0 this))
   this)
 
 (defn jnew_0 []
@@ -64,8 +64,8 @@
 
     
 (defn jm_setGenericProfileActionScript_1 [this p_genericProfileActionScript]
-  (let [ l_genericProfileActionScript (volatile! p_genericProfileActionScript)]
-        (JR/fset this :genericProfileActionScript @l_genericProfileActionScript)))
+  (let [ l_genericProfileActionScript p_genericProfileActionScript]
+        (JR/fset this :genericProfileActionScript l_genericProfileActionScript)))
 (JR/signature 'GenericProfileActionScriptJPanel :jm_setGenericProfileActionScript_1 "Lorg/allbinary/input/automation/module/generic/configuration/profile/actions/script/GenericProfileActionScript;" 'jm_setGenericProfileActionScript_1)
 
     
@@ -75,8 +75,8 @@
 
     
 (defn jm_setActionScriptJTree_1 [this p_actionScriptJTree]
-  (let [ l_actionScriptJTree (volatile! p_actionScriptJTree)]
-        (JR/fset this :actionScriptJTree @l_actionScriptJTree)))
+  (let [ l_actionScriptJTree p_actionScriptJTree]
+        (JR/fset this :actionScriptJTree l_actionScriptJTree)))
 (JR/signature 'GenericProfileActionScriptJPanel :jm_setActionScriptJTree_1 "Ljavax/swing/JTree;" 'jm_setActionScriptJTree_1)
 
     
@@ -86,18 +86,18 @@
         (JR/fset this :actionScriptJTree (JR/jvm-new javax.swing.JTree))
         (JR/invoke this :jm_setLayout_1 (JR/jvm-new java.awt.GridLayout 1 0))
         (JR/invoke (JR/fget this :actionScriptJTree) :jm_setPreferredSize_1 (JR/jvm-new java.awt.Dimension 500 500))
-        (JR/invoke (JR/fget this :actionScriptJTree) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mouseClicked_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_actionScriptJTreeMouseClicked_1 @l_evt)))
-            :jm_mouseReleased_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_actionScriptJTreeMouseReleased_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :actionScriptJTree) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mouseClicked_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_actionScriptJTreeMouseClicked_1 l_evt)))
+            :jm_mouseReleased_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_actionScriptJTreeMouseReleased_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jScrollPane1) :jm_setViewportView_1 (JR/fget this :actionScriptJTree))
         (JR/invoke this :jm_add_1 (JR/fget this :jScrollPane1))))
 
     
 (defn jm_actionScriptJTreeMouseReleased_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_button (volatile! nil) l_treePath (volatile! nil) l_anyType (volatile! nil) l_customTreeNodeInterface (volatile! nil) l_jPopupMenu (volatile! nil)]
-        (vreset! l_button (JR/invoke @l_evt :jm_getButton_0))
+  (let [ l_evt p_evt l_button (volatile! nil) l_treePath (volatile! nil) l_anyType (volatile! nil) l_customTreeNodeInterface (volatile! nil) l_jPopupMenu (volatile! nil)]
+        (vreset! l_button (JR/invoke l_evt :jm_getButton_0))
         (if (JR/eq @l_button java.awt.event.MouseEvent/BUTTON3)
             (do
             (vreset! l_treePath (JR/invoke (JR/invoke this :jm_getActionScriptJTree_0) :jm_getSelectionPath_0))
@@ -108,12 +108,12 @@
                     (do
                     (vreset! l_customTreeNodeInterface @l_anyType)
                     (vreset! l_jPopupMenu (JR/invoke @l_customTreeNodeInterface :jm_getJPopupMenu_0))
-                    (JR/invoke @l_jPopupMenu :jm_show_3 (JR/invoke @l_evt :jm_getSource_0) (JR/invoke @l_evt :jm_getX_0) (JR/invoke @l_evt :jm_getY_0))))))))))
+                    (JR/invoke @l_jPopupMenu :jm_show_3 (JR/invoke l_evt :jm_getSource_0) (JR/invoke l_evt :jm_getX_0) (JR/invoke l_evt :jm_getY_0))))))))))
 (JR/signature 'GenericProfileActionScriptJPanel :jm_actionScriptJTreeMouseReleased_1 "Ljava/awt/event/MouseEvent;" 'jm_actionScriptJTreeMouseReleased_1)
 
     
 (defn jm_actionScriptJTreeMouseClicked_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         nil))
 (JR/signature 'GenericProfileActionScriptJPanel :jm_actionScriptJTreeMouseClicked_1 "Ljava/awt/event/MouseEvent;" 'jm_actionScriptJTreeMouseClicked_1)
 

@@ -41,18 +41,18 @@
 
     
 (defn jm_getInstance_1 [p_imageType]
-  (let [this nil l_imageType (volatile! p_imageType)]
-        (if (JR/eq @l_imageType (JR/sget 'InputImageType "CAPTURE"))
+  (let [this nil l_imageType p_imageType]
+        (if (JR/eq l_imageType (JR/sget 'InputImageType "CAPTURE"))
             (do
             (CapturedImageInputOutput/jnew_0))
-            (if (JR/eq @l_imageType (JR/sget 'InputImageType "COMPARISON"))
+            (if (JR/eq l_imageType (JR/sget 'InputImageType "COMPARISON"))
             (do
             (ComparisonImageInputOutput/jnew_0))
-            (if (JR/eq @l_imageType (JR/sget 'InputImageType "MOTION"))
+            (if (JR/eq l_imageType (JR/sget 'InputImageType "MOTION"))
             (do
             (MotionRectanglesImageInputOutput/jnew_0))
             (do
-            (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No ImageIOInterface for: ") (JR/s (JR/to-string-of @l_imageType)))))))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No ImageIOInterface for: ") (JR/s (JR/to-string-of l_imageType)))))))))))
 
 
 

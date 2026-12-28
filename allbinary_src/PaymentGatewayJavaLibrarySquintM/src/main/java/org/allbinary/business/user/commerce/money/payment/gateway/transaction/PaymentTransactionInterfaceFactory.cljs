@@ -52,14 +52,14 @@
 
     
 (defn jm_getInstance_1 [this p_orderReview]
-  (let [ l_orderReview (volatile! p_orderReview) l_gatewayName (volatile! nil) l_paymentType (volatile! nil) l_paymentTransactionInterfaceFactoryInterface (volatile! nil) l_paymentTransactionInterface (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_orderReview p_orderReview l_gatewayName (volatile! nil) l_paymentType (volatile! nil) l_paymentTransactionInterfaceFactoryInterface (volatile! nil) l_paymentTransactionInterface (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_gatewayName (JR/invoke @l_orderReview :jm_getPaymentMethod_0))
+            (vreset! l_gatewayName (JR/invoke l_orderReview :jm_getPaymentMethod_0))
             (if (some? @l_gatewayName)
                 (do
                 (vreset! l_paymentType (JR/invoke (JR/scall 'PaymentTypeUtil :jm_getInstance_0) :jm_get_1 @l_gatewayName))
                 (vreset! l_paymentTransactionInterfaceFactoryInterface (JR/invoke @l_paymentType :jm_getPaymentTransactionInterfaceFactoryInterface_0))
-                (vreset! l_paymentTransactionInterface (JR/invoke @l_paymentTransactionInterfaceFactoryInterface :jm_getInstance_1 @l_orderReview))
+                (vreset! l_paymentTransactionInterface (JR/invoke @l_paymentTransactionInterfaceFactoryInterface :jm_getInstance_1 l_orderReview))
                 (JR/jreturn @l_paymentTransactionInterface)))
             (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s (str (JR/s "Failed to create PaymentTransactionInterface: ") (JR/s "GatewayName is: "))) (JR/s @l_gatewayName)))))
             (catch :default jt (let [je (JR/caught jt)] (cond

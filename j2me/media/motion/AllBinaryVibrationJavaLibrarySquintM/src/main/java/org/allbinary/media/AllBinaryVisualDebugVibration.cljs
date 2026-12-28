@@ -49,26 +49,26 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :width (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :VIBRATING)))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
 (JR/signature 'AllBinaryVisualDebugVibration :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_vibrate_3 [this p_duration p_type p_volume]
-  (let [ l_duration (volatile! p_duration) l_type (volatile! p_type) l_volume (volatile! p_volume)]
-        (JR/fset (JR/fget this :timeDelayHelper) :delay @l_duration)))
+  (let [ l_duration p_duration l_type p_type l_volume p_volume]
+        (JR/fset (JR/fget this :timeDelayHelper) :delay l_duration)))
 (JR/signature 'AllBinaryVisualDebugVibration :jm_vibrate_3 "III" 'jm_vibrate_3)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         (if (JR/invoke (JR/fget this :timeDelayHelper) :jm_isTimeTNT_0)
             (do
             (JR/fset (JR/fget this :timeDelayHelper) :delay java.lang.Integer/MAX_VALUE)
-            (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
-            (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :VIBRATING) (int (JR/unchecked-subtract (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHalfWidth_0) (JR/ishr (JR/fget this :width) 1))) 0 (JR/fget this :anchor))))))
+            (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
+            (JR/invoke l_graphics :jm_drawString_4 (JR/fget this :VIBRATING) (int (JR/unchecked-subtract (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHalfWidth_0) (JR/ishr (JR/fget this :width) 1))) 0 (JR/fget this :anchor))))))
 (JR/signature 'AllBinaryVisualDebugVibration :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

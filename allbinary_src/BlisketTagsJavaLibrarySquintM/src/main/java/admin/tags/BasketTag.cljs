@@ -46,14 +46,14 @@
 
     
 (defn jm_setCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
-        (JR/fset this :command @l_command)))
+  (let [ l_command p_command]
+        (JR/fset this :command l_command)))
 (JR/signature 'BasketTag :jm_setCommand_1 "Ljava/lang/String;" 'jm_setCommand_1)
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :storeName l_value)))
 (JR/signature 'BasketTag :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
@@ -137,18 +137,18 @@
                 (JR/invoke (JR/fget this :propertiesHashMap) :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/fget this :storeName))
                 (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'BasketData "INSERT")) 0)
                     (do
-                    (if (not (JR/invoke this :jm_addItemToBasket_0))
+                    (if (not (BasketTag/jm_addItemToBasket_0 this))
                         (do
                         (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_println_1 "Item is not currently being sold.<p/>"))))
                     (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'BasketData "DELETE")) 0)
                     (do
-                    (JR/invoke this :jm_removeItemFromBasket_0))
+                    (BasketTag/jm_removeItemFromBasket_0 this))
                     (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'BasketData "ADJUST")) 0)
                     (do
-                    (JR/invoke this :jm_adjustBasket_0))
+                    (BasketTag/jm_adjustBasket_0 this))
                     (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'BasketData "ISEMPTY")) 0)
                     (do
-                    (if (JR/invoke this :jm_isBasketEmpty_0)
+                    (if (BasketTag/jm_isBasketEmpty_0 this)
                         (do
                         (JR/jreturn (JR/fget this :EVAL_BODY_INCLUDE)))
                         (do

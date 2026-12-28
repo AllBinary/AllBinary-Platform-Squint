@@ -34,11 +34,11 @@
 
     
 (defn jinit_2 [this p_rootCategoryInterface p_parentCategoryInterface]
-  (let [ l_rootCategoryInterface (volatile! p_rootCategoryInterface) l_parentCategoryInterface (volatile! p_parentCategoryInterface)]
+  (let [ l_rootCategoryInterface p_rootCategoryInterface l_parentCategoryInterface p_parentCategoryInterface]
     nil (jinitfields this)
         (JR/fset this :level 0)
-        (JR/invoke this :jm_setRoot_1 @l_rootCategoryInterface)
-        (JR/invoke this :jm_setParent_1 @l_parentCategoryInterface))
+        (JR/invoke this :jm_setRoot_1 l_rootCategoryInterface)
+        (JR/invoke this :jm_setParent_1 l_parentCategoryInterface))
   this)
 
 (defn jnew_2 [p_rootCategoryInterface p_parentCategoryInterface ]
@@ -46,11 +46,11 @@
 
     
 (defn jinit_3_oLorg_allbinary_business_category_CategoryInterface_Lorg_allbinary_business_category_CategoryInterface_I [this p_rootCategoryInterface p_parentCategoryInterface p_level]
-  (let [ l_rootCategoryInterface (volatile! p_rootCategoryInterface) l_parentCategoryInterface (volatile! p_parentCategoryInterface) l_level (volatile! p_level)]
+  (let [ l_rootCategoryInterface p_rootCategoryInterface l_parentCategoryInterface p_parentCategoryInterface l_level p_level]
     nil (jinitfields this)
-        (JR/fset this :level @l_level)
-        (JR/invoke this :jm_setRoot_1 @l_rootCategoryInterface)
-        (JR/invoke this :jm_setParent_1 @l_parentCategoryInterface))
+        (JR/fset this :level l_level)
+        (JR/invoke this :jm_setRoot_1 l_rootCategoryInterface)
+        (JR/invoke this :jm_setParent_1 l_parentCategoryInterface))
   this)
 
 (declare jinit_3_oLorg_allbinary_business_category_CategoryInterface_Lorg_allbinary_business_category_CategoryInterface_I jinit_3_oLorg_allbinary_business_category_CategoryInterface_Lorg_allbinary_business_category_CategoryInterface_Ljava_util_HashMap_)
@@ -62,12 +62,12 @@
 
     
 (defn jinit_3_oLorg_allbinary_business_category_CategoryInterface_Lorg_allbinary_business_category_CategoryInterface_Ljava_util_HashMap_ [this p_rootCategoryInterface p_parentCategoryInterface p_categoryPropertiesHashMap]
-  (let [ l_rootCategoryInterface (volatile! p_rootCategoryInterface) l_parentCategoryInterface (volatile! p_parentCategoryInterface) l_categoryPropertiesHashMap (volatile! p_categoryPropertiesHashMap) l_levelString (volatile! nil)]
+  (let [ l_rootCategoryInterface p_rootCategoryInterface l_parentCategoryInterface p_parentCategoryInterface l_categoryPropertiesHashMap p_categoryPropertiesHashMap l_levelString (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_levelString (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getNonNull_1 (JR/invoke @l_categoryPropertiesHashMap :jm_get_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :LEVEL))))
+        (vreset! l_levelString (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getNonNull_1 (JR/invoke l_categoryPropertiesHashMap :jm_get_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :LEVEL))))
         (JR/fset this :level (JR/invoke (JR/s @l_levelString) :jm_intValue_0))
-        (JR/invoke this :jm_setRoot_1 @l_rootCategoryInterface)
-        (JR/invoke this :jm_setParent_1 @l_parentCategoryInterface))
+        (JR/invoke this :jm_setRoot_1 l_rootCategoryInterface)
+        (JR/invoke this :jm_setParent_1 l_parentCategoryInterface))
   this)
 
     
@@ -82,20 +82,20 @@
 
     
 (defn jm_setLevel_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
-        (JR/fset this :level @l_level)))
+  (let [ l_level p_level]
+        (JR/fset this :level l_level)))
 (JR/signature 'CategoryHierarchy :jm_setLevel_1 "I" 'jm_setLevel_1)
 
     
 (defn jm_setParent_1 [this p_categoryInterface]
-  (let [ l_categoryInterface (volatile! p_categoryInterface)]
-        (JR/fset this :parentCategoryInterface @l_categoryInterface)))
+  (let [ l_categoryInterface p_categoryInterface]
+        (JR/fset this :parentCategoryInterface l_categoryInterface)))
 (JR/signature 'CategoryHierarchy :jm_setParent_1 "Lorg/allbinary/business/category/CategoryInterface;" 'jm_setParent_1)
 
     
 (defn jm_setRoot_1 [this p_categoryInterface]
-  (let [ l_categoryInterface (volatile! p_categoryInterface)]
-        (JR/fset this :rootCategoryInterface @l_categoryInterface)))
+  (let [ l_categoryInterface p_categoryInterface]
+        (JR/fset this :rootCategoryInterface l_categoryInterface)))
 (JR/signature 'CategoryHierarchy :jm_setRoot_1 "Lorg/allbinary/business/category/CategoryInterface;" 'jm_setRoot_1)
 
     

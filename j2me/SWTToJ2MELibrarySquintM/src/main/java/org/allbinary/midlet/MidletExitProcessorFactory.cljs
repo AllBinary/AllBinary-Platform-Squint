@@ -47,12 +47,12 @@
 
     
 (defn jm_getExitInstance_1 [this p_midlet]
-  (let [ l_midlet (volatile! p_midlet)]
-        (if (or (JR/scall 'AppletUtil :jm_isAppletLoader_1 @l_midlet) (JR/scall 'J2MEUtil :jm_isJ2ME_0))
+  (let [ l_midlet p_midlet]
+        (if (or (JR/scall 'AppletUtil :jm_isAppletLoader_1 l_midlet) (JR/scall 'J2MEUtil :jm_isJ2ME_0))
             (do
             (JR/scall 'Processor :jm_getInstance_0))
             (do
-            (MidletExitProcessor/jnew_1 @l_midlet)))))
+            (MidletExitProcessor/jnew_1 l_midlet)))))
 (JR/signature 'MidletExitProcessorFactory :jm_getExitInstance_1 "Ljavax/microedition/midlet/MIDlet;" 'jm_getExitInstance_1)
 
 

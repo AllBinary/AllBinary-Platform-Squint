@@ -47,7 +47,7 @@
 
     
 (defn jm_getInstance_2 [this p_raceTrackInfo p_raceTrackData]
-  (let [ l_raceTrackInfo (volatile! p_raceTrackInfo) l_raceTrackData (volatile! p_raceTrackData)]
+  (let [ l_raceTrackInfo p_raceTrackInfo l_raceTrackData p_raceTrackData]
         (JR/jthrow (JR/jvm-new java.lang.Exception "No Threed"))))
 (JR/signature 'AllBinaryThreedTiledLayerFactory :jm_getInstance_2 "Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo;Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackData;" 'jm_getInstance_2)
 

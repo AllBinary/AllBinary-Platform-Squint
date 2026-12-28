@@ -41,8 +41,8 @@
 
     
 (defn jm_getInstance_3 [p_cacheableInterfaceFactoryInterface p_poolType p_cachePolicy]
-  (let [this nil l_cacheableInterfaceFactoryInterface (volatile! p_cacheableInterfaceFactoryInterface) l_poolType (volatile! p_poolType) l_cachePolicy (volatile! p_cachePolicy)]
-        (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No Such PoolType: ") (JR/s (JR/to-string-of @l_poolType)))))))
+  (let [this nil l_cacheableInterfaceFactoryInterface p_cacheableInterfaceFactoryInterface l_poolType p_poolType l_cachePolicy p_cachePolicy]
+        (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No Such PoolType: ") (JR/s (JR/to-string-of l_poolType)))))))
 
 
 

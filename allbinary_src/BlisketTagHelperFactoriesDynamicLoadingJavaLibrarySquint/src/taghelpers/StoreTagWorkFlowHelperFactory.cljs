@@ -49,8 +49,8 @@
 
     
 (defn jm_getInstance_2 [this p_propertiesHashMap p_pageContext]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext)]
-        (JR/scall 'HelperFactory :jm_getInstance_4 (StoreTagWorkFlowHelperFactory/jstatic_FACTORYNAME) (StoreTagWorkFlowHelperFactory/jstatic_CLASSNAME) @l_propertiesHashMap @l_pageContext)))
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext]
+        (JR/scall 'HelperFactory :jm_getInstance_4 (StoreTagWorkFlowHelperFactory/jstatic_FACTORYNAME) (StoreTagWorkFlowHelperFactory/jstatic_CLASSNAME) l_propertiesHashMap l_pageContext)))
 (JR/signature 'StoreTagWorkFlowHelperFactory :jm_getInstance_2 "Ljava/util/HashMap;Ljavax/servlet/jsp/PageContext;" 'jm_getInstance_2)
 
 

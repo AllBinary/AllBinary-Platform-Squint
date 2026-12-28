@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_jarURL]
-  (let [ l_jarURL (volatile! p_jarURL)]
+  (let [ l_jarURL p_jarURL]
     nil (jinitfields this)
-        (JR/fset this :jarURL @l_jarURL))
+        (JR/fset this :jarURL l_jarURL))
   this)
 
 (defn jnew_1 [p_jarURL ]
@@ -74,7 +74,7 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args)]
+  (let [this nil l_args p_args]
         (JR/invoke (JarUtil/jnew_1 (JR/jvm-new java.net.URL "file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar")) :jm_show_0)))
 
 

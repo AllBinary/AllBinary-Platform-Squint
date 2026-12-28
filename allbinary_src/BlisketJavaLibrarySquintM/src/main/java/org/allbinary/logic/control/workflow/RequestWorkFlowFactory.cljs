@@ -41,8 +41,8 @@
 
     
 (defn jm_getInstance_4 [p_request p_response p_servletConfig p_servletContext]
-  (let [this nil l_request (volatile! p_request) l_response (volatile! p_response) l_servletConfig (volatile! p_servletConfig) l_servletContext (volatile! p_servletContext) l_httpRequest (volatile! nil) l_requestCommand (volatile! nil) l_index (volatile! nil) l_storeName (volatile! nil) l_requestName (volatile! nil)]
-        (vreset! l_httpRequest @l_request)
+  (let [this nil l_request p_request l_response p_response l_servletConfig p_servletConfig l_servletContext p_servletContext l_httpRequest (volatile! nil) l_requestCommand (volatile! nil) l_index (volatile! nil) l_storeName (volatile! nil) l_requestName (volatile! nil)]
+        (vreset! l_httpRequest l_request)
         (vreset! l_requestCommand (JR/invoke @l_httpRequest :jm_getPathInfo_0))
         (vreset! l_index (JR/invoke @l_requestCommand :jm_indexOf_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR)))
         (vreset! l_storeName (JR/invoke @l_requestCommand :jm_substring_2 0 @l_index))
@@ -51,9 +51,9 @@
 
     
 (defn jm_getInstance_2 [p_hashMap p_pageContext]
-  (let [this nil l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_workFlowName (volatile! nil) l_weblisketSession (volatile! nil) l_storeName (volatile! nil)]
-        (vreset! l_workFlowName (JR/invoke (JR/invoke @l_pageContext :jm_getRequest_0) :jm_getParameter_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME)))
-        (vreset! l_weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_pageContext))
+  (let [this nil l_hashMap p_hashMap l_pageContext p_pageContext l_workFlowName (volatile! nil) l_weblisketSession (volatile! nil) l_storeName (volatile! nil)]
+        (vreset! l_workFlowName (JR/invoke (JR/invoke l_pageContext :jm_getRequest_0) :jm_getParameter_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME)))
+        (vreset! l_weblisketSession (WeblisketSession/jnew_2 l_hashMap l_pageContext))
         (vreset! l_storeName (JR/invoke @l_weblisketSession :jm_getStoreName_0))
         (JR/invoke (JR/invoke (JR/scall 'WorkFlowEntityFactory :jm_getInstance_0) :jm_create2_0) :jm_get_2 @l_workFlowName @l_storeName)))
 

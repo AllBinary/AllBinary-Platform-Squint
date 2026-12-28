@@ -49,27 +49,27 @@
 
     
 (defn jm_getBasicColor_1 [this p_thirdTemp]
-  (let [ l_thirdTemp (volatile! p_thirdTemp) l_basicColor (volatile! nil)]
+  (let [ l_thirdTemp p_thirdTemp l_basicColor (volatile! nil)]
         (vreset! l_basicColor (JR/fget (JR/fget this :basicColorFactory) :RED))
-        (if (> @l_thirdTemp 3700)
+        (if (> l_thirdTemp 3700)
             (do
             (vreset! l_basicColor (JR/fget (JR/fget this :basicColorFactory) :PURPLE)))
-            (if (> @l_thirdTemp 3200)
+            (if (> l_thirdTemp 3200)
             (do
             (vreset! l_basicColor (JR/fget (JR/fget this :basicColorFactory) :BLUE)))
-            (if (> @l_thirdTemp 2700)
+            (if (> l_thirdTemp 2700)
             (do
             (vreset! l_basicColor (JR/fget (JR/fget this :basicColorFactory) :PUCE)))
-            (if (> @l_thirdTemp 2200)
+            (if (> l_thirdTemp 2200)
             (do
             (vreset! l_basicColor (JR/fget (JR/fget this :basicColorFactory) :WHITE)))
-            (if (> @l_thirdTemp 1700)
+            (if (> l_thirdTemp 1700)
             (do
             (vreset! l_basicColor (JR/fget (JR/fget this :basicColorFactory) :GREEN)))
-            (if (> @l_thirdTemp 1200)
+            (if (> l_thirdTemp 1200)
             (do
             (vreset! l_basicColor (JR/fget (JR/fget this :basicColorFactory) :YELLOW)))
-            (if (> @l_thirdTemp 700)
+            (if (> l_thirdTemp 700)
             (do
             (vreset! l_basicColor (JR/fget (JR/fget this :basicColorFactory) :ORANGE))))))))))
         @l_basicColor))

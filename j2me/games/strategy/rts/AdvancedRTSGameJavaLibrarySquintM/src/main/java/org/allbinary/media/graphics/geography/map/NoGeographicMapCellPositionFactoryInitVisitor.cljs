@@ -38,7 +38,7 @@
 
     
 (defn jm_visit_2 [this p_tiledLayer p_cellPosition]
-  (let [ l_tiledLayer (volatile! p_tiledLayer) l_cellPosition (volatile! p_cellPosition)]
+  (let [ l_tiledLayer p_tiledLayer l_cellPosition p_cellPosition]
         nil))
 (JR/signature 'NoGeographicMapCellPositionFactoryInitVisitor :jm_visit_2 "Lorg/allbinary/game/layer/AllBinaryTiledLayer;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_visit_2)
 

@@ -43,10 +43,10 @@
 
     
 (defn jinit_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
     nil (jinitfields this)
-        (JR/fset this :x @l_x)
-        (JR/fset this :y @l_y))
+        (JR/fset this :x l_x)
+        (JR/fset this :y l_y))
   this)
 
 (defn jnew_2 [p_x p_y ]
@@ -54,17 +54,17 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :fontHeight (JR/invoke @l_font :jm_getHeight_0))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
 (JR/signature 'CanvasDrawLineString :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_paint_3 [this p_graphics p_string p_line]
-  (let [ l_graphics (volatile! p_graphics) l_string (volatile! p_string) l_line (volatile! p_line)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
-        (JR/invoke (JR/fget this :drawStringUtil) :jm_drawCenterString_6 @l_graphics @l_string 0 (JR/slength @l_string) (JR/fget this :x) (int (JR/unchecked-add (JR/fget this :y) (JR/imul @l_line (JR/fget this :fontHeight)))))))
+  (let [ l_graphics p_graphics l_string p_string l_line p_line]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
+        (JR/invoke (JR/fget this :drawStringUtil) :jm_drawCenterString_6 l_graphics l_string 0 (JR/slength l_string) (JR/fget this :x) (int (JR/unchecked-add (JR/fget this :y) (JR/imul l_line (JR/fget this :fontHeight)))))))
 (JR/signature 'CanvasDrawLineString :jm_paint_3 "Ljavax/microedition/lcdui/Graphics;Ljava/lang/String;I" 'jm_paint_3)
 
 

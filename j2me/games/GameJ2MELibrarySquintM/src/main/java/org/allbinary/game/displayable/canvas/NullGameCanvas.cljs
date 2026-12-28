@@ -63,16 +63,16 @@
 
     
 (defn jm_createCanvas_1 [p_gameLayerManager]
-  (let [this nil l_gameLayerManager (volatile! p_gameLayerManager) l_nullGameCanvas (volatile! nil)]
-        (vreset! l_nullGameCanvas (NullGameCanvas/jnew_1 @l_gameLayerManager))
+  (let [this nil l_gameLayerManager p_gameLayerManager l_nullGameCanvas (volatile! nil)]
+        (vreset! l_nullGameCanvas (NullGameCanvas/jnew_1 l_gameLayerManager))
         (JR/invoke @l_nullGameCanvas :jm_setInitialized_1 true)
         (JR/invoke @l_nullGameCanvas :jm_setTitle_1 (NullGameCanvas/jstatic_NO_GAME))
         @l_nullGameCanvas))
 
     
 (defn jinit_1 [this p_gameLayerManager]
-  (let [ l_gameLayerManager (volatile! p_gameLayerManager)]
-        (AllBinaryGameCanvas/jinit_5 this (JR/sget 'NullCommandListener "NULL_COMMAND_LISTENER") @l_gameLayerManager (JR/scall 'NoHighScoresFactory :jm_getInstance_0) (JR/sget 'BasicBuildGameInitializerFactory "NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY") false) (jinitfields this)
+  (let [ l_gameLayerManager p_gameLayerManager]
+        (AllBinaryGameCanvas/jinit_5 this (JR/sget 'NullCommandListener "NULL_COMMAND_LISTENER") l_gameLayerManager (JR/scall 'NoHighScoresFactory :jm_getInstance_0) (JR/sget 'BasicBuildGameInitializerFactory "NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY") false) (jinitfields this)
         (JR/invoke-super 'AllBinaryGameCanvas this :jm_setWait_1 1200))
   this)
 
@@ -81,46 +81,50 @@
 
     
 (defn jm_isGameOver_0 [this]
-  (JR/locking this (let []
-        false)))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn false)))))
 
     
 (defn jm_setRunning_1 [this p_running]
-  (let [ l_running (volatile! p_running)]
-        (JR/fset this :runningNull @l_running)))
+  (let [ l_running p_running]
+        (JR/fset this :runningNull l_running)))
 (JR/signature 'NullGameCanvas :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_isRunning_0 [this]
-  (JR/locking this (let []
-        (JR/fget this :runningNull))))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn (JR/fget this :runningNull))))))
 
     
 (defn jm_pause_0 [this]
-  (JR/locking this (let []
-        (JR/invoke this :jm_setPaused_1 true))))
+  (let []
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke this :jm_setPaused_1 true))))
 
     
 (defn jm_unPause_0 [this]
-  (JR/locking this (let []
-        (JR/invoke this :jm_setPaused_1 false))))
+  (let []
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke this :jm_setPaused_1 false))))
 
     
 (defn jm_initCommands_1 [this p_cmdListener]
-  (let [ l_cmdListener (volatile! p_cmdListener)]
+  (let [ l_cmdListener p_cmdListener]
         (JR/invoke this :jm_removeAllCommands_0)
-        (JR/invoke this :jm_setCommandListener_1 @l_cmdListener)))
+        (JR/invoke this :jm_setCommandListener_1 l_cmdListener)))
 (JR/signature 'NullGameCanvas :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_buildGameInit_1 [this p_isProgress]
-  (let [ l_isProgress (volatile! p_isProgress)]
+  (let [ l_isProgress p_isProgress]
         nil))
 (JR/signature 'NullGameCanvas :jm_buildGameInit_1 "Z" 'jm_buildGameInit_1)
 
     
 (defn jm_draw_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'NullGameCanvas :jm_draw_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_draw_1)
 

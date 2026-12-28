@@ -32,16 +32,16 @@
 
     
 (defn jm_createFactoryADXY_7 [p_image p_width p_height p_dx p_dy p_angleIncrement p_animationBehaviorFactory]
-  (let [this nil l_image (volatile! p_image) l_width (volatile! p_width) l_height (volatile! p_height) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_angleIncrement (volatile! p_angleIncrement) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory) l_htmlImageRotationAnimationFactory (volatile! nil)]
-        (vreset! l_htmlImageRotationAnimationFactory (AllBinaryHTMLImageRotationAnimationFactory/jnew_5 @l_image @l_width @l_height @l_angleIncrement @l_animationBehaviorFactory))
-        (JR/invoke @l_htmlImageRotationAnimationFactory :jm_init_2 @l_dx @l_dy)
+  (let [this nil l_image p_image l_width p_width l_height p_height l_dx p_dx l_dy p_dy l_angleIncrement p_angleIncrement l_animationBehaviorFactory p_animationBehaviorFactory l_htmlImageRotationAnimationFactory (volatile! nil)]
+        (vreset! l_htmlImageRotationAnimationFactory (AllBinaryHTMLImageRotationAnimationFactory/jnew_5 l_image l_width l_height l_angleIncrement l_animationBehaviorFactory))
+        (JR/invoke @l_htmlImageRotationAnimationFactory :jm_init_2 l_dx l_dy)
         @l_htmlImageRotationAnimationFactory))
 
     
 (defn jinit_5 [this p_image p_width p_height p_angleIncrement p_animationBehaviorFactory]
-  (let [ l_image (volatile! p_image) l_width (volatile! p_width) l_height (volatile! p_height) l_angleIncrement (volatile! p_angleIncrement) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (BaseImageAnimationFactory/jinit_7 this @l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) @l_width @l_height 0 0 @l_animationBehaviorFactory) (jinitfields this)
-        (JR/fset this :angleIncrement @l_angleIncrement))
+  (let [ l_image p_image l_width p_width l_height p_height l_angleIncrement p_angleIncrement l_animationBehaviorFactory p_animationBehaviorFactory]
+        (BaseImageAnimationFactory/jinit_7 this l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) l_width l_height 0 0 l_animationBehaviorFactory) (jinitfields this)
+        (JR/fset this :angleIncrement l_angleIncrement))
   this)
 
 (defn jnew_5 [p_image p_width p_height p_angleIncrement p_animationBehaviorFactory ]
@@ -49,16 +49,16 @@
 
     
 (defn jm_init_2 [this p_dx p_dy]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx @l_dx)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy @l_dy)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :originalDx @l_dx)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :originalDy @l_dy)))
+  (let [ l_dx p_dx l_dy p_dy]
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx l_dx)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy l_dy)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :originalDx l_dx)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :originalDy l_dy)))
 (JR/signature 'AllBinaryHTMLImageRotationAnimationFactory :jm_init_2 "II" 'jm_init_2)
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_scaledImage (volatile! nil) l_copyOfScaledImage (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_scaledImage (volatile! nil) l_copyOfScaledImage (volatile! nil)]
         (vreset! l_scaledImage (JR/invoke (JR/fget this :animationFactoryImageScaleUtil) :jm_createImage_5 (JR/invoke this :jm_getImage_0) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :height) (JR/fget (JR/fget this :scaleProperties) :scaleWidth) (JR/fget (JR/fget this :scaleProperties) :scaleHeight)))
         (vreset! l_copyOfScaledImage (JR/invoke (JR/scall 'ImageCopyUtil :jm_getInstance_0) :jm_createImage_1 @l_scaledImage))
         (if (or (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) 0)) (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) 0)))

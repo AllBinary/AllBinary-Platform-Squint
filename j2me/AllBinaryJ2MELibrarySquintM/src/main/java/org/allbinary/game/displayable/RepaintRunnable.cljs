@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_canvas]
-  (let [ l_canvas (volatile! p_canvas)]
+  (let [ l_canvas p_canvas]
     (ARunnable/jinit_0 this) (jinitfields this)
-        (JR/fset this :canvas @l_canvas))
+        (JR/fset this :canvas l_canvas))
   this)
 
 (defn jnew_1 [p_canvas ]

@@ -51,11 +51,11 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_weblisketSession (volatile! nil) l_requestHashMap (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_weblisketSession (volatile! nil) l_requestHashMap (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_pageContext))
+        (vreset! l_weblisketSession (WeblisketSession/jnew_2 l_hashMap l_pageContext))
         (JR/fset this :storeName (JR/invoke @l_weblisketSession :jm_getStoreName_0))
-        (vreset! l_requestHashMap (JR/invoke (RequestParams/jnew_1 @l_pageContext) :jm_toHashMap_0))
+        (vreset! l_requestHashMap (JR/invoke (RequestParams/jnew_1 l_pageContext) :jm_toHashMap_0))
         (JR/fset this :workFlowName (JR/invoke @l_requestHashMap :jm_get_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME)))
         (JR/fset this :workFlowDoc (JR/scall 'DomDocumentHelper :jm_create_1 (JR/invoke @l_requestHashMap :jm_get_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :DATA)))))
   this)
@@ -65,11 +65,11 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
-        (JR/fset this :workFlowName (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME)))
-        (JR/fset this :storeName (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
-        (JR/fset this :workFlowDoc (JR/scall 'DomDocumentHelper :jm_create_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :DATA)))))
+        (JR/fset this :workFlowName (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME)))
+        (JR/fset this :storeName (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+        (JR/fset this :workFlowDoc (JR/scall 'DomDocumentHelper :jm_create_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :DATA)))))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -117,18 +117,18 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil) l_keySet (volatile! nil) l_node (volatile! nil) l_nameArray (volatile! nil) l_size (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_hashMap (volatile! nil) l_keySet (volatile! nil) l_node (volatile! nil) l_nameArray (volatile! nil) l_size (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_hashMap (JR/invoke this :jm_toHashMap_0))
             (vreset! l_keySet (JR/invoke @l_hashMap :jm_keySet_0))
-            (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :WORKFLOW)))
+            (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :WORKFLOW)))
             (vreset! l_nameArray (JR/invoke @l_keySet :jm_toArray_0))
             (vreset! l_size (JR/alen @l_nameArray))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_name (JR/aget* @l_nameArray @l_index))
                 (vreset! l_value (JR/invoke @l_hashMap :jm_get_1 @l_name))
-                (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document @l_name @l_value))))
+                (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document @l_name @l_value))))
             (JR/jreturn @l_node))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -189,7 +189,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'BasicWorkFlow :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

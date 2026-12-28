@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
+  (let [ l_abeClientInformation p_abeClientInformation]
     (InitDb/jinit_0 this) (jinitfields this)
-        (JR/invoke this :jm_setHelper_1 (JR/scall 'InitDbHelperFactory :jm_getInstance_1 @l_abeClientInformation)))
+        (JR/invoke this :jm_setHelper_1 (JR/scall 'InitDbHelperFactory :jm_getInstance_1 l_abeClientInformation)))
   this)
 
 (defn jnew_1 [p_abeClientInformation ]
@@ -42,9 +42,9 @@
 
     
 (defn jinit_2 [this p_abeClientInformation p_databaseConnectionInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_databaseConnectionInfoInterface (volatile! p_databaseConnectionInfoInterface)]
+  (let [ l_abeClientInformation p_abeClientInformation l_databaseConnectionInfoInterface p_databaseConnectionInfoInterface]
     (InitDb/jinit_0 this) (jinitfields this)
-        (JR/invoke this :jm_setHelper_1 (JR/scall 'InitDbHelperFactory :jm_getInstance_2 @l_abeClientInformation @l_databaseConnectionInfoInterface)))
+        (JR/invoke this :jm_setHelper_1 (JR/scall 'InitDbHelperFactory :jm_getInstance_2 l_abeClientInformation l_databaseConnectionInfoInterface)))
   this)
 
 (defn jnew_2 [p_abeClientInformation p_databaseConnectionInfoInterface ]

@@ -35,9 +35,9 @@
 
     
 (defn jinit_1 [this p_geographicMapCellHistoryArray]
-  (let [ l_geographicMapCellHistoryArray (volatile! p_geographicMapCellHistoryArray)]
+  (let [ l_geographicMapCellHistoryArray p_geographicMapCellHistoryArray]
     (GeographicMapCellHistoryProgressBase/jinit_0 this) (jinitfields this)
-        (JR/fset this :geographicMapCellHistoryArray @l_geographicMapCellHistoryArray)
+        (JR/fset this :geographicMapCellHistoryArray l_geographicMapCellHistoryArray)
         (JR/invoke this :jm_init_0))
   this)
 

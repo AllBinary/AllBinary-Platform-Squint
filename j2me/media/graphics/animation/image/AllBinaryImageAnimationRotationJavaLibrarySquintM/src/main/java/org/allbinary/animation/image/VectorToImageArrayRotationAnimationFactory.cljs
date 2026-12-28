@@ -34,8 +34,8 @@
 
     
 (defn jinit_3 [this p_vectorInfo p_basicColor p_animationBehaviorFactory]
-  (let [ l_vectorInfo (volatile! p_vectorInfo) l_basicColor (volatile! p_basicColor) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (BaseImageAnimationFactory/jinit_7 this (JR/invoke (JR/scall 'AnimationFrameToImageUtil :jm_getInstance_0) :jm_getInstanceTranslate_3 (JR/invoke @l_vectorInfo :jm_getWidth_0) (JR/invoke @l_vectorInfo :jm_getHeight_0) (JR/scall 'VectorAnimation :jm_createVectorAnimation_3 (JR/invoke @l_vectorInfo :jm_getPoints_0) @l_basicColor (JR/invoke @l_animationBehaviorFactory :jm_getOrCreateInstance_0))) (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) 0 0 0 0 @l_animationBehaviorFactory) (jinitfields this)
+  (let [ l_vectorInfo p_vectorInfo l_basicColor p_basicColor l_animationBehaviorFactory p_animationBehaviorFactory]
+        (BaseImageAnimationFactory/jinit_7 this (JR/invoke (JR/scall 'AnimationFrameToImageUtil :jm_getInstance_0) :jm_getInstanceTranslate_3 (JR/invoke l_vectorInfo :jm_getWidth_0) (JR/invoke l_vectorInfo :jm_getHeight_0) (JR/scall 'VectorAnimation :jm_createVectorAnimation_3 (JR/invoke l_vectorInfo :jm_getPoints_0) l_basicColor (JR/invoke l_animationBehaviorFactory :jm_getOrCreateInstance_0))) (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) 0 0 0 0 l_animationBehaviorFactory) (jinitfields this)
         (JR/invoke this :jm_init_0))
   this)
 
@@ -51,7 +51,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (if (or (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) 0)) (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) 0)))
             (do
             (AdjustedImageArrayRotationAnimation/jnew_6 (JR/fget this :imageArray) (JR/scall 'AngleInfo :jm_getInstance_1 (JR/i16 (JR/invoke this :jm_getAngleIncrement_0))) (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :TOTAL_ANGLE) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0)))
@@ -66,7 +66,7 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'VectorToImageArrayRotationAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

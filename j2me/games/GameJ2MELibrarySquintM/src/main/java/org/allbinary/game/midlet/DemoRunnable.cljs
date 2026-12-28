@@ -37,9 +37,9 @@
 
     
 (defn jinit_1 [this p_demoGameMidlet]
-  (let [ l_demoGameMidlet (volatile! p_demoGameMidlet)]
+  (let [ l_demoGameMidlet p_demoGameMidlet]
     nil (jinitfields this)
-        (JR/fset this :demoGameMidlet @l_demoGameMidlet)
+        (JR/fset this :demoGameMidlet l_demoGameMidlet)
         (JR/fset this :startDemoGameMidletEvent (DemoGameMidletEvent/jnew_2 (JR/fget this :demoGameMidlet) (JR/fget (JR/scall 'DemoGameMidletStateFactory :jm_getInstance_0) :START_DEMO))))
   this)
 

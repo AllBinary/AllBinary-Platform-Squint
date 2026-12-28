@@ -47,7 +47,7 @@
 
     
 (defn jm_process_1 [this p_display]
-  (let [ l_display (volatile! p_display)]
+  (let [ l_display p_display]
         nil))
 (JR/signature 'SWTRunnableProcessor :jm_process_1 "Lorg/eclipse/swt/widgets/Display;" 'jm_process_1)
 

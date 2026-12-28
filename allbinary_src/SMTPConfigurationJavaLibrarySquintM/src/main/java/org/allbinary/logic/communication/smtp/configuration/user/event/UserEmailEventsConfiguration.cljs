@@ -38,7 +38,7 @@
 (defn jinit_0 [this]
   (let []
     nil (jinitfields this)
-        (JR/invoke this :jm_init_0))
+        (UserEmailEventsConfiguration/jm_init_0 this))
   this)
 
 (defn jnew_0 []
@@ -46,9 +46,9 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
-        (JR/invoke this :jm_init_0))
+        (UserEmailEventsConfiguration/jm_init_0 this))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -69,18 +69,18 @@
 
     
 (defn jm_addUserEmailEventConfiguration_1 [this p_userEmailEventConfigurationInterface]
-  (let [ l_userEmailEventConfigurationInterface (volatile! p_userEmailEventConfigurationInterface)]
+  (let [ l_userEmailEventConfigurationInterface p_userEmailEventConfigurationInterface]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Adding: ") (JR/s (JR/invoke @l_userEmailEventConfigurationInterface :jm_log_0))) this "addUserEmailEventConfiguration")))
-        (JR/invoke (JR/fget this :emailEventHashMap) :jm_put_2 (JR/invoke @l_userEmailEventConfigurationInterface :jm_getName_0) @l_userEmailEventConfigurationInterface)))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Adding: ") (JR/s (JR/invoke l_userEmailEventConfigurationInterface :jm_log_0))) this "addUserEmailEventConfiguration")))
+        (JR/invoke (JR/fget this :emailEventHashMap) :jm_put_2 (JR/invoke l_userEmailEventConfigurationInterface :jm_getName_0) l_userEmailEventConfigurationInterface)))
 (JR/signature 'UserEmailEventsConfiguration :jm_addUserEmailEventConfiguration_1 "Lorg/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventConfigurationInterface;" 'jm_addUserEmailEventConfiguration_1)
 
     
 (defn jm_getEventListener_3 [this p_abeClientInformation p_userEmailEventNameData p_userInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_userEmailEventNameData (volatile! p_userEmailEventNameData) l_userInterface (volatile! p_userInterface) l_userEmailEventConfigurationInterface (volatile! nil)]
-        (vreset! l_userEmailEventConfigurationInterface (JR/invoke (JR/fget this :emailEventHashMap) :jm_get_1 (JR/to-string-of @l_userEmailEventNameData)))
-        (JR/scall 'UserEmailEventListenerFactory :jm_getInstance_3 @l_abeClientInformation @l_userEmailEventConfigurationInterface @l_userInterface)))
+  (let [ l_abeClientInformation p_abeClientInformation l_userEmailEventNameData p_userEmailEventNameData l_userInterface p_userInterface l_userEmailEventConfigurationInterface (volatile! nil)]
+        (vreset! l_userEmailEventConfigurationInterface (JR/invoke (JR/fget this :emailEventHashMap) :jm_get_1 (JR/to-string-of l_userEmailEventNameData)))
+        (JR/scall 'UserEmailEventListenerFactory :jm_getInstance_3 l_abeClientInformation @l_userEmailEventConfigurationInterface l_userInterface)))
 (JR/signature 'UserEmailEventsConfiguration :jm_getEventListener_3 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/logic/communication/smtp/event/UserEmailEventNameData;Lorg/allbinary/business/user/UserInterface;" 'jm_getEventListener_3)
 
 

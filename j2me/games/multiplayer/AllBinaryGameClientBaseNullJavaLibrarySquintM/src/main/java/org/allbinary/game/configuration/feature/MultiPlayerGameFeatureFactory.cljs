@@ -38,9 +38,9 @@
 
     
 (defn jm_addCommands_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType) l_gameCommandsFactory (volatile! nil) l_canvas (volatile! nil)]
+  (let [ l_anyType p_anyType l_gameCommandsFactory (volatile! nil) l_canvas (volatile! nil)]
         (vreset! l_gameCommandsFactory (JR/scall 'GameCommandsFactory :jm_getInstance_0))
-        (vreset! l_canvas @l_anyType)
+        (vreset! l_canvas l_anyType)
         (JR/invoke @l_canvas :jm_addCommand_1 (JR/fget @l_gameCommandsFactory :QUIT_COMMAND))))
 (JR/signature 'MultiPlayerGameFeatureFactory :jm_addCommands_1 "Ljava/lang/Object;" 'jm_addCommands_1)
 

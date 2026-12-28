@@ -42,10 +42,10 @@
 
     
 (defn jinit_2_oLjava_lang_String_Ljava_lang_String_ [this p_key p_value]
-  (let [ l_key (volatile! p_key) l_value (volatile! p_value)]
+  (let [ l_key p_key l_value p_value]
     nil (jinitfields this)
         (JR/fset this :hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke (JR/fget this :hashMap) :jm_put_2 (JR/afrom "String" 1 [@l_key]) (JR/afrom "String" 1 [@l_value])))
+        (JR/invoke (JR/fget this :hashMap) :jm_put_2 (JR/afrom "String" 1 [l_key]) (JR/afrom "String" 1 [l_value])))
   this)
 
 (declare jinit_2_oLjava_lang_String_Ljava_lang_String_ jinit_2_oALjava_lang_String_ALjava_lang_String_)
@@ -57,17 +57,17 @@
 
     
 (defn jinit_2_oALjava_lang_String_ALjava_lang_String_ [this p_keys p_values]
-  (let [ l_keys (volatile! p_keys) l_values (volatile! p_values)]
+  (let [ l_keys p_keys l_values p_values]
     nil (jinitfields this)
         (JR/fset this :hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke (JR/fget this :hashMap) :jm_put_2 @l_keys @l_values))
+        (JR/invoke (JR/fget this :hashMap) :jm_put_2 l_keys l_values))
   this)
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
-        (JR/fset this :hashMap @l_hashMap))
+        (JR/fset this :hashMap l_hashMap))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -75,13 +75,13 @@
 
     
 (defn jm_all_1 [this p_replace]
-  (let [ l_replace (volatile! p_replace)]
-        (JR/invoke this :jm_upTo_2 @l_replace java.lang.Integer/MIN_VALUE)))
+  (let [ l_replace p_replace]
+        (JR/invoke this :jm_upTo_2 l_replace java.lang.Integer/MIN_VALUE)))
 (JR/signature 'Replace :jm_all_1 "Ljava/lang/String;" 'jm_all_1)
 
     
 (defn jm_upTo_2 [this p_replace p_total]
-  (let [ l_replace (volatile! p_replace) l_total (volatile! p_total) l_newStringBuffer (volatile! nil) l_totalNumberOfReplaces (volatile! nil) l_keys (volatile! nil) l_values (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_foundTotal (volatile! nil) l_index (volatile! nil) l_nextKey (volatile! nil) l_end (volatile! nil) l_nextSecondKey (volatile! nil) l_begin2 (volatile! nil) l_begin (volatile! nil) l_end2 (volatile! nil) l_index2 (volatile! nil)]
+  (let [ l_replace (volatile! p_replace) l_total p_total l_newStringBuffer (volatile! nil) l_totalNumberOfReplaces (volatile! nil) l_keys (volatile! nil) l_values (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_foundTotal (volatile! nil) l_index (volatile! nil) l_nextKey (volatile! nil) l_end (volatile! nil) l_nextSecondKey (volatile! nil) l_begin2 (volatile! nil) l_begin (volatile! nil) l_end2 (volatile! nil) l_index2 (volatile! nil)]
         (vreset! l_newStringBuffer (StringMaker/jnew_0))
         (vreset! l_totalNumberOfReplaces 0)
         (vreset! l_keys nil)
@@ -128,7 +128,7 @@
                             (JR/invoke @l_newStringBuffer :jm_append_1 (JR/invoke @l_replace :jm_substring_2 @l_end2 (JR/slength @l_replace)))
                             (vreset! l_replace (JR/to-string-of @l_newStringBuffer))))))
                     (JR/vinc l_totalNumberOfReplaces 1 :int false)
-                    (if (and (not (== @l_total java.lang.Integer/MIN_VALUE)) (>= @l_totalNumberOfReplaces @l_total))
+                    (if (and (not (== l_total java.lang.Integer/MIN_VALUE)) (>= @l_totalNumberOfReplaces l_total))
                         (do
                         (JR/jbreak))))
                     (do
@@ -179,7 +179,7 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_stringUtil (volatile! nil) l_appUrlGlobals (volatile! nil) l_testString (volatile! nil) l_replace (volatile! nil) l_replaceCat (volatile! nil) l_e (volatile! nil)]
+  (let [this nil l_args p_args l_stringUtil (volatile! nil) l_appUrlGlobals (volatile! nil) l_testString (volatile! nil) l_replace (volatile! nil) l_replaceCat (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
             (vreset! l_appUrlGlobals (AppUrlGlobals/jnew_0))

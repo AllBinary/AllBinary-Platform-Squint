@@ -34,11 +34,11 @@
 
     
 (defn jinit_1 [this p_keyAsString]
-  (let [ l_keyAsString (volatile! p_keyAsString) l_key (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_keyAsString p_keyAsString l_key (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_key (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_BYTE_ARRAY))
         (try (do
-            (vreset! l_key (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_getByteArray_1 @l_keyAsString)))
+            (vreset! l_key (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_getByteArray_1 l_keyAsString)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -51,9 +51,9 @@
 
     
 (defn jm_encrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array) l_e (volatile! nil)](JR/method
+  (let [ l_array p_array l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (JR/invoke this :jm_mutilate_1 @l_array)))
+            (JR/jreturn (JR/invoke this :jm_mutilate_1 l_array)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_putOE_4 "Encrypt Failed" this "encrypt" @l_e)
@@ -62,9 +62,9 @@
 
     
 (defn jm_decrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array) l_e (volatile! nil)](JR/method
+  (let [ l_array p_array l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (JR/invoke this :jm_mutilate_1 @l_array)))
+            (JR/jreturn (JR/invoke this :jm_mutilate_1 l_array)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_putOE_4 "decrypt Failed" this "decrypt" @l_e)

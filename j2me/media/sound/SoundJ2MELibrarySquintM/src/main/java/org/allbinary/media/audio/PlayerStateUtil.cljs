@@ -59,20 +59,20 @@
 
     
 (defn jm_convert_1 [this p_state]
-  (let [ l_state (volatile! p_state)](JR/method
-        (if (JR/eq @l_state (JR/sget 'Player "UNREALIZED"))
+  (let [ l_state p_state](JR/method
+        (if (JR/eq l_state (JR/sget 'Player "UNREALIZED"))
             (do
             (JR/jreturn (JR/fget this :UNREALIZED)))
-            (if (JR/eq @l_state (JR/sget 'Player "REALIZED"))
+            (if (JR/eq l_state (JR/sget 'Player "REALIZED"))
             (do
             (JR/jreturn (JR/fget this :REALIZED)))
-            (if (JR/eq @l_state (JR/sget 'Player "PREFETCHED"))
+            (if (JR/eq l_state (JR/sget 'Player "PREFETCHED"))
             (do
             (JR/jreturn (JR/fget this :PREFETCHED)))
-            (if (JR/eq @l_state (JR/sget 'Player "STARTED"))
+            (if (JR/eq l_state (JR/sget 'Player "STARTED"))
             (do
             (JR/jreturn (JR/fget this :STARTED)))
-            (if (JR/eq @l_state (JR/sget 'Player "CLOSED"))
+            (if (JR/eq l_state (JR/sget 'Player "CLOSED"))
             (do
             (JR/jreturn (JR/fget this :CLOSED))))))))
         (JR/fget (JR/fget this :commonStrings) :UNKNOWN))))

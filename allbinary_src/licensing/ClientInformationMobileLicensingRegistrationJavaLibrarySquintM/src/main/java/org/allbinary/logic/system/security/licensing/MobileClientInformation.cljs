@@ -39,8 +39,8 @@
 
     
 (defn jinit_4 [this p_name p_version p_specialName p_shortName]
-  (let [ l_name (volatile! p_name) l_version (volatile! p_version) l_specialName (volatile! p_specialName) l_shortName (volatile! p_shortName) l_string (volatile! nil) l_number (volatile! nil) l_commonStrings (volatile! nil)]
-        (AbeClientInformation/jinit_4 this @l_name @l_version (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_specialName) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE)) :jm_append_1 (JR/invoke (JR/scall 'PartnerIdentifierFileUtil :jm_getInstance_0) :jm_get_0))) @l_shortName) (jinitfields this)
+  (let [ l_name p_name l_version p_version l_specialName p_specialName l_shortName p_shortName l_string (volatile! nil) l_number (volatile! nil) l_commonStrings (volatile! nil)]
+        (AbeClientInformation/jinit_4 this l_name l_version (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 l_specialName) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE)) :jm_append_1 (JR/invoke (JR/scall 'PartnerIdentifierFileUtil :jm_getInstance_0) :jm_get_0))) l_shortName) (jinitfields this)
         (vreset! l_string (JR/invoke this :jm_getSpecialName_0))
         (vreset! l_number (JR/invoke @l_string :jm_substring_1 (int (JR/unchecked-subtract (JR/slength @l_string) 1))))
         (if (nil? (java.lang.Integer/getInteger @l_number))

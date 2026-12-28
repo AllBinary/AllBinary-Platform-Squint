@@ -38,9 +38,9 @@
 
     
 (defn jinit_1 [this p_itemHashMap]
-  (let [ l_itemHashMap (volatile! p_itemHashMap)]
-        (BasicItem/jinit_1 this @l_itemHashMap) (jinitfields this)
-        (JR/invoke this :jm_setData_1 @l_itemHashMap))
+  (let [ l_itemHashMap p_itemHashMap]
+        (BasicItem/jinit_1 this l_itemHashMap) (jinitfields this)
+        (Item/jm_setData_1 this l_itemHashMap))
   this)
 
 (defn jnew_1 [p_itemHashMap ]
@@ -63,55 +63,55 @@
 
     
 (defn jm_setData_1 [this p_itemHashMap]
-  (let [ l_itemHashMap (volatile! p_itemHashMap)]
-        (JR/fset this :group (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'ShippingMethodData "GROUP")))
-        (JR/fset this :tax (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'OrderHistoryData "TAX")))
-        (JR/fset this :shippingType (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'ShippingMethodData "NAME")))
-        (JR/fset this :shippingCost (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'ShippingMethodData "COST")))
-        (JR/fset this :shippedDate (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'OrderHistoryData "SHIPPEDDATE")))
-        (JR/invoke @l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "NAME") (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "NAME")))
-        (JR/invoke @l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "STREET") (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "STREET")))
-        (JR/invoke @l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "CITY") (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "CITY")))
-        (JR/invoke @l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "STATE") (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "STATE")))
-        (JR/invoke @l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "CODE") (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "CODE")))
-        (JR/invoke @l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "COUNTRY") (JR/invoke @l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "COUNTRY")))
-        (JR/fset this :shippingAddress (StreetAddress/jnew_1 @l_itemHashMap))))
+  (let [ l_itemHashMap p_itemHashMap]
+        (JR/fset this :group (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'ShippingMethodData "GROUP")))
+        (JR/fset this :tax (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'OrderHistoryData "TAX")))
+        (JR/fset this :shippingType (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'ShippingMethodData "NAME")))
+        (JR/fset this :shippingCost (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'ShippingMethodData "COST")))
+        (JR/fset this :shippedDate (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'OrderHistoryData "SHIPPEDDATE")))
+        (JR/invoke l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "NAME") (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "NAME")))
+        (JR/invoke l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "STREET") (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "STREET")))
+        (JR/invoke l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "CITY") (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "CITY")))
+        (JR/invoke l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "STATE") (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "STATE")))
+        (JR/invoke l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "CODE") (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "CODE")))
+        (JR/invoke l_itemHashMap :jm_put_2 (JR/sget 'StreetAddressData "COUNTRY") (JR/invoke l_itemHashMap :jm_get_1 (JR/sget 'ShippingAddressData "COUNTRY")))
+        (JR/fset this :shippingAddress (StreetAddress/jnew_1 l_itemHashMap))))
 (JR/signature 'Item :jm_setData_1 "Ljava/util/HashMap;" 'jm_setData_1)
 
     
 (defn jm_setGroup_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :group @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :group l_value)))
 (JR/signature 'Item :jm_setGroup_1 "Ljava/lang/String;" 'jm_setGroup_1)
 
     
 (defn jm_setTax_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :tax @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :tax l_value)))
 (JR/signature 'Item :jm_setTax_1 "Ljava/lang/String;" 'jm_setTax_1)
 
     
 (defn jm_setShippingType_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :shippingType @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :shippingType l_value)))
 (JR/signature 'Item :jm_setShippingType_1 "Ljava/lang/String;" 'jm_setShippingType_1)
 
     
 (defn jm_setShippingCost_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :shippingCost @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :shippingCost l_value)))
 (JR/signature 'Item :jm_setShippingCost_1 "Ljava/lang/String;" 'jm_setShippingCost_1)
 
     
 (defn jm_setShippingAddress_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :shippingAddress @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :shippingAddress l_value)))
 (JR/signature 'Item :jm_setShippingAddress_1 "Lorg/allbinary/business/user/address/StreetAddress;" 'jm_setShippingAddress_1)
 
     
 (defn jm_setSpecial_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :special @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :special l_value)))
 (JR/signature 'Item :jm_setSpecial_1 "Ljava/lang/String;" 'jm_setSpecial_1)
 
     

@@ -54,22 +54,22 @@
 
     
 (defn jm_getInstance_3_oLorg_allbinary_logic_system_security_licensing_AbeClientInformationInterface_Ljava_lang_String_Lorg_allbinary_logic_visual_transform_info_TransformInfoInterface_ [this p_abeClientInformation p_viewName p_ownerTransformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_viewName (volatile! p_viewName) l_ownerTransformInfoInterface (volatile! p_ownerTransformInfoInterface) l_ownerTransformInfoHttpInterface (volatile! nil) l_transformInfoEntity (volatile! nil) l_transformInfoInterface (volatile! nil) l_anyType (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_viewName p_viewName l_ownerTransformInfoInterface p_ownerTransformInfoInterface l_ownerTransformInfoHttpInterface (volatile! nil) l_transformInfoEntity (volatile! nil) l_transformInfoInterface (volatile! nil) l_anyType (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORY))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Creating Transform: ") (JR/s @l_viewName)) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
-            (vreset! l_ownerTransformInfoHttpInterface @l_ownerTransformInfoInterface)
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Creating Transform: ") (JR/s l_viewName)) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
+            (vreset! l_ownerTransformInfoHttpInterface l_ownerTransformInfoInterface)
             (vreset! l_transformInfoEntity (JR/scall 'TransformInfoEntityBuilder :jm_getInstance_0))
-            (vreset! l_transformInfoInterface (JR/invoke @l_transformInfoEntity :jm_get_3 @l_viewName (JR/invoke @l_ownerTransformInfoHttpInterface :jm_getPropertiesHashMap_0) (JR/invoke @l_ownerTransformInfoHttpInterface :jm_getPageContext_0)))
+            (vreset! l_transformInfoInterface (JR/invoke @l_transformInfoEntity :jm_get_3 l_viewName (JR/invoke @l_ownerTransformInfoHttpInterface :jm_getPropertiesHashMap_0) (JR/invoke @l_ownerTransformInfoHttpInterface :jm_getPageContext_0)))
             (if (nil? @l_transformInfoInterface)
                 (do
-                (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No Such View In DB: ") (JR/s @l_viewName))))))
+                (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No Such View In DB: ") (JR/s l_viewName))))))
             (JR/invoke @l_transformInfoInterface :jm_setChild_0)
-            (vreset! l_anyType (JR/invoke (JR/scall 'TransformInfoObjectFactory :jm_getInstance_0) :jm_getInstance_2 @l_abeClientInformation @l_transformInfoInterface))
+            (vreset! l_anyType (JR/invoke (JR/scall 'TransformInfoObjectFactory :jm_getInstance_0) :jm_getInstance_2 l_abeClientInformation @l_transformInfoInterface))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORY))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Created Transform: ") (JR/s @l_viewName)) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Created Transform: ") (JR/s l_viewName)) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
             (JR/jreturn @l_anyType))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -85,23 +85,23 @@
 
     
 (defn jm_getInstance_3_oLorg_allbinary_logic_system_security_licensing_AbeClientInformationInterface_Ljava_util_HashMap_Ljavax_servlet_jsp_PageContext_ [this p_abeClientInformation p_propertiesHashMap p_pageContext]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_transformInfoData (volatile! nil) l_transformInfoEntity (volatile! nil) l_transformInfoInterface (volatile! nil) l_anyType (volatile! nil) l_stringBuffer (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_transformInfoData (volatile! nil) l_transformInfoEntity (volatile! nil) l_transformInfoInterface (volatile! nil) l_anyType (volatile! nil) l_stringBuffer (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_transformInfoData (JR/scall 'TransformInfoData :jm_getInstance_0))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORY))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Creating Transform: ") (JR/s (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)))) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Creating Transform: ") (JR/s (JR/invoke l_propertiesHashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)))) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
             (vreset! l_transformInfoEntity (JR/scall 'TransformInfoEntityBuilder :jm_getInstance_0))
-            (vreset! l_transformInfoInterface (JR/invoke @l_transformInfoEntity :jm_get_3 (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)) @l_propertiesHashMap @l_pageContext))
+            (vreset! l_transformInfoInterface (JR/invoke @l_transformInfoEntity :jm_get_3 (JR/invoke l_propertiesHashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)) l_propertiesHashMap l_pageContext))
             (if (some? @l_transformInfoInterface)
                 (do
-                (JR/invoke @l_transformInfoInterface :jm_override_1 @l_propertiesHashMap))
+                (JR/invoke @l_transformInfoInterface :jm_override_1 l_propertiesHashMap))
                 (do
-                (vreset! l_transformInfoInterface (JR/scall 'TransformInfoHttpFactory :jm_getInstance_2 @l_propertiesHashMap @l_pageContext))))
-            (vreset! l_anyType (JR/invoke (JR/scall 'TransformInfoObjectFactory :jm_getInstance_0) :jm_getInstance_2 @l_abeClientInformation @l_transformInfoInterface))
+                (vreset! l_transformInfoInterface (JR/scall 'TransformInfoHttpFactory :jm_getInstance_2 l_propertiesHashMap l_pageContext))))
+            (vreset! l_anyType (JR/invoke (JR/scall 'TransformInfoObjectFactory :jm_getInstance_0) :jm_getInstance_2 l_abeClientInformation @l_transformInfoInterface))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORY))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Created Transform: ") (JR/s (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)))) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Created Transform: ") (JR/s (JR/invoke l_propertiesHashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)))) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
             (JR/jreturn @l_anyType))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -109,7 +109,7 @@
                 (do
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "Failed To Get Instance: ")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME)))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME)))
                 (JR/invoke @l_stringBuffer :jm_append_1 "->TransformFactory")
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE) @l_e)))
             (JR/jthrow @l_e)) :else (throw jt))))))))
@@ -117,15 +117,15 @@
 
     
 (defn jm_getInstance_2 [this p_abeClientInformation p_transformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface) l_anyType (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface l_anyType (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORY))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Creating Transform: ") (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))) this "getInstance(TransformInfoInterface)")))
-            (vreset! l_anyType (JR/invoke (JR/scall 'TransformInfoObjectFactory :jm_getInstance_0) :jm_getInstance_2 @l_abeClientInformation @l_transformInfoInterface))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Creating Transform: ") (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))) this "getInstance(TransformInfoInterface)")))
+            (vreset! l_anyType (JR/invoke (JR/scall 'TransformInfoObjectFactory :jm_getInstance_0) :jm_getInstance_2 l_abeClientInformation l_transformInfoInterface))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORY))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Created Transform: ") (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))) this "getInstance(TransformInfoInterface)")))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Created Transform: ") (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))) this "getInstance(TransformInfoInterface)")))
             (JR/jreturn @l_anyType))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

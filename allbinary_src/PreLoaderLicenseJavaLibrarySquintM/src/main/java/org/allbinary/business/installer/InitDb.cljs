@@ -55,7 +55,7 @@
 
     
 (defn jinit_1 [this p_dbConnectionInfo]
-  (let [ l_dbConnectionInfo (volatile! p_dbConnectionInfo)]
+  (let [ l_dbConnectionInfo p_dbConnectionInfo]
     nil (jinitfields this)
         nil)
   this)
@@ -65,8 +65,8 @@
 
     
 (defn jm_setHelper_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/fset this :anyType @l_anyType)))
+  (let [ l_anyType p_anyType]
+        (JR/fset this :anyType l_anyType)))
 (JR/signature 'InitDb :jm_setHelper_1 "Ljava/lang/Object;" 'jm_setHelper_1)
 
     

@@ -33,8 +33,8 @@
 
     
 (defn jinit_4 [this p_bufferedImage p_minX p_maxX p_y]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_minX (volatile! p_minX) l_maxX (volatile! p_maxX) l_y (volatile! p_y)]
-        (MeteredGameObject/jinit_4 this @l_bufferedImage @l_minX @l_maxX @l_y) (jinitfields this))
+  (let [ l_bufferedImage p_bufferedImage l_minX p_minX l_maxX p_maxX l_y p_y]
+        (MeteredGameObject/jinit_4 this l_bufferedImage l_minX l_maxX l_y) (jinitfields this))
   this)
 
 (defn jnew_4 [p_bufferedImage p_minX p_maxX p_y ]

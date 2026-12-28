@@ -37,10 +37,10 @@
 
     
 (defn jinit_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
+  (let [ l_basicColor p_basicColor]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :foregroundBasicColor @l_basicColor)
-        (JR/fset this :foregroundColor (JR/invoke @l_basicColor :jm_intValue_0)))
+        (JR/fset this :foregroundBasicColor l_basicColor)
+        (JR/fset this :foregroundColor (JR/invoke l_basicColor :jm_intValue_0)))
   this)
 
 (defn jnew_1 [p_basicColor ]
@@ -48,18 +48,18 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_list (volatile! nil) l_touchButton (volatile! nil) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_list (volatile! nil) l_touchButton (volatile! nil) l_index (volatile! nil)]
         (vreset! l_list (JR/invoke (JR/fget this :touchButtonFactory) :jm_getList_0))
-        (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 @l_graphics (JR/fget this :foregroundBasicColor) (JR/fget this :foregroundColor))
+        (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 l_graphics (JR/fget this :foregroundBasicColor) (JR/fget this :foregroundColor))
         (vreset! l_touchButton nil)
         (do (vreset! l_index (JR/invoke @l_list :jm_size_0))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
             (vreset! l_touchButton (JR/aget* (JR/fget @l_list :objectArray) @l_index))
-            (JR/invoke @l_touchButton :jm_paint_1 @l_graphics)))
+            (JR/invoke @l_touchButton :jm_paint_1 l_graphics)))
         (do (vreset! l_index (JR/invoke @l_list :jm_size_0))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
             (vreset! l_touchButton (JR/aget* (JR/fget @l_list :objectArray) @l_index))
-            (JR/invoke @l_touchButton :jm_paintHint_1 @l_graphics)))))
+            (JR/invoke @l_touchButton :jm_paintHint_1 l_graphics)))))
 (JR/signature 'TouchButtonsPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

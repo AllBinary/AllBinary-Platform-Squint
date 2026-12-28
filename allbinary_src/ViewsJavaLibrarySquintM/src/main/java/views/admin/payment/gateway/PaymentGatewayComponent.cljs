@@ -34,9 +34,9 @@
 
     
 (defn jinit_2 [this p_transformInfoInterface p_paymentGatewayInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_paymentGatewayInterface (volatile! p_paymentGatewayInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
-        (JR/fset this :paymentGatewayInterface @l_paymentGatewayInterface))
+  (let [ l_transformInfoInterface p_transformInfoInterface l_paymentGatewayInterface p_paymentGatewayInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
+        (JR/fset this :paymentGatewayInterface l_paymentGatewayInterface))
   this)
 
 (defn jnew_2 [p_transformInfoInterface p_paymentGatewayInterface ]

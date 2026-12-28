@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
     (LocationPaintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :value @l_value))
+        (JR/fset this :value l_value))
   this)
 
 (defn jnew_1 [p_value ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :value) @l_x @l_y 0)))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke l_graphics :jm_drawString_4 (JR/fget this :value) l_x l_y 0)))
 (JR/signature 'StringLocationPaintable :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

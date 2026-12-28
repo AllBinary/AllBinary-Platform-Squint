@@ -69,8 +69,8 @@
 
     
 (defn jm_setDamage_1 [this p_damage]
-  (let [ l_damage (volatile! p_damage)]
-        (JR/fset this :damage @l_damage)))
+  (let [ l_damage p_damage]
+        (JR/fset this :damage l_damage)))
 (JR/signature 'UnitTechnologySingletonFactory :jm_setDamage_1 "I" 'jm_setDamage_1)
 
     
@@ -80,8 +80,8 @@
 
     
 (defn jm_setHealth_1 [this p_health]
-  (let [ l_health (volatile! p_health)]
-        (JR/fset this :health @l_health)))
+  (let [ l_health p_health]
+        (JR/fset this :health l_health)))
 (JR/signature 'UnitTechnologySingletonFactory :jm_setHealth_1 "I" 'jm_setHealth_1)
 
     
@@ -91,8 +91,8 @@
 
     
 (defn jm_setReload_1 [this p_reload]
-  (let [ l_reload (volatile! p_reload)]
-        (JR/fset this :reload @l_reload)))
+  (let [ l_reload p_reload]
+        (JR/fset this :reload l_reload)))
 (JR/signature 'UnitTechnologySingletonFactory :jm_setReload_1 "I" 'jm_setReload_1)
 
     
@@ -102,8 +102,8 @@
 
     
 (defn jm_setRepair_1 [this p_repair]
-  (let [ l_repair (volatile! p_repair)]
-        (JR/fset this :repair @l_repair)))
+  (let [ l_repair p_repair]
+        (JR/fset this :repair l_repair)))
 (JR/signature 'UnitTechnologySingletonFactory :jm_setRepair_1 "I" 'jm_setRepair_1)
 
     
@@ -113,8 +113,8 @@
 
     
 (defn jm_setSpeed_1 [this p_speed]
-  (let [ l_speed (volatile! p_speed)]
-        (JR/fset this :speed @l_speed)))
+  (let [ l_speed p_speed]
+        (JR/fset this :speed l_speed)))
 (JR/signature 'UnitTechnologySingletonFactory :jm_setSpeed_1 "I" 'jm_setSpeed_1)
 
 

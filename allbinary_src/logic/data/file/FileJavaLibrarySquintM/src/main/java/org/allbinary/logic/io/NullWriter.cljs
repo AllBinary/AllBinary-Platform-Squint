@@ -42,7 +42,7 @@
 
     
 (defn jm_write_1_oI [this p_c]
-  (let [ l_c (volatile! p_c)]
+  (let [ l_c p_c]
         nil))
 (JR/signature 'NullWriter :jm_write_1 "I" 'jm_write_1_oI)
 
@@ -52,7 +52,7 @@
 
     
 (defn jm_write_3_oACII [this p_cbuf p_off p_len]
-  (let [ l_cbuf (volatile! p_cbuf) l_off (volatile! p_off) l_len (volatile! p_len)]
+  (let [ l_cbuf p_cbuf l_off p_off l_len p_len]
         nil))
 (JR/signature 'NullWriter :jm_write_3 "[CII" 'jm_write_3_oACII)
 
@@ -62,13 +62,13 @@
 
     
 (defn jm_write_1_oLjava_lang_String_ [this p_str]
-  (let [ l_str (volatile! p_str)]
+  (let [ l_str p_str]
         nil))
 (JR/signature 'NullWriter :jm_write_1 "Ljava/lang/String;" 'jm_write_1_oLjava_lang_String_)
 
     
 (defn jm_write_3_oLjava_lang_String_II [this p_str p_off p_len]
-  (let [ l_str (volatile! p_str) l_off (volatile! p_off) l_len (volatile! p_len)]
+  (let [ l_str p_str l_off p_off l_len p_len]
         nil))
 (JR/signature 'NullWriter :jm_write_3 "Ljava/lang/String;II" 'jm_write_3_oLjava_lang_String_II)
 

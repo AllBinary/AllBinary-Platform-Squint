@@ -49,22 +49,22 @@
 
     
 (defn jm_getCurrentOverCellType_1 [this p_geographicMap]
-  (let [ l_geographicMap (volatile! p_geographicMap) l_geographicMapCellPosition (volatile! nil)]
+  (let [ l_geographicMap p_geographicMap l_geographicMapCellPosition (volatile! nil)]
         (vreset! l_geographicMapCellPosition (JR/fget this :currentGeographicMapCellPosition))
         (if (not (JR/eq @l_geographicMapCellPosition (JR/fget this :previousGeographicMapCellPosition)))
             (do
-            (JR/fset this :currentCellType (JR/invoke @l_geographicMap :jm_getCellTypeAt_1 @l_geographicMapCellPosition))))
+            (JR/fset this :currentCellType (JR/invoke l_geographicMap :jm_getCellTypeAt_1 @l_geographicMapCellPosition))))
         (JR/fget this :currentCellType)))
 (JR/signature 'GeographicMapCellPositionTracking :jm_getCurrentOverCellType_1 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_getCurrentOverCellType_1)
 
     
 (defn jm_updateStart_2 [this p_gameCanvasInterface p_layer]
-  (let [ l_gameCanvasInterface (volatile! p_gameCanvasInterface) l_layer (volatile! p_layer) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil)](JR/method
-        (if (not (JR/eq @l_gameCanvasInterface (JR/sget 'SimpleGeographicMapCellPositionFactory "NULL_GEOGRAPHIC_MAP_CELL_POSITION")))
+  (let [ l_gameCanvasInterface p_gameCanvasInterface l_layer p_layer l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil)](JR/method
+        (if (not (JR/eq l_gameCanvasInterface (JR/sget 'SimpleGeographicMapCellPositionFactory "NULL_GEOGRAPHIC_MAP_CELL_POSITION")))
             (do
-            (vreset! l_geographicMapCompositeInterface (JR/invoke @l_gameCanvasInterface :jm_getLayerManager_0))
+            (vreset! l_geographicMapCompositeInterface (JR/invoke l_gameCanvasInterface :jm_getLayerManager_0))
             (vreset! l_geographicMapInterface (JR/aget* (JR/invoke @l_geographicMapCompositeInterface :jm_getGeographicMapInterface_0) 0))
-            (JR/fset this :newGeographicMapCellPosition (JR/invoke @l_geographicMapInterface :jm_getCellPositionAtXY_2 (int (JR/unchecked-add (JR/invoke @l_layer :jm_getXP_0) (JR/invoke @l_layer :jm_getHalfWidth_0))) (int (JR/unchecked-add (JR/invoke @l_layer :jm_getYP_0) (JR/invoke @l_layer :jm_getHalfHeight_0)))))
+            (JR/fset this :newGeographicMapCellPosition (JR/invoke @l_geographicMapInterface :jm_getCellPositionAtXY_2 (int (JR/unchecked-add (JR/invoke l_layer :jm_getXP_0) (JR/invoke l_layer :jm_getHalfWidth_0))) (int (JR/unchecked-add (JR/invoke l_layer :jm_getYP_0) (JR/invoke l_layer :jm_getHalfHeight_0)))))
             (if (not (JR/eq (JR/fget this :newGeographicMapCellPosition) (JR/fget this :currentGeographicMapCellPosition)))
                 (do
                 (JR/fset this :currentGeographicMapCellPosition (JR/fget this :newGeographicMapCellPosition))

@@ -51,9 +51,9 @@
 
     
 (defn jinit_1_oLjavax_servlet_http_HttpServletRequest_ [this p_request]
-  (let [ l_request (volatile! p_request)]
+  (let [ l_request p_request]
     nil (jinitfields this)
-        (JR/fset this :map (JR/invoke @l_request :jm_getParameterMap_0))
+        (JR/fset this :map (JR/invoke l_request :jm_getParameterMap_0))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "RequestParams Size: ") (JR/s (JR/invoke (JR/invoke (JR/invoke this :jm_getMap_0) :jm_keySet_0) :jm_size_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))
   this)
 
@@ -66,16 +66,16 @@
 
     
 (defn jinit_1_oLjavax_servlet_jsp_PageContext_ [this p_pageContext]
-  (let [ l_pageContext (volatile! p_pageContext)]
+  (let [ l_pageContext p_pageContext]
     nil (jinitfields this)
-        (JR/fset this :map (JR/invoke (JR/invoke @l_pageContext :jm_getRequest_0) :jm_getParameterMap_0))
+        (JR/fset this :map (JR/invoke (JR/invoke l_pageContext :jm_getRequest_0) :jm_getParameterMap_0))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Request Params Size: ") (JR/s (JR/invoke (JR/invoke (JR/invoke this :jm_getMap_0) :jm_keySet_0) :jm_size_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))
   this)
 
     
 (defn jm_setMap_1 [this p_map]
-  (let [ l_map (volatile! p_map)]
-        (JR/fset this :map @l_map)))
+  (let [ l_map p_map]
+        (JR/fset this :map l_map)))
 (JR/signature 'RequestParams :jm_setMap_1 "Ljava/util/Map;" 'jm_setMap_1)
 
     
@@ -85,9 +85,9 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_stringBuffer (volatile! nil) l_keys (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_key (volatile! nil) l_values (volatile! nil) l_i (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_node (volatile! nil) l_stringBuffer (volatile! nil) l_keys (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_key (volatile! nil) l_values (volatile! nil) l_i (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'RequestData "REQUEST")))
+            (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'RequestData "REQUEST")))
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (vreset! l_keys (JR/invoke (JR/fget this :map) :jm_keySet_0))
             (vreset! l_keyArray (JR/invoke @l_keys :jm_toArray_0))
@@ -102,7 +102,7 @@
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :VALUE))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/aget* @l_values 0))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "toXmlNode(document)")
-                (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_4 @l_document (JR/sget 'RequestData "PARAMETER") (JR/new-string @l_key) (JR/new-string (JR/aget* @l_values 0))))))
+                (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_4 l_document (JR/sget 'RequestData "PARAMETER") (JR/new-string @l_key) (JR/new-string (JR/aget* @l_values 0))))))
             (JR/jreturn @l_node))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

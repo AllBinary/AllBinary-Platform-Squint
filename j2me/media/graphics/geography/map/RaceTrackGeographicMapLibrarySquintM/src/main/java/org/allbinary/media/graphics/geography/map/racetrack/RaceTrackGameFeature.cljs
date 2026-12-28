@@ -39,8 +39,8 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (GameFeature/jinit_1 this @l_name) (jinitfields this))
+  (let [ l_name p_name]
+        (GameFeature/jinit_1 this l_name) (jinitfields this))
   this)
 
 (defn jnew_1 [p_name ]

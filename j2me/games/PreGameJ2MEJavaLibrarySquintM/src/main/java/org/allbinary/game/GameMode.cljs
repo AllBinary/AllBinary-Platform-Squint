@@ -45,9 +45,9 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/invoke this :jm_setName_1 @l_name))
+        (GameMode/jm_setName_1 this l_name))
   this)
 
 (defn jnew_1 [p_name ]
@@ -55,8 +55,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'GameMode :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     

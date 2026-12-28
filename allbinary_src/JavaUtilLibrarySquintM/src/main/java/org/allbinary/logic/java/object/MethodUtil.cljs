@@ -41,11 +41,11 @@
 
     
 (defn jm_viewAll_2 [p_myClass p_lineBreak]
-  (let [this nil l_myClass (volatile! p_myClass) l_lineBreak (volatile! p_lineBreak) l_stringBuffer (volatile! nil) l_method (volatile! nil) l_index (volatile! nil)]
+  (let [this nil l_myClass p_myClass l_lineBreak p_lineBreak l_stringBuffer (volatile! nil) l_method (volatile! nil) l_index (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (vreset! l_method (JR/invoke @l_myClass :jm_getMethods_0))
+        (vreset! l_method (JR/invoke l_myClass :jm_getMethods_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "Methods: ")
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_lineBreak)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_lineBreak)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/alen @l_method)) (do (JR/vinc l_index 1 :int false))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/invoke (JR/aget* @l_method @l_index) :jm_getReturnType_0) :jm_getName_0))
@@ -54,7 +54,7 @@
             (JR/invoke @l_stringBuffer :jm_append_1 "(")
             (JR/scall 'ParamsUtil :jm_viewParams_1 (JR/invoke (JR/aget* @l_method @l_index) :jm_getParameterTypes_0))
             (JR/invoke @l_stringBuffer :jm_append_1 ")")
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_lineBreak)))
+            (JR/invoke @l_stringBuffer :jm_append_1 l_lineBreak)))
         (JR/to-string-of @l_stringBuffer)))
 
 

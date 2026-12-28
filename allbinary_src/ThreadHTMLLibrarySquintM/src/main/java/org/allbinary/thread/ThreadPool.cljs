@@ -31,6 +31,7 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
   (JR/fdefault this :commonStrings nil)
   (JR/fdefault this :NULL_RUNNABLE nil)
@@ -41,6 +42,7 @@
   (JR/fdefault this :numThreads 0)
   (JR/fdefault this :runningTask false)
   (JR/fdefault this :currentPriorityRunnable nil)
+    (JR/fset this :lockObject (JR/jvm-new java.lang.Object))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :NULL_RUNNABLE (JR/scall 'NullRunnable :jm_getInstance_0))
@@ -52,7 +54,7 @@
 
     
 (defn jinit_3 [this p_poolName p_numThreads p_priority]
-  (let [ l_poolName (volatile! p_poolName) l_numThreads (volatile! p_numThreads) l_priority (volatile! p_priority)]
+  (let [ l_poolName p_poolName l_numThreads p_numThreads l_priority p_priority]
     nil (jinitfields this)
         nil)
   this)
@@ -95,62 +97,67 @@
 
     
 (defn jm_runTaskWithPriority_1 [this p_task]
-  (JR/locking this (let [ l_task (volatile! p_task) l_size (volatile! nil) l_runnable (volatile! nil) l_lowerPriorityRunnable (volatile! nil) l_index (volatile! nil)]
-        (if (not (JR/fget this :isAlive))
-            (do
-            (JR/invoke this :jm_init_0)))
-        (if (some? @l_task)
-            (do
-            (vreset! l_size (JR/invoke (JR/fget this :taskQueue) :jm_size_0))
-            (vreset! l_runnable nil)
-            (vreset! l_lowerPriorityRunnable (JR/fget (JR/fget this :threadObjectUtil) :NULL_PRIORITY_RUNNABLE))
-            (do (vreset! l_index 0)
-                (JR/jfor true false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-                (vreset! l_runnable (JR/invoke (JR/fget this :taskQueue) :jm_get_1 @l_index))
-                (if (> (JR/invoke @l_runnable :jm_getPriority_0) (JR/invoke @l_task :jm_getPriority_0))
+  (let [ l_task p_task l_size (volatile! nil) l_runnable (volatile! nil) l_lowerPriorityRunnable (volatile! nil) l_index (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (if (not (JR/fget this :isAlive))
+                (do
+                (JR/invoke this :jm_init_0)))
+            (if (some? l_task)
+                (do
+                (vreset! l_size (JR/invoke (JR/fget this :taskQueue) :jm_size_0))
+                (vreset! l_runnable nil)
+                (vreset! l_lowerPriorityRunnable (JR/fget (JR/fget this :threadObjectUtil) :NULL_PRIORITY_RUNNABLE))
+                (do (vreset! l_index 0)
+                    (JR/jfor true false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
+                    (vreset! l_runnable (JR/invoke (JR/fget this :taskQueue) :jm_get_1 @l_index))
+                    (if (> (JR/invoke @l_runnable :jm_getPriority_0) (JR/invoke l_task :jm_getPriority_0))
+                        (do
+                        (vreset! l_lowerPriorityRunnable @l_runnable)
+                        (JR/jbreak)))))
+                (if (JR/eq @l_lowerPriorityRunnable (JR/fget (JR/fget this :threadObjectUtil) :NULL_PRIORITY_RUNNABLE))
                     (do
-                    (vreset! l_lowerPriorityRunnable @l_runnable)
-                    (JR/jbreak)))))
-            (if (JR/eq @l_lowerPriorityRunnable (JR/fget (JR/fget this :threadObjectUtil) :NULL_PRIORITY_RUNNABLE))
-                (do
-                (JR/invoke (JR/fget this :taskQueue) :jm_add_1 @l_task))
-                (do
-                (vreset! l_index (JR/invoke (JR/fget this :taskQueue) :jm_indexOf_1 @l_lowerPriorityRunnable))
-                (JR/invoke (JR/fget this :taskQueue) :jm_addAt_2 @l_index @l_task))))))))
+                    (JR/invoke (JR/fget this :taskQueue) :jm_add_1 l_task))
+                    (do
+                    (vreset! l_index (JR/invoke (JR/fget this :taskQueue) :jm_indexOf_1 @l_lowerPriorityRunnable))
+                    (JR/invoke (JR/fget this :taskQueue) :jm_addAt_2 @l_index l_task))))))))
 (JR/signature 'ThreadPool :jm_runTaskWithPriority_1 "Lorg/allbinary/thread/PriorityRunnable;" 'jm_runTaskWithPriority_1)
 
     
 (defn jm_runTask_1 [this p_task]
-  (JR/locking this (let [ l_task (volatile! p_task)]
-        (if (not (JR/fget this :isAlive))
-            (do
-            (JR/invoke this :jm_init_0)))
-        (if (some? @l_task)
-            (do
-            (JR/invoke (JR/fget this :taskQueue) :jm_add_1 @l_task))))))
+  (let [ l_task p_task]
+        (JR/locking (JR/fget this :lockObject)
+            (if (not (JR/fget this :isAlive))
+                (do
+                (JR/invoke this :jm_init_0)))
+            (if (some? l_task)
+                (do
+                (JR/invoke (JR/fget this :taskQueue) :jm_add_1 l_task))))))
 (JR/signature 'ThreadPool :jm_runTask_1 "Ljava/lang/Runnable;" 'jm_runTask_1)
 
     
 (defn jm_getTask_0 [this]
-  (JR/locking this (let [](JR/method
-        (if (JR/invoke (JR/fget this :taskQueue) :jm_isEmpty_0)
-            (do
-            (JR/jreturn (JR/fget this :NULL_RUNNABLE))))
-        (JR/invoke (JR/fget this :taskQueue) :jm_removeAt_1 0)))))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (if (JR/invoke (JR/fget this :taskQueue) :jm_isEmpty_0)
+                (do
+                (JR/jreturn (JR/fget this :NULL_RUNNABLE))))
+            (JR/jreturn (JR/invoke (JR/fget this :taskQueue) :jm_removeAt_1 0))))))
 
     
 (defn jm_clear_0 [this]
-  (JR/locking this (let []
-        (JR/invoke (JR/fget this :taskQueue) :jm_clear_0))))
+  (let []
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke (JR/fget this :taskQueue) :jm_clear_0))))
 
     
 (defn jm_close_0 [this]
-  (JR/locking this (let []
-        (if (JR/fget this :isAlive)
-            (do
-            (JR/fset this :isAlive false)
-            (JR/invoke (JR/fget this :taskQueue) :jm_clear_0)
-            (JR/fset this :currentPriorityRunnable (JR/fget (JR/fget this :threadObjectUtil) :NULL_PRIORITY_RUNNABLE)))))))
+  (let []
+        (JR/locking (JR/fget this :lockObject)
+            (if (JR/fget this :isAlive)
+                (do
+                (JR/fset this :isAlive false)
+                (JR/invoke (JR/fget this :taskQueue) :jm_clear_0)
+                (JR/fset this :currentPriorityRunnable (JR/fget (JR/fget this :threadObjectUtil) :NULL_PRIORITY_RUNNABLE)))))))
 
     
 (defn jm_join_0 [this]
@@ -189,13 +196,13 @@
 
     
 (defn jm_startTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
+  (let [ l_task p_task]
         nil))
 (JR/signature 'ThreadPool :jm_startTask_1 "Ljava/lang/Runnable;" 'jm_startTask_1)
 
     
 (defn jm_completedTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
+  (let [ l_task p_task]
         nil))
 (JR/signature 'ThreadPool :jm_completedTask_1 "Ljava/lang/Runnable;" 'jm_completedTask_1)
 

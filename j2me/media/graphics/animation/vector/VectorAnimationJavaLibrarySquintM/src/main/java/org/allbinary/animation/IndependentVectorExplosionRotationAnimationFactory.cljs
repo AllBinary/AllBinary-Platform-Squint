@@ -38,11 +38,11 @@
 
     
 (defn jinit_3 [this p_vectorInfo p_basicColor p_vectorAnimationFactoryInterface]
-  (let [ l_vectorInfo (volatile! p_vectorInfo) l_basicColor (volatile! p_basicColor) l_vectorAnimationFactoryInterface (volatile! p_vectorAnimationFactoryInterface)]
+  (let [ l_vectorInfo p_vectorInfo l_basicColor p_basicColor l_vectorAnimationFactoryInterface p_vectorAnimationFactoryInterface]
     nil (jinitfields this)
-        (JR/fset this :vectorInfo @l_vectorInfo)
-        (JR/fset this :basicColor @l_basicColor)
-        (JR/fset this :vectorAnimationFactoryInterface @l_vectorAnimationFactoryInterface)
+        (JR/fset this :vectorInfo l_vectorInfo)
+        (JR/fset this :basicColor l_basicColor)
+        (JR/fset this :vectorAnimationFactoryInterface l_vectorAnimationFactoryInterface)
         (JR/invoke this :jm_init_0))
   this)
 
@@ -56,11 +56,11 @@
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface) l_frame (volatile! nil) l_rotationAnimationInterface (volatile! nil) l_points (volatile! nil)]
+  (let [ l_animationInterface p_animationInterface l_frame (volatile! nil) l_rotationAnimationInterface (volatile! nil) l_points (volatile! nil)]
         (vreset! l_frame 0)
-        (if (some? @l_animationInterface)
+        (if (some? l_animationInterface)
             (do
-            (vreset! l_rotationAnimationInterface @l_animationInterface)
+            (vreset! l_rotationAnimationInterface l_animationInterface)
             (vreset! l_frame (JR/invoke @l_rotationAnimationInterface :jm_getFrame_0))))
         (vreset! l_points (JR/invoke (JR/fget this :vectorExplosionGenerator) :jm_getInstance_3 (JR/aget* (JR/fget this :framePoints) @l_frame) 6 (JR/fget (JR/fget this :vectorExplosionGenerator) :ROTATION)))
         (JR/invoke (JR/fget this :vectorAnimationFactoryInterface) :jm_getInstance_2 @l_points (JR/fget this :basicColor))))

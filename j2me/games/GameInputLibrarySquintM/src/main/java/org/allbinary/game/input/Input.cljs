@@ -34,10 +34,10 @@
 
     
 (defn jinit_2 [this p_id p_name]
-  (let [ l_id (volatile! p_id) l_name (volatile! p_name)]
+  (let [ l_id p_id l_name p_name]
     nil (jinitfields this)
-        (JR/invoke this :jm_setId_1 @l_id)
-        (JR/invoke this :jm_setName_1 @l_name))
+        (Input/jm_setId_1 this l_id)
+        (Input/jm_setName_1 this l_name))
   this)
 
 (defn jnew_2 [p_id p_name ]
@@ -50,8 +50,8 @@
 
     
 (defn jm_setId_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (JR/fset this :id @l_key)))
+  (let [ l_key p_key]
+        (JR/fset this :id l_key)))
 (JR/signature 'Input :jm_setId_1 "I" 'jm_setId_1)
 
     
@@ -61,8 +61,8 @@
 
     
 (defn jm_setName_1 [this p_keyName]
-  (let [ l_keyName (volatile! p_keyName)]
-        (JR/fset this :name @l_keyName)))
+  (let [ l_keyName p_keyName]
+        (JR/fset this :name l_keyName)))
 (JR/signature 'Input :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     

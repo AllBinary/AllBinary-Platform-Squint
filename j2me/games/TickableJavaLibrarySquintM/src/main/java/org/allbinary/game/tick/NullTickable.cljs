@@ -49,7 +49,7 @@
 
     
 (defn jm_processTick_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager]
         nil))
 (JR/signature 'NullTickable :jm_processTick_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processTick_1)
 

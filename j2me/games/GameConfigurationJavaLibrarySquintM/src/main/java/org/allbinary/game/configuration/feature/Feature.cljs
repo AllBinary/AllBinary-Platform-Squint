@@ -36,10 +36,10 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (Feature/jm_add_2 @l_name this)
+        (JR/fset this :name l_name)
+        (Feature/jm_add_2 l_name this)
         (JR/invoke (JR/scall 'ChangedGameFeatureListener :jm_getInstance_0) :jm_add_1 this))
   this)
 
@@ -48,13 +48,13 @@
 
     
 (defn jm_getInstance_1 [p_name]
-  (let [this nil l_name (volatile! p_name)]
-        (JR/invoke (Feature/jstatic_hashtable) :jm_get_1 @l_name)))
+  (let [this nil l_name p_name]
+        (JR/invoke (Feature/jstatic_hashtable) :jm_get_1 l_name)))
 
     
 (defn jm_add_2 [p_name p_gameFeature]
-  (let [this nil l_name (volatile! p_name) l_gameFeature (volatile! p_gameFeature)]
-        (JR/invoke (Feature/jstatic_hashtable) :jm_put_2 @l_name @l_gameFeature)))
+  (let [this nil l_name p_name l_gameFeature p_gameFeature]
+        (JR/invoke (Feature/jstatic_hashtable) :jm_put_2 l_name l_gameFeature)))
 
     
 (defn jm_toString_0 [this]

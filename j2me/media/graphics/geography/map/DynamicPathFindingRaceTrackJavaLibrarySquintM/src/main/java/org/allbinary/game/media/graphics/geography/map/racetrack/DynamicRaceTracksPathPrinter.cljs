@@ -40,12 +40,12 @@
 
     
 (defn jm_printAllPaths_3 [this p_raceTrackGeographicMapInterfaceFactoryInterface p_pathFindingInfo p_size]
-  (let [ l_raceTrackGeographicMapInterfaceFactoryInterface (volatile! p_raceTrackGeographicMapInterfaceFactoryInterface) l_pathFindingInfo (volatile! p_pathFindingInfo) l_size (volatile! p_size) l_geographicMapInterface (volatile! nil) l_list (volatile! nil) l_index (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_raceTrackGeographicMapInterfaceFactoryInterface p_raceTrackGeographicMapInterfaceFactoryInterface l_pathFindingInfo p_pathFindingInfo l_size p_size l_geographicMapInterface (volatile! nil) l_list (volatile! nil) l_index (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (do (vreset! l_index 0)
-                (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-                (vreset! l_geographicMapInterface (JR/invoke @l_raceTrackGeographicMapInterfaceFactoryInterface :jm_getTrackInstance_1 (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 @l_index)))
-                (vreset! l_list (JR/invoke (JR/scall 'PathGenerator :jm_getInstance_0) :jm_createList_4 @l_geographicMapInterface (JR/scall 'RaceTrackRoadsGeographicMapCellHistoryFactory :jm_getInstance_0) @l_pathFindingInfo 10))
+                (JR/jfor false false (< @l_index l_size) (do (JR/vinc l_index 1 :int false))
+                (vreset! l_geographicMapInterface (JR/invoke l_raceTrackGeographicMapInterfaceFactoryInterface :jm_getTrackInstance_1 (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 @l_index)))
+                (vreset! l_list (JR/invoke (JR/scall 'PathGenerator :jm_getInstance_0) :jm_createList_4 @l_geographicMapInterface (JR/scall 'RaceTrackRoadsGeographicMapCellHistoryFactory :jm_getInstance_0) l_pathFindingInfo 10))
                 (JR/println* (str (JR/s "Track ") (JR/s @l_index)))
                 (JR/invoke this :jm_printPaths_1 @l_list))))
             (catch :default jt (let [je (JR/caught jt)] (cond

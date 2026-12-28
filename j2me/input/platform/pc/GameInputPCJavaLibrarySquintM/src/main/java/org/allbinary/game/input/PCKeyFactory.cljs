@@ -209,8 +209,8 @@
 
     
 (defn jm_isSubmission_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :ENTER))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :ENTER))
             (do
             (JR/jreturn true)))
         false)))
@@ -218,8 +218,8 @@
 
     
 (defn jm_isDelete_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :DEL))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :DEL))
             (do
             (JR/jreturn true)))
         false)))
@@ -227,8 +227,8 @@
 
     
 (defn jm_isBackSpace_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :BACK_SPACE))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :BACK_SPACE))
             (do
             (JR/jreturn true)))
         false)))
@@ -236,8 +236,8 @@
 
     
 (defn jm_isUp_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (or (JR/eq @l_input (JR/fget this :DPAD_UP)) (JR/eq @l_input (JR/fget this :DPAD_UP2)))
+  (let [ l_input p_input](JR/method
+        (if (or (JR/eq l_input (JR/fget this :DPAD_UP)) (JR/eq l_input (JR/fget this :DPAD_UP2)))
             (do
             (JR/jreturn true)))
         false)))
@@ -245,8 +245,8 @@
 
     
 (defn jm_isDown_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (or (JR/eq @l_input (JR/fget this :DPAD_DOWN)) (JR/eq @l_input (JR/fget this :DPAD_DOWN2)))
+  (let [ l_input p_input](JR/method
+        (if (or (JR/eq l_input (JR/fget this :DPAD_DOWN)) (JR/eq l_input (JR/fget this :DPAD_DOWN2)))
             (do
             (JR/jreturn true)))
         false)))
@@ -254,8 +254,8 @@
 
     
 (defn jm_isLeft_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (or (JR/eq @l_input (JR/fget this :DPAD_LEFT)) (JR/eq @l_input (JR/fget this :DPAD_LEFT2)))
+  (let [ l_input p_input](JR/method
+        (if (or (JR/eq l_input (JR/fget this :DPAD_LEFT)) (JR/eq l_input (JR/fget this :DPAD_LEFT2)))
             (do
             (JR/jreturn true)))
         false)))
@@ -263,8 +263,8 @@
 
     
 (defn jm_isRight_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (or (JR/eq @l_input (JR/fget this :DPAD_RIGHT)) (JR/eq @l_input (JR/fget this :DPAD_RIGHT2)))
+  (let [ l_input p_input](JR/method
+        (if (or (JR/eq l_input (JR/fget this :DPAD_RIGHT)) (JR/eq l_input (JR/fget this :DPAD_RIGHT2)))
             (do
             (JR/jreturn true)))
         false)))
@@ -272,8 +272,8 @@
 
     
 (defn jm_isEnter_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget this :ENTER))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget this :ENTER))
             (do
             (JR/jreturn true)))
         false)))

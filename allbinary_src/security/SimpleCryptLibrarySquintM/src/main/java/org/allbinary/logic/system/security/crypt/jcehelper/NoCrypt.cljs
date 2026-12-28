@@ -38,14 +38,14 @@
 
     
 (defn jm_encrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array)]
-        @l_array))
+  (let [ l_array p_array]
+        l_array))
 (JR/signature 'NoCrypt :jm_encrypt_1 "[B" 'jm_encrypt_1)
 
     
 (defn jm_decrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array)]
-        @l_array))
+  (let [ l_array p_array]
+        l_array))
 (JR/signature 'NoCrypt :jm_decrypt_1 "[B" 'jm_decrypt_1)
 
 

@@ -52,9 +52,9 @@
 
     
 (defn jm_init_4 [this p_commandListener p_title p_backgrounBasicColor p_foregroundBasicColor]
-  (let [ l_commandListener (volatile! p_commandListener) l_title (volatile! p_title) l_backgrounBasicColor (volatile! p_backgrounBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_commandListener p_commandListener l_title p_title l_backgrounBasicColor p_backgrounBasicColor l_foregroundBasicColor p_foregroundBasicColor l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (GameOptionsForm/jnew_4 @l_commandListener @l_title @l_backgrounBasicColor @l_foregroundBasicColor)))
+            (JR/jreturn (GameOptionsForm/jnew_4 l_commandListener l_title l_backgrounBasicColor l_foregroundBasicColor)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

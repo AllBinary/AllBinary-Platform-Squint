@@ -46,8 +46,8 @@
 
     
 (defn jm_getInstance_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
-        (WebStoreAdminUser/jnew_1 @l_hashMap)))
+  (let [ l_hashMap p_hashMap]
+        (WebStoreAdminUser/jnew_1 l_hashMap)))
 (JR/signature 'WebStoreAdminUserFactory :jm_getInstance_1 "Ljava/util/HashMap;" 'jm_getInstance_1)
 
 

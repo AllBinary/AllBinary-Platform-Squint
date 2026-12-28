@@ -45,45 +45,45 @@
 
     
 (defn jm_init_2 [this p_geographicMapInterface p_totalPaths]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_totalPaths (volatile! p_totalPaths)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_totalPaths p_totalPaths]
         nil))
 (JR/signature 'StaticPathGenerator :jm_init_2 "Ljava/lang/Object;I" 'jm_init_2)
 
     
 (defn jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2 [this p_geographicMapCellPositionFactory p_pathList]
-  (let [ l_geographicMapCellPositionFactory (volatile! p_geographicMapCellPositionFactory) l_pathList (volatile! p_pathList) l_list (volatile! nil) l_size (volatile! nil) l_basicGeographicMapCellPosition (volatile! nil) l_geographicMapCellPosition (volatile! nil) l_index (volatile! nil)]
+  (let [ l_geographicMapCellPositionFactory p_geographicMapCellPositionFactory l_pathList p_pathList l_list (volatile! nil) l_size (volatile! nil) l_basicGeographicMapCellPosition (volatile! nil) l_geographicMapCellPosition (volatile! nil) l_index (volatile! nil)]
         (vreset! l_list (BasicArrayListD/jnew_0))
-        (vreset! l_size (JR/invoke @l_pathList :jm_size_0))
+        (vreset! l_size (JR/invoke l_pathList :jm_size_0))
         (vreset! l_basicGeographicMapCellPosition nil)
         (vreset! l_geographicMapCellPosition nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_basicGeographicMapCellPosition (JR/invoke @l_pathList :jm_get_1 @l_index))
-            (vreset! l_geographicMapCellPosition (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 (JR/invoke @l_basicGeographicMapCellPosition :jm_getColumn_0) (JR/invoke @l_basicGeographicMapCellPosition :jm_getRow_0)))
+            (vreset! l_basicGeographicMapCellPosition (JR/invoke l_pathList :jm_get_1 @l_index))
+            (vreset! l_geographicMapCellPosition (JR/invoke l_geographicMapCellPositionFactory :jm_getAt_2 (JR/invoke @l_basicGeographicMapCellPosition :jm_getColumn_0) (JR/invoke @l_basicGeographicMapCellPosition :jm_getRow_0)))
             (JR/invoke @l_list :jm_add_1 @l_geographicMapCellPosition)))
         @l_list))
 (JR/signature 'StaticPathGenerator :jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory;Lorg/allbinary/util/BasicArrayList;" 'jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2)
 
     
 (defn jm_createList_4 [this p_geographicMapInterface p_geographicMapCellHistory p_pathFindingInfo p_totalPaths]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_geographicMapCellHistory (volatile! p_geographicMapCellHistory) l_pathFindingInfo (volatile! p_pathFindingInfo) l_totalPaths (volatile! p_totalPaths) l_commonStrings (volatile! nil) l_pathCacheFactory (volatile! nil) l_mapIdInteger (volatile! nil) l_list (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil) l_geographicMapCellPositionFactory (volatile! nil) l_id (volatile! nil) l_basicList (volatile! nil) l_size (volatile! nil) l_pathList (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_geographicMapInterface p_geographicMapInterface l_geographicMapCellHistory p_geographicMapCellHistory l_pathFindingInfo p_pathFindingInfo l_totalPaths p_totalPaths l_commonStrings (volatile! nil) l_pathCacheFactory (volatile! nil) l_mapIdInteger (volatile! nil) l_list (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil) l_geographicMapCellPositionFactory (volatile! nil) l_id (volatile! nil) l_basicList (volatile! nil) l_size (volatile! nil) l_pathList (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (try (do
             (vreset! l_pathCacheFactory (JR/scall 'PathCacheFactory :jm_getInstance_0))
-            (vreset! l_mapIdInteger (JR/invoke (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0) :jm_getDataId_0))
+            (vreset! l_mapIdInteger (JR/invoke (JR/invoke l_geographicMapInterface :jm_getAllBinaryTiledLayer_0) :jm_getDataId_0))
             (vreset! l_list (JR/invoke @l_pathCacheFactory :jm_getOrCreate_1 @l_mapIdInteger))
             (if (JR/eq @l_list (JR/invoke (JR/fget this :basicArrayListUtil) :jm_getImmutableInstance_0))
                 (do
                 (vreset! l_list (BasicArrayListD/jnew_0))
                 (vreset! l_smallIntegerSingletonFactory (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0))
-                (vreset! l_geographicMapCellPositionFactory (JR/invoke @l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0))
+                (vreset! l_geographicMapCellPositionFactory (JR/invoke l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0))
                 (vreset! l_id (int (JR/unchecked-add (JR/fget (JR/scall 'PathData :jm_getInstance_0) :OFFSET) (JR/invoke @l_mapIdInteger :jm_intValue_0))))
                 (vreset! l_basicList (JR/invoke @l_pathCacheFactory :jm_getOrCreate_1 (JR/invoke @l_smallIntegerSingletonFactory :jm_getAt_1 @l_id)))
                 (vreset! l_size (JR/invoke @l_basicList :jm_size_0))
                 (vreset! l_pathList nil)
                 (do (vreset! l_index 0)
                     (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-                    (vreset! l_pathList (JR/invoke this :jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2 @l_geographicMapCellPositionFactory (JR/invoke @l_basicList :jm_get_1 @l_index)))
+                    (vreset! l_pathList (StaticPathGenerator/jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2 this @l_geographicMapCellPositionFactory (JR/invoke @l_basicList :jm_get_1 @l_index)))
                     (JR/invoke @l_list :jm_add_1 @l_pathList)))
                 (JR/invoke @l_pathCacheFactory :jm_add_2 @l_mapIdInteger @l_list)
                 (JR/invoke @l_pathCacheFactory :jm_remove_1 (JR/invoke @l_smallIntegerSingletonFactory :jm_getAt_1 @l_id))))

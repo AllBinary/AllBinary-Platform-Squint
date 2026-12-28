@@ -38,13 +38,13 @@
 
     
 (defn jm_process_2 [this p_allbinaryLayerManager p_analogLocationInputProcessor]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_analogLocationInputProcessor (volatile! p_analogLocationInputProcessor) l_analogLocationInputList (volatile! nil) l_analogLocationInput (volatile! nil) l_index (volatile! nil)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_analogLocationInputProcessor p_analogLocationInputProcessor l_analogLocationInputList (volatile! nil) l_analogLocationInput (volatile! nil) l_index (volatile! nil)]
         (vreset! l_analogLocationInputList (JR/invoke (JR/scall 'AnalogLocationInputFactory :jm_getInstance_0) :jm_getList_0))
         (vreset! l_analogLocationInput nil)
         (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke @l_analogLocationInputList :jm_size_0) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (vreset! l_analogLocationInput (JR/invoke @l_analogLocationInputList :jm_get_1 @l_index))
-            (JR/invoke @l_analogLocationInputProcessor :jm_process_2 @l_allbinaryLayerManager @l_analogLocationInput)))))
+            (JR/invoke l_analogLocationInputProcessor :jm_process_2 l_allbinaryLayerManager @l_analogLocationInput)))))
 (JR/signature 'AllAnalogControllerVisitor :jm_process_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/android/input/motion/AnalogLocationInputProcessor;" 'jm_process_2)
 
 

@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_httpServletRequest (volatile! nil) l_hashMap (volatile! nil)]
-        (UserView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_httpServletRequest (volatile! nil) l_hashMap (volatile! nil)]
+        (UserView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (vreset! l_httpServletRequest (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0))
         (vreset! l_hashMap (JR/invoke (RequestParams/jnew_1 @l_httpServletRequest) :jm_toHashMap_0))
         (JR/fset this :userName (JR/invoke (UserName/jnew_1 @l_hashMap) :jm_get_0)))
@@ -104,7 +104,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'EditValidationUserView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

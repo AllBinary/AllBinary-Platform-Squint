@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_form]
-  (let [ l_form (volatile! p_form)]
+  (let [ l_form p_form]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :form @l_form))
+        (JR/fset this :form l_form))
   this)
 
 (defn jnew_1 [p_form ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :form) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :form) :jm_paint_1 l_graphics)))
 (JR/signature 'FormPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     

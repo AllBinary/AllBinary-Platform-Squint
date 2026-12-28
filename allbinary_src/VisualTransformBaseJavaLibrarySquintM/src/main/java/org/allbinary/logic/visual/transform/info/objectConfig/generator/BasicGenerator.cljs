@@ -43,11 +43,11 @@
 
     
 (defn jm_process_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
+  (let [ l_input p_input]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Processing" this (JR/fget (JR/fget this :commonStrings) :PROCESS))))
-        @l_input))
+        l_input))
 (JR/signature 'BasicGenerator :jm_process_1 "Ljava/lang/String;" 'jm_process_1)
 
 

@@ -67,11 +67,11 @@
 
     
 (defn jinit_3 [this p_gameInputMappingArray p_backgroundBasicColor p_basicColor]
-  (let [ l_gameInputMappingArray (volatile! p_gameInputMappingArray) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_basicColor (volatile! p_basicColor)]
-        (HelpPaintable/jinit_3 this "Input Mapping" @l_backgroundBasicColor @l_basicColor) (jinitfields this)
-        (JR/fset this :gameInputMappingArray @l_gameInputMappingArray)
+  (let [ l_gameInputMappingArray p_gameInputMappingArray l_backgroundBasicColor p_backgroundBasicColor l_basicColor p_basicColor]
+        (HelpPaintable/jinit_3 this "Input Mapping" l_backgroundBasicColor l_basicColor) (jinitfields this)
+        (JR/fset this :gameInputMappingArray l_gameInputMappingArray)
         (JR/invoke this :jm_update_2 (JR/fget this :NONE) (JR/fget this :NONE))
-        (if (or (JR/eq @l_backgroundBasicColor (JR/fget (JR/fget this :basicColorFactory) :WHITE)) (JR/eq @l_basicColor (JR/fget (JR/fget this :basicColorFactory) :WHITE)))
+        (if (or (JR/eq l_backgroundBasicColor (JR/fget (JR/fget this :basicColorFactory) :WHITE)) (JR/eq l_basicColor (JR/fget (JR/fget this :basicColorFactory) :WHITE)))
             (do
             (JR/fset this :selectedBasicColor (JR/fget (JR/fget this :basicColorFactory) :RED)))
             (do
@@ -83,8 +83,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil) l_updateMyFontProperties (volatile! nil) l_stringMaker (volatile! nil) l_inputInfo (volatile! nil) l_size (volatile! nil) l_list (volatile! nil) l_keyMappings (volatile! nil) l_actionString (volatile! nil) l_input (volatile! nil) l_size2 (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil) l_updateMyFontProperties (volatile! nil) l_stringMaker (volatile! nil) l_inputInfo (volatile! nil) l_size (volatile! nil) l_list (volatile! nil) l_keyMappings (volatile! nil) l_actionString (volatile! nil) l_input (volatile! nil) l_size2 (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (vreset! l_updateMyFontProperties (UpdateMyFontProperties/jnew_0))
         (JR/fset @l_updateMyFontProperties :charHeight (JR/invoke @l_font :jm_getHeight_0))
         (vreset! l_stringMaker (StringMaker/jnew_0))
@@ -104,7 +104,7 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_list (JR/aget* (JR/fget this :keyMappingArray) @l_index))
-            (vreset! l_keyMappings (JR/invoke this :jm_get_1 @l_list))
+            (vreset! l_keyMappings (InputMappingHelpPaintable/jm_get_1 this @l_list))
             (JR/invoke @l_stringMaker :jm_delete_2 0 (JR/invoke @l_stringMaker :jm_length_0))
             (vreset! l_actionString (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/aget* @l_inputInfo @l_index)) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :COLON)) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE)) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))))
             (JR/aset* (JR/fget @l_updateMyFontProperties :actionStringArray) @l_index @l_actionString)
@@ -135,14 +135,14 @@
                     (do
                     (JR/aset* (JR/aget* (JR/fget @l_updateMyFontProperties :sepWidthArray) @l_index) @l_index2 (JR/invoke @l_font :jm_stringWidth_1 (JR/aget* (JR/aget* (JR/fget @l_updateMyFontProperties :sepArray) @l_index) @l_index2)))))))))
         (JR/fset this :updateMyFontProperties @l_updateMyFontProperties)
-        (JR/invoke-super 'HelpPaintable this :jm_updateMeasurement_1 @l_graphics)))
+        (JR/invoke-super 'HelpPaintable this :jm_updateMeasurement_1 l_graphics)))
 (JR/signature 'InputMappingHelpPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_update_2 [this p_selectedGameKey p_selectedInput]
-  (let [ l_selectedGameKey (volatile! p_selectedGameKey) l_selectedInput (volatile! p_selectedInput) l_stringMaker (volatile! nil) l_gameKeyMapping (volatile! nil) l_size (volatile! nil) l_keyInfo (volatile! nil) l_keyMappingArray (volatile! nil) l_actionBasicColor (volatile! nil) l_inputBasicColorArray (volatile! nil) l_gameInputMapping (volatile! nil) l_gameKey (volatile! nil) l_list (volatile! nil) l_size2 (volatile! nil) l_index2 (volatile! nil) l_indexOfSelectedInput (volatile! nil) l_index (volatile! nil)]
+  (let [ l_selectedGameKey p_selectedGameKey l_selectedInput p_selectedInput l_stringMaker (volatile! nil) l_gameKeyMapping (volatile! nil) l_size (volatile! nil) l_keyInfo (volatile! nil) l_keyMappingArray (volatile! nil) l_actionBasicColor (volatile! nil) l_inputBasicColorArray (volatile! nil) l_gameInputMapping (volatile! nil) l_gameKey (volatile! nil) l_list (volatile! nil) l_size2 (volatile! nil) l_index2 (volatile! nil) l_indexOfSelectedInput (volatile! nil) l_index (volatile! nil)]
         (vreset! l_stringMaker (StringMaker/jnew_0))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 "selected GameKey: ") :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 @l_selectedGameKey)) :jm_append_1 " Input: ") :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 @l_selectedInput))) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 "selected GameKey: ") :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 l_selectedGameKey)) :jm_append_1 " Input: ") :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 l_selectedInput))) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
         (vreset! l_gameKeyMapping (JR/invoke (JR/scall 'PlatformInputMappingFactory :jm_getInstance_0) :jm_getPersistentInputMappingInstance_0))
         (vreset! l_size (JR/alen (JR/fget this :gameInputMappingArray)))
         (vreset! l_keyInfo (JR/anew "String" 1 @l_size))
@@ -162,16 +162,16 @@
             (do (vreset! l_index2 0)
                 (JR/jfor false false (< @l_index2 @l_size2) (do (JR/vinc l_index2 1 :int false))
                 (JR/aset* (JR/aget* @l_inputBasicColorArray @l_index) @l_index2 (JR/fget this :basicColor))))
-            (if (JR/eq @l_gameKey @l_selectedGameKey)
+            (if (JR/eq @l_gameKey l_selectedGameKey)
                 (do
                 (JR/invoke @l_stringMaker :jm_delete_2 0 (JR/invoke @l_stringMaker :jm_length_0))
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 "Found: selected GameKey: ") :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 @l_selectedGameKey))) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 "Found: selected GameKey: ") :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 l_selectedGameKey))) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
                 (JR/aset* @l_actionBasicColor @l_index (JR/fget this :selectedBasicColor))
-                (vreset! l_indexOfSelectedInput (JR/invoke @l_list :jm_indexOf_1 @l_selectedInput))
+                (vreset! l_indexOfSelectedInput (JR/invoke @l_list :jm_indexOf_1 l_selectedInput))
                 (if (>= @l_indexOfSelectedInput 0)
                     (do
                     (JR/invoke @l_stringMaker :jm_delete_2 0 (JR/invoke @l_stringMaker :jm_length_0))
-                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 "Found: selected Input: ") :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 @l_selectedInput))) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
+                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 "Found: selected Input: ") :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 l_selectedInput))) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
                     (JR/aset* (JR/aget* @l_inputBasicColorArray @l_index) @l_indexOfSelectedInput (JR/fget this :selectedBasicColor)))))
                 (do
                 (JR/aset* @l_actionBasicColor @l_index (JR/fget this :basicColor))))
@@ -186,21 +186,21 @@
 
     
 (defn jm_get_1 [this p_keyList]
-  (let [ l_keyList (volatile! p_keyList) l_stringBuffer (volatile! nil) l_key (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_keyList p_keyList l_stringBuffer (volatile! nil) l_key (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (vreset! l_key nil)
-        (vreset! l_size (JR/invoke @l_keyList :jm_size_0))
+        (vreset! l_size (JR/invoke l_keyList :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_key (JR/aget* (JR/fget @l_keyList :objectArray) @l_index))
+            (vreset! l_key (JR/aget* (JR/fget l_keyList :objectArray) @l_index))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_key :jm_getName_0))
-            (if (< (int (JR/unchecked-add @l_index 1)) (JR/invoke @l_keyList :jm_size_0))
+            (if (< (int (JR/unchecked-add @l_index 1)) (JR/invoke l_keyList :jm_size_0))
                 (do
-                (if (== (JR/invoke @l_keyList :jm_size_0) 2)
+                (if (== (JR/invoke l_keyList :jm_size_0) 2)
                     (do
                     (JR/invoke @l_stringBuffer :jm_append_1 (InputMappingHelpPaintable/jstatic_AND)))
                     (do
-                    (if (== (int (JR/unchecked-add @l_index 2)) (JR/invoke @l_keyList :jm_size_0))
+                    (if (== (int (JR/unchecked-add @l_index 2)) (JR/invoke l_keyList :jm_size_0))
                         (do
                         (JR/invoke @l_stringBuffer :jm_append_1 (InputMappingHelpPaintable/jstatic_MORE_THAN_TWO_IN_LIST_AND)))
                         (do
@@ -210,11 +210,11 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_halfWidth (volatile! nil) l_inputInfo (volatile! nil) l_size (volatile! nil) l_y (volatile! nil) l_deltaX (volatile! nil) l_size2 (volatile! nil) l_actionString (volatile! nil) l_input (volatile! nil) l_list (volatile! nil) l_sep (volatile! nil) l_beginWidth (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
+  (let [ l_graphics p_graphics l_halfWidth (volatile! nil) l_inputInfo (volatile! nil) l_size (volatile! nil) l_y (volatile! nil) l_deltaX (volatile! nil) l_size2 (volatile! nil) l_actionString (volatile! nil) l_input (volatile! nil) l_list (volatile! nil) l_sep (volatile! nil) l_beginWidth (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
         (vreset! l_halfWidth (JR/invoke (JR/fget this :displayInfo) :jm_getLastHalfWidth_0))
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (JR/fget this :basicColor) :jm_intValue_0))
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :title) (- @l_halfWidth (JR/fget this :titleBeginWidth)) (JR/fget (JR/fget this :updateMyFontProperties) :charHeight) (JR/fget this :anchor))
+        (JR/invoke l_graphics :jm_setColor_1 (JR/invoke (JR/fget this :basicColor) :jm_intValue_0))
+        (JR/invoke l_graphics :jm_drawString_4 (JR/fget this :title) (- @l_halfWidth (JR/fget this :titleBeginWidth)) (JR/fget (JR/fget this :updateMyFontProperties) :charHeight) (JR/fget this :anchor))
         (vreset! l_inputInfo (JR/fget this :inputInfo))
         (vreset! l_size (JR/alen @l_inputInfo))
         (vreset! l_y 0)
@@ -232,19 +232,19 @@
             (vreset! l_list (JR/aget* (JR/fget this :keyMappingArray) @l_index))
             (vreset! l_size2 (JR/invoke @l_list :jm_size_0))
             (vreset! l_beginWidth (JR/aget* (JR/fget (JR/fget this :updateMyFontProperties) :keymappingBeginWidthArray) @l_index))
-            (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (JR/aget* (JR/fget this :actionBasicColor) @l_index) :jm_intValue_0))
+            (JR/invoke l_graphics :jm_setColor_1 (JR/invoke (JR/aget* (JR/fget this :actionBasicColor) @l_index) :jm_intValue_0))
             (vreset! l_actionString (JR/aget* (JR/fget (JR/fget this :updateMyFontProperties) :actionStringArray) @l_index))
-            (JR/invoke @l_graphics :jm_drawString_4 @l_actionString (int (JR/unchecked-add (int (JR/unchecked-subtract @l_halfWidth @l_beginWidth)) @l_deltaX)) @l_y (JR/fget this :anchor))
+            (JR/invoke l_graphics :jm_drawString_4 @l_actionString (int (JR/unchecked-add (int (JR/unchecked-subtract @l_halfWidth @l_beginWidth)) @l_deltaX)) @l_y (JR/fget this :anchor))
             (vreset! l_deltaX (int (JR/unchecked-add @l_deltaX (JR/aget* (JR/fget (JR/fget this :updateMyFontProperties) :actionStringDeltaXArray) @l_index))))
             (do (vreset! l_index2 0)
                 (JR/jfor false false (< @l_index2 @l_size2) (do (JR/vinc l_index2 1 :int false))
                 (vreset! l_input (JR/aget* (JR/fget @l_list :objectArray) @l_index2))
-                (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (JR/aget* (JR/aget* (JR/fget this :inputBasicColorArray) @l_index) @l_index2) :jm_intValue_0))
-                (JR/invoke @l_graphics :jm_drawString_4 (JR/invoke @l_input :jm_getName_0) (int (JR/unchecked-add (int (JR/unchecked-subtract @l_halfWidth @l_beginWidth)) @l_deltaX)) @l_y (JR/fget this :anchor))
+                (JR/invoke l_graphics :jm_setColor_1 (JR/invoke (JR/aget* (JR/aget* (JR/fget this :inputBasicColorArray) @l_index) @l_index2) :jm_intValue_0))
+                (JR/invoke l_graphics :jm_drawString_4 (JR/invoke @l_input :jm_getName_0) (int (JR/unchecked-add (int (JR/unchecked-subtract @l_halfWidth @l_beginWidth)) @l_deltaX)) @l_y (JR/fget this :anchor))
                 (vreset! l_deltaX (int (JR/unchecked-add @l_deltaX (JR/aget* (JR/aget* (JR/fget (JR/fget this :updateMyFontProperties) :inputDeltaXArray) @l_index) @l_index2))))
                 (vreset! l_sep (JR/aget* (JR/aget* (JR/fget (JR/fget this :updateMyFontProperties) :sepArray) @l_index) @l_index2))
-                (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (JR/fget this :basicColor) :jm_intValue_0))
-                (JR/invoke @l_graphics :jm_drawString_4 @l_sep (int (JR/unchecked-add (int (JR/unchecked-subtract @l_halfWidth @l_beginWidth)) @l_deltaX)) @l_y (JR/fget this :anchor))
+                (JR/invoke l_graphics :jm_setColor_1 (JR/invoke (JR/fget this :basicColor) :jm_intValue_0))
+                (JR/invoke l_graphics :jm_drawString_4 @l_sep (int (JR/unchecked-add (int (JR/unchecked-subtract @l_halfWidth @l_beginWidth)) @l_deltaX)) @l_y (JR/fget this :anchor))
                 (vreset! l_deltaX (int (JR/unchecked-add @l_deltaX (JR/aget* (JR/aget* (JR/fget (JR/fget this :updateMyFontProperties) :sepWidthArray) @l_index) @l_index2))))))))))
 (JR/signature 'InputMappingHelpPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 

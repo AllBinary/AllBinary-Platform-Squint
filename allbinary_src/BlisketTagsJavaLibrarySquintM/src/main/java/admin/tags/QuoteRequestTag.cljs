@@ -45,8 +45,8 @@
 
     
 (defn jm_setStoreName_1 [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName)]
-        (JR/fset this :storeName @l_storeName)))
+  (let [ l_storeName p_storeName]
+        (JR/fset this :storeName l_storeName)))
 (JR/signature 'QuoteRequestTag :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
@@ -77,7 +77,7 @@
                 (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/fget this :storeName))
                 (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 "EMAIL") 0)
                     (do
-                    (JR/invoke this :jm_email_0)
+                    (QuoteRequestTag/jm_email_0 this)
                     (JR/jreturn (JR/fget this :EVAL_BODY_INCLUDE)))
                     (do
                     (JR/jreturn (JR/invoke-super 'TableTag this :jm_doStartTag_0))))))

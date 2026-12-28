@@ -47,14 +47,14 @@
 
     
 (defn jm_removeMoney_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
-        (JR/fset this :value (int (JR/unchecked-subtract (JR/fget this :value) @l_points)))))
+  (let [ l_points p_points]
+        (JR/fset this :value (int (JR/unchecked-subtract (JR/fget this :value) l_points)))))
 (JR/signature 'Capital :jm_removeMoney_1 "I" 'jm_removeMoney_1)
 
     
 (defn jm_addMoney_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
-        (JR/fset this :value (int (JR/unchecked-add (JR/fget this :value) @l_points)))))
+  (let [ l_points p_points]
+        (JR/fset this :value (int (JR/unchecked-add (JR/fget this :value) l_points)))))
 (JR/signature 'Capital :jm_addMoney_1 "I" 'jm_addMoney_1)
 
 

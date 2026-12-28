@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_highScoresCanvas]
-  (let [ l_highScoresCanvas (volatile! p_highScoresCanvas)]
+  (let [ l_highScoresCanvas p_highScoresCanvas]
         (PlayerGameInput/jinit_3 this (BasicArrayListD/jnew_0) (BasicArrayListD/jnew_0) (int (JR/unchecked-negate (JR/c2i 1)))) (jinitfields this)
-        (JR/fset this :highScoresCanvas @l_highScoresCanvas))
+        (JR/fset this :highScoresCanvas l_highScoresCanvas))
   this)
 
 (defn jnew_1 [p_highScoresCanvas ]
@@ -52,28 +52,31 @@
 
     
 (defn jm_onPressGameKeyEvent_1 [this p_gameKeyEvent]
-  (JR/locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
-        (JR/invoke-super 'PlayerGameInput this :jm_onPressGameKeyEvent_1 @l_gameKeyEvent)
-        (JR/invoke this :jm_update_0))))
+  (let [ l_gameKeyEvent p_gameKeyEvent]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke-super 'PlayerGameInput this :jm_onPressGameKeyEvent_1 l_gameKeyEvent)
+            (JR/invoke this :jm_update_0))))
 (JR/signature 'HighScoresCanvasInputProcessor :jm_onPressGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onPressGameKeyEvent_1)
 
     
 (defn jm_onDownGameKeyEvent_1 [this p_gameKeyEvent]
-  (JR/locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
-        (JR/invoke-super 'PlayerGameInput this :jm_onDownGameKeyEvent_1 @l_gameKeyEvent)
-        (JR/invoke this :jm_update_0))))
+  (let [ l_gameKeyEvent p_gameKeyEvent]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke-super 'PlayerGameInput this :jm_onDownGameKeyEvent_1 l_gameKeyEvent)
+            (JR/invoke this :jm_update_0))))
 (JR/signature 'HighScoresCanvasInputProcessor :jm_onDownGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onDownGameKeyEvent_1)
 
     
 (defn jm_onUpGameKeyEvent_1 [this p_gameKeyEvent]
-  (JR/locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
-        (JR/invoke-super 'PlayerGameInput this :jm_onUpGameKeyEvent_1 @l_gameKeyEvent)
-        (JR/invoke this :jm_update_0))))
+  (let [ l_gameKeyEvent p_gameKeyEvent]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke-super 'PlayerGameInput this :jm_onUpGameKeyEvent_1 l_gameKeyEvent)
+            (JR/invoke this :jm_update_0))))
 (JR/signature 'HighScoresCanvasInputProcessor :jm_onUpGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onUpGameKeyEvent_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'HighScoresCanvasInputProcessor :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 

@@ -41,8 +41,8 @@
 
     
 (defn jm_getKey_1 [p_anyType]
-  (let [this nil l_anyType (volatile! p_anyType) l_gameKeyEvent (volatile! nil)]
-        (vreset! l_gameKeyEvent @l_anyType)
+  (let [this nil l_anyType p_anyType l_gameKeyEvent (volatile! nil)]
+        (vreset! l_gameKeyEvent l_anyType)
         (JR/invoke @l_gameKeyEvent :jm_getKey_0)))
 
 

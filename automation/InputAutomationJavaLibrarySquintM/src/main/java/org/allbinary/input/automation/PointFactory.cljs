@@ -45,12 +45,12 @@
 
     
 (defn jm_getInstance_2 [p_x p_y]
-  (let [this nil l_x (volatile! p_x) l_y (volatile! p_y) l_point (volatile! nil)]
-        (vreset! l_point (JR/aget* (JR/aget* (PointFactory/jstatic_pointArray) @l_x) @l_y))
+  (let [this nil l_x p_x l_y p_y l_point (volatile! nil)]
+        (vreset! l_point (JR/aget* (JR/aget* (PointFactory/jstatic_pointArray) l_x) l_y))
         (if (nil? @l_point)
             (do
-            (JR/aset* (JR/aget* (PointFactory/jstatic_pointArray) @l_x) @l_y (JR/jvm-new java.awt.Point @l_x @l_y))
-            (vreset! l_point (JR/aget* (JR/aget* (PointFactory/jstatic_pointArray) @l_x) @l_y))))
+            (JR/aset* (JR/aget* (PointFactory/jstatic_pointArray) l_x) l_y (JR/jvm-new java.awt.Point l_x l_y))
+            (vreset! l_point (JR/aget* (JR/aget* (PointFactory/jstatic_pointArray) l_x) l_y))))
         @l_point))
 
 

@@ -47,9 +47,9 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values) l_e (volatile! nil)]
+  (let [ l_values p_values l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)
+            (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget this :INSERT)))))
@@ -62,9 +62,9 @@
 
     
 (defn jm_delete_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_e (volatile! nil)]
+  (let [ l_value p_value l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/fget this :basicItemData) :ID) @l_value)
+            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/fget this :basicItemData) :ID) l_value)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget (JR/fget this :commonStrings) :delete)))))
@@ -77,10 +77,10 @@
 
     
 (defn jm_getItems_1 [this p_storeFrontInterface]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface) l_itemVector (volatile! nil) l_keysAndValues (volatile! nil) l_itemHashMapVector (volatile! nil) l_size (volatile! nil) l_itemHashMap (volatile! nil) l_category (volatile! nil) l_i (volatile! nil)]
+  (let [ l_storeFrontInterface p_storeFrontInterface l_itemVector (volatile! nil) l_keysAndValues (volatile! nil) l_itemHashMapVector (volatile! nil) l_size (volatile! nil) l_itemHashMap (volatile! nil) l_category (volatile! nil) l_i (volatile! nil)]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Getting Items For: ") (JR/s (JR/invoke @l_storeFrontInterface :jm_getName_0))) this "getItems")))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Getting Items For: ") (JR/s (JR/invoke l_storeFrontInterface :jm_getName_0))) this "getItems")))
         (vreset! l_itemVector (BasicArrayListD/jnew_0))
         (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (vreset! l_itemHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRows_1 @l_keysAndValues))
@@ -91,7 +91,7 @@
             (if (some? @l_itemHashMap)
                 (do
                 (vreset! l_category (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :CATEGORY)))
-                (if (and (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_category)) (JR/invoke @l_category :jm_startsWith_1 (JR/invoke @l_storeFrontInterface :jm_getCategoryPath_0)))
+                (if (and (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_category)) (JR/invoke @l_category :jm_startsWith_1 (JR/invoke l_storeFrontInterface :jm_getCategoryPath_0)))
                     (do
                     (JR/invoke @l_itemVector :jm_add_1 (BasicItem/jnew_1 @l_itemHashMap))))))))
         @l_itemVector))
@@ -99,9 +99,9 @@
 
     
 (defn jm_getItem_1 [this p_id]
-  (let [ l_id (volatile! p_id) l_keysAndValues (volatile! nil) l_itemHashMap (volatile! nil)]
+  (let [ l_id p_id l_keysAndValues (volatile! nil) l_itemHashMap (volatile! nil)]
         (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/fget this :basicItemData) :ID) @l_id)
+        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/fget this :basicItemData) :ID) l_id)
         (vreset! l_itemHashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_keysAndValues))
         (if (some? @l_itemHashMap)
             (do
@@ -112,8 +112,8 @@
 
     
 (defn jm_getWeight_1 [this p_id]
-  (let [ l_id (volatile! p_id)]
-        (JR/invoke-super 'AbSqlBean this :jm_getField_3 (JR/fget (JR/fget this :basicItemData) :ID) @l_id (JR/fget (JR/fget this :basicItemData) :WEIGHT))))
+  (let [ l_id p_id]
+        (JR/invoke-super 'AbSqlBean this :jm_getField_3 (JR/fget (JR/fget this :basicItemData) :ID) l_id (JR/fget (JR/fget this :basicItemData) :WEIGHT))))
 (JR/signature 'InventoryEntity :jm_getWeight_1 "Ljava/lang/String;" 'jm_getWeight_1)
 
     
@@ -189,12 +189,12 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (InventoryEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_update_1 [this p_updatedValues]
-  (let [ l_updatedValues (volatile! p_updatedValues)]
-        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/fget this :basicItemData) :ID) (JR/invoke @l_updatedValues :jm_get_1 (JR/fget (JR/fget this :basicItemData) :ID)) @l_updatedValues)))
+  (let [ l_updatedValues p_updatedValues]
+        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/fget this :basicItemData) :ID) (JR/invoke l_updatedValues :jm_get_1 (JR/fget (JR/fget this :basicItemData) :ID)) l_updatedValues)))
 (JR/signature 'InventoryEntity :jm_update_1 "Ljava/util/HashMap;" 'jm_update_1)
 
     
@@ -204,8 +204,8 @@
 
     
 (defn jm_deleteWhere_2 [this p_key p_value]
-  (let [ l_key (volatile! p_key) l_value (volatile! p_value)]
-        (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 @l_key @l_value)))
+  (let [ l_key p_key l_value p_value]
+        (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 l_key l_value)))
 (JR/signature 'InventoryEntity :jm_deleteWhere_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_deleteWhere_2)
 
 

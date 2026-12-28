@@ -36,11 +36,11 @@
 
     
 (defn jinit_3 [this p_secretKey p_cipher p_key]
-  (let [ l_secretKey (volatile! p_secretKey) l_cipher (volatile! p_cipher) l_key (volatile! p_key)]
+  (let [ l_secretKey p_secretKey l_cipher p_cipher l_key p_key]
     (BaseSecretComposite/jinit_0 this) (jinitfields this)
-        (JR/fset this :secretKey @l_secretKey)
-        (JR/fset this :cipher @l_cipher)
-        (JR/fset this :key @l_key))
+        (JR/fset this :secretKey l_secretKey)
+        (JR/fset this :cipher l_cipher)
+        (JR/fset this :key l_key))
   this)
 
 (defn jnew_3 [p_secretKey p_cipher p_key ]
@@ -49,16 +49,16 @@
     
 (defn jm_encrypt_1 [this p_array]
   (let [ l_array (volatile! p_array)]
-        (vreset! l_array (JR/invoke this :jm_mutilate_1 @l_array))
+        (vreset! l_array (SecretComposite/jm_mutilate_1 this @l_array))
         (JR/invoke (JR/fget this :cipher) :jm_init_2 javax.crypto.Cipher/ENCRYPT_MODE (JR/fget this :secretKey))
         (JR/invoke (JR/fget this :cipher) :jm_doFinal_1 @l_array)))
 (JR/signature 'SecretComposite :jm_encrypt_1 "[B" 'jm_encrypt_1)
 
     
 (defn jm_decrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array)]
+  (let [ l_array p_array]
         (JR/invoke (JR/fget this :cipher) :jm_init_2 javax.crypto.Cipher/DECRYPT_MODE (JR/fget this :secretKey))
-        (JR/invoke this :jm_mutilate_1 (JR/invoke (JR/fget this :cipher) :jm_doFinal_1 @l_array))))
+        (SecretComposite/jm_mutilate_1 this (JR/invoke (JR/fget this :cipher) :jm_doFinal_1 l_array))))
 (JR/signature 'SecretComposite :jm_decrypt_1 "[B" 'jm_decrypt_1)
 
     

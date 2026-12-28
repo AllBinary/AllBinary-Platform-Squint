@@ -49,9 +49,9 @@
 
     
 (defn jm_process_2 [this p_eventObject p_eventListenerInterface]
-  (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface) l_buildingEventListenerInterface (volatile! nil)]
-        (vreset! l_buildingEventListenerInterface @l_eventListenerInterface)
-        (JR/invoke @l_buildingEventListenerInterface :jm_onBuildingEvent_1 @l_eventObject)))
+  (let [ l_eventObject p_eventObject l_eventListenerInterface p_eventListenerInterface l_buildingEventListenerInterface (volatile! nil)]
+        (vreset! l_buildingEventListenerInterface l_eventListenerInterface)
+        (JR/invoke @l_buildingEventListenerInterface :jm_onBuildingEvent_1 l_eventObject)))
 (JR/signature 'LocalPlayerBuildingEventHandler :jm_process_2 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_process_2)
 
 

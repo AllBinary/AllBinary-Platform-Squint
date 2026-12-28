@@ -32,9 +32,9 @@
 
     
 (defn jinit_2 [this p_anyType p_demoGameMidletState]
-  (let [ l_anyType (volatile! p_anyType) l_demoGameMidletState (volatile! p_demoGameMidletState)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this)
-        (JR/fset this :demoGameMidletState @l_demoGameMidletState))
+  (let [ l_anyType p_anyType l_demoGameMidletState p_demoGameMidletState]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this)
+        (JR/fset this :demoGameMidletState l_demoGameMidletState))
   this)
 
 (defn jnew_2 [p_anyType p_demoGameMidletState ]
@@ -42,14 +42,14 @@
 
     
 (defn jm_init_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke this :jm_setSource_1 @l_anyType)))
+  (let [ l_anyType p_anyType]
+        (JR/invoke this :jm_setSource_1 l_anyType)))
 (JR/signature 'DemoGameMidletEvent :jm_init_1 "Ljava/lang/Object;" 'jm_init_1)
 
     
 (defn jm_setDemoGameMidletState_1 [this p_demoGameMidletState]
-  (let [ l_demoGameMidletState (volatile! p_demoGameMidletState)]
-        (JR/fset this :demoGameMidletState @l_demoGameMidletState)))
+  (let [ l_demoGameMidletState p_demoGameMidletState]
+        (JR/fset this :demoGameMidletState l_demoGameMidletState)))
 (JR/signature 'DemoGameMidletEvent :jm_setDemoGameMidletState_1 "Lorg/allbinary/game/midlet/DemoGameMidletState;" 'jm_setDemoGameMidletState_1)
 
     

@@ -42,13 +42,13 @@
 
     
 (defn jinit_4 [this p_gameCanvas p_preGameSelectorPaintable p_nextGameState p_lockedIndex]
-  (let [ l_gameCanvas (volatile! p_gameCanvas) l_preGameSelectorPaintable (volatile! p_preGameSelectorPaintable) l_nextGameState (volatile! p_nextGameState) l_lockedIndex (volatile! p_lockedIndex)]
+  (let [ l_gameCanvas p_gameCanvas l_preGameSelectorPaintable p_preGameSelectorPaintable l_nextGameState p_nextGameState l_lockedIndex p_lockedIndex]
     (Processor/jinit_0 this) (jinitfields this)
-        (JR/fset this :gameCanvas @l_gameCanvas)
-        (JR/fset this :preGameSelectorPaintable @l_preGameSelectorPaintable)
-        (JR/fset this :nextGameState @l_nextGameState)
+        (JR/fset this :gameCanvas l_gameCanvas)
+        (JR/fset this :preGameSelectorPaintable l_preGameSelectorPaintable)
+        (JR/fset this :nextGameState l_nextGameState)
         (JR/fset this :playerGameInput (GameInputProcessorComposite/jnew_2 "Pre Game Selection" this))
-        (JR/fset this :lockedIndex @l_lockedIndex))
+        (JR/fset this :lockedIndex l_lockedIndex))
   this)
 
 (defn jnew_4 [p_gameCanvas p_preGameSelectorPaintable p_nextGameState p_lockedIndex ]
@@ -61,11 +61,11 @@
 
     
 (defn jm_onInput_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_size (volatile! nil) l_anyType (volatile! nil) l_key (volatile! nil) l_selectedIndex (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_size (JR/invoke @l_list :jm_size_0))
+  (let [ l_list p_list l_size (volatile! nil) l_anyType (volatile! nil) l_key (volatile! nil) l_selectedIndex (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_size (JR/invoke l_list :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor true false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_anyType (JR/invoke @l_list :jm_get_1 @l_index))
+            (vreset! l_anyType (JR/invoke l_list :jm_get_1 @l_index))
             (vreset! l_key (JR/scall 'GameKeyEventUtil :jm_getKey_1 @l_anyType))
             (if (or (or (or (JR/eq @l_key (JR/sget 'Canvas "LEFT")) (JR/eq @l_key (JR/sget 'Canvas "RIGHT"))) (JR/eq @l_key (JR/sget 'Canvas "UP"))) (JR/eq @l_key (JR/sget 'Canvas "DOWN")))
                 (do
@@ -86,7 +86,7 @@
                     (JR/jbreak))
                     (do
                     (JR/invoke (JR/scall 'LockedFeatureNotificationUtil :jm_getInstance_0) :jm_fire_0))))))))
-        (JR/invoke @l_list :jm_clear_0)))
+        (JR/invoke l_list :jm_clear_0)))
 (JR/signature 'PreGameSelectionGameInputProcessor :jm_onInput_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_onInput_1)
 
     
@@ -96,7 +96,7 @@
 
     
 (defn jm_processInput_1 [this p_layerManager]
-  (let [ l_layerManager (volatile! p_layerManager)]
+  (let [ l_layerManager p_layerManager]
         nil))
 (JR/signature 'PreGameSelectionGameInputProcessor :jm_processInput_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processInput_1)
 
@@ -135,9 +135,9 @@
 
         
 (defn jinit_1 [this p_inputProcessor]
-  (let [ l_inputProcessor (volatile! p_inputProcessor)]
+  (let [ l_inputProcessor p_inputProcessor]
     (ABRunnable/jinit_0 this) (jinitfields this)
-            (JR/fset this :inputProcessor @l_inputProcessor))
+            (JR/fset this :inputProcessor l_inputProcessor))
   this)
 
 (defn jnew_1 [jouter p_inputProcessor ]

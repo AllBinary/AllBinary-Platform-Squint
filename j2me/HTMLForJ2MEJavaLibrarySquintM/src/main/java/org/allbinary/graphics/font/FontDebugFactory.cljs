@@ -47,8 +47,8 @@
 
     
 (defn jm_setFont_2 [this p_font p_graphics]
-  (let [ l_font (volatile! p_font) l_graphics (volatile! p_graphics)]
-        (JR/invoke @l_graphics :jm_setFont_1 @l_font)))
+  (let [ l_font p_font l_graphics p_graphics]
+        (JR/invoke l_graphics :jm_setFont_1 l_font)))
 (JR/signature 'FontDebugFactory :jm_setFont_2 "Ljavax/microedition/lcdui/Font;Ljavax/microedition/lcdui/Graphics;" 'jm_setFont_2)
 
 

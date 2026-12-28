@@ -38,7 +38,7 @@
 
     
 (defn jm_process_2 [this p_touchButtonInput p_string]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput) l_string (volatile! p_string)]
+  (let [ l_touchButtonInput p_touchButtonInput l_string p_string]
         nil))
 (JR/signature 'TouchButtonVisitor :jm_process_2 "Lorg/allbinary/input/motion/button/TouchButtonInput;Ljava/lang/String;" 'jm_process_2)
 

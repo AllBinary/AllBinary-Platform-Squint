@@ -31,6 +31,8 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
   this)
 
     
@@ -44,10 +46,11 @@
 
     
 (defn jm_getInstance_0 [this]
-  (JR/locking this (let [ l_genericProfile (volatile! nil) l_inputAutomationActionInterface (volatile! nil)]
-        (vreset! l_genericProfile (JR/invoke (JR/invoke this :jm_getConfigurationJPanel_0) :jm_getSelectedGenericProfile_0))
-        (vreset! l_inputAutomationActionInterface (GenericInputAutomationAction/jnew_0))
-        (GenericInputAutomationWorker/jnew_4 @l_inputAutomationActionInterface @l_genericProfile (NoMotionRectangleConstraints/jnew_0) (NoImageComparatorConstraints/jnew_0)))))
+  (let [ l_genericProfile (volatile! nil) l_inputAutomationActionInterface (volatile! nil)](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (vreset! l_genericProfile (JR/invoke (JR/invoke this :jm_getConfigurationJPanel_0) :jm_getSelectedGenericProfile_0))
+            (vreset! l_inputAutomationActionInterface (GenericInputAutomationAction/jnew_0))
+            (JR/jreturn (GenericInputAutomationWorker/jnew_4 @l_inputAutomationActionInterface @l_genericProfile (NoMotionRectangleConstraints/jnew_0) (NoImageComparatorConstraints/jnew_0)))))))
 
 
 

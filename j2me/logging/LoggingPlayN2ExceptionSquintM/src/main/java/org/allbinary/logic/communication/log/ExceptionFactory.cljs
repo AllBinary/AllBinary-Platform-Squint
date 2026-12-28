@@ -38,8 +38,8 @@
 
     
 (defn jm_createThrowable_1 [p_message]
-  (let [this nil l_message (volatile! p_message)]
-        (JR/jvm-new java.lang.Throwable @l_message)))
+  (let [this nil l_message p_message]
+        (JR/jvm-new java.lang.Throwable l_message)))
 
 
 

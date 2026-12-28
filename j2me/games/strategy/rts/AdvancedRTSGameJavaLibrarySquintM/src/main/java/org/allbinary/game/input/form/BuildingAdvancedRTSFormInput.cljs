@@ -33,8 +33,8 @@
 
     
 (defn jinit_2 [this p_groupInterface p_isUnitProducer]
-  (let [ l_groupInterface (volatile! p_groupInterface) l_isUnitProducer (volatile! p_isUnitProducer) l_basicColorFactory (volatile! nil)]
-        (BuildingRTSFormInput/jinit_2 this @l_groupInterface @l_isUnitProducer) (jinitfields this)
+  (let [ l_groupInterface p_groupInterface l_isUnitProducer p_isUnitProducer l_basicColorFactory (volatile! nil)]
+        (BuildingRTSFormInput/jinit_2 this l_groupInterface l_isUnitProducer) (jinitfields this)
         (vreset! l_basicColorFactory (JR/scall 'BasicColorFactory :jm_getInstance_0))
         (JR/fset this :atLeastOneHouseGameNotificationEvent (GameNotificationEvent/jnew_5 this "Build At Least One House First" (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 2) (JR/fget @l_basicColorFactory :WHITE) (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :FALSE))))
   this)
@@ -44,9 +44,9 @@
 
     
 (defn jm_setAllBinaryGameLayerManager_1 [this p_allBinaryGameLayerManager]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil)]
-        (JR/invoke-super 'BuildingRTSFormInput this :jm_setAllBinaryGameLayerManager_1 @l_allBinaryGameLayerManager)
-        (vreset! l_geographicMapCompositeInterface @l_allBinaryGameLayerManager)
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil)]
+        (JR/invoke-super 'BuildingRTSFormInput this :jm_setAllBinaryGameLayerManager_1 l_allBinaryGameLayerManager)
+        (vreset! l_geographicMapCompositeInterface l_allBinaryGameLayerManager)
         (vreset! l_geographicMapInterface (JR/aget* (JR/invoke @l_geographicMapCompositeInterface :jm_getGeographicMapInterface_0) 0))
         (JR/invoke (JR/fget this :atLeastOneHouseGameNotificationEvent) :jm_setBasicColorP_1 (JR/invoke @l_geographicMapInterface :jm_getForegroundBasicColor_0))))
 (JR/signature 'BuildingAdvancedRTSFormInput :jm_setAllBinaryGameLayerManager_1 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;" 'jm_setAllBinaryGameLayerManager_1)
@@ -62,29 +62,29 @@
 
     
 (defn jm_isBuildAttemptValid_2 [this p_rtsPlayerLayerInterface p_layerInterface]
-  (let [ l_rtsPlayerLayerInterface (volatile! p_rtsPlayerLayerInterface) l_layerInterface (volatile! p_layerInterface) l_advancedRTSPlayerLayerInterface (volatile! nil) l_advancedPlayerOwnedRTSLayers (volatile! nil) l_totalHouses (volatile! nil)](JR/method
-        (vreset! l_advancedRTSPlayerLayerInterface @l_rtsPlayerLayerInterface)
+  (let [ l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface l_layerInterface p_layerInterface l_advancedRTSPlayerLayerInterface (volatile! nil) l_advancedPlayerOwnedRTSLayers (volatile! nil) l_totalHouses (volatile! nil)](JR/method
+        (vreset! l_advancedRTSPlayerLayerInterface l_rtsPlayerLayerInterface)
         (vreset! l_advancedPlayerOwnedRTSLayers (JR/invoke @l_advancedRTSPlayerLayerInterface :jm_getAdvancedPlayerOwnedRTSLayers_0))
         (vreset! l_totalHouses (JR/invoke (JR/invoke @l_advancedPlayerOwnedRTSLayers :jm_getHouseList_0) :jm_size_0))
-        (if (and (< @l_totalHouses 1) (< (JR/invoke (JR/invoke @l_layerInterface :jm_getName_0) :jm_indexOf_1 " House") 0))
+        (if (and (< @l_totalHouses 1) (< (JR/invoke (JR/invoke l_layerInterface :jm_getName_0) :jm_indexOf_1 " House") 0))
             (do
-            (JR/invoke @l_rtsPlayerLayerInterface :jm_add_1 (JR/scall 'ErrorSound :jm_getInstance_0))
-            (if (not (JR/invoke @l_rtsPlayerLayerInterface :jm_implmentsArtificialIntelligenceCompositeInterface_0))
+            (JR/invoke l_rtsPlayerLayerInterface :jm_add_1 (JR/scall 'ErrorSound :jm_getInstance_0))
+            (if (not (JR/invoke l_rtsPlayerLayerInterface :jm_implmentsArtificialIntelligenceCompositeInterface_0))
                 (do
                 (JR/invoke (JR/scall 'GameNotificationEventHandler :jm_getInstance_0) :jm_fireEvent_1 (JR/fget this :atLeastOneHouseGameNotificationEvent))))
             (JR/jreturn false)))
-        (JR/invoke-super 'BuildingRTSFormInput this :jm_isBuildAttemptValid_2 @l_rtsPlayerLayerInterface @l_layerInterface))))
+        (JR/invoke-super 'BuildingRTSFormInput this :jm_isBuildAttemptValid_2 l_rtsPlayerLayerInterface l_layerInterface))))
 (JR/signature 'BuildingAdvancedRTSFormInput :jm_isBuildAttemptValid_2 "Lorg/allbinary/game/layer/RTSPlayerLayerInterface;Lorg/allbinary/game/layer/RTSLayer;" 'jm_isBuildAttemptValid_2)
 
     
 (defn jm_add_3 [this p_rtsPlayerLayerInterface p_layerManager p_layerInterface]
-  (let [ l_rtsPlayerLayerInterface (volatile! p_rtsPlayerLayerInterface) l_layerManager (volatile! p_layerManager) l_layerInterface (volatile! p_layerInterface)]
-        (JR/invoke (JR/fget this :BUILD_BUILDING_RTS_LAYER_EVENT) :jm_setRtsLayer_1 @l_layerInterface)
+  (let [ l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface l_layerManager p_layerManager l_layerInterface p_layerInterface]
+        (JR/invoke (JR/fget this :BUILD_BUILDING_RTS_LAYER_EVENT) :jm_setRtsLayer_1 l_layerInterface)
         (JR/invoke (JR/scall 'BuildingEventHandler :jm_getInstance_0) :jm_fireEvent_1 (JR/fget this :BUILD_BUILDING_RTS_LAYER_EVENT))
-        (if (JR/invoke @l_rtsPlayerLayerInterface :jm_isLocalPlayer_0)
+        (if (JR/invoke l_rtsPlayerLayerInterface :jm_isLocalPlayer_0)
             (do
             (JR/invoke (JR/scall 'LocalPlayerBuildingEventHandler :jm_getInstance_0) :jm_fireEvent_1 (JR/fget this :BUILD_BUILDING_RTS_LAYER_EVENT))))
-        (JR/invoke-super 'BuildingRTSFormInput this :jm_add_3 @l_rtsPlayerLayerInterface @l_layerManager @l_layerInterface)))
+        (JR/invoke-super 'BuildingRTSFormInput this :jm_add_3 l_rtsPlayerLayerInterface l_layerManager l_layerInterface)))
 (JR/signature 'BuildingAdvancedRTSFormInput :jm_add_3 "Lorg/allbinary/game/layer/RTSPlayerLayerInterface;Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/layer/RTSLayer;" 'jm_add_3)
 
 

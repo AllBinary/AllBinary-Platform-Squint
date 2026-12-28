@@ -47,7 +47,7 @@
 
     
 (defn jm_getInstanceItemPaintable_1 [this p_paintableForm]
-  (let [ l_paintableForm (volatile! p_paintableForm)]
+  (let [ l_paintableForm p_paintableForm]
         (ItemPaintableFactory/jstatic_instance)))
 (JR/signature 'ItemPaintableFactory :jm_getInstanceItemPaintable_1 "Lorg/allbinary/graphics/form/PaintableForm;" 'jm_getInstanceItemPaintable_1)
 

@@ -47,7 +47,7 @@
 
     
 (defn jm_processInput_1 [this p_layerManager]
-  (let [ l_layerManager (volatile! p_layerManager)]
+  (let [ l_layerManager p_layerManager]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRTSLayer :jm_processInput_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processInput_1)
 
@@ -68,7 +68,7 @@
 
     
 (defn jm_setCurrentScrollSelectionForm_1 [this p_currentScrollSelectionForm]
-  (let [ l_currentScrollSelectionForm (volatile! p_currentScrollSelectionForm)]
+  (let [ l_currentScrollSelectionForm p_currentScrollSelectionForm]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRTSLayer :jm_setCurrentScrollSelectionForm_1 "Lorg/allbinary/graphics/form/ScrollSelectionForm;" 'jm_setCurrentScrollSelectionForm_1)
 
@@ -84,19 +84,19 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRTSLayer :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onDestroyed_1 [this p_destroyedEvent]
-  (let [ l_destroyedEvent (volatile! p_destroyedEvent)]
+  (let [ l_destroyedEvent p_destroyedEvent]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRTSLayer :jm_onDestroyed_1 "Lorg/allbinary/game/combat/destroy/event/DestroyedEvent;" 'jm_onDestroyed_1)
 
     
 (defn jm_processTick_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRTSLayer :jm_processTick_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processTick_1)
 
@@ -112,7 +112,7 @@
 
     
 (defn jm_add_1 [this p_sound]
-  (let [ l_sound (volatile! p_sound)]
+  (let [ l_sound p_sound]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRTSLayer :jm_add_1 "Lorg/allbinary/media/audio/Sound;" 'jm_add_1)
 

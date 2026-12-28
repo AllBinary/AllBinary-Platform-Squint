@@ -33,9 +33,9 @@
 
     
 (defn jinit_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
+  (let [ l_document p_document l_node (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_node (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME) (JR/invoke @l_document :jm_getChildNodes_0)))
+        (vreset! l_node (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME) (JR/invoke l_document :jm_getChildNodes_0)))
         (JR/fset this :displayInBrowserContraintsInterface (DisplayInBrowserContraints/jnew_1 @l_node))
         (JR/fset this :twoDimensionConstraintsInterface (TwoDimensionalConstraint/jnew_1 @l_node)))
   this)
@@ -45,14 +45,14 @@
 
     
 (defn jm_setDisplayInBrowserContraints_1 [this p_displayInBrowserContraintsInterface]
-  (let [ l_displayInBrowserContraintsInterface (volatile! p_displayInBrowserContraintsInterface)]
-        (JR/fset this :displayInBrowserContraintsInterface @l_displayInBrowserContraintsInterface)))
+  (let [ l_displayInBrowserContraintsInterface p_displayInBrowserContraintsInterface]
+        (JR/fset this :displayInBrowserContraintsInterface l_displayInBrowserContraintsInterface)))
 (JR/signature 'AdvertisementAreaConstraints :jm_setDisplayInBrowserContraints_1 "Lorg/allbinary/logic/control/contraints/display/browser/DisplayInBrowserContraintsInterface;" 'jm_setDisplayInBrowserContraints_1)
 
     
 (defn jm_getTwoDimensionContraints_1 [this p_twoDimensionConstraintsInterface]
-  (let [ l_twoDimensionConstraintsInterface (volatile! p_twoDimensionConstraintsInterface)]
-        (JR/fset this :twoDimensionConstraintsInterface @l_twoDimensionConstraintsInterface)))
+  (let [ l_twoDimensionConstraintsInterface p_twoDimensionConstraintsInterface]
+        (JR/fset this :twoDimensionConstraintsInterface l_twoDimensionConstraintsInterface)))
 (JR/signature 'AdvertisementAreaConstraints :jm_getTwoDimensionContraints_1 "Lorg/allbinary/logic/control/contraints/size/TwoDimensionalConstraintInterface;" 'jm_getTwoDimensionContraints_1)
 
     

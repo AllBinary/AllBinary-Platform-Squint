@@ -34,11 +34,11 @@
 
     
 (defn jinit_3 [this p_layerType p_width p_height]
-  (let [ l_layerType (volatile! p_layerType) l_width (volatile! p_width) l_height (volatile! p_height)]
+  (let [ l_layerType p_layerType l_width p_width l_height p_height]
     nil (jinitfields this)
-        (JR/fset this :layerType @l_layerType)
-        (JR/fset this :width @l_width)
-        (JR/fset this :height @l_height))
+        (JR/fset this :layerType l_layerType)
+        (JR/fset this :width l_width)
+        (JR/fset this :height l_height))
   this)
 
 (defn jnew_3 [p_layerType p_width p_height ]
@@ -61,8 +61,8 @@
 
     
 (defn jm_setLayerType_1 [this p_layerType]
-  (let [ l_layerType (volatile! p_layerType)]
-        (JR/fset this :layerType @l_layerType)))
+  (let [ l_layerType p_layerType]
+        (JR/fset this :layerType l_layerType)))
 (JR/signature 'BasicLayerPlacement :jm_setLayerType_1 "Lorg/allbinary/game/layer/LayerPlacementType;" 'jm_setLayerType_1)
 
 

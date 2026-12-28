@@ -51,23 +51,23 @@
 
     
 (defn jm_add_2 [this p_cellPosition p_layerInterface]
-  (let [ l_cellPosition (volatile! p_cellPosition) l_layerInterface (volatile! p_layerInterface)]
-        (JR/invoke (JR/fget this :positionList) :jm_add_1 @l_cellPosition)
-        (JR/invoke (JR/fget this :layerList) :jm_add_1 @l_layerInterface)))
+  (let [ l_cellPosition p_cellPosition l_layerInterface p_layerInterface]
+        (JR/invoke (JR/fget this :positionList) :jm_add_1 l_cellPosition)
+        (JR/invoke (JR/fget this :layerList) :jm_add_1 l_layerInterface)))
 (JR/signature 'WaypointCellPositionHistory :jm_add_2 "Lorg/allbinary/graphics/CellPosition;Lorg/allbinary/layer/AllBinaryLayer;" 'jm_add_2)
 
     
 (defn jm_addList_2 [this p_list p_layerInterface]
-  (let [ l_list (volatile! p_list) l_layerInterface (volatile! p_layerInterface) l_index (volatile! nil)]
-        (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke @l_list :jm_size_0) 1)))
+  (let [ l_list p_list l_layerInterface p_layerInterface l_index (volatile! nil)]
+        (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke l_list :jm_size_0) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (JR/invoke this :jm_add_2 (JR/invoke @l_list :jm_get_1 @l_index) @l_layerInterface)))))
+            (JR/invoke this :jm_add_2 (JR/invoke l_list :jm_get_1 @l_index) l_layerInterface)))))
 (JR/signature 'WaypointCellPositionHistory :jm_addList_2 "Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/layer/AllBinaryLayer;" 'jm_addList_2)
 
     
 (defn jm_remove_1 [this p_cellPosition]
-  (let [ l_cellPosition (volatile! p_cellPosition) l_index (volatile! nil)]
-        (vreset! l_index (JR/invoke (JR/fget this :positionList) :jm_indexOf_1 @l_cellPosition))
+  (let [ l_cellPosition p_cellPosition l_index (volatile! nil)]
+        (vreset! l_index (JR/invoke (JR/fget this :positionList) :jm_indexOf_1 l_cellPosition))
         (if (>= @l_index 0)
             (do
             (JR/invoke (JR/fget this :positionList) :jm_removeAt_1 @l_index)
@@ -76,10 +76,10 @@
 
     
 (defn jm_removeLayer_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_index (volatile! nil)]
+  (let [ l_layerInterface p_layerInterface l_index (volatile! nil)]
         (vreset! l_index 0)
         (JR/jwhile false false (not (== @l_index (int (JR/unchecked-negate (JR/c2i 1)))))
-            (vreset! l_index (JR/invoke (JR/fget this :layerList) :jm_indexOf_1 @l_layerInterface))
+            (vreset! l_index (JR/invoke (JR/fget this :layerList) :jm_indexOf_1 l_layerInterface))
             (if (>= @l_index 0)
                 (do
                 (JR/invoke (JR/fget this :positionList) :jm_removeAt_1 @l_index)
@@ -94,16 +94,16 @@
 
     
 (defn jm_isCellPositionWithDrop_1 [this p_cellPosition]
-  (let [ l_cellPosition (volatile! p_cellPosition)]
-        (JR/invoke (JR/fget this :positionList) :jm_contains_1 @l_cellPosition)))
+  (let [ l_cellPosition p_cellPosition]
+        (JR/invoke (JR/fget this :positionList) :jm_contains_1 l_cellPosition)))
 (JR/signature 'WaypointCellPositionHistory :jm_isCellPositionWithDrop_1 "Lorg/allbinary/graphics/CellPosition;" 'jm_isCellPositionWithDrop_1)
 
     
 (defn jm_anyCellPositionWithDrop_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_index (volatile! nil)](JR/method
-        (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke @l_list :jm_size_0) 1)))
+  (let [ l_list p_list l_index (volatile! nil)](JR/method
+        (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke l_list :jm_size_0) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (if (JR/invoke this :jm_isCellPositionWithDrop_1 (JR/invoke @l_list :jm_get_1 @l_index))
+            (if (JR/invoke this :jm_isCellPositionWithDrop_1 (JR/invoke l_list :jm_get_1 @l_index))
                 (do
                 (JR/jreturn true)))))
         false)))
@@ -111,8 +111,8 @@
 
     
 (defn jm_getLayerInterface_1 [this p_cellPosition]
-  (let [ l_cellPosition (volatile! p_cellPosition) l_index (volatile! nil)]
-        (vreset! l_index (JR/invoke (JR/fget this :positionList) :jm_indexOf_1 @l_cellPosition))
+  (let [ l_cellPosition p_cellPosition l_index (volatile! nil)]
+        (vreset! l_index (JR/invoke (JR/fget this :positionList) :jm_indexOf_1 l_cellPosition))
         (if (>= @l_index 0)
             (do
             (JR/invoke (JR/fget this :layerList) :jm_get_1 @l_index))

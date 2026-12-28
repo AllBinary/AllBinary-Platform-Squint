@@ -33,9 +33,9 @@
 
     
 (defn jinit_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
+  (let [ l_rectangle p_rectangle]
     nil (jinitfields this)
-        (JR/invoke this :jm_setRectangle_1 @l_rectangle)
+        (JR/invoke this :jm_setRectangle_1 l_rectangle)
         (JR/invoke this :jm_setPixelDeltaVector_1 (BasicArrayListD/jnew_0)))
   this)
 
@@ -49,8 +49,8 @@
 
     
 (defn jm_setRectangle_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
-        (JR/fset this :rectangle @l_rectangle)))
+  (let [ l_rectangle p_rectangle]
+        (JR/fset this :rectangle l_rectangle)))
 (JR/signature 'MotionRectangle :jm_setRectangle_1 "Ljava/awt/Rectangle;" 'jm_setRectangle_1)
 
     
@@ -60,8 +60,8 @@
 
     
 (defn jm_setPixelDeltaVector_1 [this p_pixelDeltaVector]
-  (let [ l_pixelDeltaVector (volatile! p_pixelDeltaVector)]
-        (JR/fset this :pixelDeltaVector @l_pixelDeltaVector)))
+  (let [ l_pixelDeltaVector p_pixelDeltaVector]
+        (JR/fset this :pixelDeltaVector l_pixelDeltaVector)))
 (JR/signature 'MotionRectangle :jm_setPixelDeltaVector_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setPixelDeltaVector_1)
 
     

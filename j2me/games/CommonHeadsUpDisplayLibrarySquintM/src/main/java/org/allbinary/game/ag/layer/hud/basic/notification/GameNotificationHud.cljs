@@ -39,8 +39,8 @@
 
     
 (defn jinit_4 [this p_location p_direction p_bufferZone p_basicColor]
-  (let [ l_location (volatile! p_location) l_direction (volatile! p_direction) l_bufferZone (volatile! p_bufferZone) l_basicColor (volatile! p_basicColor)]
-        (BasicHud/jinit_4 this @l_location @l_direction @l_bufferZone @l_basicColor) (jinitfields this))
+  (let [ l_location p_location l_direction p_direction l_bufferZone p_bufferZone l_basicColor p_basicColor]
+        (BasicHud/jinit_4 this l_location l_direction l_bufferZone l_basicColor) (jinitfields this))
   this)
 
 (defn jnew_4 [p_location p_direction p_bufferZone p_basicColor ]
@@ -48,23 +48,23 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'GameNotificationHud :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onGameNotificationEvent_1 [this p_gameNotificationEvent]
-  (let [ l_gameNotificationEvent (volatile! p_gameNotificationEvent)]
-        (if (not (JR/eq (JR/fget this :lastGameNotificationEvent) @l_gameNotificationEvent))
+  (let [ l_gameNotificationEvent p_gameNotificationEvent]
+        (if (not (JR/eq (JR/fget this :lastGameNotificationEvent) l_gameNotificationEvent))
             (do
-            (JR/fset this :lastGameNotificationEvent @l_gameNotificationEvent)
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/invoke @l_gameNotificationEvent :jm_getString_0) this (JR/fget this :METHOD_NAME))))
-        (JR/invoke this :jm_add_4 (JR/invoke @l_gameNotificationEvent :jm_getString_0) (JR/invoke @l_gameNotificationEvent :jm_getSeconds_0) (JR/invoke @l_gameNotificationEvent :jm_getBasicColorP_0) (JR/invoke @l_gameNotificationEvent :jm_getPermanent_0))))
+            (JR/fset this :lastGameNotificationEvent l_gameNotificationEvent)
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/invoke l_gameNotificationEvent :jm_getString_0) this (JR/fget this :METHOD_NAME))))
+        (JR/invoke this :jm_add_4 (JR/invoke l_gameNotificationEvent :jm_getString_0) (JR/invoke l_gameNotificationEvent :jm_getSeconds_0) (JR/invoke l_gameNotificationEvent :jm_getBasicColorP_0) (JR/invoke l_gameNotificationEvent :jm_getPermanent_0))))
 (JR/signature 'GameNotificationHud :jm_onGameNotificationEvent_1 "Lorg/allbinary/game/layer/hud/event/GameNotificationEvent;" 'jm_onGameNotificationEvent_1)
 
     
 (defn jm_add_4 [this p_string p_seconds p_basicColor p_permanent]
-  (let [ l_string (volatile! p_string) l_seconds (volatile! p_seconds) l_basicColor (volatile! p_basicColor) l_permanent (volatile! p_permanent)]
+  (let [ l_string p_string l_seconds p_seconds l_basicColor p_basicColor l_permanent p_permanent]
         nil))
 (JR/signature 'GameNotificationHud :jm_add_4 "Ljava/lang/String;Ljava/lang/Integer;Lorg/allbinary/graphics/color/BasicColor;Ljava/lang/Boolean;" 'jm_add_4)
 
@@ -75,7 +75,7 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'GameNotificationHud :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 

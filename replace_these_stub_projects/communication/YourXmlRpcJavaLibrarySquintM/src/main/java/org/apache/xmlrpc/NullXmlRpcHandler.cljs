@@ -42,7 +42,7 @@
 
     
 (defn jm_execute_2 [this p_method p_params]
-  (let [ l_method (volatile! p_method) l_params (volatile! p_params)]
+  (let [ l_method p_method l_params p_params]
         (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT)))
 (JR/signature 'NullXmlRpcHandler :jm_execute_2 "Ljava/lang/String;Lorg/allbinary/util/BasicArrayList;" 'jm_execute_2)
 

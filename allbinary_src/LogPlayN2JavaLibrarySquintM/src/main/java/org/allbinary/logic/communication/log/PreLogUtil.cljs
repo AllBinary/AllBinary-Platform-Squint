@@ -49,37 +49,37 @@
 
     
 (defn jm_put_3 [p_specialMessage p_anyType p_functionName]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_className (volatile! nil) l_message (volatile! nil)]
-        (vreset! l_className (PreLogUtil/jm_getClassName_1 @l_anyType))
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_className (volatile! nil) l_message (volatile! nil)]
+        (vreset! l_className (PreLogUtil/jm_getClassName_1 l_anyType))
         (if (nil? @l_className)
             (do
             (vreset! l_className (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :EMPTY))))
-        (vreset! l_className (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_className) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :FORWARD_SLASH)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_anyType))))
-        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_getS_3 @l_className @l_functionName @l_specialMessage))
+        (vreset! l_className (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_className) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :FORWARD_SLASH)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 l_anyType))))
+        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_getS_3 @l_className l_functionName l_specialMessage))
         (JR/invoke (JR/invoke (JR/scall 'PlayN :jm_getInstance_0) :jm_log_0) :jm_debug_1 (str (JR/s (PreLogUtil/jstatic_LOG_SUCCESS)) (JR/s @l_message)))))
 
     
 (defn jm_putOE_4 [p_specialMessage p_anyType p_functionName p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_className (volatile! nil) l_message (volatile! nil)]
-        (vreset! l_className (PreLogUtil/jm_getClassName_1 @l_anyType))
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception l_className (volatile! nil) l_message (volatile! nil)]
+        (vreset! l_className (PreLogUtil/jm_getClassName_1 l_anyType))
         (if (nil? @l_className)
             (do
             (vreset! l_className (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :EMPTY))))
-        (vreset! l_className (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_className) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :FORWARD_SLASH)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_anyType))))
-        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
-        (JR/invoke (JR/invoke (JR/scall 'PlayN :jm_getInstance_0) :jm_log_0) :jm_error_2 (str (JR/s (PreLogUtil/jstatic_LOG_SUCCESS)) (JR/s @l_message)) @l_exception)))
+        (vreset! l_className (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_className) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :FORWARD_SLASH)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 l_anyType))))
+        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className l_functionName l_specialMessage l_exception))
+        (JR/invoke (JR/invoke (JR/scall 'PlayN :jm_getInstance_0) :jm_log_0) :jm_error_2 (str (JR/s (PreLogUtil/jstatic_LOG_SUCCESS)) (JR/s @l_message)) l_exception)))
 
     
 (defn jm_putS_3 [p_specialMessage p_className p_functionName]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_message (volatile! nil)]
-        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_getS_3 @l_className @l_functionName @l_specialMessage))
+  (let [this nil l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName l_message (volatile! nil)]
+        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_getS_3 l_className l_functionName l_specialMessage))
         (JR/invoke (JR/invoke (JR/scall 'PlayN :jm_getInstance_0) :jm_log_0) :jm_debug_1 (str (JR/s (PreLogUtil/jstatic_LOG_SUCCESS)) (JR/s @l_message)))))
 
     
 (defn jm_putSE_4 [p_specialMessage p_className p_functionName p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_message (volatile! nil)]
-        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
-        (JR/invoke (JR/invoke (JR/scall 'PlayN :jm_getInstance_0) :jm_log_0) :jm_error_2 (str (JR/s (PreLogUtil/jstatic_LOG_SUCCESS)) (JR/s @l_message)) @l_exception)))
+  (let [this nil l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName l_exception p_exception l_message (volatile! nil)]
+        (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 l_className l_functionName l_specialMessage l_exception))
+        (JR/invoke (JR/invoke (JR/scall 'PlayN :jm_getInstance_0) :jm_log_0) :jm_error_2 (str (JR/s (PreLogUtil/jstatic_LOG_SUCCESS)) (JR/s @l_message)) l_exception)))
 
     
 (defn jm_getClassName_1 [& jargs]

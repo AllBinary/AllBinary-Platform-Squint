@@ -39,9 +39,9 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_childNode (volatile! nil) l_booleanString (volatile! nil) l_index (volatile! nil)]
-        (BasicProfileActionScriptCondition/jinit_2 this (AlwaysActionScriptCondition/jstatic_NAME) @l_node) (jinitfields this)
-        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'AlwaysActionScriptConditionData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+  (let [ l_node p_node l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_childNode (volatile! nil) l_booleanString (volatile! nil) l_index (volatile! nil)]
+        (BasicProfileActionScriptCondition/jinit_2 this (AlwaysActionScriptCondition/jstatic_NAME) l_node) (jinitfields this)
+        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'AlwaysActionScriptConditionData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
         (if (some? @l_actionNode)
             (do
             (vreset! l_nodeList (JR/invoke @l_actionNode :jm_getChildNodes_0))
@@ -56,7 +56,7 @@
                     (JR/jthrow (JR/jvm-new java.lang.Exception "Action Script Condition Unknown Node")))))))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Action Script Condition Node Null"))))
-        (JR/invoke this :jm_init_0))
+        (AlwaysActionScriptCondition/jm_init_0 this))
   this)
 
 (defn jnew_1 [p_node ]
@@ -66,7 +66,7 @@
 (defn jinit_0 [this]
   (let []
         (BasicProfileActionScriptCondition/jinit_1 this (AlwaysActionScriptCondition/jstatic_NAME)) (jinitfields this)
-        (JR/invoke this :jm_init_0))
+        (AlwaysActionScriptCondition/jm_init_0 this))
   this)
 
 (defn jnew_0 []
@@ -84,8 +84,8 @@
 
     
 (defn jm_setIsOn_1 [this p_isOn]
-  (let [ l_isOn (volatile! p_isOn)]
-        (JR/fset this :isOn @l_isOn)))
+  (let [ l_isOn p_isOn]
+        (JR/fset this :isOn l_isOn)))
 (JR/signature 'AlwaysActionScriptCondition :jm_setIsOn_1 "Z" 'jm_setIsOn_1)
 
     
@@ -103,18 +103,18 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptCondition this :jm_toXmlNode_1 @l_document))
-        (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/sget 'AlwaysActionScriptConditionData "NAME") (JR/invoke this :jm_toHashMap_0)))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptCondition this :jm_toXmlNode_1 l_document))
+        (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/sget 'AlwaysActionScriptConditionData "NAME") (JR/invoke this :jm_toHashMap_0)))
         @l_node))
 (JR/signature 'AlwaysActionScriptCondition :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     
 (defn jm_shouldProcess_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)](JR/method
+  (let [ l_frame p_frame](JR/method
         (if (JR/invoke this :jm_isIsOn_0)
             (do
-            (JR/jreturn (JR/invoke-super 'BasicProfileActionScriptCondition this :jm_shouldProcess_1 @l_frame))))
+            (JR/jreturn (JR/invoke-super 'BasicProfileActionScriptCondition this :jm_shouldProcess_1 l_frame))))
         false)))
 (JR/signature 'AlwaysActionScriptCondition :jm_shouldProcess_1 "Ljava/lang/Long;" 'jm_shouldProcess_1)
 

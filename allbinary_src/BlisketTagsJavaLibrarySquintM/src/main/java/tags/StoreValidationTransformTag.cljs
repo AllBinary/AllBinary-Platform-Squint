@@ -43,8 +43,8 @@
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeName @l_value)
+  (let [ l_value p_value]
+        (JR/fset this :storeName l_value)
         (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/fget this :storeName))))
 (JR/signature 'StoreValidationTransformTag :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 

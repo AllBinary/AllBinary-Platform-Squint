@@ -38,9 +38,9 @@
 
     
 (defn jm_getVariable_1 [this p_var]
-  (let [ l_var (volatile! p_var) l_environmentVariables (volatile! nil)]
+  (let [ l_var p_var l_environmentVariables (volatile! nil)]
         (vreset! l_environmentVariables (JR/invoke this :jm_get_0))
-        (JR/invoke @l_environmentVariables :jm_getProperty_1 @l_var)))
+        (JR/invoke @l_environmentVariables :jm_getProperty_1 l_var)))
 (JR/signature 'RuntimeEnvironmentVariables :jm_getVariable_1 "Ljava/lang/String;" 'jm_getVariable_1)
 
     
@@ -120,10 +120,10 @@
 
     
 (defn jm_updateLibraryPath_1 [this p_libPath]
-  (let [ l_libPath (volatile! p_libPath) l_existingPath (volatile! nil) l_e (volatile! nil)]
+  (let [ l_libPath p_libPath l_existingPath (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_existingPath (JR/invoke this :jm_getLibraryPath_0))
-            (java.lang.System/setProperty "java.library.path" (str (JR/s (str (JR/s @l_libPath) (JR/s ":"))) (JR/s @l_existingPath))))
+            (java.lang.System/setProperty "java.library.path" (str (JR/s (str (JR/s l_libPath) (JR/s ":"))) (JR/s @l_existingPath))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :OSERROR))
@@ -168,13 +168,13 @@
 
     
 (defn jm_setVariable_2 [this p_var p_val]
-  (let [ l_var (volatile! p_var) l_val (volatile! p_val) l_process (volatile! nil) l_operatingSystemInterface (volatile! nil) l_operatingSystems (volatile! nil) l_osName (volatile! nil) l_windowsCommand (volatile! nil) l_e (volatile! nil)]
+  (let [ l_var p_var l_val p_val l_process (volatile! nil) l_operatingSystemInterface (volatile! nil) l_operatingSystems (volatile! nil) l_osName (volatile! nil) l_windowsCommand (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_process nil)
             (vreset! l_operatingSystemInterface (JR/invoke (JR/scall 'OperatingSystemFactory :jm_getInstance_0) :jm_getOperatingSystemInstance_0))
             (vreset! l_operatingSystems (JR/scall 'OperatingSystems :jm_getInstance_0))
             (vreset! l_osName (JR/invoke @l_operatingSystemInterface :jm_getName_0))
-            (vreset! l_windowsCommand (str (JR/s (str (JR/s (str (JR/s "cmd.exe /c set") (JR/s @l_var))) (JR/s "="))) (JR/s @l_val)))
+            (vreset! l_windowsCommand (str (JR/s (str (JR/s (str (JR/s "cmd.exe /c set") (JR/s l_var))) (JR/s "="))) (JR/s l_val)))
             (if (== (JR/invoke @l_osName :jm_compareTo_1 (JR/fget @l_operatingSystems :LINUX)) 0)
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception)))

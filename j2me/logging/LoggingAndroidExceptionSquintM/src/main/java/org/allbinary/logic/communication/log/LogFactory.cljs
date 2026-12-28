@@ -39,18 +39,18 @@
 
     
 (defn jm_getInstance_4 [p_specialMessage p_anyType p_functionName p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception)]
-        (Log/jnew_4 @l_specialMessage @l_anyType @l_functionName @l_exception)))
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception]
+        (Log/jnew_4 l_specialMessage l_anyType l_functionName l_exception)))
 
     
 (defn jm_getInstanceF_3 [p_specialMessage p_anyType p_functionName]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName)]
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName]
         nil))
 
     
 (defn jm_getInstanceSE_4 [p_specialMessage p_className p_functionName p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception)]
-        (LogFactory/jm_getInstance_4 @l_specialMessage @l_className @l_functionName @l_exception)))
+  (let [this nil l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName l_exception p_exception]
+        (LogFactory/jm_getInstance_4 l_specialMessage l_className l_functionName l_exception)))
 
 
 

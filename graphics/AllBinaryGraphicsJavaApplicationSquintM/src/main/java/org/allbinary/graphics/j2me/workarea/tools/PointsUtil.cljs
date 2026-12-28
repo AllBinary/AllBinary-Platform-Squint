@@ -47,8 +47,8 @@
 
     
 (defn jm_doTransforms_3 [this p_pointVector p_angle p_fulcrumPoint]
-  (let [ l_pointVector (volatile! p_pointVector) l_angle (volatile! p_angle) l_fulcrumPoint (volatile! p_fulcrumPoint)]
-        (JR/invoke (JR/scall 'VectorRotationGenerator :jm_getInstance_0) :jm_getListAtAngle_4 (JR/invoke @l_fulcrumPoint :jm_getX_0) (JR/invoke @l_fulcrumPoint :jm_getY_0) @l_pointVector (JR/invoke (JR/scall 'AngleFactory :jm_getInstance_0) :jm_getAt_1 (JR/invoke @l_angle :jm_intValue_0)))))
+  (let [ l_pointVector p_pointVector l_angle p_angle l_fulcrumPoint p_fulcrumPoint]
+        (JR/invoke (JR/scall 'VectorRotationGenerator :jm_getInstance_0) :jm_getListAtAngle_4 (JR/invoke l_fulcrumPoint :jm_getX_0) (JR/invoke l_fulcrumPoint :jm_getY_0) l_pointVector (JR/invoke (JR/scall 'AngleFactory :jm_getInstance_0) :jm_getAt_1 (JR/invoke l_angle :jm_intValue_0)))))
 (JR/signature 'PointsUtil :jm_doTransforms_3 "Lorg/allbinary/util/BasicArrayList;Ljava/lang/Double;Lorg/allbinary/graphics/GPoint;" 'jm_doTransforms_3)
 
 

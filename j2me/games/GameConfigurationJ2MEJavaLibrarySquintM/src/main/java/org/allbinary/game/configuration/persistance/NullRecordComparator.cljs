@@ -42,7 +42,7 @@
 
     
 (defn jm_compare_2 [this p_rec1 p_rec2]
-  (let [ l_rec1 (volatile! p_rec1) l_rec2 (volatile! p_rec2)]
+  (let [ l_rec1 p_rec1 l_rec2 p_rec2]
         0))
 (JR/signature 'NullRecordComparator :jm_compare_2 "[B[B" 'jm_compare_2)
 

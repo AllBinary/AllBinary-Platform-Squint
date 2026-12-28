@@ -51,19 +51,19 @@
 
     
 (defn jm_get_4 [this p_className p_functionName p_specialMessage p_exception]
-  (let [ l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_specialMessage (volatile! p_specialMessage) l_exception (volatile! p_exception)]
+  (let [ l_className p_className l_functionName p_functionName l_specialMessage p_specialMessage l_exception p_exception]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LogFormatUtil :jm_get_4 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;" 'jm_get_4)
 
     
 (defn jm_getS_3 [this p_className p_functionName p_specialMessage]
-  (let [ l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_specialMessage (volatile! p_specialMessage)]
+  (let [ l_className p_className l_functionName p_functionName l_specialMessage p_specialMessage]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LogFormatUtil :jm_getS_3 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;" 'jm_getS_3)
 
     
 (defn jm_getO_1 [this p_exception]
-  (let [ l_exception (volatile! p_exception)]
+  (let [ l_exception p_exception]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LogFormatUtil :jm_getO_1 "Ljava/lang/Object;" 'jm_getO_1)
 

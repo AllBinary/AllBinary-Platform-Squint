@@ -35,9 +35,9 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
-        (JR/fset this :newStoreFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 (JR/invoke @l_transformInfoInterface :jm_getStoreName_0)))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
+        (JR/fset this :newStoreFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 (JR/invoke l_transformInfoInterface :jm_getStoreName_0)))
         (JR/fset this :domNodeInterface (RealTimeStoreFrontStatisticsView/jnew_2 (RealTimeStoreFrontStatistics/jnew_1 (JR/fget this :newStoreFrontInterface)) (JR/invoke (JR/invoke this :jm_getWeblisketSession_0) :jm_getRole_0))))
   this)
 

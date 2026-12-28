@@ -59,7 +59,7 @@
 
     
 (defn jm_vibrate_3 [this p_duration p_type p_volume]
-  (let [ l_duration (volatile! p_duration) l_type (volatile! p_type) l_volume (volatile! p_volume)]
+  (let [ l_duration p_duration l_type p_type l_volume p_volume]
         nil))
 (JR/signature 'AllBinaryVibration :jm_vibrate_3 "III" 'jm_vibrate_3)
 

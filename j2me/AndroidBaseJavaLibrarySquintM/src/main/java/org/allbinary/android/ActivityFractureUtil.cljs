@@ -38,13 +38,13 @@
 
     
 (defn jm_process_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity)]
+  (let [ l_activity p_activity]
         nil))
 (JR/signature 'ActivityFractureUtil :jm_process_1 "Landroid/app/Activity;" 'jm_process_1)
 
     
 (defn jm_setFullScreen_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity)]
+  (let [ l_activity p_activity]
         nil))
 (JR/signature 'ActivityFractureUtil :jm_setFullScreen_1 "Landroid/app/Activity;" 'jm_setFullScreen_1)
 

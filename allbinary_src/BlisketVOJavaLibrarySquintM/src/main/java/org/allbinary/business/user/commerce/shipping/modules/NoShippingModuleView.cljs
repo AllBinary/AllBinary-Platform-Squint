@@ -53,7 +53,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'NoShippingModuleView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
@@ -64,11 +64,11 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_shippingMethodNode (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_shippingMethodNode (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_shippingMethodNode (JR/invoke @l_document :jm_createElement_1 (JR/sget 'ShippingMethodData "NAME")))
-            (JR/invoke @l_shippingMethodNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'ShippingMethodData "NAME") (JR/invoke this :jm_getName_0)))
-            (JR/invoke @l_shippingMethodNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'ShippingMethodData "DESCRIPTION") (JR/invoke this :jm_getDescription_0)))
+            (vreset! l_shippingMethodNode (JR/invoke l_document :jm_createElement_1 (JR/sget 'ShippingMethodData "NAME")))
+            (JR/invoke @l_shippingMethodNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'ShippingMethodData "NAME") (JR/invoke this :jm_getName_0)))
+            (JR/invoke @l_shippingMethodNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'ShippingMethodData "DESCRIPTION") (JR/invoke this :jm_getDescription_0)))
             (JR/jreturn @l_shippingMethodNode))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

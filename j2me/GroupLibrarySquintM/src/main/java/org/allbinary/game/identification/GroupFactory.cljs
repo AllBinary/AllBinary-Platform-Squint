@@ -62,15 +62,15 @@
 
     
 (defn jm_getNextGroupByName_1 [this p_name]
-  (let [ l_name (volatile! p_name) l_group (volatile! nil)]
+  (let [ l_name p_name l_group (volatile! nil)]
         (vreset! l_group (JR/invoke this :jm_getNextGroup_0))
-        (JR/invoke @l_group :jm_setName_1 @l_name)
+        (JR/invoke @l_group :jm_setName_1 l_name)
         @l_group))
 (JR/signature 'GroupFactory :jm_getNextGroupByName_1 "Ljava/lang/String;" 'jm_getNextGroupByName_1)
 
     
 (defn jm_init_2 [this p_groups p_nameArray]
-  (let [ l_groups (volatile! p_groups) l_nameArray (volatile! p_nameArray) l_stringMaker (volatile! nil) l_stringUtil (volatile! nil) l_TEAM (volatile! nil) l_size (volatile! nil) l_name (volatile! nil)]
+  (let [ l_groups p_groups l_nameArray p_nameArray l_stringMaker (volatile! nil) l_stringUtil (volatile! nil) l_TEAM (volatile! nil) l_size (volatile! nil) l_name (volatile! nil)]
         (vreset! l_stringMaker (StringMaker/jnew_0))
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (vreset! l_TEAM "Team ")
@@ -78,11 +78,11 @@
         (JR/fset this :index 0)
         (vreset! l_size (JR/invoke (JR/fget this :list) :jm_size_0))
         (vreset! l_name nil)
-        (JR/jwhile false false (< @l_size @l_groups)
+        (JR/jwhile false false (< @l_size l_groups)
             (vreset! l_name (JR/fget @l_stringUtil :EMPTY_STRING))
-            (if (< @l_size (JR/alen @l_nameArray))
+            (if (< @l_size (JR/alen l_nameArray))
                 (do
-                (vreset! l_name (JR/aget* @l_nameArray @l_size)))
+                (vreset! l_name (JR/aget* l_nameArray @l_size)))
                 (do
                 (JR/invoke @l_stringMaker :jm_delete_2 0 (JR/invoke @l_stringMaker :jm_length_0))
                 (vreset! l_name (JR/to-string-of (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 @l_TEAM) :jm_appendint_1 @l_size)))))

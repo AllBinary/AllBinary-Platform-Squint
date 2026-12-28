@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (WorkFlowView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (WorkFlowView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :workFlowName (JR/invoke (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0) :jm_getParameter_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
@@ -95,7 +95,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'DeleteValidationView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

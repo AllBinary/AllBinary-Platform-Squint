@@ -51,8 +51,8 @@
 
     
 (defn jm_setLoaded_1 [this p_loaded]
-  (let [ l_loaded (volatile! p_loaded)]
-        (JR/fset this :loaded @l_loaded)))
+  (let [ l_loaded p_loaded]
+        (JR/fset this :loaded l_loaded)))
 (JR/signature 'RendererStateFactory :jm_setLoaded_1 "Z" 'jm_setLoaded_1)
 
     
@@ -62,8 +62,8 @@
 
     
 (defn jm_setSurfaceChanged_1 [this p_initialized]
-  (let [ l_initialized (volatile! p_initialized)]
-        (JR/fset this :surfaceChanged @l_initialized)))
+  (let [ l_initialized p_initialized]
+        (JR/fset this :surfaceChanged l_initialized)))
 (JR/signature 'RendererStateFactory :jm_setSurfaceChanged_1 "Z" 'jm_setSurfaceChanged_1)
 
     

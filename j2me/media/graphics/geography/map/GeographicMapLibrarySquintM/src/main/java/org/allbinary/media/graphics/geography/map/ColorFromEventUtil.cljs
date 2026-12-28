@@ -51,9 +51,9 @@
 
     
 (defn jm_getForegroundColor_1 [this p_gameCanvasInterface]
-  (let [ l_gameCanvasInterface (volatile! p_gameCanvasInterface) l_color (volatile! nil) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_foregroundBasicColor (volatile! nil)]
+  (let [ l_gameCanvasInterface p_gameCanvasInterface l_color (volatile! nil) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_foregroundBasicColor (volatile! nil)]
         (vreset! l_color (JR/fget this :YELLOW))
-        (vreset! l_geographicMapCompositeInterface (JR/invoke @l_gameCanvasInterface :jm_getLayerManager_0))
+        (vreset! l_geographicMapCompositeInterface (JR/invoke l_gameCanvasInterface :jm_getLayerManager_0))
         (vreset! l_geographicMapInterface (JR/aget* (JR/invoke @l_geographicMapCompositeInterface :jm_getGeographicMapInterface_0) 0))
         (if (some? @l_geographicMapInterface)
             (do

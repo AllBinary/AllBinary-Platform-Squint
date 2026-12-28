@@ -44,8 +44,8 @@
 
     
 (defn jm_setCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
-        (JR/fset this :command @l_command)))
+  (let [ l_command p_command]
+        (JR/fset this :command l_command)))
 (JR/signature 'CommandTag :jm_setCommand_1 "Ljava/lang/String;" 'jm_setCommand_1)
 
     

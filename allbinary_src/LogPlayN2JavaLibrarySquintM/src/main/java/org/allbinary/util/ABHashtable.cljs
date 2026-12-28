@@ -55,26 +55,26 @@
 
     
 (defn jm_contains_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke-super java.util.Hashtable this :jm_contains_1 @l_value)))
+  (let [ l_value p_value]
+        (JR/invoke-super java.util.Hashtable this :jm_contains_1 l_value)))
 (JR/signature 'ABHashtable :jm_contains_1 "Ljava/lang/Object;" 'jm_contains_1)
 
     
 (defn jm_containsValue_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke-super java.util.Hashtable this :jm_containsValue_1 @l_value)))
+  (let [ l_value p_value]
+        (JR/invoke-super java.util.Hashtable this :jm_containsValue_1 l_value)))
 (JR/signature 'ABHashtable :jm_containsValue_1 "Ljava/lang/Object;" 'jm_containsValue_1)
 
     
 (defn jm_containsKey_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (JR/invoke-super java.util.Hashtable this :jm_containsKey_1 @l_key)))
+  (let [ l_key p_key]
+        (JR/invoke-super java.util.Hashtable this :jm_containsKey_1 l_key)))
 (JR/signature 'ABHashtable :jm_containsKey_1 "Ljava/lang/Object;" 'jm_containsKey_1)
 
     
 (defn jm_get_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (JR/invoke-super java.util.Hashtable this :jm_get_1 @l_key)))
+  (let [ l_key p_key]
+        (JR/invoke-super java.util.Hashtable this :jm_get_1 l_key)))
 (JR/signature 'ABHashtable :jm_get_1 "Ljava/lang/Object;" 'jm_get_1)
 
     
@@ -94,8 +94,8 @@
 
     
 (defn jm_equals_1 [this p_obj]
-  (let [ l_obj (volatile! p_obj)]
-        (JR/invoke-super java.util.Hashtable this :jm_equals_1 @l_obj)))
+  (let [ l_obj p_obj]
+        (JR/invoke-super java.util.Hashtable this :jm_equals_1 l_obj)))
 (JR/signature 'ABHashtable :jm_equals_1 "Ljava/lang/Object;" 'jm_equals_1)
 
     

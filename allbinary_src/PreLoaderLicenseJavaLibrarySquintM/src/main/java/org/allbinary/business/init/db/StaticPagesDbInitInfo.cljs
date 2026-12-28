@@ -44,8 +44,8 @@
 
     
 (defn jinit_1 [this p_read]
-  (let [ l_read (volatile! p_read)]
-        (DbInitInfo/jinit_2 this (StaticPagesDbInitInfo/jstatic_INITFILE) @l_read) (jinitfields this))
+  (let [ l_read p_read]
+        (DbInitInfo/jinit_2 this (StaticPagesDbInitInfo/jstatic_INITFILE) l_read) (jinitfields this))
   this)
 
 (defn jnew_1 [p_read ]

@@ -31,9 +31,9 @@
 
     
 (defn jinit_2 [this p_magnitudeBasicDecimal p_direction]
-  (let [ l_magnitudeBasicDecimal (volatile! p_magnitudeBasicDecimal) l_direction (volatile! p_direction)]
-        (MathVector/jinit_2 this @l_magnitudeBasicDecimal @l_direction) (jinitfields this)
-        (JR/invoke this :jm_calculate_0))
+  (let [ l_magnitudeBasicDecimal p_magnitudeBasicDecimal l_direction p_direction]
+        (MathVector/jinit_2 this l_magnitudeBasicDecimal l_direction) (jinitfields this)
+        (XAxisMathVector/jm_calculate_0 this))
   this)
 
 (defn jnew_2 [p_magnitudeBasicDecimal p_direction ]

@@ -41,7 +41,7 @@
 
     
 (defn jm_setState_1 [this p_state]
-  (let [ l_state (volatile! p_state)]
+  (let [ l_state p_state]
         nil))
 (JR/signature 'StatePaintable :jm_setState_1 "I" 'jm_setState_1)
 

@@ -28,7 +28,7 @@
 
     
 (defn jinit_2 [this p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
+  (let [ l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
     nil (jinitfields this)
         nil)
   this)
@@ -43,7 +43,7 @@
 
     
 (defn jm_setForegroundBasicColor_1 [this p_foregroundBasicColor]
-  (let [ l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
+  (let [ l_foregroundBasicColor p_foregroundBasicColor]
         nil))
 (JR/signature 'ABStringComponent :jm_setForegroundBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setForegroundBasicColor_1)
 

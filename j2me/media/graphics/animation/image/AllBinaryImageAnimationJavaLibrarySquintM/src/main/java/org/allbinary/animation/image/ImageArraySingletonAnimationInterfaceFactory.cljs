@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_imageArray]
-  (let [ l_imageArray (volatile! p_imageArray)]
-        (SingletonAnimationInterfaceFactory/jinit_1 this (ImageArrayAnimation/jnew_2 @l_imageArray (JR/scall 'AnimationBehavior :jm_getInstance_0))) (jinitfields this))
+  (let [ l_imageArray p_imageArray]
+        (SingletonAnimationInterfaceFactory/jinit_1 this (ImageArrayAnimation/jnew_2 l_imageArray (JR/scall 'AnimationBehavior :jm_getInstance_0))) (jinitfields this))
   this)
 
 (defn jnew_1 [p_imageArray ]

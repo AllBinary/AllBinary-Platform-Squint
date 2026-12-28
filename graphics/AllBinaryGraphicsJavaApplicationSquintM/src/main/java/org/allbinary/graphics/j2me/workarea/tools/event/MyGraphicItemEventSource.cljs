@@ -35,10 +35,10 @@
 
     
 (defn jinit_2 [this p_command p_treeNode]
-  (let [ l_command (volatile! p_command) l_treeNode (volatile! p_treeNode)]
+  (let [ l_command p_command l_treeNode p_treeNode]
     nil (jinitfields this)
-        (JR/fset this :command @l_command)
-        (JR/fset this :treeNode @l_treeNode))
+        (JR/fset this :command l_command)
+        (JR/fset this :treeNode l_treeNode))
   this)
 
 (defn jnew_2 [p_command p_treeNode ]
@@ -46,11 +46,11 @@
 
     
 (defn jinit_3 [this p_command p_angle p_treeNode]
-  (let [ l_command (volatile! p_command) l_angle (volatile! p_angle) l_treeNode (volatile! p_treeNode)]
+  (let [ l_command p_command l_angle p_angle l_treeNode p_treeNode]
     nil (jinitfields this)
-        (JR/fset this :command @l_command)
-        (JR/fset this :treeNode @l_treeNode)
-        (JR/invoke this :jm_setAngle_1 @l_angle))
+        (JR/fset this :command l_command)
+        (JR/fset this :treeNode l_treeNode)
+        (JR/invoke this :jm_setAngle_1 l_angle))
   this)
 
 (defn jnew_3 [p_command p_angle p_treeNode ]
@@ -73,8 +73,8 @@
 
     
 (defn jm_setAngle_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/fset this :angle @l_angle)))
+  (let [ l_angle p_angle]
+        (JR/fset this :angle l_angle)))
 (JR/signature 'MyGraphicItemEventSource :jm_setAngle_1 "D" 'jm_setAngle_1)
 
 

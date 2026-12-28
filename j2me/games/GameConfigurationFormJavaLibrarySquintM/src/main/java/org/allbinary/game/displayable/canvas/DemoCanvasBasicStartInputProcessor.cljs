@@ -31,8 +31,8 @@
 
     
 (defn jinit_2 [this p_gameKeyEventList p_gameCanvas]
-  (let [ l_gameKeyEventList (volatile! p_gameKeyEventList) l_gameCanvas (volatile! p_gameCanvas)]
-        (BasicMenuInputProcessor/jinit_3 this @l_gameKeyEventList (int (JR/unchecked-negate (JR/c2i 1))) @l_gameCanvas) (jinitfields this))
+  (let [ l_gameKeyEventList p_gameKeyEventList l_gameCanvas p_gameCanvas]
+        (BasicMenuInputProcessor/jinit_3 this l_gameKeyEventList (int (JR/unchecked-negate (JR/c2i 1))) l_gameCanvas) (jinitfields this))
   this)
 
 (defn jnew_2 [p_gameKeyEventList p_gameCanvas ]

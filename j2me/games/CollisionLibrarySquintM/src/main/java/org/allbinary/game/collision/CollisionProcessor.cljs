@@ -26,7 +26,7 @@
 
     
 (defn jm_isCollision_2 [this p_myLayer p_myLayer2]
-  (let [ l_myLayer (volatile! p_myLayer) l_myLayer2 (volatile! p_myLayer2)]
+  (let [ l_myLayer p_myLayer l_myLayer2 p_myLayer2]
         false))
 (JR/signature 'CollisionProcessor :jm_isCollision_2 "Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/layer/AllBinaryLayer;" 'jm_isCollision_2)
 

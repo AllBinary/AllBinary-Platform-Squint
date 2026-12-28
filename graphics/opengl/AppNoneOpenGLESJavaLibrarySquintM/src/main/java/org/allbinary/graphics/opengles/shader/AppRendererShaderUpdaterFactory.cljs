@@ -58,7 +58,7 @@
 
     
 (defn jm_setShaderComposite_1 [this p_object3d]
-  (let [ l_object3d (volatile! p_object3d)]
+  (let [ l_object3d p_object3d]
         nil))
 (JR/signature 'AppRendererShaderUpdaterFactory :jm_setShaderComposite_1 "Ljava/lang/Object;" 'jm_setShaderComposite_1)
 

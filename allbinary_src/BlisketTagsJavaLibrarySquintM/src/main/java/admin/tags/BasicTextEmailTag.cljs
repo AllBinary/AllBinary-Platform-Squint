@@ -45,14 +45,14 @@
 
     
 (defn jm_setSubject_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :subject @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :subject l_value)))
 (JR/signature 'BasicTextEmailTag :jm_setSubject_1 "Ljava/lang/String;" 'jm_setSubject_1)
 
     
 (defn jm_setBody_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :body @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :body l_value)))
 (JR/signature 'BasicTextEmailTag :jm_setBody_1 "Ljava/lang/String;" 'jm_setBody_1)
 
     

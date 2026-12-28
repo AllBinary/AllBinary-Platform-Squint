@@ -48,22 +48,22 @@
 
     
 (defn jm_hasMoreElements_1 [this p_enumeration]
-  (let [ l_enumeration (volatile! p_enumeration)]
-        (JR/invoke @l_enumeration :jm_hasMoreElements_0)))
+  (let [ l_enumeration p_enumeration]
+        (JR/invoke l_enumeration :jm_hasMoreElements_0)))
 (JR/signature 'EnumerationUtil :jm_hasMoreElements_1 "Ljava/util/Enumeration;" 'jm_hasMoreElements_1)
 
     
 (defn jm_nextElement_1 [this p_enumeration]
-  (let [ l_enumeration (volatile! p_enumeration)]
-        (JR/invoke @l_enumeration :jm_nextElement_0)))
+  (let [ l_enumeration p_enumeration]
+        (JR/invoke l_enumeration :jm_nextElement_0)))
 (JR/signature 'EnumerationUtil :jm_nextElement_1 "Ljava/util/Enumeration;" 'jm_nextElement_1)
 
     
 (defn jm_getAsArray_1 [this p_enumeration]
-  (let [ l_enumeration (volatile! p_enumeration) l_basicArrayList (volatile! nil)]
+  (let [ l_enumeration p_enumeration l_basicArrayList (volatile! nil)]
         (vreset! l_basicArrayList (BasicArrayListD/jnew_0))
-        (JR/jwhile false false (JR/invoke this :jm_hasMoreElements_1 @l_enumeration)
-            (JR/invoke @l_basicArrayList :jm_add_1 (JR/invoke this :jm_nextElement_1 @l_enumeration)))
+        (JR/jwhile false false (JR/invoke this :jm_hasMoreElements_1 l_enumeration)
+            (JR/invoke @l_basicArrayList :jm_add_1 (JR/invoke this :jm_nextElement_1 l_enumeration)))
         (JR/invoke @l_basicArrayList :jm_toArray_0)))
 (JR/signature 'EnumerationUtil :jm_getAsArray_1 "Ljava/util/Enumeration;" 'jm_getAsArray_1)
 

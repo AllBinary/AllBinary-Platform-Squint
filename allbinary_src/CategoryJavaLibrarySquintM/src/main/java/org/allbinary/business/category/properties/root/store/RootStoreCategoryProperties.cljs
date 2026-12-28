@@ -41,9 +41,9 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
+  (let [ l_transformInfoInterface p_transformInfoInterface]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
         (JR/fset this :abPath (JR/scall 'AbPath :jm_createAbPath_0))
         (JR/fset this :category (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :ROOTCATEGORY))
         (JR/fset this :isRealRoot true)
@@ -56,11 +56,11 @@
 
     
 (defn jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_allbinary_logic_io_path_AbPath_ [this p_transformInfoInterface p_categoryAbPath]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_categoryAbPath (volatile! p_categoryAbPath)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_categoryAbPath p_categoryAbPath]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
-        (JR/fset this :abPath @l_categoryAbPath)
-        (JR/fset this :category (JR/invoke (JR/fget this :pathData) :jm_getNameFromPath_1 (JR/to-string-of @l_categoryAbPath)))
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
+        (JR/fset this :abPath l_categoryAbPath)
+        (JR/fset this :category (JR/invoke (JR/fget this :pathData) :jm_getNameFromPath_1 (JR/to-string-of l_categoryAbPath)))
         (if (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 (JR/fget this :category))
             (do
             (JR/fset this :isRealRoot true)
@@ -78,10 +78,10 @@
 
     
 (defn jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_w3c_dom_Node_ [this p_transformInfoInterface p_node]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_node (volatile! p_node) l_categoryPath (volatile! nil)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_node p_node l_categoryPath (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
-        (vreset! l_categoryPath (JR/scall 'CategoryUtil :jm_getNameFromNode_1 @l_node))
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
+        (vreset! l_categoryPath (JR/scall 'CategoryUtil :jm_getNameFromNode_1 l_node))
         (JR/fset this :abPath (AbPath/jnew_2 @l_categoryPath (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
         (JR/fset this :category (JR/invoke (JR/fget this :pathData) :jm_getNameFromPath_1 @l_categoryPath))
         (if (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 (JR/fget this :category))
@@ -94,10 +94,10 @@
 
     
 (defn jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Ljava_util_HashMap_ [this p_transformInfoInterface p_categoryPropertiesHashMap]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_categoryPropertiesHashMap (volatile! p_categoryPropertiesHashMap) l_categoryPath (volatile! nil)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_categoryPropertiesHashMap p_categoryPropertiesHashMap l_categoryPath (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
-        (vreset! l_categoryPath (JR/new-string (JR/invoke @l_categoryPropertiesHashMap :jm_get_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME))))
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
+        (vreset! l_categoryPath (JR/new-string (JR/invoke l_categoryPropertiesHashMap :jm_get_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME))))
         (JR/fset this :abPath (AbPath/jnew_2 @l_categoryPath (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
         (JR/fset this :category (JR/invoke (JR/fget this :pathData) :jm_getNameFromPath_1 @l_categoryPath))
         (if (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 (JR/fget this :category))
@@ -135,14 +135,14 @@
 
     
 (defn jm_setPath_1 [this p_path]
-  (let [ l_path (volatile! p_path)]
-        (JR/fset this :abPath @l_path)))
+  (let [ l_path p_path]
+        (JR/fset this :abPath l_path)))
 (JR/signature 'RootStoreCategoryProperties :jm_setPath_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_setPath_1)
 
     
 (defn jm_setRootFilePath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :fileAbPath @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :fileAbPath l_value)))
 (JR/signature 'RootStoreCategoryProperties :jm_setRootFilePath_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_setRootFilePath_1)
 
     
@@ -162,7 +162,7 @@
 
     
 (defn jm_getPath_1 [this p_categoryHierarchyInterface]
-  (let [ l_categoryHierarchyInterface (volatile! p_categoryHierarchyInterface)]
+  (let [ l_categoryHierarchyInterface p_categoryHierarchyInterface]
         (JR/fget this :abPath)))
 (JR/signature 'RootStoreCategoryProperties :jm_getPath_1 "Lorg/allbinary/business/category/hierarchy/CategoryHierarchyInterface;" 'jm_getPath_1)
 
@@ -173,8 +173,8 @@
 
     
 (defn jm_setValue_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :category @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :category l_value)))
 (JR/signature 'RootStoreCategoryProperties :jm_setValue_1 "Ljava/lang/String;" 'jm_setValue_1)
 
     
@@ -203,7 +203,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'RootStoreCategoryProperties :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

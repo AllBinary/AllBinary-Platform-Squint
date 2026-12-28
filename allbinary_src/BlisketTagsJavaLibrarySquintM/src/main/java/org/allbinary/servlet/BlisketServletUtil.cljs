@@ -47,9 +47,9 @@
 
     
 (defn jm_init_1 [this p_request]
-  (let [ l_request (volatile! p_request) l_urlGlobals (volatile! nil)]
+  (let [ l_request p_request l_urlGlobals (volatile! nil)]
         (vreset! l_urlGlobals (AppUrlGlobals/jnew_0))
-        (JR/invoke @l_urlGlobals :jm_setWebappPath_1 (JR/invoke (JR/invoke @l_request :jm_getServletContext_0) :jm_getRealPath_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR)))
+        (JR/invoke @l_urlGlobals :jm_setWebappPath_1 (JR/invoke (JR/invoke l_request :jm_getServletContext_0) :jm_getRealPath_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR)))
         (JR/scall 'URLGLOBALS :jm_init_1 @l_urlGlobals)
         (JR/scall 'WebappClassLoaderInfo :jm_setLoader_1 (JR/invoke (JR/invoke this :jm_getClass_0) :jm_getClassLoader_0))))
 (JR/signature 'BlisketServletUtil :jm_init_1 "Ljavax/servlet/http/HttpServletRequest;" 'jm_init_1)

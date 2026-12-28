@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_themeInterface]
-  (let [ l_themeInterface (volatile! p_themeInterface)]
+  (let [ l_themeInterface p_themeInterface]
     nil (jinitfields this)
-        (JR/fset this :themeInterface @l_themeInterface))
+        (JR/fset this :themeInterface l_themeInterface))
   this)
 
 (defn jnew_1 [p_themeInterface ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :NAME) (JR/invoke (JR/fget this :themeInterface) :jm_toHashMap_0)))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/scall 'ThemeData :jm_getInstance_0) :NAME) (JR/invoke (JR/fget this :themeInterface) :jm_toHashMap_0)))
         @l_node))
 (JR/signature 'ThemePropertiesView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

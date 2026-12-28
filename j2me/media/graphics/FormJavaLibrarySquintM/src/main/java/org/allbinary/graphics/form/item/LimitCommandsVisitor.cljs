@@ -43,8 +43,8 @@
 
     
 (defn jm_visit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType) l_command (volatile! nil) l_booleanFactory (volatile! nil)]
-        (vreset! l_command @l_anyType)
+  (let [ l_anyType p_anyType l_command (volatile! nil) l_booleanFactory (volatile! nil)]
+        (vreset! l_command l_anyType)
         (vreset! l_booleanFactory (JR/scall 'BooleanFactory :jm_getInstance_0))
         (if (or (or (or (JR/fget this :isNotSmallDisplay) (== (JR/invoke @l_command :jm_getPriority_0) 1)) (JR/eq @l_command (JR/fget (JR/scall 'GameCommandsFactory :jm_getInstance_0) :EXIT_COMMAND))) (JR/eq @l_command (JR/fget (JR/scall 'GameCommandsFactory :jm_getInstance_0) :EXIT_WITHOUT_PROGRESS_COMMAND)))
             (do

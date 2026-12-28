@@ -33,9 +33,9 @@
 
     
 (defn jinit_3 [this p_storeFrontInterface p_propertiesHashMap p_pageContext]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface) l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext)]
-        (AbContext/jinit_2 this @l_propertiesHashMap @l_pageContext) (jinitfields this)
-        (JR/fset this :storeFrontInterface @l_storeFrontInterface))
+  (let [ l_storeFrontInterface p_storeFrontInterface l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext]
+        (AbContext/jinit_2 this l_propertiesHashMap l_pageContext) (jinitfields this)
+        (JR/fset this :storeFrontInterface l_storeFrontInterface))
   this)
 
 (defn jnew_3 [p_storeFrontInterface p_propertiesHashMap p_pageContext ]
@@ -53,7 +53,7 @@
 
     
 (defn jm_override_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
         nil))
 (JR/signature 'TransformInfoBasic :jm_override_1 "Ljava/util/HashMap;" 'jm_override_1)
 
@@ -79,7 +79,7 @@
 
     
 (defn jm_setObjectConfigInterface_1 [this p_transformInfoObjectConfigInterface]
-  (let [ l_transformInfoObjectConfigInterface (volatile! p_transformInfoObjectConfigInterface)]
+  (let [ l_transformInfoObjectConfigInterface p_transformInfoObjectConfigInterface]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setObjectConfigInterface_1 "Lorg/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface;" 'jm_setObjectConfigInterface_1)
 
@@ -115,55 +115,55 @@
 
     
 (defn jm_setName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
 (defn jm_setObjectFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setObjectFile_1 "Ljava/lang/String;" 'jm_setObjectFile_1)
 
     
 (defn jm_setObject_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setObject_1 "Ljava/lang/Object;" 'jm_setObject_1)
 
     
 (defn jm_setObjectConfigFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setObjectConfigFile_1 "Ljava/lang/String;" 'jm_setObjectConfigFile_1)
 
     
 (defn jm_setTemplateFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setTemplateFile_1 "Ljava/lang/String;" 'jm_setTemplateFile_1)
 
     
 (defn jm_setTemplate_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setTemplate_1 "Ljava/lang/String;" 'jm_setTemplate_1)
 
     
 (defn jm_setDataFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setDataFile_1 "Ljava/lang/String;" 'jm_setDataFile_1)
 
     
 (defn jm_setData_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setData_1 "Ljava/lang/String;" 'jm_setData_1)
 
@@ -184,7 +184,7 @@
 
     
 (defn jm_setImportUriPath_1 [this p_importUriPath]
-  (let [ l_importUriPath (volatile! p_importUriPath)]
+  (let [ l_importUriPath p_importUriPath]
         nil))
 (JR/signature 'TransformInfoBasic :jm_setImportUriPath_1 "Ljava/lang/String;" 'jm_setImportUriPath_1)
 

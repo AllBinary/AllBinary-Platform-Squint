@@ -34,8 +34,8 @@
 (defn jinitfields [this]
   (JR/fdefault this :EMPTY_VECTOR nil)
   (JR/fdefault this :NULL_TABLE nil)
-    (JR/fset this :EMPTY_VECTOR (JR/invoke this :jm_createVector_0))
-    (JR/fset this :NULL_TABLE (JR/invoke this :jm_createHashtable_0))
+    (JR/fset this :EMPTY_VECTOR (StdUtil/jm_createVector_0 this))
+    (JR/fset this :NULL_TABLE (StdUtil/jm_createHashtable_0 this))
   this)
 
 (defn jinit_0 [this]

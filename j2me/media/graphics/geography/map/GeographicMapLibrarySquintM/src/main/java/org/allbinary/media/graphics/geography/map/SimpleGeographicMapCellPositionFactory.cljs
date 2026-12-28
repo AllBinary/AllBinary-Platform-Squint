@@ -42,8 +42,8 @@
 
     
 (defn jm_getInstance_7 [this p_geographicMapInterface p_i_column p_i_row p_columns p_rows p_width p_height]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_i_column (volatile! p_i_column) l_i_row (volatile! p_i_row) l_columns (volatile! p_columns) l_rows (volatile! p_rows) l_width (volatile! p_width) l_height (volatile! p_height)]
-        (GeographicMapCellPosition/jnew_6 @l_i_column @l_i_row @l_columns @l_rows @l_width @l_height)))
+  (let [ l_geographicMapInterface p_geographicMapInterface l_i_column p_i_column l_i_row p_i_row l_columns p_columns l_rows p_rows l_width p_width l_height p_height]
+        (GeographicMapCellPosition/jnew_6 l_i_column l_i_row l_columns l_rows l_width l_height)))
 (JR/signature 'SimpleGeographicMapCellPositionFactory :jm_getInstance_7 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;IIIIII" 'jm_getInstance_7)
 
 

@@ -52,10 +52,10 @@
 
     
 (defn jm_getInstance_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_transformInfoChildNodeList (volatile! nil) l_transformInfoData (volatile! nil) l_attributes (volatile! nil) l_attrNode (volatile! nil) l_name (volatile! nil) l_labelNode (volatile! nil) l_label (volatile! nil) l_descriptionNode (volatile! nil) l_description (volatile! nil) l_objectFileNode (volatile! nil) l_objectFileName (volatile! nil) l_objectConfigFileNode (volatile! nil) l_objectConfigFileName (volatile! nil) l_templateFileNode (volatile! nil) l_templateFileName (volatile! nil) l_transformInfoProperties (volatile! nil)]
-        (vreset! l_transformInfoChildNodeList (JR/invoke @l_node :jm_getChildNodes_0))
+  (let [ l_node p_node l_transformInfoChildNodeList (volatile! nil) l_transformInfoData (volatile! nil) l_attributes (volatile! nil) l_attrNode (volatile! nil) l_name (volatile! nil) l_labelNode (volatile! nil) l_label (volatile! nil) l_descriptionNode (volatile! nil) l_description (volatile! nil) l_objectFileNode (volatile! nil) l_objectFileName (volatile! nil) l_objectConfigFileNode (volatile! nil) l_objectConfigFileName (volatile! nil) l_templateFileNode (volatile! nil) l_templateFileName (volatile! nil) l_transformInfoProperties (volatile! nil)]
+        (vreset! l_transformInfoChildNodeList (JR/invoke l_node :jm_getChildNodes_0))
         (vreset! l_transformInfoData (JR/scall 'TransformInfoData :jm_getInstance_0))
-        (vreset! l_attributes (JR/invoke @l_node :jm_getAttributes_0))
+        (vreset! l_attributes (JR/invoke l_node :jm_getAttributes_0))
         (vreset! l_attrNode (JR/invoke @l_attributes :jm_getNamedItem_1 (JR/fget @l_transformInfoData :NAME)))
         (vreset! l_name (JR/invoke @l_attrNode :jm_getValue_0))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_serviceReference]
-  (let [ l_serviceReference (volatile! p_serviceReference)]
+  (let [ l_serviceReference p_serviceReference]
     nil (jinitfields this)
-        (JR/fset this :serviceReference @l_serviceReference))
+        (JR/fset this :serviceReference l_serviceReference))
   this)
 
 (defn jnew_1 [p_serviceReference ]
@@ -52,37 +52,37 @@
 
     
 (defn jm_containsKey_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
         false))
 (JR/signature 'ServiceReferenceMap :jm_containsKey_1 "Ljava/lang/Object;" 'jm_containsKey_1)
 
     
 (defn jm_containsValue_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         false))
 (JR/signature 'ServiceReferenceMap :jm_containsValue_1 "Ljava/lang/Object;" 'jm_containsValue_1)
 
     
 (defn jm_get_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (JR/invoke (JR/fget this :serviceReference) :jm_getProperty_1 @l_key)))
+  (let [ l_key p_key]
+        (JR/invoke (JR/fget this :serviceReference) :jm_getProperty_1 l_key)))
 (JR/signature 'ServiceReferenceMap :jm_get_1 "Ljava/lang/Object;" 'jm_get_1)
 
     
 (defn jm_put_2 [this p_key p_value]
-  (let [ l_key (volatile! p_key) l_value (volatile! p_value)]
+  (let [ l_key p_key l_value p_value]
         nil))
 (JR/signature 'ServiceReferenceMap :jm_put_2 "Ljava/lang/Object;Ljava/lang/Object;" 'jm_put_2)
 
     
 (defn jm_remove_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
         nil))
 (JR/signature 'ServiceReferenceMap :jm_remove_1 "Ljava/lang/Object;" 'jm_remove_1)
 
     
 (defn jm_putAll_1 [this p_m]
-  (let [ l_m (volatile! p_m)]
+  (let [ l_m p_m]
         nil))
 (JR/signature 'ServiceReferenceMap :jm_putAll_1 "Ljava/util/Map;" 'jm_putAll_1)
 
@@ -109,7 +109,7 @@
 
     
 (defn jm_toString_1 [p_map]
-  (let [this nil l_map (volatile! p_map) l_stringBuffer (volatile! nil)]
+  (let [this nil l_map p_map l_stringBuffer (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/to-string-of @l_stringBuffer)))
 

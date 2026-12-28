@@ -51,8 +51,8 @@
 
     
 (defn jm_isRunning_1 [this p_thread]
-  (let [ l_thread (volatile! p_thread)]
-        (if (and (some? @l_thread) (JR/invoke @l_thread :jm_isAlive_0))
+  (let [ l_thread p_thread]
+        (if (and (some? l_thread) (JR/invoke l_thread :jm_isAlive_0))
             (do
             true)
             (do
@@ -61,11 +61,11 @@
 
     
 (defn jm_join_1 [this p_thread]
-  (let [ l_thread (volatile! p_thread)]
-        (if (JR/invoke (ThreadUtil/jm_getInstance_0) :jm_isRunning_1 @l_thread)
+  (let [ l_thread p_thread]
+        (if (JR/invoke (ThreadUtil/jm_getInstance_0) :jm_isRunning_1 l_thread)
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Waiting for Thread To Join/End" this (JR/fget this :JOIN))
-            (JR/invoke @l_thread :jm_join_0)))))
+            (JR/invoke l_thread :jm_join_0)))))
 (JR/signature 'ThreadUtil :jm_join_1 "Ljava/lang/Thread;" 'jm_join_1)
 
 

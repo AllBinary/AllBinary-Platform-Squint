@@ -70,8 +70,8 @@
 
     
 (defn jm_add_2 [this p_id p_input]
-  (let [ l_id (volatile! p_id) l_input (volatile! p_input)]
-        (JR/aset* (JR/fget this :inputIntegerArray) @l_id @l_input)))
+  (let [ l_id p_id l_input p_input]
+        (JR/aset* (JR/fget this :inputIntegerArray) l_id l_input)))
 (JR/signature 'InputFactory :jm_add_2 "ILorg/allbinary/game/input/Input;" 'jm_add_2)
 
     

@@ -34,10 +34,10 @@
 
     
 (defn jinit_2 [this p_point p_colorDelta]
-  (let [ l_point (volatile! p_point) l_colorDelta (volatile! p_colorDelta)]
+  (let [ l_point p_point l_colorDelta p_colorDelta]
     nil (jinitfields this)
-        (JR/invoke this :jm_setPoint_1 @l_point)
-        (JR/invoke this :jm_setColorDelta_1 @l_colorDelta)
+        (JR/invoke this :jm_setPoint_1 l_point)
+        (JR/invoke this :jm_setColorDelta_1 l_colorDelta)
         (JR/fset this :key (PixelDelta/jm_getKey_2 (JR/invoke this :jm_getPoint_0) (JR/invoke this :jm_getColorDelta_0))))
   this)
 
@@ -51,8 +51,8 @@
 
     
 (defn jm_getKey_2 [p_point p_colorDelta]
-  (let [this nil l_point (volatile! p_point) l_colorDelta (volatile! p_colorDelta)]
-        (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_appendint_1 (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 @l_point)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :UNDERSCORE)) :jm_append_1 (JR/to-string-of (JR/invoke @l_colorDelta :jm_getKey_0))))))
+  (let [this nil l_point p_point l_colorDelta p_colorDelta]
+        (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_appendint_1 (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 l_point)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :UNDERSCORE)) :jm_append_1 (JR/to-string-of (JR/invoke l_colorDelta :jm_getKey_0))))))
 
     
 (defn jm_getPoint_0 [this]
@@ -61,8 +61,8 @@
 
     
 (defn jm_setPoint_1 [this p_point]
-  (let [ l_point (volatile! p_point)]
-        (JR/fset this :point @l_point)))
+  (let [ l_point p_point]
+        (JR/fset this :point l_point)))
 (JR/signature 'PixelDelta :jm_setPoint_1 "Lorg/allbinary/graphics/GPoint;" 'jm_setPoint_1)
 
     
@@ -72,8 +72,8 @@
 
     
 (defn jm_setColorDelta_1 [this p_colorDelta]
-  (let [ l_colorDelta (volatile! p_colorDelta)]
-        (JR/fset this :colorDelta @l_colorDelta)))
+  (let [ l_colorDelta p_colorDelta]
+        (JR/fset this :colorDelta l_colorDelta)))
 (JR/signature 'PixelDelta :jm_setColorDelta_1 "Lorg/allbinary/media/image/comparison/color/ColorDelta;" 'jm_setColorDelta_1)
 
     

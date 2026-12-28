@@ -59,7 +59,7 @@
 
     
 (defn jm_setLoadingPaths_2 [this p_path p_ext]
-  (let [ l_path (volatile! p_path) l_ext (volatile! p_ext)]
+  (let [ l_path p_path l_ext p_ext]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED) this "setLoadingPaths")))
 (JR/signature 'ResourceUtil :jm_setLoadingPaths_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_setLoadingPaths_2)
 
@@ -70,50 +70,50 @@
 
     
 (defn jm_setContextFromActivity_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity)]
-        (JR/fset this :context @l_activity)))
+  (let [ l_activity p_activity]
+        (JR/fset this :context l_activity)))
 (JR/signature 'ResourceUtil :jm_setContextFromActivity_1 "Landroid/app/Activity;" 'jm_setContextFromActivity_1)
 
     
 (defn jm_setContext_1 [this p_aContext]
-  (let [ l_aContext (volatile! p_aContext)]
-        (JR/fset this :context @l_aContext)))
+  (let [ l_aContext p_aContext]
+        (JR/fset this :context l_aContext)))
 (JR/signature 'ResourceUtil :jm_setContext_1 "Landroid/content/Context;" 'jm_setContext_1)
 
     
 (defn jm_getResourceId_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource) l_value (volatile! nil)]
-        (vreset! l_value (JR/invoke (JR/fget this :hashMap) :jm_get_1 @l_resource))
+  (let [ l_resource p_resource l_value (volatile! nil)]
+        (vreset! l_value (JR/invoke (JR/fget this :hashMap) :jm_get_1 l_resource))
         (if (not (JR/eq (JR/scall 'DebugFactory :jm_getInstance_0) (JR/scall 'NoDebug :jm_getInstance_0)))
             (do
-            (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_resource) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON)) :jm_append_1 (JR/to-string-of @l_value))) this "getResourceId")))
+            (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 l_resource) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON)) :jm_append_1 (JR/to-string-of @l_value))) this "getResourceId")))
         @l_value))
 (JR/signature 'ResourceUtil :jm_getResourceId_1 "Ljava/lang/String;" 'jm_getResourceId_1)
 
     
 (defn jm_addResource_2 [this p_resource p_value]
-  (let [ l_resource (volatile! p_resource) l_value (volatile! p_value)]
+  (let [ l_resource p_resource l_value p_value]
         (if (not (JR/eq (JR/scall 'DebugFactory :jm_getInstance_0) (JR/scall 'NoDebug :jm_getInstance_0)))
             (do
-            (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_resource) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON)) :jm_append_1 (JR/to-string-of @l_value))) this "addResource")
-            (if (JR/invoke this :jm_containsDuplicate_2 @l_resource @l_value)
+            (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 l_resource) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON)) :jm_append_1 (JR/to-string-of l_value))) this "addResource")
+            (if (ResourceUtil/jm_containsDuplicate_2 this l_resource l_value)
                 (do
-                (JR/scall 'ForcedLogUtil :jm_log_2 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Found Duplicate Resource: ") :jm_append_1 @l_resource)) this)))))
-        (JR/invoke (JR/fget this :hashMap) :jm_put_2 @l_resource @l_value)))
+                (JR/scall 'ForcedLogUtil :jm_log_2 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Found Duplicate Resource: ") :jm_append_1 l_resource)) this)))))
+        (JR/invoke (JR/fget this :hashMap) :jm_put_2 l_resource l_value)))
 (JR/signature 'ResourceUtil :jm_addResource_2 "Ljava/lang/String;Ljava/lang/Integer;" 'jm_addResource_2)
 
     
 (defn jm_containsDuplicate_2 [this p_resource p_value]
-  (let [ l_resource (volatile! p_resource) l_value (volatile! p_value) l_objectArray (volatile! nil) l_integer (volatile! nil) l_index (volatile! nil)](JR/method
+  (let [ l_resource p_resource l_value p_value l_objectArray (volatile! nil) l_integer (volatile! nil) l_index (volatile! nil)](JR/method
         (vreset! l_objectArray (JR/invoke (JR/scall 'HashtableUtil :jm_getInstance_0) :jm_getKeysAsArray_1 (JR/fget this :hashMap)))
         (do (vreset! l_index (JR/alen @l_objectArray))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
             (vreset! l_integer (JR/invoke (JR/fget this :hashMap) :jm_get_1 (JR/aget* @l_objectArray @l_index)))
-            (if (not (JR/eq @l_resource (JR/aget* @l_objectArray @l_index)))
+            (if (not (JR/eq l_resource (JR/aget* @l_objectArray @l_index)))
                 (do
-                (if (not (JR/eq @l_value @l_integer))
+                (if (not (JR/eq l_value @l_integer))
                     (do
-                    (if (== (JR/invoke @l_value :jm_intValue_0) (JR/invoke @l_integer :jm_intValue_0))
+                    (if (== (JR/invoke l_value :jm_intValue_0) (JR/invoke @l_integer :jm_intValue_0))
                         (do
                         (JR/jreturn true)))))))))
         false)))
@@ -121,15 +121,15 @@
 
     
 (defn jm_setResources_1 [this p_resources]
-  (let [ l_resources (volatile! p_resources)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Resource Loader: ") :jm_append_1 (JR/class-name @l_resources))) this "setResources")
-        (JR/fset this :resources @l_resources)))
+  (let [ l_resources p_resources]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Resource Loader: ") :jm_append_1 (JR/class-name l_resources))) this "setResources")
+        (JR/fset this :resources l_resources)))
 (JR/signature 'ResourceUtil :jm_setResources_1 "Landroid/content/res/Resources;" 'jm_setResources_1)
 
     
 (defn jm_getResourceAsStream_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource) l_integer (volatile! nil) l_id (volatile! nil) l_resources (volatile! nil) l_inputStream (volatile! nil)](JR/method
-        (vreset! l_integer (JR/invoke (JR/fget this :hashMap) :jm_get_1 @l_resource))
+  (let [ l_resource p_resource l_integer (volatile! nil) l_id (volatile! nil) l_resources (volatile! nil) l_inputStream (volatile! nil)](JR/method
+        (vreset! l_integer (JR/invoke (JR/fget this :hashMap) :jm_get_1 l_resource))
         (vreset! l_id (JR/invoke @l_integer :jm_intValue_0))
         (vreset! l_resources (JR/fget this :resources))
         (vreset! l_inputStream (JR/invoke @l_resources :jm_openRawResource_1 @l_id))

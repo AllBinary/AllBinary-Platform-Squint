@@ -57,12 +57,12 @@
 
     
 (defn jinit_4 [this p_before p_size p_name p_after]
-  (let [ l_before (volatile! p_before) l_size (volatile! p_size) l_name (volatile! p_name) l_after (volatile! p_after)]
+  (let [ l_before p_before l_size p_size l_name p_name l_after p_after]
     (HtmlTag/jinit_0 this) (jinitfields this)
-        (JR/fset this :before @l_before)
-        (JR/fset this :size @l_size)
-        (JR/fset this :name @l_name)
-        (JR/fset this :after @l_after)
+        (JR/fset this :before l_before)
+        (JR/fset this :size l_size)
+        (JR/fset this :name l_name)
+        (JR/fset this :after l_after)
         (JR/fset this :options (BasicArrayListD/jnew_0)))
   this)
 
@@ -71,15 +71,15 @@
 
     
 (defn jm_addOption_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (JR/invoke (JR/fget this :options) :jm_add_1 @l_key)))
+  (let [ l_key p_key]
+        (JR/invoke (JR/fget this :options) :jm_add_1 l_key)))
 (JR/signature 'HtmlSelect :jm_addOption_1 "Ljava/lang/String;" 'jm_addOption_1)
 
     
 (defn jm_addOptions_1 [this p_fileName]
-  (let [ l_fileName (volatile! p_fileName) l_lineReader (volatile! nil) l_option (volatile! nil) l_e (volatile! nil)]
+  (let [ l_fileName p_fileName l_lineReader (volatile! nil) l_option (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_lineReader (LineReader/jnew_1 @l_fileName))
+            (vreset! l_lineReader (LineReader/jnew_1 l_fileName))
             (JR/jwhile false false (JR/invoke @l_lineReader :jm_hasNext_0)
                 (vreset! l_option (JR/invoke @l_lineReader :jm_next_0))
                 (JR/invoke this :jm_addOption_1 @l_option)))
@@ -90,8 +90,8 @@
 
     
 (defn jm_setSelected_1 [this p_selected]
-  (let [ l_selected (volatile! p_selected)]
-        (JR/fset this :selected @l_selected)))
+  (let [ l_selected p_selected]
+        (JR/fset this :selected l_selected)))
 (JR/signature 'HtmlSelect :jm_setSelected_1 "Ljava/lang/String;" 'jm_setSelected_1)
 
     
@@ -101,8 +101,8 @@
 
     
 (defn jm_setMultiple_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :isMultipleSelect @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :isMultipleSelect l_value)))
 (JR/signature 'HtmlSelect :jm_setMultiple_1 "Z" 'jm_setMultiple_1)
 
     
@@ -152,7 +152,7 @@
             (do
             (vreset! l_result (str (JR/s @l_result) (JR/s (str (JR/s (str (JR/s " ") (JR/s (JR/fget this :multiple)))) (JR/s " ")))))))
         (vreset! l_result (str (JR/s @l_result) (JR/s (JR/fget this :END))))
-        (vreset! l_result (str (JR/s @l_result) (JR/s (JR/invoke this :jm_getOptions_0))))
+        (vreset! l_result (str (JR/s @l_result) (JR/s (HtmlSelect/jm_getOptions_0 this))))
         (vreset! l_result (str (JR/s @l_result) (JR/s (JR/fget this :ENDSELECT))))
         (vreset! l_result (str (JR/s @l_result) (JR/s (JR/fget this :after))))
         @l_result))

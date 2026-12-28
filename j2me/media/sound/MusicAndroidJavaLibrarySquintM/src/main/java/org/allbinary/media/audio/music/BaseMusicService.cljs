@@ -44,7 +44,7 @@
 
     
 (defn jm_onBind_1 [this p_intent]
-  (let [ l_intent (volatile! p_intent)]
+  (let [ l_intent p_intent]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStateStrings) :BIND))
         nil))
 (JR/signature 'BaseMusicService :jm_onBind_1 "Landroid/content/Intent;" 'jm_onBind_1)
@@ -91,26 +91,26 @@
 
     
 (defn jm_onStart_2 [this p_intent p_startid]
-  (let [ l_intent (volatile! p_intent) l_startid (volatile! p_startid)]
-        (JR/invoke this :jm_onStartCommandIntent_1 @l_intent)
+  (let [ l_intent p_intent l_startid p_startid]
+        (JR/invoke this :jm_onStartCommandIntent_1 l_intent)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStateStrings) :START))))
 (JR/signature 'BaseMusicService :jm_onStart_2 "Landroid/content/Intent;I" 'jm_onStart_2)
 
     
 (defn jm_onStartCommand_3 [this p_intent p_flags p_startId]
-  (let [ l_intent (volatile! p_intent) l_flags (volatile! p_flags) l_startId (volatile! p_startId)]
-        (JR/invoke this :jm_onStartCommandIntent_1 @l_intent)
+  (let [ l_intent p_intent l_flags p_flags l_startId p_startId]
+        (JR/invoke this :jm_onStartCommandIntent_1 l_intent)
         (JR/sget 'Service "START_STICKY")))
 (JR/signature 'BaseMusicService :jm_onStartCommand_3 "Landroid/content/Intent;II" 'jm_onStartCommand_3)
 
     
 (defn jm_onStartCommandIntent_1 [this p_intent]
-  (let [ l_intent (volatile! p_intent) l_musicStrings (volatile! nil) l_command (volatile! nil) l_player (volatile! nil) l_runnable (volatile! nil) l_thread (volatile! nil)](JR/method
+  (let [ l_intent p_intent l_musicStrings (volatile! nil) l_command (volatile! nil) l_player (volatile! nil) l_runnable (volatile! nil) l_thread (volatile! nil)](JR/method
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStateStrings) :ON_START_COMMAND))
         (vreset! l_musicStrings (JR/scall 'MusicStrings :jm_getInstance_0))
-        (if (some? @l_intent)
+        (if (some? l_intent)
             (do
-            (vreset! l_command (JR/invoke @l_intent :jm_getIntExtra_2 (JR/fget (JR/fget this :commonStateStrings) :ON_START_COMMAND) (int (JR/unchecked-negate (JR/c2i 1)))))
+            (vreset! l_command (JR/invoke l_intent :jm_getIntExtra_2 (JR/fget (JR/fget this :commonStateStrings) :ON_START_COMMAND) (int (JR/unchecked-negate (JR/c2i 1)))))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :COMMAND_LABEL)) (JR/s @l_command)) this (JR/fget (JR/fget this :commonStateStrings) :ON_START_COMMAND))
             (if (== @l_command 1)
                 (do
@@ -121,9 +121,9 @@
                 (JR/invoke this :jm_resume_0)
                 (JR/jreturn))
                 (do
-                (JR/fset this :songId (JR/invoke @l_intent :jm_getIntExtra_2 (JR/fget @l_musicStrings :SONG_EXTRA) (int (JR/unchecked-negate (JR/c2i 1)))))
-                (JR/fset this :leftVolume (JR/invoke @l_intent :jm_getIntExtra_2 (JR/fget @l_musicStrings :LEFT_VOLUME) (int (JR/unchecked-negate (JR/c2i 1)))))
-                (JR/fset this :rightVolume (JR/invoke @l_intent :jm_getIntExtra_2 (JR/fget @l_musicStrings :RIGHT_VOLUME) (int (JR/unchecked-negate (JR/c2i 1)))))))))
+                (JR/fset this :songId (JR/invoke l_intent :jm_getIntExtra_2 (JR/fget @l_musicStrings :SONG_EXTRA) (int (JR/unchecked-negate (JR/c2i 1)))))
+                (JR/fset this :leftVolume (JR/invoke l_intent :jm_getIntExtra_2 (JR/fget @l_musicStrings :LEFT_VOLUME) (int (JR/unchecked-negate (JR/c2i 1)))))
+                (JR/fset this :rightVolume (JR/invoke l_intent :jm_getIntExtra_2 (JR/fget @l_musicStrings :RIGHT_VOLUME) (int (JR/unchecked-negate (JR/c2i 1)))))))))
             (do
             (JR/jthrow (JR/jvm-new java.lang.RuntimeException "Started service without intent"))))
         (if (not (== (JR/fget this :songId) (int (JR/unchecked-negate (JR/c2i 1)))))
@@ -133,7 +133,7 @@
                 (do
                 (vreset! l_player (JR/fget this :player))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget this :ALREADY_PLAYING) this (JR/fget (JR/fget this :commonStateStrings) :ON_START_COMMAND))
-                (vreset! l_runnable (BaseMusicService_MusicRunnable/jnew_3 this @l_player @l_intent))
+                (vreset! l_runnable (BaseMusicService_MusicRunnable/jnew_3 this @l_player l_intent))
                 (vreset! l_thread (JR/jvm-new java.lang.Thread @l_runnable))
                 (JR/invoke @l_thread :jm_start_0)
                 (JR/jreturn)))
@@ -163,11 +163,11 @@
 
         
 (defn jinit_3 [this p_baseMusicService p_player p_intent]
-  (let [ l_baseMusicService (volatile! p_baseMusicService) l_player (volatile! p_player) l_intent (volatile! p_intent)]
+  (let [ l_baseMusicService p_baseMusicService l_player p_player l_intent p_intent]
     (ARunnable/jinit_0 this) (jinitfields this)
-            (JR/fset this :baseMusicService @l_baseMusicService)
-            (JR/fset this :player @l_player)
-            (JR/fset this :intent @l_intent))
+            (JR/fset this :baseMusicService l_baseMusicService)
+            (JR/fset this :player l_player)
+            (JR/fset this :intent l_intent))
   this)
 
 (defn jnew_3 [p_baseMusicService p_player p_intent ]

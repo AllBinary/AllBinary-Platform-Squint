@@ -31,7 +31,7 @@
 
     
 (defn jinit_2 [this p_shaderComposite p_handleIndex]
-  (let [ l_shaderComposite (volatile! p_shaderComposite) l_handleIndex (volatile! p_handleIndex)]
+  (let [ l_shaderComposite p_shaderComposite l_handleIndex p_handleIndex]
     (OpenGLObject3dProcessor/jinit_0 this) (jinitfields this)
         nil)
   this)
@@ -41,7 +41,7 @@
 
     
 (defn jm_process_3 [this p_gl p_unused p_index]
-  (let [ l_gl (volatile! p_gl) l_unused (volatile! p_unused) l_index (volatile! p_index)]
+  (let [ l_gl p_gl l_unused p_unused l_index p_index]
         nil))
 (JR/signature 'UniformTextureOpenGLProcessor :jm_process_3 "Ljavax/microedition/khronos/opengles/GL10;Ljava/lang/Object;I" 'jm_process_3)
 

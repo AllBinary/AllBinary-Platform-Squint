@@ -51,11 +51,11 @@
 
     
 (defn jm_getUpdated_1 [this p_partInterfaceArray]
-  (let [ l_partInterfaceArray (volatile! p_partInterfaceArray) l_index (volatile! nil) l_countedBasicArrayList (volatile! nil) l_layerInterfaceFactoryInterface (volatile! nil) l_size (volatile! nil) l_stringBuffer (volatile! nil) l_commonStrings (volatile! nil) l_newPartInterfaceArray (volatile! nil) l_newSize (volatile! nil)]
+  (let [ l_partInterfaceArray p_partInterfaceArray l_index (volatile! nil) l_countedBasicArrayList (volatile! nil) l_layerInterfaceFactoryInterface (volatile! nil) l_size (volatile! nil) l_stringBuffer (volatile! nil) l_commonStrings (volatile! nil) l_newPartInterfaceArray (volatile! nil) l_newSize (volatile! nil)]
         (JR/fset this :list (BasicArrayListD/jnew_0))
         (do (vreset! l_index 0)
-            (JR/jfor false false (< @l_index (JR/alen @l_partInterfaceArray)) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/aget* @l_partInterfaceArray @l_index))))
+            (JR/jfor false false (< @l_index (JR/alen l_partInterfaceArray)) (do (JR/vinc l_index 1 :int false))
+            (JR/invoke (JR/fget this :list) :jm_add_1 (JR/aget* l_partInterfaceArray @l_index))))
         (vreset! l_countedBasicArrayList (JR/invoke (JR/scall 'CountedPickedUpLayerInterfaceFactoryPool :jm_getInstance_0) :jm_getList_0))
         (vreset! l_layerInterfaceFactoryInterface nil)
         (vreset! l_size (JR/invoke @l_countedBasicArrayList :jm_size_0))

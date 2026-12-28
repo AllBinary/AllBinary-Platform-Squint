@@ -35,8 +35,8 @@
 
     
 (defn jinit_5 [this p_cmdListener p_gameLayerManager p_highScoresFactoryInterface p_gameInitializationInterfaceFactoryInterface p_buffered]
-  (let [ l_cmdListener (volatile! p_cmdListener) l_gameLayerManager (volatile! p_gameLayerManager) l_highScoresFactoryInterface (volatile! p_highScoresFactoryInterface) l_gameInitializationInterfaceFactoryInterface (volatile! p_gameInitializationInterfaceFactoryInterface) l_buffered (volatile! p_buffered)]
-        (AllBinaryGameCanvas/jinit_5 this @l_cmdListener @l_gameLayerManager @l_highScoresFactoryInterface @l_gameInitializationInterfaceFactoryInterface @l_buffered) (jinitfields this))
+  (let [ l_cmdListener p_cmdListener l_gameLayerManager p_gameLayerManager l_highScoresFactoryInterface p_highScoresFactoryInterface l_gameInitializationInterfaceFactoryInterface p_gameInitializationInterfaceFactoryInterface l_buffered p_buffered]
+        (AllBinaryGameCanvas/jinit_5 this l_cmdListener l_gameLayerManager l_highScoresFactoryInterface l_gameInitializationInterfaceFactoryInterface l_buffered) (jinitfields this))
   this)
 
 (defn jnew_5 [p_cmdListener p_gameLayerManager p_highScoresFactoryInterface p_gameInitializationInterfaceFactoryInterface p_buffered ]
@@ -50,16 +50,16 @@
 
     
 (defn jm_initApp_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
-        (JR/invoke this :jm_CombatGameCanvas_init_0)
-        (JR/invoke-super 'AllBinaryGameCanvas this :jm_initApp_1 @l_abeClientInformation)))
+  (let [ l_abeClientInformation p_abeClientInformation]
+        (CombatGameCanvas/jm_CombatGameCanvas_init_0 this)
+        (JR/invoke-super 'AllBinaryGameCanvas this :jm_initApp_1 l_abeClientInformation)))
 (JR/signature 'CombatGameCanvas :jm_initApp_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_initApp_1)
 
     
 (defn jm_initConfigurablePortion_1 [this p_portion]
-  (let [ l_portion (volatile! p_portion) l_features (volatile! nil) l_gameFeatureFactory (volatile! nil)]
+  (let [ l_portion p_portion l_features (volatile! nil) l_gameFeatureFactory (volatile! nil)]
         (JR/scall 'DestroyedLayerProcessor :jm_init_0)
-        (JR/invoke (JR/scall 'ProgressCanvasFactory :jm_getInstance_0) :jm_addNormalPortion_2 @l_portion "Basic Processors")
+        (JR/invoke (JR/scall 'ProgressCanvasFactory :jm_getInstance_0) :jm_addNormalPortion_2 l_portion "Basic Processors")
         (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
         (vreset! l_gameFeatureFactory (JR/scall 'GameFeatureFactory :jm_getInstance_0))
         (if (and (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_gameFeatureFactory :DROPPED_ITEMS)) (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_gameFeatureFactory :DROPPED_ITEMS_FROM_DEATH)))

@@ -41,9 +41,9 @@
 
     
 (defn jinit_1 [this p_basket]
-  (let [ l_basket (volatile! p_basket)]
+  (let [ l_basket p_basket]
     nil (jinitfields this)
-        (JR/fset this :basket @l_basket)
+        (JR/fset this :basket l_basket)
         (JR/fset this :id nil)
         (JR/fset this :shippingType (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
   this)
@@ -53,14 +53,14 @@
 
     
 (defn jinit_6 [this p_storeName p_basket p_id p_shippingType p_special p_paymentMethod]
-  (let [ l_storeName (volatile! p_storeName) l_basket (volatile! p_basket) l_id (volatile! p_id) l_shippingType (volatile! p_shippingType) l_special (volatile! p_special) l_paymentMethod (volatile! p_paymentMethod)]
+  (let [ l_storeName p_storeName l_basket p_basket l_id p_id l_shippingType p_shippingType l_special p_special l_paymentMethod p_paymentMethod]
     nil (jinitfields this)
-        (JR/fset this :storeName @l_storeName)
-        (JR/fset this :basket @l_basket)
-        (JR/fset this :id @l_id)
-        (JR/fset this :shippingType @l_shippingType)
-        (JR/fset this :special @l_special)
-        (JR/fset this :paymentMethod @l_paymentMethod))
+        (JR/fset this :storeName l_storeName)
+        (JR/fset this :basket l_basket)
+        (JR/fset this :id l_id)
+        (JR/fset this :shippingType l_shippingType)
+        (JR/fset this :special l_special)
+        (JR/fset this :paymentMethod l_paymentMethod))
   this)
 
 (defn jnew_6 [p_storeName p_basket p_id p_shippingType p_special p_paymentMethod ]
@@ -90,56 +90,56 @@
 
     
 (defn jm_setShippingMethod_1 [this p_shippingType]
-  (let [ l_shippingType (volatile! p_shippingType)]
-        (JR/fset this :shippingType @l_shippingType)))
+  (let [ l_shippingType p_shippingType]
+        (JR/fset this :shippingType l_shippingType)))
 (JR/signature 'Order :jm_setShippingMethod_1 "Ljava/lang/String;" 'jm_setShippingMethod_1)
 
     
 (defn jm_setPaymentMethod_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :paymentMethod @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :paymentMethod l_value)))
 (JR/signature 'Order :jm_setPaymentMethod_1 "Ljava/lang/String;" 'jm_setPaymentMethod_1)
 
     
 (defn jm_setSpecial_1 [this p_special]
-  (let [ l_special (volatile! p_special)]
-        (JR/fset this :special @l_special)))
+  (let [ l_special p_special]
+        (JR/fset this :special l_special)))
 (JR/signature 'Order :jm_setSpecial_1 "Ljava/lang/String;" 'jm_setSpecial_1)
 
     
 (defn jm_setId_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :id @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :id l_value)))
 (JR/signature 'Order :jm_setId_1 "Ljava/lang/String;" 'jm_setId_1)
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :storeName l_value)))
 (JR/signature 'Order :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
 (defn jm_setUserComments_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :userComment @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :userComment l_value)))
 (JR/signature 'Order :jm_setUserComments_1 "Ljava/lang/String;" 'jm_setUserComments_1)
 
     
 (defn jm_setUserCancelComments_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :userCancelComment @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :userCancelComment l_value)))
 (JR/signature 'Order :jm_setUserCancelComments_1 "Ljava/lang/String;" 'jm_setUserCancelComments_1)
 
     
 (defn jm_setStoreComments_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeComment @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :storeComment l_value)))
 (JR/signature 'Order :jm_setStoreComments_1 "Ljava/lang/String;" 'jm_setStoreComments_1)
 
     
 (defn jm_setStoreCancelComments_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeCancelComment @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :storeCancelComment l_value)))
 (JR/signature 'Order :jm_setStoreCancelComments_1 "Ljava/lang/String;" 'jm_setStoreCancelComments_1)
 
     
@@ -194,19 +194,19 @@
 
     
 (defn jm_reviewOrder_1 [this p_paymentMethod]
-  (let [ l_paymentMethod (volatile! p_paymentMethod)]
+  (let [ l_paymentMethod p_paymentMethod]
         "Create your own Order.reviewOrder"))
 (JR/signature 'Order :jm_reviewOrder_1 "Ljava/lang/String;" 'jm_reviewOrder_1)
 
     
 (defn jm_viewOrder_1 [this p_paymentMethod]
-  (let [ l_paymentMethod (volatile! p_paymentMethod)]
+  (let [ l_paymentMethod p_paymentMethod]
         "Create your own Order.viewOrder"))
 (JR/signature 'Order :jm_viewOrder_1 "Ljava/lang/String;" 'jm_viewOrder_1)
 
     
 (defn jm_emailOrder_3 [this p_userName p_paymentMethod p_storeFrontInterface]
-  (let [ l_userName (volatile! p_userName) l_paymentMethod (volatile! p_paymentMethod) l_storeFrontInterface (volatile! p_storeFrontInterface)]
+  (let [ l_userName p_userName l_paymentMethod p_paymentMethod l_storeFrontInterface p_storeFrontInterface]
         "Create your own Order.emailOrder"))
 (JR/signature 'Order :jm_emailOrder_3 "Ljava/lang/String;Ljava/lang/String;Lorg/allbinary/business/context/modules/storefront/StoreFrontInterface;" 'jm_emailOrder_3)
 
@@ -227,18 +227,18 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil) l_keySet (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_node (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_i (volatile! nil)]
+  (let [ l_document p_document l_hashMap (volatile! nil) l_keySet (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_node (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_i (volatile! nil)]
         (vreset! l_hashMap (JR/invoke this :jm_toHashMapOrder_0))
         (vreset! l_keySet (JR/invoke @l_hashMap :jm_keySet_0))
         (vreset! l_keyArray (JR/invoke @l_keySet :jm_toArray_0))
         (vreset! l_size (JR/alen @l_keyArray))
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'OrderData "ORDER")))
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'OrderData "ORDER")))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i @l_size) (do (JR/vinc l_i 1 :int false))
             (vreset! l_name (JR/aget* @l_keyArray @l_i))
             (vreset! l_value (JR/invoke @l_hashMap :jm_get_1 @l_name))
             (vreset! l_value (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getNonNull_1 @l_value))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document @l_name @l_value))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document @l_name @l_value))))
         @l_node))
 (JR/signature 'Order :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

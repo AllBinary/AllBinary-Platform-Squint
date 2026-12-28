@@ -57,8 +57,8 @@
 
     
 (defn jm_setTiledLayer_1 [this p_tiledLayer]
-  (let [ l_tiledLayer (volatile! p_tiledLayer)]
-        (JR/fset this :tiledLayer @l_tiledLayer)))
+  (let [ l_tiledLayer p_tiledLayer]
+        (JR/fset this :tiledLayer l_tiledLayer)))
 (JR/signature 'TileLayerPositionIntoViewPosition :jm_setTiledLayer_1 "Lorg/allbinary/game/layer/AllBinaryTiledLayer;" 'jm_setTiledLayer_1)
 
 

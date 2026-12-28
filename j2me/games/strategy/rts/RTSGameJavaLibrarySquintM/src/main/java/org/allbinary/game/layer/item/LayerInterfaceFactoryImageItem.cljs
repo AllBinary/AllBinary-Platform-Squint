@@ -33,10 +33,10 @@
 
     
 (defn jinit_7 [this p_label p_img p_layout p_altText p_basicColor p_animationArray p_layerInterfaceFactoryInterface]
-  (let [ l_label (volatile! p_label) l_img (volatile! p_img) l_layout (volatile! p_layout) l_altText (volatile! p_altText) l_basicColor (volatile! p_basicColor) l_animationArray (volatile! p_animationArray) l_layerInterfaceFactoryInterface (volatile! p_layerInterfaceFactoryInterface)]
-        (ABCustomImageItem/jinit_6 this @l_label @l_img @l_layout @l_altText @l_basicColor 0) (jinitfields this)
-        (JR/fset this :animationArray @l_animationArray)
-        (JR/fset this :layerInterfaceFactoryInterface @l_layerInterfaceFactoryInterface))
+  (let [ l_label p_label l_img p_img l_layout p_layout l_altText p_altText l_basicColor p_basicColor l_animationArray p_animationArray l_layerInterfaceFactoryInterface p_layerInterfaceFactoryInterface]
+        (ABCustomImageItem/jinit_6 this l_label l_img l_layout l_altText l_basicColor 0) (jinitfields this)
+        (JR/fset this :animationArray l_animationArray)
+        (JR/fset this :layerInterfaceFactoryInterface l_layerInterfaceFactoryInterface))
   this)
 
 (defn jnew_7 [p_label p_img p_layout p_altText p_basicColor p_animationArray p_layerInterfaceFactoryInterface ]
@@ -49,11 +49,11 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_index (volatile! nil)]
-        (JR/invoke-super 'ABCustomImageItem this :jm_paintXY_3 @l_graphics @l_x @l_y)
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_index (volatile! nil)]
+        (JR/invoke-super 'ABCustomImageItem this :jm_paintXY_3 l_graphics l_x l_y)
         (do (vreset! l_index (JR/alen (JR/fget this :animationArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/invoke (JR/aget* (JR/fget this :animationArray) @l_index) :jm_paintXY_3 @l_graphics @l_x @l_y)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationArray) @l_index) :jm_paintXY_3 l_graphics l_x l_y)))))
 (JR/signature 'LayerInterfaceFactoryImageItem :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

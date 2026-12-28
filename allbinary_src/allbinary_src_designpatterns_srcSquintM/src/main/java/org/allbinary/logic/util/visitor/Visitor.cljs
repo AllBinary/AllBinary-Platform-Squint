@@ -44,7 +44,7 @@
 
     
 (defn jm_visit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         (JR/fget (JR/fget this :nullUtil) :NULL_OBJECT)))
 (JR/signature 'Visitor :jm_visit_1 "Ljava/lang/Object;" 'jm_visit_1)
 

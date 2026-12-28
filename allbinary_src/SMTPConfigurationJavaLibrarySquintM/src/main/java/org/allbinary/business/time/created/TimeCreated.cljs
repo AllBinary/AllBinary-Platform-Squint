@@ -31,8 +31,8 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_time]
-  (let [ l_time (volatile! p_time)]
-        (Time/jinit_1 this (java.lang.Long/parseLong @l_time)) (jinitfields this))
+  (let [ l_time p_time]
+        (Time/jinit_1 this (java.lang.Long/parseLong l_time)) (jinitfields this))
   this)
 
 (declare jinit_1_oLjava_lang_String_ jinit_1_oJ)
@@ -44,8 +44,8 @@
 
     
 (defn jinit_1_oJ [this p_time]
-  (let [ l_time (volatile! p_time)]
-        (Time/jinit_1 this @l_time) (jinitfields this))
+  (let [ l_time p_time]
+        (Time/jinit_1 this l_time) (jinitfields this))
   this)
 
 

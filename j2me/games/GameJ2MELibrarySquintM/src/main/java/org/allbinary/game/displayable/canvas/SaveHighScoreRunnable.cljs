@@ -35,10 +35,10 @@
 
     
 (defn jinit_2 [this p_isLast p_textBox]
-  (let [ l_isLast (volatile! p_isLast) l_textBox (volatile! p_textBox)]
+  (let [ l_isLast p_isLast l_textBox p_textBox]
     nil (jinitfields this)
-        (JR/fset this :isLast @l_isLast)
-        (JR/fset this :textBox @l_textBox))
+        (JR/fset this :isLast l_isLast)
+        (JR/fset this :textBox l_textBox))
   this)
 
 (defn jnew_2 [p_isLast p_textBox ]

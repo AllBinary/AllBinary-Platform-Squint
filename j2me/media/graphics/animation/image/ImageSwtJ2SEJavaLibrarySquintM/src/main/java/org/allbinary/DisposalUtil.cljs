@@ -49,13 +49,13 @@
 
     
 (defn jm_disposeImage_1 [this p_image]
-  (let [ l_image (volatile! p_image) l_mutableImage (volatile! nil)](JR/method
-        (if (nil? @l_image)
+  (let [ l_image p_image l_mutableImage (volatile! nil)](JR/method
+        (if (nil? l_image)
             (do
             (JR/jreturn)))
-        (if (JR/invoke @l_image :jm_isMutable_0)
+        (if (JR/invoke l_image :jm_isMutable_0)
             (do
-            (vreset! l_mutableImage @l_image)
+            (vreset! l_mutableImage l_image)
             (JR/invoke this :jm_disposeResource_1 (JR/invoke @l_mutableImage :jm_getImage_0)))
             (do
             nil)))))
@@ -63,11 +63,11 @@
 
     
 (defn jm_disposeResource_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource)]
-        (if (not (JR/invoke @l_resource :jm_isDisposed_0))
+  (let [ l_resource p_resource]
+        (if (not (JR/invoke l_resource :jm_isDisposed_0))
             (do
             (JR/println* (JR/fget (JR/fget this :commonStrings) :CLOSE))
-            (JR/invoke @l_resource :jm_dispose_0)))))
+            (JR/invoke l_resource :jm_dispose_0)))))
 (JR/signature 'DisposalUtil :jm_disposeResource_1 "Lorg/eclipse/swt/graphics/Resource;" 'jm_disposeResource_1)
 
 

@@ -62,37 +62,37 @@
 
     
 (defn jm_getCellPositionsAt_3 [this p_layer p_currentCellPositionArray p_cellPositionArray]
-  (let [ l_layer (volatile! p_layer) l_currentCellPositionArray (volatile! p_currentCellPositionArray) l_cellPositionArray (volatile! p_cellPositionArray)]
+  (let [ l_layer p_layer l_currentCellPositionArray p_currentCellPositionArray l_cellPositionArray p_cellPositionArray]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRaceTrackGeographicMap :jm_getCellPositionsAt_3 "Lorg/allbinary/layer/Layer;[[Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;[[Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getCellPositionsAt_3)
 
     
 (defn jm_getCellPositionAtXY_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRaceTrackGeographicMap :jm_getCellPositionAtXY_2 "II" 'jm_getCellPositionAtXY_2)
 
     
 (defn jm_getCellPositionAtXYNoThrow_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRaceTrackGeographicMap :jm_getCellPositionAtXYNoThrow_2 "II" 'jm_getCellPositionAtXYNoThrow_2)
 
     
 (defn jm_getCellTypeFromMapCellTypeInt_1 [this p_cellTypeId]
-  (let [ l_cellTypeId (volatile! p_cellTypeId)]
+  (let [ l_cellTypeId p_cellTypeId]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRaceTrackGeographicMap :jm_getCellTypeFromMapCellTypeInt_1 "I" 'jm_getCellTypeFromMapCellTypeInt_1)
 
     
 (defn jm_getCellTypeAtXY_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRaceTrackGeographicMap :jm_getCellTypeAtXY_2 "II" 'jm_getCellTypeAtXY_2)
 
     
 (defn jm_getCellTypeAt_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRaceTrackGeographicMap :jm_getCellTypeAt_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getCellTypeAt_1)
 
@@ -123,7 +123,7 @@
 
     
 (defn jm_setRaceTrackInfo_1 [this p_aRaceTrackInfo]
-  (let [ l_aRaceTrackInfo (volatile! p_aRaceTrackInfo)]
+  (let [ l_aRaceTrackInfo p_aRaceTrackInfo]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRaceTrackGeographicMap :jm_setRaceTrackInfo_1 "Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo;" 'jm_setRaceTrackInfo_1)
 
@@ -134,7 +134,7 @@
 
     
 (defn jm_setRaceTrackData_1 [this p_raceTrackData]
-  (let [ l_raceTrackData (volatile! p_raceTrackData)]
+  (let [ l_raceTrackData p_raceTrackData]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullRaceTrackGeographicMap :jm_setRaceTrackData_1 "Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackData;" 'jm_setRaceTrackData_1)
 

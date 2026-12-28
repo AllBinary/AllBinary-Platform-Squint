@@ -50,8 +50,8 @@
 
     
 (defn jm_isCollision_8 [this p_rectX1 p_rectY1 p_rectX2 p_rectY2 p_rect2X1 p_rect2Y1 p_rect2X2 p_rect2Y2]
-  (let [ l_rectX1 (volatile! p_rectX1) l_rectY1 (volatile! p_rectY1) l_rectX2 (volatile! p_rectX2) l_rectY2 (volatile! p_rectY2) l_rect2X1 (volatile! p_rect2X1) l_rect2Y1 (volatile! p_rect2Y1) l_rect2X2 (volatile! p_rect2X2) l_rect2Y2 (volatile! p_rect2Y2)]
-        (if (or (or (or (>= @l_rect2X1 @l_rectX2) (>= @l_rect2Y1 @l_rectY2)) (<= @l_rect2X2 @l_rectX1)) (<= @l_rect2Y2 @l_rectY1))
+  (let [ l_rectX1 p_rectX1 l_rectY1 p_rectY1 l_rectX2 p_rectX2 l_rectY2 p_rectY2 l_rect2X1 p_rect2X1 l_rect2Y1 p_rect2Y1 l_rect2X2 p_rect2X2 l_rect2Y2 p_rect2Y2]
+        (if (or (or (or (>= l_rect2X1 l_rectX2) (>= l_rect2Y1 l_rectY2)) (<= l_rect2X2 l_rectX1)) (<= l_rect2Y2 l_rectY1))
             (do
             false)
             (do
@@ -60,8 +60,8 @@
 
     
 (defn jm_isInside_6 [this p_rectX1 p_rectY1 p_rectX2 p_rectY2 p_x p_y]
-  (let [ l_rectX1 (volatile! p_rectX1) l_rectY1 (volatile! p_rectY1) l_rectX2 (volatile! p_rectX2) l_rectY2 (volatile! p_rectY2) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (if (or (or (or (>= @l_x @l_rectX2) (>= @l_y @l_rectY2)) (<= @l_x @l_rectX1)) (<= @l_y @l_rectY1))
+  (let [ l_rectX1 p_rectX1 l_rectY1 p_rectY1 l_rectX2 p_rectX2 l_rectY2 p_rectY2 l_x p_x l_y p_y]
+        (if (or (or (or (>= l_x l_rectX2) (>= l_y l_rectY2)) (<= l_x l_rectX1)) (<= l_y l_rectY1))
             (do
             false)
             (do

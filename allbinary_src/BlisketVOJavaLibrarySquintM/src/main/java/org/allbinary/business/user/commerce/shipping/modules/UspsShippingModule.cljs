@@ -45,7 +45,7 @@
 
     
 (defn jm_getCost_1 [this p_order]
-  (let [ l_order (volatile! p_order)]
+  (let [ l_order p_order]
         (Money/jnew_0)))
 (JR/signature 'UspsShippingModule :jm_getCost_1 "Lorg/allbinary/business/user/commerce/inventory/order/OrderInterface;" 'jm_getCost_1)
 

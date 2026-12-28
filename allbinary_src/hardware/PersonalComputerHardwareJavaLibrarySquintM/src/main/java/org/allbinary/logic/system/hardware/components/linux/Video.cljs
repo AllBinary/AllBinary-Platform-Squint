@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_data]
-  (let [ l_data (volatile! p_data)]
+  (let [ l_data p_data]
     nil (jinitfields this)
-        (JR/fset this :data @l_data))
+        (JR/fset this :data l_data))
   this)
 
 (defn jnew_1 [p_data ]
@@ -42,7 +42,7 @@
 
     
 (defn jm_compareTo_1 [this p_componentInterface]
-  (let [ l_componentInterface (volatile! p_componentInterface)]
+  (let [ l_componentInterface p_componentInterface]
         true))
 (JR/signature 'Video :jm_compareTo_1 "Lorg/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface;" 'jm_compareTo_1)
 

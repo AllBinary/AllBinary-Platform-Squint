@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_out]
-  (let [ l_out (volatile! p_out)]
-        (JR/jsuper-init this 'java.io.DataOutputStream [@l_out]) (jinitfields this))
+  (let [ l_out p_out]
+        (JR/jsuper-init this 'java.io.DataOutputStream [l_out]) (jinitfields this))
   this)
 
 (defn jnew_1 [p_out ]

@@ -42,14 +42,14 @@
 
     
 (defn jm_get_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :htmlTagVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :htmlTagVector) :jm_get_1 l_index)))
 (JR/signature 'HtmlTags :jm_get_1 "I" 'jm_get_1)
 
     
 (defn jm_add_1 [this p_htmlTag]
-  (let [ l_htmlTag (volatile! p_htmlTag)]
-        (JR/invoke (JR/fget this :htmlTagVector) :jm_add_1 @l_htmlTag)))
+  (let [ l_htmlTag p_htmlTag]
+        (JR/invoke (JR/fget this :htmlTagVector) :jm_add_1 l_htmlTag)))
 (JR/signature 'HtmlTags :jm_add_1 "Lorg/allbinary/logic/visual/dhtml/html/HtmlTag;" 'jm_add_1)
 
     

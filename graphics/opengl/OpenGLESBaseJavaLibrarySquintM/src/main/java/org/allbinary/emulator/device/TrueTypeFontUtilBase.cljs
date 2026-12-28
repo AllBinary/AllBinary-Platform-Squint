@@ -55,7 +55,7 @@
 
     
 (defn jinit_1 [this p_scale]
-  (let [ l_scale (volatile! p_scale) l_shortPattern (volatile! nil) l_shortPatterAsByteArray (volatile! nil)]
+  (let [ l_scale p_scale l_shortPattern (volatile! nil) l_shortPatterAsByteArray (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_shortPattern (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
         (if (JR/scall 'AvianUtil :jm_isAvian_0)
@@ -66,7 +66,7 @@
             (vreset! l_shortPatterAsByteArray (JR/afrom "BYTE" 1 [32 48 49 50 51 52 53 54 55 56 57 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 46 63 33 36 37 96 (JR/i8 (int (JR/unchecked-negate (JR/c2i 62)))) (JR/i8 (int (JR/unchecked-negate (JR/c2i 84)))) 34 (JR/i8 (int (JR/unchecked-negate (JR/c2i 62)))) (JR/i8 (int (JR/unchecked-negate (JR/c2i 93)))) 94 38 42 40 41 95 43 45 61 91 93 123 125 59 39 35 58 64 126 44 47 60 62 92 124 (JR/i8 (int (JR/unchecked-negate (JR/c2i 62)))) (JR/i8 (int (JR/unchecked-negate (JR/c2i 82)))) (JR/i8 (int (JR/unchecked-negate (JR/c2i 62)))) (JR/i8 (int (JR/unchecked-negate (JR/c2i 87))))]))
             (vreset! l_shortPattern (JR/new-string @l_shortPatterAsByteArray))))
         (JR/fset this :shortPattern @l_shortPattern)
-        (JR/fset this :scale @l_scale)
+        (JR/fset this :scale l_scale)
         (JR/fset this :CELLS_PER_ROW 16)
         (JR/fset this :fontSize (JR/imul (int (JR/unchecked-add 20 6)) (JR/fget this :scale)))
         (JR/fset this :baseCharWidth (int (JR/unchecked-add (JR/fget this :fontSize) (JR/imul 6 (JR/fget this :scale)))))

@@ -33,9 +33,9 @@
 
     
 (defn jinit_2 [this p_anyType p_geographicMapCellPosition]
-  (let [ l_anyType (volatile! p_anyType) l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this)
-        (JR/fset this :geographicMapCellPosition @l_geographicMapCellPosition))
+  (let [ l_anyType p_anyType l_geographicMapCellPosition p_geographicMapCellPosition]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this)
+        (JR/fset this :geographicMapCellPosition l_geographicMapCellPosition))
   this)
 
 (defn jnew_2 [p_anyType p_geographicMapCellPosition ]
@@ -43,14 +43,14 @@
 
     
 (defn jm_init_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke this :jm_setSource_1 @l_anyType)))
+  (let [ l_anyType p_anyType]
+        (JR/invoke this :jm_setSource_1 l_anyType)))
 (JR/signature 'GeographicMapCellPositionEvent :jm_init_1 "Ljava/lang/Object;" 'jm_init_1)
 
     
 (defn jm_setGeographicMapCellPosition_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
-        (JR/fset this :geographicMapCellPosition @l_geographicMapCellPosition)))
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
+        (JR/fset this :geographicMapCellPosition l_geographicMapCellPosition)))
 (JR/signature 'GeographicMapCellPositionEvent :jm_setGeographicMapCellPosition_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_setGeographicMapCellPosition_1)
 
     

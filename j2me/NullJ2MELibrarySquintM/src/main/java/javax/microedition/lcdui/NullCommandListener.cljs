@@ -30,7 +30,7 @@
 
     
 (defn jm_commandAction_2 [this p_c p_d]
-  (let [ l_c (volatile! p_c) l_d (volatile! p_d)]
+  (let [ l_c p_c l_d p_d]
         nil))
 (JR/signature 'NullCommandListener :jm_commandAction_2 "Ljavax/microedition/lcdui/Command;Ljavax/microedition/lcdui/Displayable;" 'jm_commandAction_2)
 

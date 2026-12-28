@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_categoryInterface]
-  (let [ l_categoryInterface (volatile! p_categoryInterface)]
-        (StoreThemeCategoryView/jinit_1 this @l_categoryInterface) (jinitfields this))
+  (let [ l_categoryInterface p_categoryInterface]
+        (StoreThemeCategoryView/jinit_1 this l_categoryInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_categoryInterface ]
@@ -50,7 +50,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'StoreThemeCategoryValidationView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

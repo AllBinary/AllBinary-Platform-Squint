@@ -41,20 +41,20 @@
 
     
 (defn jm_setPage_1 [this p_page]
-  (let [ l_page (volatile! p_page)]
-        (JR/fset this :page @l_page)))
+  (let [ l_page p_page]
+        (JR/fset this :page l_page)))
 (JR/signature 'MultipartRequestParamForwardTag :jm_setPage_1 "Ljava/lang/String;" 'jm_setPage_1)
 
     
 (defn jm_setCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
-        (JR/fset this :command @l_command)))
+  (let [ l_command p_command]
+        (JR/fset this :command l_command)))
 (JR/signature 'MultipartRequestParamForwardTag :jm_setCommand_1 "Ljava/lang/String;" 'jm_setCommand_1)
 
     
 (defn jm_setParamVector_1 [this p_paramVector]
-  (let [ l_paramVector (volatile! p_paramVector)]
-        (JR/fset this :paramVector @l_paramVector)))
+  (let [ l_paramVector p_paramVector]
+        (JR/fset this :paramVector l_paramVector)))
 (JR/signature 'MultipartRequestParamForwardTag :jm_setParamVector_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setParamVector_1)
 
     

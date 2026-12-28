@@ -49,19 +49,19 @@
 
     
 (defn jm_isTimeSinceTNT_1 [this p_delay]
-  (let [ l_delay (volatile! p_delay)]
+  (let [ l_delay p_delay]
         true))
 (JR/signature 'NoTimeDelayHelper :jm_isTimeSinceTNT_1 "I" 'jm_isTimeSinceTNT_1)
 
     
 (defn jm_isTime_1 [this p_currentTime]
-  (let [ l_currentTime (volatile! p_currentTime)]
+  (let [ l_currentTime p_currentTime]
         true))
 (JR/signature 'NoTimeDelayHelper :jm_isTime_1 "J" 'jm_isTime_1)
 
     
 (defn jm_isTimeSince_2 [this p_delay p_currentTime]
-  (let [ l_delay (volatile! p_delay) l_currentTime (volatile! p_currentTime)]
+  (let [ l_delay p_delay l_currentTime p_currentTime]
         true))
 (JR/signature 'NoTimeDelayHelper :jm_isTimeSince_2 "IJ" 'jm_isTimeSince_2)
 

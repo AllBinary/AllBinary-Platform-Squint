@@ -63,19 +63,19 @@
 
     
 (defn jinit_2 [this p_aPath p_name]
-  (let [ l_aPath (volatile! p_aPath) l_name (volatile! p_name) l_stringValidationUtil (volatile! nil)]
+  (let [ l_aPath p_aPath l_name p_name l_stringValidationUtil (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
-        (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_aPath))
+        (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 l_aPath))
             (do
-            (JR/fset this :schema (JR/invoke this :jm_getSchema_1 @l_aPath))
-            (JR/fset this :nameP @l_name)
-            (JR/fset this :path (JR/invoke (JR/fget this :abPathUtil) :jm_adjustEnd_1 (JR/invoke (JR/fget this :abPathUtil) :jm_adjust_1 (JR/invoke this :jm_getPathFromPath_1 @l_aPath)))))
+            (JR/fset this :schema (JR/invoke this :jm_getSchema_1 l_aPath))
+            (JR/fset this :nameP l_name)
+            (JR/fset this :path (JR/invoke (JR/fget this :abPathUtil) :jm_adjustEnd_1 (JR/invoke (JR/fget this :abPathUtil) :jm_adjust_1 (JR/invoke this :jm_getPathFromPath_1 l_aPath)))))
             (do
-            (JR/invoke this :jm_init_0)
-            (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_name))
+            (AbPath/jm_init_0 this)
+            (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 l_name))
                 (do
-                (JR/fset this :nameP @l_name))))))
+                (JR/fset this :nameP l_name))))))
   this)
 
 (defn jnew_2 [p_aPath p_name ]
@@ -90,12 +90,12 @@
 
     
 (defn jm_getSchema_1 [this p_aPath]
-  (let [ l_aPath (volatile! p_aPath) l_beginIndex (volatile! nil)](JR/method
-        (vreset! l_beginIndex (JR/invoke @l_aPath :jm_indexOf_1 (JR/fget (JR/fget this :commonSeps) :COLON)))
+  (let [ l_aPath p_aPath l_beginIndex (volatile! nil)](JR/method
+        (vreset! l_beginIndex (JR/invoke l_aPath :jm_indexOf_1 (JR/fget (JR/fget this :commonSeps) :COLON)))
         (if (>= @l_beginIndex 0)
             (do
             (JR/fset this :hasSchemaP true)
-            (JR/jreturn (JR/invoke @l_aPath :jm_substring_2 0 @l_beginIndex))))
+            (JR/jreturn (JR/invoke l_aPath :jm_substring_2 0 @l_beginIndex))))
         (JR/fset this :hasSchemaP false)
         (JR/fget this :EMPTY_STRING))))
 (JR/signature 'AbPath :jm_getSchema_1 "Ljava/lang/String;" 'jm_getSchema_1)
@@ -107,9 +107,9 @@
 
     
 (defn jm_getPathFromPath_1 [this p_aPath]
-  (let [ l_aPath (volatile! p_aPath) l_filePathData (volatile! nil) l_tempPath (volatile! nil) l_beginIndex (volatile! nil)]
+  (let [ l_aPath p_aPath l_filePathData (volatile! nil) l_tempPath (volatile! nil) l_beginIndex (volatile! nil)]
         (vreset! l_filePathData (JR/scall 'FilePathData :jm_getInstance_0))
-        (vreset! l_tempPath @l_aPath)
+        (vreset! l_tempPath l_aPath)
         (if (not (JR/invoke this :jm_hasSchema_0))
             (do
             (vreset! l_tempPath (JR/invoke (JR/fget this :abPathUtil) :jm_adjustStart_1 @l_tempPath)))
@@ -130,8 +130,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :nameP @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :nameP l_name)))
 (JR/signature 'AbPath :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
@@ -174,8 +174,8 @@
 
     
 (defn jm_setPath_1 [this p_path]
-  (let [ l_path (volatile! p_path)]
-        (JR/fset this :path @l_path)))
+  (let [ l_path p_path]
+        (JR/fset this :path l_path)))
 (JR/signature 'AbPath :jm_setPath_1 "Ljava/lang/String;" 'jm_setPath_1)
 
 

@@ -40,8 +40,8 @@
 
     
 (defn jm_init_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
-        (JR/invoke-super 'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory this :jm_initImageCache_2 (JR/scall 'OpenGLImageCacheFactory :jm_getInstance_0) @l_level)))
+  (let [ l_level p_level]
+        (JR/invoke-super 'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory this :jm_initImageCache_2 (JR/scall 'OpenGLImageCacheFactory :jm_getInstance_0) l_level)))
 (JR/signature 'TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory :jm_init_1 "I" 'jm_init_1)
 
     

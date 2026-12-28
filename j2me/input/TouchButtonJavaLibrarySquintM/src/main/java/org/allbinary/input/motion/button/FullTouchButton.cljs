@@ -31,13 +31,13 @@
 
     
 (defn jm_createButton_6 [p_touchButtonInput p_touchButtonResource p_rawRectangle p_cellPosition p_xBorder p_yBorder]
-  (let [this nil l_touchButtonInput (volatile! p_touchButtonInput) l_touchButtonResource (volatile! p_touchButtonResource) l_rawRectangle (volatile! p_rawRectangle) l_cellPosition (volatile! p_cellPosition) l_xBorder (volatile! p_xBorder) l_yBorder (volatile! p_yBorder)]
-        (FullTouchButton/jnew_7 @l_touchButtonInput (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget @l_touchButtonResource :RESOURCE)) :jm_getInstance_1 0) (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget @l_touchButtonResource :HINT)) :jm_getInstance_1 0) @l_rawRectangle @l_cellPosition @l_xBorder @l_yBorder)))
+  (let [this nil l_touchButtonInput p_touchButtonInput l_touchButtonResource p_touchButtonResource l_rawRectangle p_rawRectangle l_cellPosition p_cellPosition l_xBorder p_xBorder l_yBorder p_yBorder]
+        (FullTouchButton/jnew_7 l_touchButtonInput (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget l_touchButtonResource :RESOURCE)) :jm_getInstance_1 0) (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget l_touchButtonResource :HINT)) :jm_getInstance_1 0) l_rawRectangle l_cellPosition l_xBorder l_yBorder)))
 
     
 (defn jinit_7 [this p_touchButtonInput p_animationInterface p_hintAnimationInterface p_rawRectangle p_cellPosition p_xBorder p_yBorder]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput) l_animationInterface (volatile! p_animationInterface) l_hintAnimationInterface (volatile! p_hintAnimationInterface) l_rawRectangle (volatile! p_rawRectangle) l_cellPosition (volatile! p_cellPosition) l_xBorder (volatile! p_xBorder) l_yBorder (volatile! p_yBorder)]
-        (TouchButton/jinit_7 this @l_touchButtonInput @l_animationInterface @l_hintAnimationInterface @l_rawRectangle @l_cellPosition @l_xBorder @l_yBorder) (jinitfields this))
+  (let [ l_touchButtonInput p_touchButtonInput l_animationInterface p_animationInterface l_hintAnimationInterface p_hintAnimationInterface l_rawRectangle p_rawRectangle l_cellPosition p_cellPosition l_xBorder p_xBorder l_yBorder p_yBorder]
+        (TouchButton/jinit_7 this l_touchButtonInput l_animationInterface l_hintAnimationInterface l_rawRectangle l_cellPosition l_xBorder l_yBorder) (jinitfields this))
   this)
 
 (defn jnew_7 [p_touchButtonInput p_animationInterface p_hintAnimationInterface p_rawRectangle p_cellPosition p_xBorder p_yBorder ]

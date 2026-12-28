@@ -74,7 +74,7 @@
 
     
 (defn jm_add_1 [this p_string]
-  (let [ l_string (volatile! p_string)]
+  (let [ l_string p_string]
         nil))
 (JR/signature 'BaseGameStatistics :jm_add_1 "Ljava/lang/String;" 'jm_add_1)
 
@@ -169,20 +169,20 @@
 
     
 (defn jm_toStringAt_1 [this p_totalTime]
-  (let [ l_totalTime (volatile! p_totalTime) l_stringBuffer (volatile! nil)]
+  (let [ l_totalTime p_totalTime l_stringBuffer (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/aget* (JR/fget this :STRING_ARRAY) 0))
-        (JR/invoke @l_stringBuffer :jm_appendlong_1 @l_totalTime)
+        (JR/invoke @l_stringBuffer :jm_appendlong_1 l_totalTime)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/aget* (JR/fget this :STRING_ARRAY) 2))
         (JR/invoke @l_stringBuffer :jm_appendlong_1 (JR/fget this :totalFrames))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/aget* (JR/fget this :STRING_ARRAY) 4))
-        (JR/invoke @l_stringBuffer :jm_appendlong_1 (JR/ldiv (JR/fget this :totalFrames) @l_totalTime))
+        (JR/invoke @l_stringBuffer :jm_appendlong_1 (JR/ldiv (JR/fget this :totalFrames) l_totalTime))
         (if (> (JR/fget this :totalRefreshes) 0)
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/aget* (JR/fget this :STRING_ARRAY) 6))
             (JR/invoke @l_stringBuffer :jm_appendlong_1 (JR/fget this :totalRefreshes))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/aget* (JR/fget this :STRING_ARRAY) 8))
-            (JR/invoke @l_stringBuffer :jm_appendlong_1 (JR/ldiv (JR/fget this :totalRefreshes) @l_totalTime))
+            (JR/invoke @l_stringBuffer :jm_appendlong_1 (JR/ldiv (JR/fget this :totalRefreshes) l_totalTime))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :NEW_LINE))))
         (JR/to-string-of @l_stringBuffer)))
 (JR/signature 'BaseGameStatistics :jm_toStringAt_1 "J" 'jm_toStringAt_1)

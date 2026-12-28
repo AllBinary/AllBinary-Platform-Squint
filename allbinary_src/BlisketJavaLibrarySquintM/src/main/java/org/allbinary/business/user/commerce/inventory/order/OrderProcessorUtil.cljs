@@ -49,12 +49,12 @@
 
     
 (defn jm_process_2 [this p_userName p_order]
-  (let [ l_userName (volatile! p_userName) l_order (volatile! p_order) l_orderItems (volatile! nil) l_orderHistory (volatile! nil)]
+  (let [ l_userName p_userName l_order p_order l_orderItems (volatile! nil) l_orderHistory (volatile! nil)]
         (vreset! l_orderItems (OrderItemsEntity/jnew_0))
         (vreset! l_orderHistory (OrderHistoryEntity/jnew_0))
-        (JR/invoke @l_order :jm_setId_1 (JR/invoke (OrderIdGenerator/jnew_0) :jm_getNext_0))
-        (JR/invoke @l_orderItems :jm_insert_2 @l_userName @l_order)
-        (JR/invoke @l_orderHistory :jm_insert_2 @l_userName @l_order)
+        (JR/invoke l_order :jm_setId_1 (JR/invoke (OrderIdGenerator/jnew_0) :jm_getNext_0))
+        (JR/invoke @l_orderItems :jm_insert_2 l_userName l_order)
+        (JR/invoke @l_orderHistory :jm_insert_2 l_userName l_order)
         (JR/fget this :ORDER_PROCESSED)))
 (JR/signature 'OrderProcessorUtil :jm_process_2 "Ljava/lang/String;Lorg/allbinary/business/user/commerce/inventory/order/Order;" 'jm_process_2)
 

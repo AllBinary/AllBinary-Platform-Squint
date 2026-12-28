@@ -49,13 +49,13 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'DefaultGameInitializationListener :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onGameInitialized_1 [this p_gameInitializedEvent]
-  (let [ l_gameInitializedEvent (volatile! p_gameInitializedEvent) l_ON_GAME_INITIALIZED (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_gameInitializedEvent p_gameInitializedEvent l_ON_GAME_INITIALIZED (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (vreset! l_ON_GAME_INITIALIZED "onGameInitialized")
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (try (do
@@ -63,7 +63,7 @@
             (JR/jwhile false false (not (JR/invoke (JR/fget this :swtJOGLProcessor) :jm_isHolderCreated_0))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :UPDATE) this @l_ON_GAME_INITIALIZED)
                 (java.lang.Thread/sleep 20))
-            (JR/invoke (JR/scall 'FeatureResourceInitializationUtil :jm_getInstance_0) :jm_init_1 (JR/invoke @l_gameInitializedEvent :jm_getLevel_0))
+            (JR/invoke (JR/scall 'FeatureResourceInitializationUtil :jm_getInstance_0) :jm_init_1 (JR/invoke l_gameInitializedEvent :jm_getLevel_0))
             (if (JR/fget this :firstTime)
                 (do
                 (JR/fset this :firstTime false))

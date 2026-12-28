@@ -52,13 +52,13 @@
 
     
 (defn jm_getFromString_1 [this p_booleanString]
-  (let [ l_booleanString (volatile! p_booleanString) l_stringValidationUtil (volatile! nil) l_booleanFactory (volatile! nil) l_booleanStringLowerCase (volatile! nil)](JR/method
+  (let [ l_booleanString p_booleanString l_stringValidationUtil (volatile! nil) l_booleanFactory (volatile! nil) l_booleanStringLowerCase (volatile! nil)](JR/method
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
         (vreset! l_booleanFactory (JR/scall 'BooleanFactory :jm_getInstance_0))
-        (if (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_booleanString)
+        (if (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 l_booleanString)
             (do
             (JR/jreturn false)))
-        (vreset! l_booleanStringLowerCase (JR/invoke @l_booleanString :jm_toLowerCase_0))
+        (vreset! l_booleanStringLowerCase (JR/invoke l_booleanString :jm_toLowerCase_0))
         (if (== (JR/invoke (JR/fget this :tsUtil) :jm_compareTo_2 @l_booleanStringLowerCase (JR/fget @l_booleanFactory :TRUE_STRING)) 0)
             (do
             true)
@@ -71,9 +71,9 @@
 
     
 (defn jm_isStringBoolean_1 [this p_booleanString]
-  (let [ l_booleanString (volatile! p_booleanString) l_booleanFactory (volatile! nil) l_booleanStringLowerCase (volatile! nil)](JR/method
+  (let [ l_booleanString p_booleanString l_booleanFactory (volatile! nil) l_booleanStringLowerCase (volatile! nil)](JR/method
         (vreset! l_booleanFactory (JR/scall 'BooleanFactory :jm_getInstance_0))
-        (vreset! l_booleanStringLowerCase (JR/invoke @l_booleanString :jm_toLowerCase_0))
+        (vreset! l_booleanStringLowerCase (JR/invoke l_booleanString :jm_toLowerCase_0))
         (if (or (== (JR/invoke @l_booleanStringLowerCase :jm_compareTo_1 (JR/fget @l_booleanFactory :TRUE_STRING)) 0) (== (JR/invoke @l_booleanStringLowerCase :jm_compareTo_1 (JR/fget @l_booleanFactory :FALSE_STRING)) 0))
             (do
             (JR/jreturn true)))
@@ -82,12 +82,12 @@
 
     
 (defn jm_toStringFromBooleanArray_1 [this p_booleanArray]
-  (let [ l_booleanArray (volatile! p_booleanArray) l_stringMaker (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_booleanArray p_booleanArray l_stringMaker (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (vreset! l_stringMaker (StringMaker/jnew_0))
-        (vreset! l_size (JR/alen @l_booleanArray))
+        (vreset! l_size (JR/alen l_booleanArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke @l_stringMaker :jm_appendboolean_1 (JR/aget* @l_booleanArray @l_index))))
+            (JR/invoke @l_stringMaker :jm_appendboolean_1 (JR/aget* l_booleanArray @l_index))))
         (JR/to-string-of @l_stringMaker)))
 (JR/signature 'BooleanUtil :jm_toStringFromBooleanArray_1 "[Z" 'jm_toStringFromBooleanArray_1)
 

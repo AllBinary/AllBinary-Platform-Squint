@@ -41,14 +41,14 @@
 
     
 (defn jm_getInstance_1 [p_node]
-  (let [this nil l_node (volatile! p_node) l_profileActionScriptInputInterface (volatile! nil)]
+  (let [this nil l_node p_node l_profileActionScriptInputInterface (volatile! nil)]
         (vreset! l_profileActionScriptInputInterface nil)
-        (if (some? (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/sget 'KeyboardActionScriptInputData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (if (some? (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/sget 'KeyboardActionScriptInputData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
             (do
-            (vreset! l_profileActionScriptInputInterface (KeyboardActionScriptInput/jnew_1 @l_node)))
-            (if (some? (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/sget 'MouseActionScriptInputData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+            (vreset! l_profileActionScriptInputInterface (KeyboardActionScriptInput/jnew_1 l_node)))
+            (if (some? (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/sget 'MouseActionScriptInputData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
             (do
-            (vreset! l_profileActionScriptInputInterface (MouseActionScriptInput/jnew_1 @l_node)))
+            (vreset! l_profileActionScriptInputInterface (MouseActionScriptInput/jnew_1 l_node)))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "No Such ActionScript Input")))))
         @l_profileActionScriptInputInterface))

@@ -38,7 +38,7 @@
 
     
 (defn jm_process_2 [this p_allbinaryLayerManager p_analogLocationInput]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_analogLocationInput (volatile! p_analogLocationInput)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_analogLocationInput p_analogLocationInput]
         nil))
 (JR/signature 'AnalogLocationInputProcessor :jm_process_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/analog/AnalogLocationInput;" 'jm_process_2)
 

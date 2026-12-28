@@ -40,10 +40,10 @@
 
     
 (defn jinit_3 [this p_text p_fontSize p_animationBehavior]
-  (let [ l_text (volatile! p_text) l_fontSize (volatile! p_fontSize) l_animationBehavior (volatile! p_animationBehavior)]
-        (TextAnimation/jinit_2 this @l_text @l_animationBehavior) (jinitfields this)
-        (JR/fset this :fontSize @l_fontSize)
-        (JR/fset this :font (JR/scall 'Font :jm_getFont_3 (JR/sget 'Font "FACE_SYSTEM") (JR/sget 'Font "STYLE_PLAIN") @l_fontSize)))
+  (let [ l_text p_text l_fontSize p_fontSize l_animationBehavior p_animationBehavior]
+        (TextAnimation/jinit_2 this l_text l_animationBehavior) (jinitfields this)
+        (JR/fset this :fontSize l_fontSize)
+        (JR/fset this :font (JR/scall 'Font :jm_getFont_3 (JR/sget 'Font "FACE_SYSTEM") (JR/sget 'Font "STYLE_PLAIN") l_fontSize)))
   this)
 
 (defn jnew_3 [p_text p_fontSize p_animationBehavior ]
@@ -51,38 +51,38 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_existingFont (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
-        (vreset! l_existingFont (JR/invoke @l_graphics :jm_getFont_0))
-        (JR/invoke (JR/fget this :fontDebugFactory) :jm_setFont_2 (JR/fget this :font) @l_graphics)
-        (JR/invoke-super 'TextAnimation this :jm_paintXYNoUpdate_3 @l_graphics @l_x @l_y)
-        (JR/invoke (JR/fget this :fontDebugFactory) :jm_setFont_2 @l_existingFont @l_graphics)))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_existingFont (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
+        (vreset! l_existingFont (JR/invoke l_graphics :jm_getFont_0))
+        (JR/invoke (JR/fget this :fontDebugFactory) :jm_setFont_2 (JR/fget this :font) l_graphics)
+        (JR/invoke-super 'TextAnimation this :jm_paintXYNoUpdate_3 l_graphics l_x l_y)
+        (JR/invoke (JR/fget this :fontDebugFactory) :jm_setFont_2 @l_existingFont l_graphics)))
 (JR/signature 'CustomTextAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_setScale_2 [this p_scaleX p_scaleY]
-  (let [ l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY)]
-        (if (not (== @l_scaleX @l_scaleY))
+  (let [ l_scaleX p_scaleX l_scaleY p_scaleY]
+        (if (not (== l_scaleX l_scaleY))
             (do
             (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
         (JR/fset this :hasChanged true)
-        (JR/fset this :font (JR/scall 'Font :jm_getFont_3 (JR/sget 'Font "FACE_SYSTEM") (JR/sget 'Font "STYLE_PLAIN") (JR/d2i (* (JR/f32 (JR/fget this :fontSize)) @l_scaleX))))))
+        (JR/fset this :font (JR/scall 'Font :jm_getFont_3 (JR/sget 'Font "FACE_SYSTEM") (JR/sget 'Font "STYLE_PLAIN") (JR/d2i (* (JR/f32 (JR/fget this :fontSize)) l_scaleX))))))
 (JR/signature 'CustomTextAnimation :jm_setScale_2 "FF" 'jm_setScale_2)
 
     
 (defn jm_setTextWithOnMeasure_2 [this p_text p_textChangeListener]
-  (let [ l_text (volatile! p_text) l_textChangeListener (volatile! p_textChangeListener)]
-        (JR/invoke-super 'TextAnimation this :jm_setTextWithOnMeasure_2 @l_text @l_textChangeListener)))
+  (let [ l_text p_text l_textChangeListener p_textChangeListener]
+        (JR/invoke-super 'TextAnimation this :jm_setTextWithOnMeasure_2 l_text l_textChangeListener)))
 (JR/signature 'CustomTextAnimation :jm_setTextWithOnMeasure_2 "Ljava/lang/String;Lorg/allbinary/animation/text/TextChangeListener;" 'jm_setTextWithOnMeasure_2)
 
     
 (defn jm_setText_1 [this p_text]
-  (let [ l_text (volatile! p_text)]
-        (if (not (JR/eq (JR/fget this :lastText) @l_text))
+  (let [ l_text p_text]
+        (if (not (JR/eq (JR/fget this :lastText) l_text))
             (do
             (JR/fset this :hasChanged true)
-            (JR/fset this :lastText @l_text)
-            (JR/invoke-super 'TextAnimation this :jm_setText_1 @l_text)))))
+            (JR/fset this :lastText l_text)
+            (JR/invoke-super 'TextAnimation this :jm_setText_1 l_text)))))
 (JR/signature 'CustomTextAnimation :jm_setText_1 "Ljava/lang/String;" 'jm_setText_1)
 
     

@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this))
+  (let [ l_anyType p_anyType]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this))
   this)
 
 (defn jnew_1 [p_anyType ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_setInputToGameKeyMapping_1 [this p_inputToGameKeyMapping]
-  (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
-        (JR/fset this :inputToGameKeyMapping @l_inputToGameKeyMapping)))
+  (let [ l_inputToGameKeyMapping p_inputToGameKeyMapping]
+        (JR/fset this :inputToGameKeyMapping l_inputToGameKeyMapping)))
 (JR/signature 'InputMappingEvent :jm_setInputToGameKeyMapping_1 "Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_setInputToGameKeyMapping_1)
 
     

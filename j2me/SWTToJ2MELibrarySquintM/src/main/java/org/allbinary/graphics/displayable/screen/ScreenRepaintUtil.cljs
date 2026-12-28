@@ -38,7 +38,7 @@
 
     
 (defn jm_repaint_1 [p_displayable]
-  (let [this nil l_displayable (volatile! p_displayable)]
+  (let [this nil l_displayable p_displayable]
         nil))
 
 

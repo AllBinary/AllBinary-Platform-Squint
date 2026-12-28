@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_recordId]
-  (let [ l_recordId (volatile! p_recordId)]
-        (BasicPersitance/jinit_1 this @l_recordId) (jinitfields this))
+  (let [ l_recordId p_recordId]
+        (BasicPersitance/jinit_1 this l_recordId) (jinitfields this))
   this)
 
 (defn jnew_1 [p_recordId ]
@@ -42,16 +42,16 @@
 
     
 (defn jm_loadAll_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
-        (JR/invoke this :jm_loadAllSize_2 @l_abeClientInformation 1)))
+  (let [ l_abeClientInformation p_abeClientInformation]
+        (JR/invoke this :jm_loadAllSize_2 l_abeClientInformation 1)))
 (JR/signature 'KeyValuePersistance :jm_loadAll_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_loadAll_1)
 
     
 (defn jm_loadAllSize_2 [this p_abeClientInformation p_size]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_size (volatile! p_size) l_recordStore (volatile! nil) l_recordEnum (volatile! nil) l_hashtable (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil) l_stringBuffer (volatile! nil) l_recordAsBytes (volatile! nil) l_byteArrayInputStream (volatile! nil) l_inputStream (volatile! nil) l_id (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_size p_size l_recordStore (volatile! nil) l_recordEnum (volatile! nil) l_hashtable (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil) l_stringBuffer (volatile! nil) l_recordAsBytes (volatile! nil) l_byteArrayInputStream (volatile! nil) l_inputStream (volatile! nil) l_id (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (vreset! l_recordStore (JR/sget 'NullRecordStore "NULL_RECORD_STORE"))
         (try (do
-            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation) true))
+            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 l_abeClientInformation) true))
             (vreset! l_recordEnum (JR/invoke @l_recordStore :jm_enumerateRecords_3 (JR/sget 'NullRecordFilter "NULL_RECORD_FILTER") (JR/sget 'NullRecordComparator "NULL_RECORD_COMPARATOR") true))
             (vreset! l_hashtable nil)
             (vreset! l_name nil)
@@ -72,7 +72,7 @@
                     (vreset! l_inputStream (JR/jvm-new java.io.DataInputStream @l_byteArrayInputStream))
                     (vreset! l_hashtable (ABHashtable/jnew_0))
                     (do (vreset! l_index 0)
-                        (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
+                        (JR/jfor false false (< @l_index l_size) (do (JR/vinc l_index 1 :int false))
                         (vreset! l_name (JR/invoke @l_inputStream :jm_readUTF_0))
                         (JR/invoke @l_inputStream :jm_readUTF_0)
                         (vreset! l_value (JR/invoke @l_inputStream :jm_readUTF_0))
@@ -91,16 +91,16 @@
 
     
 (defn jm_save_2 [this p_abeClientInformation p_hashtable]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_hashtable (volatile! p_hashtable) l_recordStore (volatile! nil) l_byteArrayOutputStream (volatile! nil) l_outputStream (volatile! nil) l_value (volatile! nil) l_commonSeps (volatile! nil) l_objectArray (volatile! nil) l_anyType (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_tsUtil (volatile! nil) l_savedGameBytes (volatile! nil) l_e (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_hashtable p_hashtable l_recordStore (volatile! nil) l_byteArrayOutputStream (volatile! nil) l_outputStream (volatile! nil) l_value (volatile! nil) l_commonSeps (volatile! nil) l_objectArray (volatile! nil) l_anyType (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_tsUtil (volatile! nil) l_savedGameBytes (volatile! nil) l_e (volatile! nil)]
         (vreset! l_recordStore (JR/sget 'NullRecordStore "NULL_RECORD_STORE"))
         (try (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :persistanceStrings) :SAVING)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_hashtable))) this (JR/fget (JR/fget this :commonStrings) :SAVE))
-            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation) true))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :persistanceStrings) :SAVING)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 l_hashtable))) this (JR/fget (JR/fget this :commonStrings) :SAVE))
+            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 l_abeClientInformation) true))
             (vreset! l_byteArrayOutputStream (JR/jvm-new java.io.ByteArrayOutputStream))
             (vreset! l_outputStream (JR/jvm-new java.io.DataOutputStream @l_byteArrayOutputStream))
             (vreset! l_value nil)
             (vreset! l_commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
-            (vreset! l_objectArray (JR/invoke (JR/scall 'HashtableUtil :jm_getInstance_0) :jm_getKeysAsArray_1 @l_hashtable))
+            (vreset! l_objectArray (JR/invoke (JR/scall 'HashtableUtil :jm_getInstance_0) :jm_getKeysAsArray_1 l_hashtable))
             (vreset! l_anyType nil)
             (vreset! l_size (JR/alen @l_objectArray))
             (do (vreset! l_index 0)
@@ -108,7 +108,7 @@
                 (JR/invoke @l_outputStream :jm_writeUTF_1 (JR/aget* @l_objectArray @l_index))
                 (JR/invoke @l_outputStream :jm_writeUTF_1 (JR/fget @l_commonSeps :EQUALS))
                 (vreset! l_anyType (JR/aget* @l_objectArray @l_index))
-                (vreset! l_value (JR/invoke @l_hashtable :jm_get_1 @l_anyType))
+                (vreset! l_value (JR/invoke l_hashtable :jm_get_1 @l_anyType))
                 (JR/invoke @l_outputStream :jm_writeUTF_1 @l_value)))
             (vreset! l_tsUtil (JR/scall 'TsUtil :jm_getInstance_0))
             (vreset! l_savedGameBytes (JR/invoke @l_tsUtil :jm_getByteArray_1 (JR/to-string-of @l_byteArrayOutputStream)))
@@ -125,8 +125,8 @@
 
     
 (defn jm_get_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_hashtable (volatile! nil)]
-        (vreset! l_hashtable (JR/aget* (JR/fget (JR/fget this :valueList) :objectArray) @l_index))
+  (let [ l_index p_index l_hashtable (volatile! nil)]
+        (vreset! l_hashtable (JR/aget* (JR/fget (JR/fget this :valueList) :objectArray) l_index))
         @l_hashtable))
 (JR/signature 'KeyValuePersistance :jm_get_1 "I" 'jm_get_1)
 

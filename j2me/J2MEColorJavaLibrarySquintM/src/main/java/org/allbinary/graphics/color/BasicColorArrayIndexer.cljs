@@ -33,9 +33,9 @@
 
     
 (defn jinit_1 [this p_basicColorArray]
-  (let [ l_basicColorArray (volatile! p_basicColorArray)]
+  (let [ l_basicColorArray p_basicColorArray]
     nil (jinitfields this)
-        (JR/fset this :basicColorArray @l_basicColorArray)
+        (JR/fset this :basicColorArray l_basicColorArray)
         (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/alen (JR/fget this :basicColorArray)))))
   this)
 

@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_animationBehavior]
-  (let [ l_animationBehavior (volatile! p_animationBehavior)]
+  (let [ l_animationBehavior p_animationBehavior]
     (Animation/jinit_0 this) (jinitfields this)
-        (JR/fset this :animationBehaviorP @l_animationBehavior))
+        (JR/fset this :animationBehaviorP l_animationBehavior))
   this)
 
 (defn jnew_1 [p_animationBehavior ]
@@ -57,7 +57,7 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         nil))
 (JR/signature 'IndexedAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
@@ -92,7 +92,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'IndexedAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
@@ -103,10 +103,10 @@
 
     
 (defn jm_setState_1 [this p_indexedAnimation]
-  (let [ l_indexedAnimation (volatile! p_indexedAnimation)]
-        (JR/invoke this :jm_setFrame_1 (JR/invoke @l_indexedAnimation :jm_getFrame_0))
-        (JR/invoke this :jm_setDx_1 (JR/invoke @l_indexedAnimation :jm_getDx_0))
-        (JR/invoke this :jm_setDy_1 (JR/invoke @l_indexedAnimation :jm_getDy_0))))
+  (let [ l_indexedAnimation p_indexedAnimation]
+        (JR/invoke this :jm_setFrame_1 (JR/invoke l_indexedAnimation :jm_getFrame_0))
+        (JR/invoke this :jm_setDx_1 (JR/invoke l_indexedAnimation :jm_getDx_0))
+        (JR/invoke this :jm_setDy_1 (JR/invoke l_indexedAnimation :jm_getDy_0))))
 (JR/signature 'IndexedAnimation :jm_setState_1 "Lorg/allbinary/animation/IndexedAnimation;" 'jm_setState_1)
 
     

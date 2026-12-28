@@ -34,11 +34,11 @@
 
     
 (defn jinit_3 [this p_name p_version p_shortName]
-  (let [ l_name (volatile! p_name) l_version (volatile! p_version) l_shortName (volatile! p_shortName)]
+  (let [ l_name p_name l_version p_version l_shortName p_shortName]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :version @l_version)
-        (JR/fset this :shortName (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_shortName) :jm_append_1 (JR/scall 'KotlinUtil :jm_getShortName_0)))))
+        (JR/fset this :name l_name)
+        (JR/fset this :version l_version)
+        (JR/fset this :shortName (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 l_shortName) :jm_append_1 (JR/scall 'KotlinUtil :jm_getShortName_0)))))
   this)
 
 (defn jnew_3 [p_name p_version p_shortName ]

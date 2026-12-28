@@ -52,20 +52,20 @@
 
     
 (defn jm_setRunning_1 [this p_isRunning]
-  (let [ l_isRunning (volatile! p_isRunning)]
-        (JR/fset this :runningP @l_isRunning)))
+  (let [ l_isRunning p_isRunning]
+        (JR/fset this :runningP l_isRunning)))
 (JR/signature 'WaypointPathRunnableBase :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_setThread_1 [this p_thread]
-  (let [ l_thread (volatile! p_thread)]
+  (let [ l_thread p_thread]
         nil))
 (JR/signature 'WaypointPathRunnableBase :jm_setThread_1 "Ljava/lang/Thread;" 'jm_setThread_1)
 
     
 (defn jm_setTargetLayer_1 [this p_waypointLayer]
-  (let [ l_waypointLayer (volatile! p_waypointLayer)]
-        (JR/fset this :targetPathFindingLayer @l_waypointLayer)
+  (let [ l_waypointLayer p_waypointLayer]
+        (JR/fset this :targetPathFindingLayer l_waypointLayer)
         (JR/invoke this :jm_setPriority_0)))
 (JR/signature 'WaypointPathRunnableBase :jm_setTargetLayer_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_setTargetLayer_1)
 
@@ -87,8 +87,8 @@
 
     
 (defn jm_setUnitLayer_1 [this p_unitLayer]
-  (let [ l_unitLayer (volatile! p_unitLayer)]
-        (JR/fset this :pathFindingLayer @l_unitLayer)))
+  (let [ l_unitLayer p_unitLayer]
+        (JR/fset this :pathFindingLayer l_unitLayer)))
 (JR/signature 'WaypointPathRunnableBase :jm_setUnitLayer_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_setUnitLayer_1)
 
     

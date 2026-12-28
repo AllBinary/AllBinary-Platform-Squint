@@ -32,13 +32,13 @@
 
     
 (defn jinit_7 [this p_server p_from p_to p_subject p_textBody p_htmlAttachment p_contentBase]
-  (let [ l_server (volatile! p_server) l_from (volatile! p_from) l_to (volatile! p_to) l_subject (volatile! p_subject) l_textBody (volatile! p_textBody) l_htmlAttachment (volatile! p_htmlAttachment) l_contentBase (volatile! p_contentBase)]
+  (let [ l_server p_server l_from p_from l_to p_to l_subject p_subject l_textBody p_textBody l_htmlAttachment p_htmlAttachment l_contentBase p_contentBase]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGINGERROR))
             (do
-            (JR/fset this :email (Email/jnew_8 @l_from @l_to @l_subject @l_server @l_textBody @l_htmlAttachment @l_contentBase true)))
+            (JR/fset this :email (Email/jnew_8 l_from l_to l_subject l_server l_textBody l_htmlAttachment l_contentBase true)))
             (do
-            (JR/fset this :email (Email/jnew_7 @l_from @l_to @l_subject @l_server @l_textBody @l_htmlAttachment @l_contentBase)))))
+            (JR/fset this :email (Email/jnew_7 l_from l_to l_subject l_server l_textBody l_htmlAttachment l_contentBase)))))
   this)
 
 (defn jnew_7 [p_server p_from p_to p_subject p_textBody p_htmlAttachment p_contentBase ]
@@ -66,8 +66,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/invoke (JR/fget this :email) :jm_toXmlNode_1 @l_document)))
+  (let [ l_document p_document]
+        (JR/invoke (JR/fget this :email) :jm_toXmlNode_1 l_document)))
 (JR/signature 'AbEmail :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     

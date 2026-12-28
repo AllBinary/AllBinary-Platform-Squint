@@ -32,7 +32,7 @@
 
 (defn jinitfields [this]
   (JR/fdefault this :paintable nil)
-    (JR/fset this :paintable (JR/scall 'NullPaintable :jm_getInstance_0))
+    (JR/fset this :paintable (JR/scall 'FullScreenPaintable :jm_getInstance_0))
   this)
 
 (defn jinit_0 [this]

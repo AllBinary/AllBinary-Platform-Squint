@@ -84,17 +84,17 @@
 
     
 (defn jinit_1_oLjava_util_Map_ [this p_map]
-  (let [ l_map (volatile! p_map) l_stringBuffer (volatile! nil) l_hashMap (volatile! nil) l_keys (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_key (volatile! nil) l_values (volatile! nil) l_index (volatile! nil)]
+  (let [ l_map p_map l_stringBuffer (volatile! nil) l_hashMap (volatile! nil) l_keys (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_key (volatile! nil) l_values (volatile! nil) l_index (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (vreset! l_hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (vreset! l_keys (JR/invoke @l_map :jm_keySet_0))
+        (vreset! l_keys (JR/invoke l_map :jm_keySet_0))
         (vreset! l_keyArray (JR/invoke @l_keys :jm_toArray_0))
         (vreset! l_size (JR/alen @l_keyArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_key (JR/aget* @l_keyArray @l_index))
-            (vreset! l_values (JR/invoke @l_map :jm_get_1 @l_key))
+            (vreset! l_values (JR/invoke l_map :jm_get_1 @l_key))
             (JR/invoke @l_hashMap :jm_put_2 (JR/new-string @l_key) (JR/new-string (JR/aget* @l_values 0)))
             (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "key: ")
@@ -114,51 +114,51 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_initHashMap]
-  (let [ l_initHashMap (volatile! p_initHashMap)]
+  (let [ l_initHashMap p_initHashMap]
     nil (jinitfields this)
-        (JR/invoke this :jm_getFormData_1 @l_initHashMap))
+        (JR/invoke this :jm_getFormData_1 l_initHashMap))
   this)
 
     
 (defn jm_getFormData_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_initializerData (volatile! nil) l_e (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_initializerData (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_initializerData (JR/scall 'InitializerData :jm_getInstance_0))
-            (JR/fset this :userJdbcDriver (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERJDBCDRIVER)))
-            (JR/fset this :userName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERNAME)))
-            (JR/fset this :userUserName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERUSERNAME)))
-            (JR/fset this :userPassword (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERPASSWORD)))
-            (JR/fset this :userSchema (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERSCHEMA)))
-            (JR/fset this :userServer (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERSERVER)))
-            (JR/fset this :userPort (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERPORT)))
-            (JR/fset this :historyJdbcDriver (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYJDBCDRIVER)))
-            (JR/fset this :historyName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYNAME)))
-            (JR/fset this :historyUserName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYUSERNAME)))
-            (JR/fset this :historyPassword (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYPASSWORD)))
-            (JR/fset this :historySchema (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYSCHEMA)))
-            (JR/fset this :historyServer (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYSERVER)))
-            (JR/fset this :historyPort (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYPORT)))
-            (JR/fset this :logJdbcDriver (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGJDBCDRIVER)))
-            (JR/fset this :logName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGNAME)))
-            (JR/fset this :logUserName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGUSERNAME)))
-            (JR/fset this :logPassword (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGPASSWORD)))
-            (JR/fset this :logSchema (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGSCHEMA)))
-            (JR/fset this :logServer (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGSERVER)))
-            (JR/fset this :logPort (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGPORT)))
-            (JR/fset this :inventoryJdbcDriver (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYJDBCDRIVER)))
-            (JR/fset this :inventoryName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYNAME)))
-            (JR/fset this :inventoryUserName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYUSERNAME)))
-            (JR/fset this :inventoryPassword (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYPASSWORD)))
-            (JR/fset this :inventorySchema (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYSCHEMA)))
-            (JR/fset this :inventoryServer (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYSERVER)))
-            (JR/fset this :inventoryPort (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYPORT)))
-            (JR/fset this :staticPagesJdbcDriver (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESJDBCDRIVER)))
-            (JR/fset this :staticPagesName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESNAME)))
-            (JR/fset this :staticPagesUserName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESUSERNAME)))
-            (JR/fset this :staticPagesPassword (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESPASSWORD)))
-            (JR/fset this :staticPagesSchema (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESSCHEMA)))
-            (JR/fset this :staticPagesServer (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESSERVER)))
-            (JR/fset this :staticPagesPort (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESPORT))))
+            (JR/fset this :userJdbcDriver (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERJDBCDRIVER)))
+            (JR/fset this :userName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERNAME)))
+            (JR/fset this :userUserName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERUSERNAME)))
+            (JR/fset this :userPassword (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERPASSWORD)))
+            (JR/fset this :userSchema (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERSCHEMA)))
+            (JR/fset this :userServer (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERSERVER)))
+            (JR/fset this :userPort (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :CUSTOMERPORT)))
+            (JR/fset this :historyJdbcDriver (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYJDBCDRIVER)))
+            (JR/fset this :historyName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYNAME)))
+            (JR/fset this :historyUserName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYUSERNAME)))
+            (JR/fset this :historyPassword (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYPASSWORD)))
+            (JR/fset this :historySchema (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYSCHEMA)))
+            (JR/fset this :historyServer (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYSERVER)))
+            (JR/fset this :historyPort (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :HISTORYPORT)))
+            (JR/fset this :logJdbcDriver (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGJDBCDRIVER)))
+            (JR/fset this :logName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGNAME)))
+            (JR/fset this :logUserName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGUSERNAME)))
+            (JR/fset this :logPassword (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGPASSWORD)))
+            (JR/fset this :logSchema (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGSCHEMA)))
+            (JR/fset this :logServer (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGSERVER)))
+            (JR/fset this :logPort (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :LOGPORT)))
+            (JR/fset this :inventoryJdbcDriver (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYJDBCDRIVER)))
+            (JR/fset this :inventoryName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYNAME)))
+            (JR/fset this :inventoryUserName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYUSERNAME)))
+            (JR/fset this :inventoryPassword (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYPASSWORD)))
+            (JR/fset this :inventorySchema (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYSCHEMA)))
+            (JR/fset this :inventoryServer (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYSERVER)))
+            (JR/fset this :inventoryPort (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :INVENTORYPORT)))
+            (JR/fset this :staticPagesJdbcDriver (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESJDBCDRIVER)))
+            (JR/fset this :staticPagesName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESNAME)))
+            (JR/fset this :staticPagesUserName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESUSERNAME)))
+            (JR/fset this :staticPagesPassword (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESPASSWORD)))
+            (JR/fset this :staticPagesSchema (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESSCHEMA)))
+            (JR/fset this :staticPagesServer (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESSERVER)))
+            (JR/fset this :staticPagesPort (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_initializerData :STATICPAGESPORT))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Unable to get form data" this "getFormData()" @l_e)) :else (throw jt)))))))
@@ -166,9 +166,9 @@
 
     
 (defn jm_isJdbcDriverValid_1 [this p_jdbcDriverClassPathString]
-  (let [ l_jdbcDriverClassPathString (volatile! p_jdbcDriverClassPathString) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_jdbcDriverClassPathString p_jdbcDriverClassPathString l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (JR/invoke (JR/for-name @l_jdbcDriverClassPathString) :jm_newInstance_0)
+            (JR/invoke (JR/for-name l_jdbcDriverClassPathString) :jm_newInstance_0)
             (JR/jreturn true))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -183,7 +183,7 @@
 (defn jm_isValid_0 [this]
   (let [ l_isValid (volatile! nil) l_stringValidationUtil (volatile! nil)]
         (vreset! l_isValid true)
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :userJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :userJdbcDriver)))
             (do
             (vreset! l_isValid false)))
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
@@ -196,7 +196,7 @@
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidNotRequired_3 (JR/fget this :userPassword) (Initializer/jstatic_MINPASSWORD) (Initializer/jstatic_MAX)))
             (do
             (vreset! l_isValid false)))
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :historyJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :historyJdbcDriver)))
             (do
             (vreset! l_isValid false)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 (JR/fget this :historyName) (Initializer/jstatic_MIN) (Initializer/jstatic_MAXDB)))
@@ -208,7 +208,7 @@
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidNotRequired_3 (JR/fget this :historyPassword) (Initializer/jstatic_MINPASSWORD) (Initializer/jstatic_MAX)))
             (do
             (vreset! l_isValid false)))
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :logJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :logJdbcDriver)))
             (do
             (vreset! l_isValid false)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 (JR/fget this :logName) (Initializer/jstatic_MIN) (Initializer/jstatic_MAXDB)))
@@ -220,7 +220,7 @@
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidNotRequired_3 (JR/fget this :logPassword) (Initializer/jstatic_MINPASSWORD) (Initializer/jstatic_MAX)))
             (do
             (vreset! l_isValid false)))
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :inventoryJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :inventoryJdbcDriver)))
             (do
             (vreset! l_isValid false)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 (JR/fget this :inventoryName) (Initializer/jstatic_MIN) (Initializer/jstatic_MAXDB)))
@@ -232,7 +232,7 @@
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidNotRequired_3 (JR/fget this :inventoryPassword) (Initializer/jstatic_MINPASSWORD) (Initializer/jstatic_MAX)))
             (do
             (vreset! l_isValid false)))
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :staticPagesJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :staticPagesJdbcDriver)))
             (do
             (vreset! l_isValid false)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 (JR/fget this :staticPagesName) (Initializer/jstatic_MIN) (Initializer/jstatic_MAXDB)))
@@ -248,10 +248,10 @@
 
     
 (defn jm_getJdbcDriverValidationInfo_1 [this p_jdbcDriver]
-  (let [ l_jdbcDriver (volatile! p_jdbcDriver) l_stringBuffer (volatile! nil)]
+  (let [ l_jdbcDriver p_jdbcDriver l_stringBuffer (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "The JDBC driver (")
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_jdbcDriver)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_jdbcDriver)
         (JR/invoke @l_stringBuffer :jm_append_1 ") you have provided is not valid.<br/>")
         (JR/to-string-of @l_stringBuffer)))
 (JR/signature 'Initializer :jm_getJdbcDriverValidationInfo_1 "Ljava/lang/String;" 'jm_getJdbcDriverValidationInfo_1)
@@ -276,10 +276,10 @@
   (let [ l_isJdbcDriversValid (volatile! nil) l_stringBuffer (volatile! nil) l_stringValidationUtil (volatile! nil)]
         (vreset! l_isJdbcDriversValid true)
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :userJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :userJdbcDriver)))
             (do
             (vreset! l_isJdbcDriversValid false)
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getJdbcDriverValidationInfo_1 (JR/fget this :userJdbcDriver)))))
+            (JR/invoke @l_stringBuffer :jm_append_1 (Initializer/jm_getJdbcDriverValidationInfo_1 this (JR/fget this :userJdbcDriver)))))
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 (JR/fget this :userName) (Initializer/jstatic_MIN) (Initializer/jstatic_MAXDB)))
             (do
@@ -290,10 +290,10 @@
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidNotRequired_3 (JR/fget this :userPassword) (Initializer/jstatic_MINPASSWORD) (Initializer/jstatic_MAX)))
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (str (JR/s (str (JR/s (str (JR/s (str (JR/s "User DB password should be < ") (JR/s (Initializer/jstatic_MAX)))) (JR/s " and > "))) (JR/s (Initializer/jstatic_MINPASSWORD)))) (JR/s " characters in length.<br />")))))
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :historyJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :historyJdbcDriver)))
             (do
             (vreset! l_isJdbcDriversValid false)
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getJdbcDriverValidationInfo_1 (JR/fget this :historyJdbcDriver)))))
+            (JR/invoke @l_stringBuffer :jm_append_1 (Initializer/jm_getJdbcDriverValidationInfo_1 this (JR/fget this :historyJdbcDriver)))))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 (JR/fget this :historyName) (Initializer/jstatic_MIN) (Initializer/jstatic_MAXDB)))
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (str (JR/s (str (JR/s (str (JR/s (str (JR/s "History db should be < ") (JR/s (Initializer/jstatic_MAXDB)))) (JR/s " and > "))) (JR/s (Initializer/jstatic_MIN)))) (JR/s " characters in length.<br />")))))
@@ -303,10 +303,10 @@
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidNotRequired_3 (JR/fget this :historyPassword) (Initializer/jstatic_MINPASSWORD) (Initializer/jstatic_MAX)))
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (str (JR/s (str (JR/s (str (JR/s (str (JR/s "History db password should be < ") (JR/s (Initializer/jstatic_MAX)))) (JR/s " and > "))) (JR/s (Initializer/jstatic_MINPASSWORD)))) (JR/s " characters in length.<br />")))))
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :logJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :logJdbcDriver)))
             (do
             (vreset! l_isJdbcDriversValid false)
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getJdbcDriverValidationInfo_1 (JR/fget this :logJdbcDriver)))))
+            (JR/invoke @l_stringBuffer :jm_append_1 (Initializer/jm_getJdbcDriverValidationInfo_1 this (JR/fget this :logJdbcDriver)))))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 (JR/fget this :logName) (Initializer/jstatic_MIN) (Initializer/jstatic_MAXDB)))
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (str (JR/s (str (JR/s (str (JR/s (str (JR/s "Log db should be < ") (JR/s (Initializer/jstatic_MAXDB)))) (JR/s " and > "))) (JR/s (Initializer/jstatic_MIN)))) (JR/s " characters in length.<br />")))))
@@ -316,10 +316,10 @@
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidNotRequired_3 (JR/fget this :logPassword) (Initializer/jstatic_MINPASSWORD) (Initializer/jstatic_MAX)))
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (str (JR/s (str (JR/s (str (JR/s (str (JR/s "Log db password should be < ") (JR/s (Initializer/jstatic_MAX)))) (JR/s " and > "))) (JR/s (Initializer/jstatic_MINPASSWORD)))) (JR/s " characters in length.<br />")))))
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :inventoryJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :inventoryJdbcDriver)))
             (do
             (vreset! l_isJdbcDriversValid false)
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getJdbcDriverValidationInfo_1 (JR/fget this :inventoryJdbcDriver)))))
+            (JR/invoke @l_stringBuffer :jm_append_1 (Initializer/jm_getJdbcDriverValidationInfo_1 this (JR/fget this :inventoryJdbcDriver)))))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 (JR/fget this :inventoryName) (Initializer/jstatic_MIN) (Initializer/jstatic_MAXDB)))
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (str (JR/s (str (JR/s (str (JR/s (str (JR/s "Inventory db should be < ") (JR/s (Initializer/jstatic_MAXDB)))) (JR/s " and > "))) (JR/s (Initializer/jstatic_MIN)))) (JR/s " characters in length.<br />")))))
@@ -329,10 +329,10 @@
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidNotRequired_3 (JR/fget this :inventoryPassword) (Initializer/jstatic_MINPASSWORD) (Initializer/jstatic_MAX)))
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (str (JR/s (str (JR/s (str (JR/s (str (JR/s "Inventory DB password should be < ") (JR/s (Initializer/jstatic_MAX)))) (JR/s " and > "))) (JR/s (Initializer/jstatic_MINPASSWORD)))) (JR/s " characters in length.<br />")))))
-        (if (not (JR/invoke this :jm_isJdbcDriverValid_1 (JR/fget this :staticPagesJdbcDriver)))
+        (if (not (Initializer/jm_isJdbcDriverValid_1 this (JR/fget this :staticPagesJdbcDriver)))
             (do
             (vreset! l_isJdbcDriversValid false)
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getJdbcDriverValidationInfo_1 (JR/fget this :staticPagesJdbcDriver)))))
+            (JR/invoke @l_stringBuffer :jm_append_1 (Initializer/jm_getJdbcDriverValidationInfo_1 this (JR/fget this :staticPagesJdbcDriver)))))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isValidRequired_3 (JR/fget this :staticPagesName) (Initializer/jstatic_MIN) (Initializer/jstatic_MAXDB)))
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (str (JR/s (str (JR/s (str (JR/s (str (JR/s "Static Pages db should be < ") (JR/s (Initializer/jstatic_MAXDB)))) (JR/s " and > "))) (JR/s (Initializer/jstatic_MIN)))) (JR/s " characters in length.<br />")))))
@@ -344,7 +344,7 @@
             (JR/invoke @l_stringBuffer :jm_append_1 (str (JR/s (str (JR/s (str (JR/s (str (JR/s "Static Pages DB password should be < ") (JR/s (Initializer/jstatic_MAX)))) (JR/s " and > "))) (JR/s (Initializer/jstatic_MINPASSWORD)))) (JR/s " characters in length.<br />")))))
         (if (not @l_isJdbcDriversValid)
             (do
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getJdbcDriverSolutionInfo_0))))
+            (JR/invoke @l_stringBuffer :jm_append_1 (Initializer/jm_getJdbcDriverSolutionInfo_0 this))))
         (JR/to-string-of @l_stringBuffer)))
 
     

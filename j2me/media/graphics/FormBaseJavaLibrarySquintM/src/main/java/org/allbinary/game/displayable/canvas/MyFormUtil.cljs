@@ -53,8 +53,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil) l_displayInfo (volatile! nil) l_features (volatile! nil) l_isOpenGL (volatile! nil) l_TOTAL_CHAR_WIDTH (volatile! nil) l_width (volatile! nil) l_pointFactory (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil) l_displayInfo (volatile! nil) l_features (volatile! nil) l_isOpenGL (volatile! nil) l_TOTAL_CHAR_WIDTH (volatile! nil) l_width (volatile! nil) l_pointFactory (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (vreset! l_displayInfo (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
         (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
         (vreset! l_isOpenGL (JR/invoke @l_features :jm_isDefault_1 (JR/fget (JR/scall 'OpenGLFeatureFactory :jm_getInstance_0) :OPENGL)))

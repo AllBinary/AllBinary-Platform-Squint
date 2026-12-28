@@ -41,10 +41,10 @@
 
     
 (defn jm_init_1 [this p_total]
-  (let [ l_total (volatile! p_total)]
+  (let [ l_total p_total]
         (JR/fset this :currentReleaseIndex 0)
         (JR/fset this :currentDestroyIndex 0)
-        (JR/fset this :total @l_total)))
+        (JR/fset this :total l_total)))
 (JR/signature 'BasicGameInfoFactory :jm_init_1 "I" 'jm_init_1)
 
     

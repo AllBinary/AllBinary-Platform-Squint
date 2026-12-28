@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_error]
-  (let [ l_error (volatile! p_error)]
-        (JR/jsuper-init this 'java.lang.Exception [@l_error]) (jinitfields this))
+  (let [ l_error p_error]
+        (JR/jsuper-init this 'java.lang.Exception [l_error]) (jinitfields this))
   this)
 
 (defn jnew_1 [p_error ]

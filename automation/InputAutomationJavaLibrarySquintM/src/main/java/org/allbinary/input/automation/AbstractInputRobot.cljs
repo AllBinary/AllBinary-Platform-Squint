@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_helpSet]
-  (let [ l_helpSet (volatile! p_helpSet)]
+  (let [ l_helpSet p_helpSet]
     nil (jinitfields this)
-        (JR/invoke this :jm_setHelpSet_1 @l_helpSet))
+        (AbstractInputRobot/jm_setHelpSet_1 this l_helpSet))
   this)
 
 (defn jnew_1 [p_helpSet ]
@@ -49,35 +49,35 @@
 
     
 (defn jm_mouseMove_1 [this p_point]
-  (let [ l_point (volatile! p_point)]
-        (JR/invoke this :jm_mouseMove_2 (JR/fget @l_point :x) (JR/fget @l_point :y))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s "Moved Mouse To: x: ") (JR/s (JR/fget @l_point :x)))) (JR/s " y: "))) (JR/s (JR/fget @l_point :y))) this "moveMouse")))
+  (let [ l_point p_point]
+        (JR/invoke this :jm_mouseMove_2 (JR/fget l_point :x) (JR/fget l_point :y))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s "Moved Mouse To: x: ") (JR/s (JR/fget l_point :x)))) (JR/s " y: "))) (JR/s (JR/fget l_point :y))) this "moveMouse")))
 (JR/signature 'AbstractInputRobot :jm_mouseMove_1 "Ljava/awt/Point;" 'jm_mouseMove_1)
 
     
 (defn jm_mouseMoveToTarget_3 [this p_rectangle p_x p_y]
-  (let [ l_rectangle (volatile! p_rectangle) l_x (volatile! p_x) l_y (volatile! p_y) l_point (volatile! nil)]
-        (vreset! l_point (JR/scall 'PointHelper :jm_getCenterPoint_1 @l_rectangle))
-        (JR/invoke this :jm_mouseMove_2 (JR/add (JR/fget @l_point :x) @l_x) (JR/add (JR/fget @l_point :y) @l_y))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s (str (JR/s (str (JR/s "Moved Mouse To: x: ") (JR/s (JR/fget @l_point :x)))) (JR/s " y: "))) (JR/s (JR/fget @l_point :y)))) (JR/s " in the middle of: "))) (JR/s @l_rectangle)) this "moveMouseToTarget")))
+  (let [ l_rectangle p_rectangle l_x p_x l_y p_y l_point (volatile! nil)]
+        (vreset! l_point (JR/scall 'PointHelper :jm_getCenterPoint_1 l_rectangle))
+        (JR/invoke this :jm_mouseMove_2 (JR/add (JR/fget @l_point :x) l_x) (JR/add (JR/fget @l_point :y) l_y))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s (str (JR/s (str (JR/s "Moved Mouse To: x: ") (JR/s (JR/fget @l_point :x)))) (JR/s " y: "))) (JR/s (JR/fget @l_point :y)))) (JR/s " in the middle of: "))) (JR/s l_rectangle)) this "moveMouseToTarget")))
 (JR/signature 'AbstractInputRobot :jm_mouseMoveToTarget_3 "Ljava/awt/Rectangle;Ljava/lang/Integer;Ljava/lang/Integer;" 'jm_mouseMoveToTarget_3)
 
     
 (defn jm_mouseMoveToTarget_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
-        (JR/invoke this :jm_mouseMoveToTarget_3 @l_rectangle 0 0)))
+  (let [ l_rectangle p_rectangle]
+        (JR/invoke this :jm_mouseMoveToTarget_3 l_rectangle 0 0)))
 (JR/signature 'AbstractInputRobot :jm_mouseMoveToTarget_1 "Ljava/awt/Rectangle;" 'jm_mouseMoveToTarget_1)
 
     
 (defn jm_mouseMove_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'AbstractInputRobot :jm_mouseMove_2 "Ljava/lang/Integer;Ljava/lang/Integer;" 'jm_mouseMove_2)
 
     
 (defn jm_setHelpSet_1 [this p_helpSet]
-  (let [ l_helpSet (volatile! p_helpSet)]
-        (JR/fset this :helpSet @l_helpSet)))
+  (let [ l_helpSet p_helpSet]
+        (JR/fset this :helpSet l_helpSet)))
 (JR/signature 'AbstractInputRobot :jm_setHelpSet_1 "Ljavax/help/HelpSet;" 'jm_setHelpSet_1)
 
 

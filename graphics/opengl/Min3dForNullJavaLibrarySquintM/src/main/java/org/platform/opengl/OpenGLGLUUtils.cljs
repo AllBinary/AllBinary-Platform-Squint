@@ -35,13 +35,13 @@
 
     
 (defn jm_makeByteBuffer_2 [this p_bmp p_flip]
-  (let [ l_bmp (volatile! p_bmp) l_flip (volatile! p_flip)]
+  (let [ l_bmp p_bmp l_flip p_flip]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'OpenGLGLUUtils :jm_makeByteBuffer_2 "Lorg/allbinary/graphics/OpenGLBitmap;Z" 'jm_makeByteBuffer_2)
 
     
 (defn jm_texImage2D_8_oLjavax_microedition_khronos_opengles_GL10_Ljava_lang_String_IIZLorg_allbinary_image_opengles_OpenGLESImage_IZ [this p_gl p_glVersion p_target p_level p_generateMipMap p_openGLESImage p_border p_flip]
-  (let [ l_gl (volatile! p_gl) l_glVersion (volatile! p_glVersion) l_target (volatile! p_target) l_level (volatile! p_level) l_generateMipMap (volatile! p_generateMipMap) l_openGLESImage (volatile! p_openGLESImage) l_border (volatile! p_border) l_flip (volatile! p_flip)]
+  (let [ l_gl p_gl l_glVersion p_glVersion l_target p_target l_level p_level l_generateMipMap p_generateMipMap l_openGLESImage p_openGLESImage l_border p_border l_flip p_flip]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'OpenGLGLUUtils :jm_texImage2D_8 "Ljavax/microedition/khronos/opengles/GL10;Ljava/lang/String;IIZLorg/allbinary/image/opengles/OpenGLESImage;IZ" 'jm_texImage2D_8_oLjavax_microedition_khronos_opengles_GL10_Ljava_lang_String_IIZLorg_allbinary_image_opengles_OpenGLESImage_IZ)
 
@@ -51,7 +51,7 @@
 
     
 (defn jm_texImage2D_8_oLjavax_microedition_khronos_opengles_GL10_Ljava_lang_String_IIZLorg_allbinary_graphics_OpenGLBitmap_IZ [this p_gl p_glVersion p_target p_level p_generateMipMap p_bitmap p_border p_flip]
-  (let [ l_gl (volatile! p_gl) l_glVersion (volatile! p_glVersion) l_target (volatile! p_target) l_level (volatile! p_level) l_generateMipMap (volatile! p_generateMipMap) l_bitmap (volatile! p_bitmap) l_border (volatile! p_border) l_flip (volatile! p_flip)]
+  (let [ l_gl p_gl l_glVersion p_glVersion l_target p_target l_level p_level l_generateMipMap p_generateMipMap l_bitmap p_bitmap l_border p_border l_flip p_flip]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'OpenGLGLUUtils :jm_texImage2D_8 "Ljavax/microedition/khronos/opengles/GL10;Ljava/lang/String;IIZLorg/allbinary/graphics/OpenGLBitmap;IZ" 'jm_texImage2D_8_oLjavax_microedition_khronos_opengles_GL10_Ljava_lang_String_IIZLorg_allbinary_graphics_OpenGLBitmap_IZ)
 

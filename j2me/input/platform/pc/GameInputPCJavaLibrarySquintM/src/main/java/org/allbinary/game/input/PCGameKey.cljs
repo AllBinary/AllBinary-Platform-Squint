@@ -31,8 +31,8 @@
 
     
 (defn jinit_2 [this p_keyCode p_name]
-  (let [ l_keyCode (volatile! p_keyCode) l_name (volatile! p_name) l_id (volatile! nil)]
-        (Input/jinit_2 this @l_keyCode @l_name) (jinitfields this)
+  (let [ l_keyCode p_keyCode l_name p_name l_id (volatile! nil)]
+        (Input/jinit_2 this l_keyCode l_name) (jinitfields this)
         (vreset! l_id (JR/invoke this :jm_getId_0))
         (if (>= @l_id 0)
             (do
@@ -49,8 +49,8 @@
 
     
 (defn jm_getString_1 [p_keyCode]
-  (let [this nil l_keyCode (volatile! p_keyCode) l_input (volatile! nil)]
-        (vreset! l_input (JR/invoke (JR/scall 'InputFactory :jm_getInstance_0) :jm_getInstanceById_1 @l_keyCode))
+  (let [this nil l_keyCode p_keyCode l_input (volatile! nil)]
+        (vreset! l_input (JR/invoke (JR/scall 'InputFactory :jm_getInstance_0) :jm_getInstanceById_1 l_keyCode))
         (if (some? @l_input)
             (do
             (JR/invoke @l_input :jm_getName_0))

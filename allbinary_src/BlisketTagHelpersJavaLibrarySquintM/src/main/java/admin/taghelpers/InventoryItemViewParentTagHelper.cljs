@@ -47,18 +47,18 @@
 
     
 (defn jm_getInventoryItemView_1 [this p_inventoryTag]
-  (let [ l_inventoryTag (volatile! p_inventoryTag) l_validationViewHelper (volatile! nil) l_viewObject (volatile! nil) l_stringBuffer (volatile! nil)]
-        (if (some? @l_inventoryTag)
+  (let [ l_inventoryTag p_inventoryTag l_validationViewHelper (volatile! nil) l_viewObject (volatile! nil) l_stringBuffer (volatile! nil)]
+        (if (some? l_inventoryTag)
             (do
-            (JR/invoke this :jm_checkForValidationViewHelper_1 (JR/invoke @l_inventoryTag :jm_getHelper_0))
-            (vreset! l_validationViewHelper (JR/invoke @l_inventoryTag :jm_getHelper_0))
+            (JR/invoke this :jm_checkForValidationViewHelper_1 (JR/invoke l_inventoryTag :jm_getHelper_0))
+            (vreset! l_validationViewHelper (JR/invoke l_inventoryTag :jm_getHelper_0))
             (vreset! l_viewObject (JR/invoke @l_validationViewHelper :jm_getViewObject_0))
             (if (not (== (JR/invoke @l_viewObject :jm_getTypeId_0) (JR/sget 'InventoryItemView "TYPE_ID")))
                 (do
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "Must have ")
                 (JR/invoke @l_stringBuffer :jm_append_1 "InventoryItemView and not: ")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name (JR/invoke @l_inventoryTag :jm_getHelper_0)))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name (JR/invoke l_inventoryTag :jm_getHelper_0)))
                 (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of @l_stringBuffer)))))
             @l_viewObject)
             (do
@@ -67,18 +67,18 @@
 
     
 (defn jm_getDownloadableInventoryItemView_1 [this p_inventoryTag]
-  (let [ l_inventoryTag (volatile! p_inventoryTag) l_validationViewHelper (volatile! nil) l_viewObject (volatile! nil) l_stringBuffer (volatile! nil)]
-        (if (some? @l_inventoryTag)
+  (let [ l_inventoryTag p_inventoryTag l_validationViewHelper (volatile! nil) l_viewObject (volatile! nil) l_stringBuffer (volatile! nil)]
+        (if (some? l_inventoryTag)
             (do
-            (JR/invoke this :jm_checkForValidationViewHelper_1 (JR/invoke @l_inventoryTag :jm_getHelper_0))
-            (vreset! l_validationViewHelper (JR/invoke @l_inventoryTag :jm_getHelper_0))
+            (JR/invoke this :jm_checkForValidationViewHelper_1 (JR/invoke l_inventoryTag :jm_getHelper_0))
+            (vreset! l_validationViewHelper (JR/invoke l_inventoryTag :jm_getHelper_0))
             (vreset! l_viewObject (JR/invoke @l_validationViewHelper :jm_getViewObject_0))
             (if (not (== (JR/invoke @l_viewObject :jm_getTypeId_0) (JR/sget 'DownloadableInventoryItemView "TYPE_ID")))
                 (do
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "Must have ")
                 (JR/invoke @l_stringBuffer :jm_append_1 "DownloadableInventoryItemView and not: ")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name (JR/invoke @l_inventoryTag :jm_getHelper_0)))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name (JR/invoke l_inventoryTag :jm_getHelper_0)))
                 (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of @l_stringBuffer)))))
             @l_viewObject)
             (do
@@ -87,18 +87,18 @@
 
     
 (defn jm_getRequestMapInterface_1 [this p_inventoryTag]
-  (let [ l_inventoryTag (volatile! p_inventoryTag) l_validationViewHelper (volatile! nil) l_viewObject (volatile! nil) l_stringBuffer (volatile! nil)]
-        (if (some? @l_inventoryTag)
+  (let [ l_inventoryTag p_inventoryTag l_validationViewHelper (volatile! nil) l_viewObject (volatile! nil) l_stringBuffer (volatile! nil)]
+        (if (some? l_inventoryTag)
             (do
-            (JR/invoke this :jm_checkForValidationViewHelper_1 (JR/invoke @l_inventoryTag :jm_getHelper_0))
-            (vreset! l_validationViewHelper (JR/invoke @l_inventoryTag :jm_getHelper_0))
+            (JR/invoke this :jm_checkForValidationViewHelper_1 (JR/invoke l_inventoryTag :jm_getHelper_0))
+            (vreset! l_validationViewHelper (JR/invoke l_inventoryTag :jm_getHelper_0))
             (vreset! l_viewObject (JR/invoke @l_validationViewHelper :jm_getViewObject_0))
             (if (and (not (== (JR/invoke @l_viewObject :jm_getTypeId_0) (JR/sget 'InventoryItemView "TYPE_ID"))) (not (== (JR/invoke @l_viewObject :jm_getTypeId_0) (JR/sget 'DownloadableInventoryItemView "TYPE_ID"))))
                 (do
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "Must have ")
                 (JR/invoke @l_stringBuffer :jm_append_1 "specific TYPE_ID and not: ")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name (JR/invoke @l_inventoryTag :jm_getHelper_0)))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name (JR/invoke l_inventoryTag :jm_getHelper_0)))
                 (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of @l_stringBuffer)))))
             @l_viewObject)
             (do
@@ -107,14 +107,14 @@
 
     
 (defn jm_checkForValidationViewHelper_1 [this p_helperObject]
-  (let [ l_helperObject (volatile! p_helperObject) l_stringBuffer (volatile! nil)]
-        (if (not (JR/instance-of @l_helperObject 'ValidationViewHelper))
+  (let [ l_helperObject p_helperObject l_stringBuffer (volatile! nil)]
+        (if (not (JR/instance-of l_helperObject 'ValidationViewHelper))
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "Must have ")
             (JR/invoke @l_stringBuffer :jm_append_1 "ValidationViewHelper")
             (JR/invoke @l_stringBuffer :jm_append_1 "and not: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name @l_helperObject))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/class-name l_helperObject))
             (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of @l_stringBuffer)))))))
 (JR/signature 'InventoryItemViewParentTagHelper :jm_checkForValidationViewHelper_1 "Ljava/lang/Object;" 'jm_checkForValidationViewHelper_1)
 

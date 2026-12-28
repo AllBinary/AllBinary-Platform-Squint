@@ -23,7 +23,7 @@
 
     
 (defn jinit_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
     nil (jinitfields this)
         nil)
   this)
@@ -33,13 +33,13 @@
 
     
 (defn jm_encrypt_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'SuperCrypt :jm_encrypt_1 "Ljava/lang/String;" 'jm_encrypt_1)
 
     
 (defn jm_decrypt_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'SuperCrypt :jm_decrypt_1 "Ljava/lang/String;" 'jm_decrypt_1)
 

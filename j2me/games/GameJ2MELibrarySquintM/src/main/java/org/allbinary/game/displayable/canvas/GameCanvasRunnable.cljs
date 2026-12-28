@@ -38,9 +38,9 @@
 
     
 (defn jinit_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
     (GameRunnable/jinit_0 this) (jinitfields this)
-        (JR/fset this :allBinaryGameCanvas @l_allBinaryGameCanvas))
+        (JR/fset this :allBinaryGameCanvas l_allBinaryGameCanvas))
   this)
 
 (defn jnew_1 [p_allBinaryGameCanvas ]

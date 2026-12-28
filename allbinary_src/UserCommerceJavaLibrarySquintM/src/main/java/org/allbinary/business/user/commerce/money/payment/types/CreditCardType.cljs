@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_cardType]
-  (let [ l_cardType (volatile! p_cardType)]
+  (let [ l_cardType p_cardType]
     nil (jinitfields this)
-        (JR/fset this :name @l_cardType))
+        (JR/fset this :name l_cardType))
   this)
 
 (defn jnew_1 [p_cardType ]

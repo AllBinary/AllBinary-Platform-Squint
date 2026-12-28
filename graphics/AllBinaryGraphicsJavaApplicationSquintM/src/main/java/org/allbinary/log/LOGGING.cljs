@@ -112,10 +112,10 @@
 
     
 (defn jinit_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
     nil (jinitfields this)
-        (JR/fset this :name @l_value)
-        (JR/invoke (LOGGING/jstatic_logging) :jm_add_1 @l_value))
+        (JR/fset this :name l_value)
+        (JR/invoke (LOGGING/jstatic_logging) :jm_add_1 l_value))
   this)
 
 (defn jnew_1 [p_value ]
@@ -123,8 +123,8 @@
 
     
 (defn jm_contains_1 [p_logType]
-  (let [this nil l_logType (volatile! p_logType)]
-        (JR/invoke (LOGGING/jstatic_logging) :jm_contains_1 (JR/to-string-of @l_logType))))
+  (let [this nil l_logType p_logType]
+        (JR/invoke (LOGGING/jstatic_logging) :jm_contains_1 (JR/to-string-of l_logType))))
 
     
 (defn jm_toString_0 [this]

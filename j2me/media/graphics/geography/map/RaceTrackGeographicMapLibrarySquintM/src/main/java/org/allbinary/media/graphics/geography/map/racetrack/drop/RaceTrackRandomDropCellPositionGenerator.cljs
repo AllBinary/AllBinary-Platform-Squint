@@ -62,17 +62,17 @@
 
     
 (defn jm_update_2 [this p_allBinaryGameLayerManager p_geographicMapInterface]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager) l_geographicMapInterface (volatile! p_geographicMapInterface) l_tiledLayer (volatile! nil)]
-        (JR/invoke-super 'RaceTrackDropCellPositionGenerator this :jm_update_2 @l_allBinaryGameLayerManager @l_geographicMapInterface)
-        (vreset! l_tiledLayer (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager l_geographicMapInterface p_geographicMapInterface l_tiledLayer (volatile! nil)]
+        (JR/invoke-super 'RaceTrackDropCellPositionGenerator this :jm_update_2 l_allBinaryGameLayerManager l_geographicMapInterface)
+        (vreset! l_tiledLayer (JR/invoke l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
         (JR/fset this :cellWidth (JR/idiv (JR/invoke @l_tiledLayer :jm_getCellWidth_0) (JR/fget this :cellsPerRowOrColumn)))
         (JR/fset this :cellHeight (JR/idiv (JR/invoke @l_tiledLayer :jm_getCellHeight_0) (JR/fget this :cellsPerRowOrColumn)))))
 (JR/signature 'RaceTrackRandomDropCellPositionGenerator :jm_update_2 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_update_2)
 
     
 (defn jm_drop_2 [this p_allBinaryLayerManager p_index]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_index (volatile! p_index) l_geographicMapCellPosition (volatile! nil) l_point (volatile! nil) l_randomCell (volatile! nil) l_row (volatile! nil) l_column (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_pickedUpLayerInterfaceFactory (volatile! nil) l_tiledLayer (volatile! nil) l_pickupLayer (volatile! nil)]
-        (vreset! l_geographicMapCellPosition (JR/invoke (JR/fget this :list) :jm_get_1 @l_index))
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_index p_index l_geographicMapCellPosition (volatile! nil) l_point (volatile! nil) l_randomCell (volatile! nil) l_row (volatile! nil) l_column (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_pickedUpLayerInterfaceFactory (volatile! nil) l_tiledLayer (volatile! nil) l_pickupLayer (volatile! nil)]
+        (vreset! l_geographicMapCellPosition (JR/invoke (JR/fget this :list) :jm_get_1 l_index))
         (vreset! l_point (JR/invoke @l_geographicMapCellPosition :jm_getPoint_0))
         (vreset! l_randomCell (JR/invoke (JR/fget this :myRandomFactory) :jm_getAbsoluteNextInt_1 (JR/fget this :totalCells)))
         (vreset! l_row (JR/aget* (JR/fget this :rowArray) @l_randomCell))
@@ -83,7 +83,7 @@
         (vreset! l_tiledLayer (JR/invoke (JR/fget this :raceTrackGeographicMap) :jm_getAllBinaryTiledLayer_0))
         (vreset! l_pickupLayer (JR/invoke (JR/scall 'PickupLayerCircularStaticPool :jm_getInstance_0) :jm_getInstanceXYZ_4 @l_pickedUpLayerInterfaceFactory @l_x @l_y (int (JR/unchecked-add (JR/invoke @l_tiledLayer :jm_getZP_0) 3))))
         (JR/invoke @l_pickupLayer :jm_setTiledLayer_1 @l_tiledLayer)
-        (JR/invoke @l_allBinaryLayerManager :jm_append_1 @l_pickupLayer)))
+        (JR/invoke l_allBinaryLayerManager :jm_append_1 @l_pickupLayer)))
 (JR/signature 'RaceTrackRandomDropCellPositionGenerator :jm_drop_2 "Lorg/allbinary/layer/AllBinaryLayerManager;I" 'jm_drop_2)
 
 

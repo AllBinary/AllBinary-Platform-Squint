@@ -41,9 +41,9 @@
 
     
 (defn jm_encode_1 [p_value]
-  (let [this nil l_value (volatile! p_value) l_array (volatile! nil) l_stringBuffer (volatile! nil) l_index (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_value p_value l_array (volatile! nil) l_stringBuffer (volatile! nil) l_index (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_array @l_value)
+            (vreset! l_array l_value)
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index (JR/alen @l_array)) (do (JR/vinc l_index 1 :int false))
@@ -60,10 +60,10 @@
 
     
 (defn jm_decode_1 [p_value]
-  (let [this nil l_value (volatile! p_value) l_tokenizer (volatile! nil) l_vector (volatile! nil) l_size (volatile! nil) l_decode (volatile! nil) l_byteOfData (volatile! nil) l_index (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_value p_value l_tokenizer (volatile! nil) l_vector (volatile! nil) l_size (volatile! nil) l_decode (volatile! nil) l_byteOfData (volatile! nil) l_index (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_tokenizer (Tokenizer/jnew_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE)))
-            (vreset! l_vector (JR/invoke @l_tokenizer :jm_getTokensFromString_2 @l_value (BasicArrayListD/jnew_0)))
+            (vreset! l_vector (JR/invoke @l_tokenizer :jm_getTokensFromString_2 l_value (BasicArrayListD/jnew_0)))
             (vreset! l_size (JR/invoke @l_vector :jm_size_0))
             (vreset! l_decode (JR/anew "BYTE" 1 @l_size))
             (vreset! l_byteOfData nil)

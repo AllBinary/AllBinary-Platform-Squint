@@ -33,13 +33,13 @@
 
     
 (defn jm_setFullScreenMode_1 [this p_mode]
-  (let [ l_mode (volatile! p_mode)]
+  (let [ l_mode p_mode]
         nil))
 (JR/signature 'NullCanvas :jm_setFullScreenMode_1 "Z" 'jm_setFullScreenMode_1)
 
     
 (defn jm_sizeChanged_2 [this p_w p_h]
-  (let [ l_w (volatile! p_w) l_h (volatile! p_h)]
+  (let [ l_w p_w l_h p_h]
         nil))
 (JR/signature 'NullCanvas :jm_sizeChanged_2 "II" 'jm_sizeChanged_2)
 
@@ -50,19 +50,19 @@
 
     
 (defn jm_isCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
+  (let [ l_command p_command]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullCanvas :jm_isCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_isCommand_1)
 
     
 (defn jm_addCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
+  (let [ l_command p_command]
         nil))
 (JR/signature 'NullCanvas :jm_addCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_addCommand_1)
 
     
 (defn jm_removeCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
+  (let [ l_command p_command]
         nil))
 (JR/signature 'NullCanvas :jm_removeCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_removeCommand_1)
 
@@ -73,7 +73,7 @@
 
     
 (defn jm_setCommandListener_1 [this p_l]
-  (let [ l_l (volatile! p_l)]
+  (let [ l_l p_l]
         nil))
 (JR/signature 'NullCanvas :jm_setCommandListener_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_setCommandListener_1)
 
@@ -109,7 +109,7 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'NullCanvas :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
@@ -120,25 +120,25 @@
 
     
 (defn jm_setPaused_1 [this p_isPaused]
-  (let [ l_isPaused (volatile! p_isPaused)]
+  (let [ l_isPaused p_isPaused]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullCanvas :jm_setPaused_1 "Z" 'jm_setPaused_1)
 
     
 (defn jm_pointerDragged_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         nil))
 (JR/signature 'NullCanvas :jm_pointerDragged_2 "II" 'jm_pointerDragged_2)
 
     
 (defn jm_pointerPressed_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         nil))
 (JR/signature 'NullCanvas :jm_pointerPressed_2 "II" 'jm_pointerPressed_2)
 
     
 (defn jm_pointerReleased_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_x p_x l_y p_y]
         nil))
 (JR/signature 'NullCanvas :jm_pointerReleased_2 "II" 'jm_pointerReleased_2)
 

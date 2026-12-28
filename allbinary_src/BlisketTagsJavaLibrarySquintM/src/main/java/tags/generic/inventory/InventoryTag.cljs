@@ -102,13 +102,13 @@
                     (do
                     (JR/invoke this :jm_setName_1 "Basic Search Inventory View")
                     (JR/invoke this :jm_setObjectFile_1 "views.generic.inventory.AutoSearchValidationInventoryView")
-                    (JR/invoke this :jm_search_0)
+                    (InventoryTag/jm_search_0 this)
                     (JR/jreturn (JR/sget 'InventoryTag "EVAL_BODY_INCLUDE")))
                     (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/sget 'GLOBALS2 "VIEWSUMMARY")) 0)
                     (do
                     (JR/invoke this :jm_setName_1 "Basic Inventory View")
                     (JR/invoke this :jm_setObjectFile_1 "views.generic.inventory.AutoValidationInventoryView")
-                    (JR/invoke this :jm_viewSummary_0)
+                    (InventoryTag/jm_viewSummary_0 this)
                     (JR/jreturn (JR/sget 'InventoryTag "EVAL_BODY_INCLUDE")))
                     (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/sget 'GLOBALS2 "VIEW")) 0)
                     (do

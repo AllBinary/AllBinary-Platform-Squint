@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_multipleScrollSelectionForm]
-  (let [ l_multipleScrollSelectionForm (volatile! p_multipleScrollSelectionForm)]
+  (let [ l_multipleScrollSelectionForm p_multipleScrollSelectionForm]
     (ItemIndexPaintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :multipleScrollSelectionForm @l_multipleScrollSelectionForm))
+        (JR/fset this :multipleScrollSelectionForm l_multipleScrollSelectionForm))
   this)
 
 (defn jnew_1 [p_multipleScrollSelectionForm ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_paint_5 [this p_graphics p_index p_item p_dx p_dy]
-  (let [ l_graphics (volatile! p_graphics) l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (JR/invoke (JR/fget this :multipleScrollSelectionForm) :jm_paintHorizontal_5 @l_graphics @l_index @l_item @l_dx @l_dy)))
+  (let [ l_graphics p_graphics l_index p_index l_item p_item l_dx p_dx l_dy p_dy]
+        (JR/invoke (JR/fget this :multipleScrollSelectionForm) :jm_paintHorizontal_5 l_graphics l_index l_item l_dx l_dy)))
 (JR/signature 'MultipleScrollSelectionFormHorizontalPaintable :jm_paint_5 "Ljavax/microedition/lcdui/Graphics;ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_paint_5)
 
 

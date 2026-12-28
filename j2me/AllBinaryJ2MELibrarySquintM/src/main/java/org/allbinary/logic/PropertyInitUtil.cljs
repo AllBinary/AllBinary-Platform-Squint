@@ -42,10 +42,10 @@
 
     
 (defn jm_getInstance_1 [p_value]
-  (let [this nil l_value (volatile! p_value) l_commonStrings (volatile! nil) l_logUtil (volatile! nil)]
+  (let [this nil l_value p_value l_commonStrings (volatile! nil) l_logUtil (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
-        (JR/invoke @l_logUtil :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "PropertyInitUtil: ") :jm_appendint_1 @l_value)) @l_logUtil (JR/fget @l_commonStrings :CONSTRUCTOR))
+        (JR/invoke @l_logUtil :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "PropertyInitUtil: ") :jm_appendint_1 l_value)) @l_logUtil (JR/fget @l_commonStrings :CONSTRUCTOR))
         (PropertyInitUtil/jstatic_instance)))
 
 

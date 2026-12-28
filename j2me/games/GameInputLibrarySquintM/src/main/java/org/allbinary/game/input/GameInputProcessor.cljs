@@ -50,31 +50,31 @@
 
     
 (defn jm_processEvent_2 [this p_allbinaryLayerManager p_gameKeyEvent]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_gameKeyEvent p_gameKeyEvent]
         nil))
 (JR/signature 'GameInputProcessor :jm_processEvent_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_processEvent_2)
 
     
 (defn jm_processReleasedEvent_2 [this p_allbinaryLayerManager p_gameKeyEvent]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_gameKeyEvent p_gameKeyEvent]
         nil))
 (JR/signature 'GameInputProcessor :jm_processReleasedEvent_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_processReleasedEvent_2)
 
     
 (defn jm_processAnalog_3 [this p_allbinaryLayerManager p_gameKeyEvent p_analogValue]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_gameKeyEvent (volatile! p_gameKeyEvent) l_analogValue (volatile! p_analogValue)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_gameKeyEvent p_gameKeyEvent l_analogValue p_analogValue]
         nil))
 (JR/signature 'GameInputProcessor :jm_processAnalog_3 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;I" 'jm_processAnalog_3)
 
     
 (defn jm_process_2 [this p_allbinaryLayerManager p_keyAsInteger]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_keyAsInteger (volatile! p_keyAsInteger)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_keyAsInteger p_keyAsInteger]
         nil))
 (JR/signature 'GameInputProcessor :jm_process_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Ljava/lang/Integer;" 'jm_process_2)
 
     
 (defn jm_processReleased_2 [this p_allbinaryLayerManager p_keyAsInteger]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_keyAsInteger (volatile! p_keyAsInteger)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_keyAsInteger p_keyAsInteger]
         nil))
 (JR/signature 'GameInputProcessor :jm_processReleased_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Ljava/lang/Integer;" 'jm_processReleased_2)
 

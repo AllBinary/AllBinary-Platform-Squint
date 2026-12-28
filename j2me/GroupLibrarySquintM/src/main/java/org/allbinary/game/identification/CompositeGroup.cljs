@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_groupInterface]
-  (let [ l_groupInterface (volatile! p_groupInterface)]
+  (let [ l_groupInterface p_groupInterface]
     nil (jinitfields this)
-        (JR/fset this :groupInterface @l_groupInterface))
+        (JR/fset this :groupInterface l_groupInterface))
   this)
 
 (defn jnew_1 [p_groupInterface ]
@@ -51,22 +51,22 @@
 
     
 (defn jm_add_1 [this p_groupInterface]
-  (let [ l_groupInterface (volatile! p_groupInterface) l_commonStrings (volatile! nil) l_groupCommonFactory (volatile! nil) l_stringBuffer (volatile! nil)]
+  (let [ l_groupInterface p_groupInterface l_commonStrings (volatile! nil) l_groupCommonFactory (volatile! nil) l_stringBuffer (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (vreset! l_groupCommonFactory (JR/scall 'GroupCommonFactory :jm_getInstance_0))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_groupCommonFactory :ADDING_LABEL))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_groupInterface))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_groupInterface))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_groupCommonFactory :TO_LABEL))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 (JR/fget this :groupInterface)))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget @l_commonStrings :ADD))
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_groupInterface)))
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_groupInterface)))
 (JR/signature 'CompositeGroup :jm_add_1 "Lorg/allbinary/game/identification/Group;" 'jm_add_1)
 
     
 (defn jm_isInGroup_1 [this p_groupInterface]
-  (let [ l_groupInterface (volatile! p_groupInterface)]
-        (if (JR/invoke (JR/fget this :list) :jm_contains_1 @l_groupInterface)
+  (let [ l_groupInterface p_groupInterface]
+        (if (JR/invoke (JR/fget this :list) :jm_contains_1 l_groupInterface)
             (do
             true)
             (do

@@ -47,20 +47,20 @@
 
     
 (defn jm_getInstance_1 [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath)]
-        (JR/scall 'AbFile :jm_createAbFileFromRawPath_1 @l_filePath)))
+  (let [ l_filePath p_filePath]
+        (JR/scall 'AbFile :jm_createAbFileFromRawPath_1 l_filePath)))
 (JR/signature 'FileFactory :jm_getInstance_1 "Ljava/lang/String;" 'jm_getInstance_1)
 
     
 (defn jm_getInstance_2 [this p_file p_childFilePath]
-  (let [ l_file (volatile! p_file) l_childFilePath (volatile! p_childFilePath)]
-        (JR/scall 'AbFile :jm_createAbFileWithChild_2 @l_file @l_childFilePath)))
+  (let [ l_file p_file l_childFilePath p_childFilePath]
+        (JR/scall 'AbFile :jm_createAbFileWithChild_2 l_file l_childFilePath)))
 (JR/signature 'FileFactory :jm_getInstance_2 "Lorg/allbinary/logic/io/file/AbFile;Ljava/lang/String;" 'jm_getInstance_2)
 
     
 (defn jm_isFile_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_file (volatile! nil)]
-        (vreset! l_file (JR/scall 'AbFile :jm_createAbFile_1 @l_path))
+  (let [ l_path p_path l_file (volatile! nil)]
+        (vreset! l_file (JR/scall 'AbFile :jm_createAbFile_1 l_path))
         (if (JR/invoke @l_file :jm_exists_0)
             (do
             true)

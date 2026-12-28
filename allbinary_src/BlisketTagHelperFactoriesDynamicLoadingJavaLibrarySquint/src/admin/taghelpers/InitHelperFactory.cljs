@@ -49,8 +49,8 @@
 
     
 (defn jm_getInstance_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
-        (JR/scall 'HelperFactory :jm_getInstance_4 (InitHelperFactory/jstatic_FACTORYNAME) (InitHelperFactory/jstatic_CLASSNAME) @l_hashMap @l_pageContext)))
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
+        (JR/scall 'HelperFactory :jm_getInstance_4 (InitHelperFactory/jstatic_FACTORYNAME) (InitHelperFactory/jstatic_CLASSNAME) l_hashMap l_pageContext)))
 (JR/signature 'InitHelperFactory :jm_getInstance_2 "Ljava/util/HashMap;Ljavax/servlet/jsp/PageContext;" 'jm_getInstance_2)
 
 

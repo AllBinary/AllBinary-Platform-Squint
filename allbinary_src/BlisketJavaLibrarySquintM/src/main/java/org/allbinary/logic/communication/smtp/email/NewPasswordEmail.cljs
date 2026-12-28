@@ -38,11 +38,11 @@
 
     
 (defn jinit_3 [this p_abeClientInformation p_userInterface p_newPassword]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_userInterface (volatile! p_userInterface) l_newPassword (volatile! p_newPassword)]
+  (let [ l_abeClientInformation p_abeClientInformation l_userInterface p_userInterface l_newPassword p_newPassword]
     nil (jinitfields this)
-        (JR/fset this :abeClientInformation @l_abeClientInformation)
-        (JR/fset this :userInterface @l_userInterface)
-        (JR/fset this :newPassword @l_newPassword))
+        (JR/fset this :abeClientInformation l_abeClientInformation)
+        (JR/fset this :userInterface l_userInterface)
+        (JR/fset this :newPassword l_newPassword))
   this)
 
 (defn jnew_3 [p_abeClientInformation p_userInterface p_newPassword ]
@@ -51,8 +51,8 @@
     
 (defn jm_process_0 [this]
   (let []
-        (JR/invoke this :jm_notifyStoreAdmin_0)
-        (JR/invoke this :jm_notifyUser_0)))
+        (NewPasswordEmail/jm_notifyStoreAdmin_0 this)
+        (NewPasswordEmail/jm_notifyUser_0 this)))
 
     
 (defn jm_notifyStoreAdmin_0 [this]

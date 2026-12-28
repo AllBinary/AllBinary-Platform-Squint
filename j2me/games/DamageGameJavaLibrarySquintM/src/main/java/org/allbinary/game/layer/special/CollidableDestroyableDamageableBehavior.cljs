@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_collidable]
-  (let [ l_collidable (volatile! p_collidable)]
-        (CollidableBaseBehavior/jinit_1 this @l_collidable) (jinitfields this))
+  (let [ l_collidable p_collidable]
+        (CollidableBaseBehavior/jinit_1 this l_collidable) (jinitfields this))
   this)
 
 (defn jnew_1 [p_collidable ]
@@ -42,31 +42,31 @@
 
     
 (defn jm_isCollision_2 [this p_ownerLayer p_collisionLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collisionLayer (volatile! p_collisionLayer)](JR/method
-        (if (not (JR/eq (JR/aget* (JR/invoke @l_ownerLayer :jm_getGroupInterface_0) 0) (JR/aget* (JR/invoke @l_collisionLayer :jm_getGroupInterface_0) 0)))
+  (let [ l_ownerLayer p_ownerLayer l_collisionLayer p_collisionLayer](JR/method
+        (if (not (JR/eq (JR/aget* (JR/invoke l_ownerLayer :jm_getGroupInterface_0) 0) (JR/aget* (JR/invoke l_collisionLayer :jm_getGroupInterface_0) 0)))
             (do
-            (JR/jreturn (JR/invoke-super 'CollidableBaseBehavior this :jm_isCollision_2 @l_ownerLayer @l_collisionLayer))))
+            (JR/jreturn (JR/invoke-super 'CollidableBaseBehavior this :jm_isCollision_2 l_ownerLayer l_collisionLayer))))
         false)))
 (JR/signature 'CollidableDestroyableDamageableBehavior :jm_isCollision_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_isCollision_2)
 
     
 (defn jm_collide_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterfaceCompositeInterface (volatile! p_collidableInterfaceCompositeInterface) l_ownerCollidableDestroyableDamageableLayer (volatile! nil) l_collidableDestroyableDamageableLayer (volatile! nil)]
-        (vreset! l_ownerCollidableDestroyableDamageableLayer @l_ownerLayer)
-        (vreset! l_collidableDestroyableDamageableLayer @l_collidableInterfaceCompositeInterface)
+  (let [ l_ownerLayer p_ownerLayer l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface l_ownerCollidableDestroyableDamageableLayer (volatile! nil) l_collidableDestroyableDamageableLayer (volatile! nil)]
+        (vreset! l_ownerCollidableDestroyableDamageableLayer l_ownerLayer)
+        (vreset! l_collidableDestroyableDamageableLayer l_collidableInterfaceCompositeInterface)
         (JR/invoke @l_ownerCollidableDestroyableDamageableLayer :jm_damage_2 (JR/invoke @l_collidableDestroyableDamageableLayer :jm_getDamage_1 0) 0)))
 (JR/signature 'CollidableDestroyableDamageableBehavior :jm_collide_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_collide_2)
 
     
 (defn jm_isCollisionInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterfaceCompositeInterface (volatile! p_collidableInterfaceCompositeInterface)]
+  (let [ l_ownerLayer p_ownerLayer l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface]
         (JR/scall 'ForcedLogUtil :jm_log_2 "No Longer Used" this)
         false))
 (JR/signature 'CollidableDestroyableDamageableBehavior :jm_isCollisionInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_isCollisionInterface_2)
 
     
 (defn jm_collideInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterfaceCompositeInterface (volatile! p_collidableInterfaceCompositeInterface)]
+  (let [ l_ownerLayer p_ownerLayer l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface]
         (JR/scall 'ForcedLogUtil :jm_log_2 "No Longer Used" this)))
 (JR/signature 'CollidableDestroyableDamageableBehavior :jm_collideInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_collideInterface_2)
 

@@ -55,7 +55,7 @@
 
     
 (defn jm_process_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_list (volatile! nil) l_size (volatile! nil) l_destroyedEventHandler (volatile! nil) l_destroyEventCircularStaticPool (volatile! nil) l_destroyedEvent (volatile! nil) l_layerInterface (volatile! nil) l_layerInterfaceCanBeNull (volatile! nil) l_commonStrings (volatile! nil) l_index (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_list (volatile! nil) l_size (volatile! nil) l_destroyedEventHandler (volatile! nil) l_destroyEventCircularStaticPool (volatile! nil) l_destroyedEvent (volatile! nil) l_layerInterface (volatile! nil) l_layerInterfaceCanBeNull (volatile! nil) l_commonStrings (volatile! nil) l_index (volatile! nil)]
         (vreset! l_list (JR/invoke this :jm_getList_0))
         (vreset! l_size (JR/invoke @l_list :jm_size_0))
         (vreset! l_destroyedEventHandler (JR/scall 'DestroyedEventHandler :jm_getInstance_0))
@@ -68,9 +68,10 @@
             (if (some? @l_layerInterfaceCanBeNull)
                 (do
                 (vreset! l_layerInterface @l_layerInterfaceCanBeNull)
-                (JR/invoke @l_allBinaryLayerManager :jm_remove_1 @l_layerInterface)
+                (JR/invoke l_allBinaryLayerManager :jm_remove_1 @l_layerInterface)
                 (vreset! l_destroyedEvent (JR/invoke @l_destroyEventCircularStaticPool :jm_getInstanceForLayer_1 @l_layerInterface))
-                (JR/invoke @l_destroyedEventHandler :jm_fireEvent_1 @l_destroyedEvent))
+                (JR/invoke @l_destroyedEventHandler :jm_fireEvent_1 @l_destroyedEvent)
+                (JR/invoke @l_layerInterface :jm_release_0))
                 (do
                 (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))))))
         (JR/invoke @l_list :jm_clear_0)))

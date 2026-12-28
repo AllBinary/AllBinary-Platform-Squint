@@ -38,15 +38,15 @@
 
     
 (defn jm_getInstance_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput) l_visitorCanBeNull (volatile! nil) l_hashtable2 (volatile! nil) l_artificialIntelligenceInterface (volatile! nil)]
-        (vreset! l_visitorCanBeNull (JR/invoke @l_hashtable :jm_get_1 (JR/sget 'BasicAI "AI_VISITOR")))
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput l_visitorCanBeNull (volatile! nil) l_hashtable2 (volatile! nil) l_artificialIntelligenceInterface (volatile! nil)]
+        (vreset! l_visitorCanBeNull (JR/invoke l_hashtable :jm_get_1 (JR/sget 'BasicAI "AI_VISITOR")))
         (if (nil? @l_visitorCanBeNull)
             (do
             (vreset! l_visitorCanBeNull (JR/scall 'ThrustAIVisitorFactory :jm_getInstance_0))))
         (vreset! l_hashtable2 (JR/invoke (BasicProbabilityAIDataFactory/jnew_0) :jm_getInstance_0))
         (JR/invoke @l_hashtable2 :jm_put_2 (JR/sget 'BasicAI "AI_VISITOR") (JR/scall 'LastKeyAIVisitorFactory :jm_getInstance_0))
-        (vreset! l_artificialIntelligenceInterface (JR/invoke (BasicRandomAIFactory/jnew_0) :jm_getInstance_3 @l_hashtable2 @l_ownerLayerInterface @l_gameInput))
-        (DiveAndDirectionalTrackingAI/jnew_4 @l_ownerLayerInterface @l_artificialIntelligenceInterface @l_gameInput @l_visitorCanBeNull)))
+        (vreset! l_artificialIntelligenceInterface (JR/invoke (BasicRandomAIFactory/jnew_0) :jm_getInstance_3 @l_hashtable2 l_ownerLayerInterface l_gameInput))
+        (DiveAndDirectionalTrackingAI/jnew_4 l_ownerLayerInterface @l_artificialIntelligenceInterface l_gameInput @l_visitorCanBeNull)))
 (JR/signature 'DiveAndDirectionalTrackingAIFactory :jm_getInstance_3 "Lorg/allbinary/util/ABHashtable;Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/input/GameInput;" 'jm_getInstance_3)
 
 

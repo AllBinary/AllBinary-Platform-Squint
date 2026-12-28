@@ -37,8 +37,8 @@
 
     
 (defn jinit_2 [this p_imageArray p_animationBehavior]
-  (let [ l_imageArray (volatile! p_imageArray) l_animationBehavior (volatile! p_animationBehavior)]
-        (ImageArrayAnimation/jinit_2 this @l_imageArray @l_animationBehavior) (jinitfields this)
+  (let [ l_imageArray p_imageArray l_animationBehavior p_animationBehavior]
+        (ImageArrayAnimation/jinit_2 this l_imageArray l_animationBehavior) (jinitfields this)
         (JR/invoke this :jm_reset_0))
   this)
 
@@ -84,10 +84,10 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_graphics p_graphics l_x (volatile! p_x) l_y (volatile! p_y)]
         (vreset! l_x (int (JR/unchecked-subtract (JR/invoke (JR/scall 'DisplayInfoSingleton :jm_getInstance_0) :jm_getLastHalfWidth_0) (JR/ishr (JR/invoke (JR/invoke this :jm_getImage_1 (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)) :jm_getWidth_0) 1))))
         (vreset! l_y 5)
-        (JR/invoke-super 'ImageArrayAnimation this :jm_paintXY_3 @l_graphics @l_x @l_y)))
+        (JR/invoke-super 'ImageArrayAnimation this :jm_paintXY_3 l_graphics @l_x @l_y)))
 (JR/signature 'ImageArraySpecialAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

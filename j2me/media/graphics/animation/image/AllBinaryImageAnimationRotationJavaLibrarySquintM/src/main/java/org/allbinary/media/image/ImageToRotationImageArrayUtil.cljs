@@ -50,14 +50,14 @@
 
     
 (defn jm_generate_3 [this p_image p_angleIncrement p_totalAngle]
-  (let [ l_image (volatile! p_image) l_angleIncrement (volatile! p_angleIncrement) l_totalAngle (volatile! p_totalAngle) l_imageRotationUtil (volatile! nil) l_totalFrames (volatile! nil) l_imageArray (volatile! nil) l_index (volatile! nil)]
+  (let [ l_image p_image l_angleIncrement p_angleIncrement l_totalAngle p_totalAngle l_imageRotationUtil (volatile! nil) l_totalFrames (volatile! nil) l_imageArray (volatile! nil) l_index (volatile! nil)]
         (vreset! l_imageRotationUtil (JR/scall 'ImageRotationUtil :jm_getInstance_0))
-        (vreset! l_totalFrames (JR/idiv @l_totalAngle @l_angleIncrement))
+        (vreset! l_totalFrames (JR/idiv l_totalAngle l_angleIncrement))
         (vreset! l_imageArray (JR/anew "Object" 1 @l_totalFrames))
-        (JR/aset* @l_imageArray 0 @l_image)
+        (JR/aset* @l_imageArray 0 l_image)
         (do (vreset! l_index 1)
             (JR/jfor false false (< @l_index @l_totalFrames) (do (JR/vinc l_index 1 :int false))
-            (JR/aset* @l_imageArray @l_index (JR/invoke @l_imageRotationUtil :jm_createRotatedImage_2 @l_image (JR/imul @l_index @l_angleIncrement)))))
+            (JR/aset* @l_imageArray @l_index (JR/invoke @l_imageRotationUtil :jm_createRotatedImage_2 l_image (JR/imul @l_index l_angleIncrement)))))
         @l_imageArray))
 (JR/signature 'ImageToRotationImageArrayUtil :jm_generate_3 "Ljavax/microedition/lcdui/Image;II" 'jm_generate_3)
 

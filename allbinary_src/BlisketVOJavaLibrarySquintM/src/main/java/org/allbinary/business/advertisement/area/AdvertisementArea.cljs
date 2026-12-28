@@ -36,15 +36,15 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_constraintsDomString (volatile! nil) l_document (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_constraintsDomString (volatile! nil) l_document (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :name (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME)))
-        (JR/fset this :storeName (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
-        (JR/fset this :description (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :DESCRIPTION)))
-        (vreset! l_constraintsDomString (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :CONSTRAINTS)))
+        (JR/fset this :name (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME)))
+        (JR/fset this :storeName (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+        (JR/fset this :description (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :DESCRIPTION)))
+        (vreset! l_constraintsDomString (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :CONSTRAINTS)))
         (vreset! l_document (JR/scall 'DomDocumentHelper :jm_create_1 @l_constraintsDomString))
         (JR/fset this :advertisementAreaConstraintsInterface (AdvertisementAreaConstraints/jnew_1 @l_document))
-        (JR/fset this :campaign (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'AdvertisementCampaignData :jm_getInstance_0) :NAME))))
+        (JR/fset this :campaign (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'AdvertisementCampaignData :jm_getInstance_0) :NAME))))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -77,32 +77,32 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'AdvertisementArea :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_setStoreName_1 [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName)]
-        (JR/fset this :storeName @l_storeName)))
+  (let [ l_storeName p_storeName]
+        (JR/fset this :storeName l_storeName)))
 (JR/signature 'AdvertisementArea :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
 (defn jm_setDescription_1 [this p_description]
-  (let [ l_description (volatile! p_description)]
-        (JR/fset this :description @l_description)))
+  (let [ l_description p_description]
+        (JR/fset this :description l_description)))
 (JR/signature 'AdvertisementArea :jm_setDescription_1 "Ljava/lang/String;" 'jm_setDescription_1)
 
     
 (defn jm_setConstraints_1 [this p_advertisementConstraintsInterface]
-  (let [ l_advertisementConstraintsInterface (volatile! p_advertisementConstraintsInterface)]
+  (let [ l_advertisementConstraintsInterface p_advertisementConstraintsInterface]
         (JR/fset this :advertisementAreaConstraintsInterface (JR/fget this :advertisementAreaConstraintsInterface))))
 (JR/signature 'AdvertisementArea :jm_setConstraints_1 "Lorg/allbinary/business/advertisement/area/AdvertisementAreaConstraintsInterface;" 'jm_setConstraints_1)
 
     
 (defn jm_setCampaign_1 [this p_campaign]
-  (let [ l_campaign (volatile! p_campaign)]
-        (JR/fset this :campaign @l_campaign)))
+  (let [ l_campaign p_campaign]
+        (JR/fset this :campaign l_campaign)))
 (JR/signature 'AdvertisementArea :jm_setCampaign_1 "Ljava/lang/String;" 'jm_setCampaign_1)
 
 

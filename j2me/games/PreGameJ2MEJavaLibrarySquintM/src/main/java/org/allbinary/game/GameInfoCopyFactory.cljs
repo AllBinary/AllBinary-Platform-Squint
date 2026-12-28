@@ -38,13 +38,13 @@
 
     
 (defn jm_getInstanceMaxLevel_2 [p_gameInfo p_maxLevel]
-  (let [this nil l_gameInfo (volatile! p_gameInfo) l_maxLevel (volatile! p_maxLevel)]
-        (GameInfo/jnew_5 (JR/invoke @l_gameInfo :jm_getGameType_0) (JR/invoke @l_gameInfo :jm_getGameMode_0) (JR/invoke @l_gameInfo :jm_getPlayerType_0) @l_maxLevel (JR/invoke @l_gameInfo :jm_getCurrentLevel_0))))
+  (let [this nil l_gameInfo p_gameInfo l_maxLevel p_maxLevel]
+        (GameInfo/jnew_5 (JR/invoke l_gameInfo :jm_getGameType_0) (JR/invoke l_gameInfo :jm_getGameMode_0) (JR/invoke l_gameInfo :jm_getPlayerType_0) l_maxLevel (JR/invoke l_gameInfo :jm_getCurrentLevel_0))))
 
     
 (defn jm_getInstance_1 [p_gameInfo]
-  (let [this nil l_gameInfo (volatile! p_gameInfo)]
-        (GameInfo/jnew_5 (JR/invoke @l_gameInfo :jm_getGameType_0) (JR/invoke @l_gameInfo :jm_getGameMode_0) (JR/invoke @l_gameInfo :jm_getPlayerType_0) (JR/invoke @l_gameInfo :jm_getHighestLevel_0) (JR/invoke @l_gameInfo :jm_getCurrentLevel_0))))
+  (let [this nil l_gameInfo p_gameInfo]
+        (GameInfo/jnew_5 (JR/invoke l_gameInfo :jm_getGameType_0) (JR/invoke l_gameInfo :jm_getGameMode_0) (JR/invoke l_gameInfo :jm_getPlayerType_0) (JR/invoke l_gameInfo :jm_getHighestLevel_0) (JR/invoke l_gameInfo :jm_getCurrentLevel_0))))
 
 
 

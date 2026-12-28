@@ -54,12 +54,12 @@
 
     
 (defn jm_init_5 [this p_commandListener p_initInterface p_title p_backgrounBasicColor p_foregroundBasicColor]
-  (let [ l_commandListener (volatile! p_commandListener) l_initInterface (volatile! p_initInterface) l_title (volatile! p_title) l_backgrounBasicColor (volatile! p_backgrounBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_commandListener p_commandListener l_initInterface p_initInterface l_title p_title l_backgrounBasicColor p_backgrounBasicColor l_foregroundBasicColor p_foregroundBasicColor l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (if (JR/eq (JR/fget this :SINGLETON) (JR/scall 'CommandForm :jm_getNullCommandForm_0))
                 (do
-                (JR/invoke @l_initInterface :jm_init_0)
-                (JR/fset this :SINGLETON (InGameOptionsForm/jnew_4 @l_commandListener @l_title @l_backgrounBasicColor @l_foregroundBasicColor)))))
+                (JR/invoke l_initInterface :jm_init_0)
+                (JR/fset this :SINGLETON (InGameOptionsForm/jnew_4 l_commandListener l_title l_backgrounBasicColor l_foregroundBasicColor)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

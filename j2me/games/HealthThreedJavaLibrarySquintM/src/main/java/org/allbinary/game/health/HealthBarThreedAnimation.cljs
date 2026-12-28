@@ -36,8 +36,8 @@
 
     
 (defn jinit_2 [this p_layerInterface p_location]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_location (volatile! p_location)]
-        (HealthBarAnimation/jinit_2 this @l_layerInterface @l_location) (jinitfields this)
+  (let [ l_layerInterface p_layerInterface l_location p_location]
+        (HealthBarAnimation/jinit_2 this l_layerInterface l_location) (jinitfields this)
         (JR/fset this :basicColor (JR/fget (JR/fget this :basicColorFactory) :GREEN))
         (JR/fset this :colorP (JR/invoke (JR/fget this :basicColor) :jm_intValue_0))
         (JR/fset this :rectangle (Rectangle/jnew_5 0 0 1 1 (JR/fget this :basicColor)))
@@ -81,16 +81,16 @@
 
     
 (defn jm_onHealthChange_1 [this p_newX2]
-  (let [ l_newX2 (volatile! p_newX2)]
-        (JR/invoke-super 'HealthBarAnimation this :jm_onHealthChange_1 @l_newX2)
-        (JR/invoke this :jm_updateColor_0)
-        (JR/invoke this :jm_updateSize_0)))
+  (let [ l_newX2 p_newX2]
+        (JR/invoke-super 'HealthBarAnimation this :jm_onHealthChange_1 l_newX2)
+        (HealthBarThreedAnimation/jm_updateColor_0 this)
+        (HealthBarThreedAnimation/jm_updateSize_0 this)))
 (JR/signature 'HealthBarThreedAnimation :jm_onHealthChange_1 "I" 'jm_onHealthChange_1)
 
     
 (defn jm_paintThreedXYZ_4 [this p_graphics p_x p_y p_z]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z) l_openGLESGraphics (volatile! nil) l_gl (volatile! nil) l_viewPosition (volatile! nil) l_positionNumber3d (volatile! nil)]
-        (vreset! l_openGLESGraphics @l_graphics)
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_z p_z l_openGLESGraphics (volatile! nil) l_gl (volatile! nil) l_viewPosition (volatile! nil) l_positionNumber3d (volatile! nil)]
+        (vreset! l_openGLESGraphics l_graphics)
         (vreset! l_gl (JR/invoke @l_openGLESGraphics :jm_getGl10_0))
         (vreset! l_viewPosition (JR/invoke (JR/fget this :allbinaryLayer) :jm_getViewPosition_0))
         (vreset! l_positionNumber3d (JR/invoke (JR/fget this :rectangle) :jm_getPosition_0))

@@ -34,9 +34,9 @@
 
     
 (defn jinit_4 [this p_image p_angleInfo p_totalAngle p_animationBehavior]
-  (let [ l_image (volatile! p_image) l_angleInfo (volatile! p_angleInfo) l_totalAngle (volatile! p_totalAngle) l_animationBehavior (volatile! p_animationBehavior)]
-        (RotationAnimation/jinit_3 this @l_angleInfo (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/idiv @l_totalAngle (JR/invoke (JR/invoke @l_angleInfo :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0))) @l_animationBehavior) (jinitfields this)
-        (JR/fset this :image @l_image))
+  (let [ l_image p_image l_angleInfo p_angleInfo l_totalAngle p_totalAngle l_animationBehavior p_animationBehavior]
+        (RotationAnimation/jinit_3 this l_angleInfo (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/idiv l_totalAngle (JR/invoke (JR/invoke l_angleInfo :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0))) l_animationBehavior) (jinitfields this)
+        (JR/fset this :image l_image))
   this)
 
 (defn jnew_4 [p_image p_angleInfo p_totalAngle p_animationBehavior ]
@@ -49,7 +49,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'ImageBaseRotationAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
@@ -60,8 +60,8 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke @l_graphics :jm_drawImage_4 (JR/fget this :image) @l_x @l_y (JR/fget this :anchor))))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke l_graphics :jm_drawImage_4 (JR/fget this :image) l_x l_y (JR/fget this :anchor))))
 (JR/signature 'ImageBaseRotationAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     

@@ -47,49 +47,49 @@
 
     
 (defn jm_steeringUp_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
         nil))
 (JR/signature 'RTSLayer2LogHelper :jm_steeringUp_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_steeringUp_1)
 
     
 (defn jm_steeringFireOrStop_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
         nil))
 (JR/signature 'RTSLayer2LogHelper :jm_steeringFireOrStop_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_steeringFireOrStop_1)
 
     
 (defn jm_buildingAbove_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
         nil))
 (JR/signature 'RTSLayer2LogHelper :jm_buildingAbove_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_buildingAbove_1)
 
     
 (defn jm_buildingChaseLeft_2 [this p_pathFindingLayerInterface p_angle]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface) l_angle (volatile! p_angle)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface l_angle p_angle]
         nil))
 (JR/signature 'RTSLayer2LogHelper :jm_buildingChaseLeft_2 "Lorg/allbinary/game/layer/PathFindingLayerInterface;I" 'jm_buildingChaseLeft_2)
 
     
 (defn jm_buildingChaseRight_2 [this p_pathFindingLayerInterface p_angle]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface) l_angle (volatile! p_angle)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface l_angle p_angle]
         nil))
 (JR/signature 'RTSLayer2LogHelper :jm_buildingChaseRight_2 "Lorg/allbinary/game/layer/PathFindingLayerInterface;I" 'jm_buildingChaseRight_2)
 
     
 (defn jm_buildingDown_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
         nil))
 (JR/signature 'RTSLayer2LogHelper :jm_buildingDown_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_buildingDown_1)
 
     
 (defn jm_buildingChaseDown_2 [this p_pathFindingLayerInterface p_angle]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface) l_angle (volatile! p_angle)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface l_angle p_angle]
         nil))
 (JR/signature 'RTSLayer2LogHelper :jm_buildingChaseDown_2 "Lorg/allbinary/game/layer/PathFindingLayerInterface;I" 'jm_buildingChaseDown_2)
 
     
 (defn jm_buildingChaseUp_2 [this p_pathFindingLayerInterface p_angle]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface) l_angle (volatile! p_angle)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface l_angle p_angle]
         nil))
 (JR/signature 'RTSLayer2LogHelper :jm_buildingChaseUp_2 "Lorg/allbinary/game/layer/PathFindingLayerInterface;I" 'jm_buildingChaseUp_2)
 

@@ -31,7 +31,7 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
         nil)
   this)

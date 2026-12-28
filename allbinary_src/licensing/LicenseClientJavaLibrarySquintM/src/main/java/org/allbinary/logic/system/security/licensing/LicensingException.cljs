@@ -45,8 +45,8 @@
 
     
 (defn jinit_1 [this p_msg]
-  (let [ l_msg (volatile! p_msg)]
-        (JR/jsuper-init this 'java.lang.Exception [@l_msg]) (jinitfields this))
+  (let [ l_msg p_msg]
+        (JR/jsuper-init this 'java.lang.Exception [l_msg]) (jinitfields this))
   this)
 
 (defn jnew_1 [p_msg ]

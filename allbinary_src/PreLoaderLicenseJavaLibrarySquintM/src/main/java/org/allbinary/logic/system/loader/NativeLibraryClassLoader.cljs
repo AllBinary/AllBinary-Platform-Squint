@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_parent]
-  (let [ l_parent (volatile! p_parent)]
-        (JR/jsuper-init this 'java.lang.ClassLoader [@l_parent]) (jinitfields this))
+  (let [ l_parent p_parent]
+        (JR/jsuper-init this 'java.lang.ClassLoader [l_parent]) (jinitfields this))
   this)
 
 (defn jnew_1 [p_parent ]

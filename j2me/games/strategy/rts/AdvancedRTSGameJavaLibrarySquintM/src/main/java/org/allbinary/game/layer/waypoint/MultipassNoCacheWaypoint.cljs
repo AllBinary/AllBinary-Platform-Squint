@@ -34,9 +34,9 @@
 
     
 (defn jinit_2 [this p_ownerLayer p_sound]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_sound (volatile! p_sound)]
-        (WaypointBase/jinit_1 this @l_sound) (jinitfields this)
-        (JR/fset this :ownerLayer @l_ownerLayer))
+  (let [ l_ownerLayer p_ownerLayer l_sound p_sound]
+        (WaypointBase/jinit_1 this l_sound) (jinitfields this)
+        (JR/fset this :ownerLayer l_ownerLayer))
   this)
 
 (defn jnew_2 [p_ownerLayer p_sound ]
@@ -44,8 +44,8 @@
 
     
 (defn jm_setAllBinaryGameLayerManager_1 [this p_allBinaryGameLayerManager]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager)]
-        (JR/invoke-super 'WaypointBase this :jm_setAllBinaryGameLayerManager_1 @l_allBinaryGameLayerManager)))
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager]
+        (JR/invoke-super 'WaypointBase this :jm_setAllBinaryGameLayerManager_1 l_allBinaryGameLayerManager)))
 (JR/signature 'MultipassNoCacheWaypoint :jm_setAllBinaryGameLayerManager_1 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;" 'jm_setAllBinaryGameLayerManager_1)
 
     
@@ -55,8 +55,8 @@
 
     
 (defn jm_getPathFindingInfo_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition) l_startGeographicMapCellPosition (volatile! nil) l_endGeographicMapCellPosition (volatile! nil) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_raceTrackGeographicMap (volatile! nil) l_raceTrackGeographicMapCellTypeFactory (volatile! nil) l_customMapGenerator (volatile! nil) l_customMapArray (volatile! nil) l_pathFindingInfo (volatile! nil)](JR/method
-        (vreset! l_startGeographicMapCellPosition @l_geographicMapCellPosition)
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition l_startGeographicMapCellPosition (volatile! nil) l_endGeographicMapCellPosition (volatile! nil) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_raceTrackGeographicMap (volatile! nil) l_raceTrackGeographicMapCellTypeFactory (volatile! nil) l_customMapGenerator (volatile! nil) l_customMapArray (volatile! nil) l_pathFindingInfo (volatile! nil)](JR/method
+        (vreset! l_startGeographicMapCellPosition l_geographicMapCellPosition)
         (vreset! l_endGeographicMapCellPosition (JR/invoke this :jm_getEndGeographicMapCellPosition_1 @l_startGeographicMapCellPosition))
         (if (nil? @l_endGeographicMapCellPosition)
             (do
@@ -83,15 +83,15 @@
 
     
 (defn jm_getPathsList_3 [this p_geographicMapCellPosition p_pathFindingInfo p_multipassState]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition) l_pathFindingInfo (volatile! p_pathFindingInfo) l_multipassState (volatile! p_multipassState) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_list (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition l_pathFindingInfo p_pathFindingInfo l_multipassState p_multipassState l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_list (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (if (nil? @l_pathFindingInfo)
+            (if (nil? l_pathFindingInfo)
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "pathFindingInfo: ") (JR/s @l_pathFindingInfo)) this "getPathsList")
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "pathFindingInfo: ") (JR/s l_pathFindingInfo)) this "getPathsList")
                 (JR/jreturn (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0))))
             (vreset! l_geographicMapCompositeInterface (JR/fget this :allBinaryGameLayerManagerP))
             (vreset! l_geographicMapInterface (JR/aget* (JR/invoke @l_geographicMapCompositeInterface :jm_getGeographicMapInterface_0) 0))
-            (vreset! l_list (JR/invoke (JR/scall 'PathGenerator :jm_getInstance_0) :jm_createN_4 @l_geographicMapInterface @l_pathFindingInfo 2 @l_multipassState))
+            (vreset! l_list (JR/invoke (JR/scall 'PathGenerator :jm_getInstance_0) :jm_createN_4 @l_geographicMapInterface l_pathFindingInfo 2 l_multipassState))
             (if (and (some? @l_list) (not (JR/eq @l_list (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0))))
                 (do
                 (if (< (JR/invoke @l_list :jm_size_0) 1)
@@ -108,15 +108,15 @@
 
     
 (defn jm_getEndGeographicMapCellPosition_1 [this p_startGeographicMapCellPosition]
-  (let [ l_startGeographicMapCellPosition (volatile! p_startGeographicMapCellPosition) l_endList (volatile! nil) l_endGeographicMapCellPosition (volatile! nil) l_index (volatile! nil)]
+  (let [ l_startGeographicMapCellPosition p_startGeographicMapCellPosition l_endList (volatile! nil) l_endGeographicMapCellPosition (volatile! nil) l_index (volatile! nil)]
         (vreset! l_endList (JR/invoke (JR/fget this :ownerLayer) :jm_getEndGeographicMapCellPositionList_0))
         (vreset! l_endGeographicMapCellPosition (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getRandom_1 @l_endList))
-        (if (JR/eq @l_startGeographicMapCellPosition @l_endGeographicMapCellPosition)
+        (if (JR/eq l_startGeographicMapCellPosition @l_endGeographicMapCellPosition)
             (do
             (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke @l_endList :jm_size_0) 1)))
                 (JR/jfor true false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
                 (vreset! l_endGeographicMapCellPosition (JR/invoke @l_endList :jm_get_1 @l_index))
-                (if (not (JR/eq @l_startGeographicMapCellPosition @l_endGeographicMapCellPosition))
+                (if (not (JR/eq l_startGeographicMapCellPosition @l_endGeographicMapCellPosition))
                     (do
                     (JR/jbreak)))))))
         @l_endGeographicMapCellPosition))
@@ -124,13 +124,13 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'MultipassNoCacheWaypoint :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onBuildingEvent_1 [this p_event]
-  (let [ l_event (volatile! p_event)]
+  (let [ l_event p_event]
         nil))
 (JR/signature 'MultipassNoCacheWaypoint :jm_onBuildingEvent_1 "Lorg/allbinary/game/layer/RTSLayerEvent;" 'jm_onBuildingEvent_1)
 
@@ -141,21 +141,21 @@
 
     
 (defn jm_visit_1 [this p_unitLayer]
-  (let [ l_unitLayer (volatile! p_unitLayer) l_size (volatile! nil) l_unitWaypointBehavior (volatile! nil) l_rtsLayer (volatile! nil)](JR/method
-        (if (not (JR/eq (JR/aget* (JR/invoke @l_unitLayer :jm_getGroupInterface_0) 0) (JR/aget* (JR/invoke (JR/fget this :ownerLayer) :jm_getGroupInterface_0) 0)))
+  (let [ l_unitLayer p_unitLayer l_size (volatile! nil) l_unitWaypointBehavior (volatile! nil) l_rtsLayer (volatile! nil)](JR/method
+        (if (not (JR/eq (JR/aget* (JR/invoke l_unitLayer :jm_getGroupInterface_0) 0) (JR/aget* (JR/invoke (JR/fget this :ownerLayer) :jm_getGroupInterface_0) 0)))
             (do
             (JR/jreturn)))
         (vreset! l_size (JR/invoke (JR/invoke this :jm_getConnectedWaypointList_0) :jm_size_0))
         (if (> @l_size 0)
             (do
-            (vreset! l_unitWaypointBehavior (JR/invoke @l_unitLayer :jm_getWaypointBehavior_0))
+            (vreset! l_unitWaypointBehavior (JR/invoke l_unitLayer :jm_getWaypointBehavior_0))
             (JR/jwhile true false (> (JR/invoke (JR/invoke this :jm_getConnectedWaypointList_0) :jm_size_0) 0)
                 (vreset! l_rtsLayer (JR/invoke (JR/invoke this :jm_getConnectedWaypointList_0) :jm_get_1 0))
                 (if (JR/invoke @l_rtsLayer :jm_isDestroyed_0)
                     (do
                     (JR/invoke (JR/invoke this :jm_getConnectedWaypointList_0) :jm_remove_1 @l_rtsLayer))
                     (do
-                    (JR/invoke @l_unitLayer :jm_handleCost_1 (JR/fget this :ownerLayer))
+                    (JR/invoke l_unitLayer :jm_handleCost_1 (JR/fget this :ownerLayer))
                     (JR/invoke @l_unitWaypointBehavior :jm_insertWaypoint_2 0 @l_rtsLayer)
                     (JR/jbreak)))))))))
 (JR/signature 'MultipassNoCacheWaypoint :jm_visit_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_visit_1)

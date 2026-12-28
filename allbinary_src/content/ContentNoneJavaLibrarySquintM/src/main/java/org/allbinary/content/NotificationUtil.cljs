@@ -47,7 +47,7 @@
 
     
 (defn jm_notify_3 [this p_command p_resource p_message]
-  (let [ l_command (volatile! p_command) l_resource (volatile! p_resource) l_message (volatile! p_message)]
+  (let [ l_command p_command l_resource p_resource l_message p_message]
         nil))
 (JR/signature 'NotificationUtil :jm_notify_3 "Ljavax/microedition/lcdui/Command;Ljava/lang/String;Ljava/lang/String;" 'jm_notify_3)
 

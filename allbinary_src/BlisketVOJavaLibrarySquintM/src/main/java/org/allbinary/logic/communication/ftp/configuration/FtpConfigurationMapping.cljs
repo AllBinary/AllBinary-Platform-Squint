@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_ftpConfigurationInterface]
-  (let [ l_ftpConfigurationInterface (volatile! p_ftpConfigurationInterface)]
+  (let [ l_ftpConfigurationInterface p_ftpConfigurationInterface]
     nil (jinitfields this)
-        (JR/fset this :ftpConfigurationInterface @l_ftpConfigurationInterface))
+        (JR/fset this :ftpConfigurationInterface l_ftpConfigurationInterface))
   this)
 
 (defn jnew_1 [p_ftpConfigurationInterface ]

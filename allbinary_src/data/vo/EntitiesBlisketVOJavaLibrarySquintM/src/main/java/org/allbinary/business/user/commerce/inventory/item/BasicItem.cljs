@@ -67,40 +67,40 @@
 
     
 (defn jinit_1 [this p_itemHashMap]
-  (let [ l_itemHashMap (volatile! p_itemHashMap)]
+  (let [ l_itemHashMap p_itemHashMap]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRODUCTSEARCHLOGGING))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "Constructor(HashMap)")))
-        (JR/fset this :itemId (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :ID)))
-        (JR/fset this :number (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :NUMBER)))
-        (JR/fset this :inBaskets (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :INBASKETS)))
-        (JR/fset this :weight (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :WEIGHT)))
-        (JR/fset this :enabled (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ENABLE)))
-        (JR/fset this :newOrUsed (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :NEWORUSED)))
-        (JR/fset this :summary (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :SUMMARY)))
-        (JR/fset this :distributor (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :DISTRIBUTOR)))
-        (JR/fset this :idUsedByDistributor (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :IDUSEDBYDISTRIBUTOR)))
-        (JR/fset this :producedBy (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :PRODUCEDBY)))
-        (JR/fset this :productionDate (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :PRODUCTIONDATE)))
-        (JR/fset this :startProductionDate (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :STARTPRODUCTIONDATE)))
-        (JR/fset this :description (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :DESCRIPTION)))
-        (JR/fset this :keywords (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :KEYWORDS)))
-        (JR/fset this :category (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :CATEGORY)))
-        (JR/fset this :type (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :TYPE)))
-        (JR/fset this :smallImage (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :SMALLIMAGE)))
-        (JR/fset this :mediumImage (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :MEDIUMIMAGE)))
-        (JR/fset this :largeImage (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :LARGEIMAGE)))
-        (JR/fset this :timeEntered (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED)))
-        (JR/fset this :lastModified (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :LASTMODIFIED)))
-        (JR/fset this :price (Money/jnew_1 (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :PRICE))))
-        (JR/fset this :comment (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :COMMENT)))
-        (JR/fset this :customs (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :CUSTOMS)))
-        (JR/invoke this :jm_setDownloads_1 (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :DOWNLOADS)))
-        (JR/fset this :groups (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :GROUPS)))
-        (JR/fset this :options (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :OPTIONS)))
-        (JR/fset this :permissions (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :PERMISSIONS)))
-        (JR/fset this :specials (JR/invoke @l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :SPECIALS))))
+        (JR/fset this :itemId (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :ID)))
+        (JR/fset this :number (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :NUMBER)))
+        (JR/fset this :inBaskets (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :INBASKETS)))
+        (JR/fset this :weight (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :WEIGHT)))
+        (JR/fset this :enabled (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ENABLE)))
+        (JR/fset this :newOrUsed (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :NEWORUSED)))
+        (JR/fset this :summary (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :SUMMARY)))
+        (JR/fset this :distributor (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :DISTRIBUTOR)))
+        (JR/fset this :idUsedByDistributor (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :IDUSEDBYDISTRIBUTOR)))
+        (JR/fset this :producedBy (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :PRODUCEDBY)))
+        (JR/fset this :productionDate (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :PRODUCTIONDATE)))
+        (JR/fset this :startProductionDate (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :STARTPRODUCTIONDATE)))
+        (JR/fset this :description (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :DESCRIPTION)))
+        (JR/fset this :keywords (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :KEYWORDS)))
+        (JR/fset this :category (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :CATEGORY)))
+        (JR/fset this :type (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :TYPE)))
+        (JR/fset this :smallImage (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :SMALLIMAGE)))
+        (JR/fset this :mediumImage (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :MEDIUMIMAGE)))
+        (JR/fset this :largeImage (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :LARGEIMAGE)))
+        (JR/fset this :timeEntered (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED)))
+        (JR/fset this :lastModified (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :LASTMODIFIED)))
+        (JR/fset this :price (Money/jnew_1 (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :PRICE))))
+        (JR/fset this :comment (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :COMMENT)))
+        (JR/fset this :customs (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :CUSTOMS)))
+        (JR/invoke this :jm_setDownloads_1 (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :DOWNLOADS)))
+        (JR/fset this :groups (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :GROUPS)))
+        (JR/fset this :options (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :OPTIONS)))
+        (JR/fset this :permissions (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :PERMISSIONS)))
+        (JR/fset this :specials (JR/invoke l_itemHashMap :jm_get_1 (JR/fget (JR/fget this :basicItemData) :SPECIALS))))
   this)
 
 (defn jnew_1 [p_itemHashMap ]
@@ -150,146 +150,146 @@
 
     
 (defn jm_setId_1 [this p_itemId]
-  (let [ l_itemId (volatile! p_itemId)]
-        (JR/fset this :itemId @l_itemId)))
+  (let [ l_itemId p_itemId]
+        (JR/fset this :itemId l_itemId)))
 (JR/signature 'BasicItem :jm_setId_1 "Ljava/lang/String;" 'jm_setId_1)
 
     
 (defn jm_setNumber_1 [this p_number]
-  (let [ l_number (volatile! p_number)]
-        (JR/fset this :number @l_number)))
+  (let [ l_number p_number]
+        (JR/fset this :number l_number)))
 (JR/signature 'BasicItem :jm_setNumber_1 "Ljava/lang/String;" 'jm_setNumber_1)
 
     
 (defn jm_setInBaskets_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :inBaskets @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :inBaskets l_value)))
 (JR/signature 'BasicItem :jm_setInBaskets_1 "Ljava/lang/String;" 'jm_setInBaskets_1)
 
     
 (defn jm_setWeight_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :weight @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :weight l_value)))
 (JR/signature 'BasicItem :jm_setWeight_1 "Ljava/lang/String;" 'jm_setWeight_1)
 
     
 (defn jm_setNewOrUsed_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :newOrUsed @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :newOrUsed l_value)))
 (JR/signature 'BasicItem :jm_setNewOrUsed_1 "Ljava/lang/String;" 'jm_setNewOrUsed_1)
 
     
 (defn jm_setSummary_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :summary @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :summary l_value)))
 (JR/signature 'BasicItem :jm_setSummary_1 "Ljava/lang/String;" 'jm_setSummary_1)
 
     
 (defn jm_setDistributor_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :distributor @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :distributor l_value)))
 (JR/signature 'BasicItem :jm_setDistributor_1 "Ljava/lang/String;" 'jm_setDistributor_1)
 
     
 (defn jm_setIdUsedByDistributor_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :idUsedByDistributor @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :idUsedByDistributor l_value)))
 (JR/signature 'BasicItem :jm_setIdUsedByDistributor_1 "Ljava/lang/String;" 'jm_setIdUsedByDistributor_1)
 
     
 (defn jm_setProducedBy_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :producedBy @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :producedBy l_value)))
 (JR/signature 'BasicItem :jm_setProducedBy_1 "Ljava/lang/String;" 'jm_setProducedBy_1)
 
     
 (defn jm_setProductionDate_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :productionDate @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :productionDate l_value)))
 (JR/signature 'BasicItem :jm_setProductionDate_1 "Ljava/lang/String;" 'jm_setProductionDate_1)
 
     
 (defn jm_setStartProductionDate_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :startProductionDate @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :startProductionDate l_value)))
 (JR/signature 'BasicItem :jm_setStartProductionDate_1 "Ljava/lang/String;" 'jm_setStartProductionDate_1)
 
     
 (defn jm_setDescription_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :description @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :description l_value)))
 (JR/signature 'BasicItem :jm_setDescription_1 "Ljava/lang/String;" 'jm_setDescription_1)
 
     
 (defn jm_setKeywords_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :keywords @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :keywords l_value)))
 (JR/signature 'BasicItem :jm_setKeywords_1 "Ljava/lang/String;" 'jm_setKeywords_1)
 
     
 (defn jm_setCategory_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :category @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :category l_value)))
 (JR/signature 'BasicItem :jm_setCategory_1 "Ljava/lang/String;" 'jm_setCategory_1)
 
     
 (defn jm_setType_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :type @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :type l_value)))
 (JR/signature 'BasicItem :jm_setType_1 "Ljava/lang/String;" 'jm_setType_1)
 
     
 (defn jm_setSmallImage_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :smallImage @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :smallImage l_value)))
 (JR/signature 'BasicItem :jm_setSmallImage_1 "Ljava/lang/String;" 'jm_setSmallImage_1)
 
     
 (defn jm_setMediumImage_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :mediumImage @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :mediumImage l_value)))
 (JR/signature 'BasicItem :jm_setMediumImage_1 "Ljava/lang/String;" 'jm_setMediumImage_1)
 
     
 (defn jm_setLargeImage_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :largeImage @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :largeImage l_value)))
 (JR/signature 'BasicItem :jm_setLargeImage_1 "Ljava/lang/String;" 'jm_setLargeImage_1)
 
     
 (defn jm_setTimeEntered_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :timeEntered @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :timeEntered l_value)))
 (JR/signature 'BasicItem :jm_setTimeEntered_1 "Ljava/lang/String;" 'jm_setTimeEntered_1)
 
     
 (defn jm_setLastModified_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :lastModified @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :lastModified l_value)))
 (JR/signature 'BasicItem :jm_setLastModified_1 "Ljava/lang/String;" 'jm_setLastModified_1)
 
     
 (defn jm_setPrice_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :price @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :price l_value)))
 (JR/signature 'BasicItem :jm_setPrice_1 "Lorg/allbinary/business/user/commerce/money/Money;" 'jm_setPrice_1)
 
     
 (defn jm_setComment_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :comment @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :comment l_value)))
 (JR/signature 'BasicItem :jm_setComment_1 "Ljava/lang/String;" 'jm_setComment_1)
 
     
 (defn jm_setCustoms_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :customs @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :customs l_value)))
 (JR/signature 'BasicItem :jm_setCustoms_1 "Ljava/lang/String;" 'jm_setCustoms_1)
 
     
 (defn jm_setDownloads_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_downloadInteger (volatile! nil)]
-        (JR/fset this :downloads @l_value)
+  (let [ l_value p_value l_downloadInteger (volatile! nil)]
+        (JR/fset this :downloads l_value)
         (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 (JR/fget this :downloads)))
             (do
             (vreset! l_downloadInteger (JR/s (JR/fget this :downloads)))
@@ -300,32 +300,32 @@
 
     
 (defn jm_setGroups_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :groups @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :groups l_value)))
 (JR/signature 'BasicItem :jm_setGroups_1 "Ljava/lang/String;" 'jm_setGroups_1)
 
     
 (defn jm_setOptions_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :options @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :options l_value)))
 (JR/signature 'BasicItem :jm_setOptions_1 "Ljava/lang/String;" 'jm_setOptions_1)
 
     
 (defn jm_setPermissions_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :permissions @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :permissions l_value)))
 (JR/signature 'BasicItem :jm_setPermissions_1 "Ljava/lang/String;" 'jm_setPermissions_1)
 
     
 (defn jm_setSpecials_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :specials @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :specials l_value)))
 (JR/signature 'BasicItem :jm_setSpecials_1 "Ljava/lang/String;" 'jm_setSpecials_1)
 
     
 (defn jm_setEnabled_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :enabled @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :enabled l_value)))
 (JR/signature 'BasicItem :jm_setEnabled_1 "Ljava/lang/String;" 'jm_setEnabled_1)
 
     
@@ -470,8 +470,8 @@
 
     
 (defn jm_setDownloadable_1 [this p_downloadable]
-  (let [ l_downloadable (volatile! p_downloadable)]
-        (JR/fset this :downloadable @l_downloadable)))
+  (let [ l_downloadable p_downloadable]
+        (JR/fset this :downloadable l_downloadable)))
 (JR/signature 'BasicItem :jm_setDownloadable_1 "Z" 'jm_setDownloadable_1)
 
     

@@ -38,25 +38,25 @@
 
     
 (defn jm_append_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
+  (let [ l_layerInterface p_layerInterface]
         nil))
 (JR/signature 'LayerManagerLoggingBase :jm_append_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_append_1)
 
     
 (defn jm_appendAt_2 [this p_layerInterface p_index]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_index (volatile! p_index)]
+  (let [ l_layerInterface p_layerInterface l_index p_index]
         nil))
 (JR/signature 'LayerManagerLoggingBase :jm_appendAt_2 "Lorg/allbinary/layer/AllBinaryLayer;I" 'jm_appendAt_2)
 
     
 (defn jm_remove_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
+  (let [ l_layerInterface p_layerInterface]
         nil))
 (JR/signature 'LayerManagerLoggingBase :jm_remove_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_remove_1)
 
     
 (defn jm_removeResult_3 [this p_layerManager p_layerInterface p_result]
-  (let [ l_layerManager (volatile! p_layerManager) l_layerInterface (volatile! p_layerInterface) l_result (volatile! p_result)]
+  (let [ l_layerManager p_layerManager l_layerInterface p_layerInterface l_result p_result]
         nil))
 (JR/signature 'LayerManagerLoggingBase :jm_removeResult_3 "Lorg/allbinary/layer/LayerManager;Lorg/allbinary/layer/AllBinaryLayer;Z" 'jm_removeResult_3)
 

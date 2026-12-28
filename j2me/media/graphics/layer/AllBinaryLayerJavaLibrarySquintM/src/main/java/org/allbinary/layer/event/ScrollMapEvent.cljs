@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this))
+  (let [ l_anyType p_anyType]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this))
   this)
 
 (defn jnew_1 [p_anyType ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_setDx_1 [this p_dx]
-  (let [ l_dx (volatile! p_dx)]
-        (JR/fset this :dx @l_dx)))
+  (let [ l_dx p_dx]
+        (JR/fset this :dx l_dx)))
 (JR/signature 'ScrollMapEvent :jm_setDx_1 "I" 'jm_setDx_1)
 
     
@@ -53,8 +53,8 @@
 
     
 (defn jm_setDy_1 [this p_dy]
-  (let [ l_dy (volatile! p_dy)]
-        (JR/fset this :dy @l_dy)))
+  (let [ l_dy p_dy]
+        (JR/fset this :dy l_dy)))
 (JR/signature 'ScrollMapEvent :jm_setDy_1 "I" 'jm_setDy_1)
 
     
@@ -64,9 +64,9 @@
 
     
 (defn jm_setDxDy_2 [this p_dx p_dy]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (JR/fset this :dx @l_dx)
-        (JR/fset this :dy @l_dy)))
+  (let [ l_dx p_dx l_dy p_dy]
+        (JR/fset this :dx l_dx)
+        (JR/fset this :dy l_dy)))
 (JR/signature 'ScrollMapEvent :jm_setDxDy_2 "II" 'jm_setDxDy_2)
 
 

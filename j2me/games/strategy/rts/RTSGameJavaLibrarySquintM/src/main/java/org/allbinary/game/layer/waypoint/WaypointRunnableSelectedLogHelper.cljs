@@ -51,14 +51,14 @@
 
     
 (defn jm_start_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 (JR/fget (JR/fget this :commonStrings) :START_RUNNABLE))) this (JR/fget (JR/fget this :commonStrings) :RUN))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 (JR/fget (JR/fget this :commonStrings) :START_RUNNABLE))) this (JR/fget (JR/fget this :commonStrings) :RUN))))
 (JR/signature 'WaypointRunnableSelectedLogHelper :jm_start_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_start_1)
 
     
 (defn jm_end_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 (JR/fget (JR/fget this :commonStrings) :END_RUNNABLE))) this (JR/fget (JR/fget this :commonStrings) :RUN))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 (JR/fget (JR/fget this :commonStrings) :END_RUNNABLE))) this (JR/fget (JR/fget this :commonStrings) :RUN))))
 (JR/signature 'WaypointRunnableSelectedLogHelper :jm_end_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_end_1)
 
 

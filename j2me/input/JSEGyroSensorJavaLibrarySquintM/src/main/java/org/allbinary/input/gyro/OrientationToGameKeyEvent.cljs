@@ -48,8 +48,8 @@
 
     
 (defn jm_setAllBinaryGyroSensor_1 [this p_allBinaryGyroSensor]
-  (let [ l_allBinaryGyroSensor (volatile! p_allBinaryGyroSensor)]
-        (JR/fset this :allBinaryGyroSensor @l_allBinaryGyroSensor)))
+  (let [ l_allBinaryGyroSensor p_allBinaryGyroSensor]
+        (JR/fset this :allBinaryGyroSensor l_allBinaryGyroSensor)))
 (JR/signature 'OrientationToGameKeyEvent :jm_setAllBinaryGyroSensor_1 "Lorg/allbinary/input/gyro/AllBinaryOrientationSensor;" 'jm_setAllBinaryGyroSensor_1)
 
     
@@ -64,7 +64,7 @@
 
     
 (defn jm_updateGameKeyEvents_4 [this p_orientation p_yaw p_pitch p_roll]
-  (let [ l_orientation (volatile! p_orientation) l_yaw (volatile! p_yaw) l_pitch (volatile! p_pitch) l_roll (volatile! p_roll)]
+  (let [ l_orientation p_orientation l_yaw p_yaw l_pitch p_pitch l_roll p_roll]
         nil))
 (JR/signature 'OrientationToGameKeyEvent :jm_updateGameKeyEvents_4 "Lorg/allbinary/logic/math/Orientation;III" 'jm_updateGameKeyEvents_4)
 

@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpContextView/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpContextView/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]

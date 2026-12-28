@@ -49,12 +49,12 @@
 
     
 (defn jm_get_1 [this p_resourceName]
-  (let [ l_resourceName (volatile! p_resourceName) l_resourceName2 (volatile! nil)](JR/method
-        (vreset! l_resourceName2 (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_resourceName))
+  (let [ l_resourceName p_resourceName l_resourceName2 (volatile! nil)](JR/method
+        (vreset! l_resourceName2 (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_resourceName))
         (if (some? @l_resourceName2)
             (do
             (JR/jreturn @l_resourceName2)))
-        @l_resourceName)))
+        l_resourceName)))
 (JR/signature 'ThreedObjResources :jm_get_1 "Ljava/lang/String;" 'jm_get_1)
 
 

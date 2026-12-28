@@ -35,8 +35,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_httpTransformInfoInterface (volatile! nil)]
-        (WorkFlowView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_httpTransformInfoInterface (volatile! nil)]
+        (WorkFlowView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (vreset! l_httpTransformInfoInterface (JR/invoke this :jm_getTransformInfoInterface_0))
         (JR/fset this :workFlowInterface (JR/invoke (JR/scall 'NewWorkFlowFactory :jm_getInstance_0) :jm_getInstance_2 (JR/fget this :abeClientInformation) (JR/invoke (JR/invoke @l_httpTransformInfoInterface :jm_getPropertiesHashMap_0) :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))))
   this)
@@ -77,7 +77,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'NewView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

@@ -31,8 +31,8 @@
 
     
 (defn jinit_2 [this p_anyType p_animationBehavior]
-  (let [ l_anyType (volatile! p_anyType) l_animationBehavior (volatile! p_animationBehavior)]
-        (AdjustedImageArrayRotationAnimation/jinit_6 this (JR/invoke @l_anyType :jm_getImageArray_0) (JR/invoke @l_anyType :jm_getAngleInfoP_0) (JR/invoke @l_anyType :jm_getTotalAngle_0) (JR/invoke @l_anyType :jm_getDx_0) (JR/invoke @l_anyType :jm_getDy_0) @l_animationBehavior) (jinitfields this))
+  (let [ l_anyType p_anyType l_animationBehavior p_animationBehavior]
+        (AdjustedImageArrayRotationAnimation/jinit_6 this (JR/invoke l_anyType :jm_getImageArray_0) (JR/invoke l_anyType :jm_getAngleInfoP_0) (JR/invoke l_anyType :jm_getTotalAngle_0) (JR/invoke l_anyType :jm_getDx_0) (JR/invoke l_anyType :jm_getDy_0) l_animationBehavior) (jinitfields this))
   this)
 
 (defn jnew_2 [p_anyType p_animationBehavior ]

@@ -31,7 +31,7 @@
 
     
 (defn jinit_1 [this p_scale]
-  (let [ l_scale (volatile! p_scale)]
+  (let [ l_scale p_scale]
     nil (jinitfields this)
         nil)
   this)
@@ -41,13 +41,13 @@
 
     
 (defn jm_getAsTextureSize_1 [this p_textureSize]
-  (let [ l_textureSize (volatile! p_textureSize)]
+  (let [ l_textureSize p_textureSize]
         (int (JR/unchecked-negate (JR/c2i 1)))))
 (JR/signature 'TrueTypeFontUtilBase :jm_getAsTextureSize_1 "I" 'jm_getAsTextureSize_1)
 
     
 (defn jm_getCellSize_1 [this p_cellSize]
-  (let [ l_cellSize (volatile! p_cellSize)]
+  (let [ l_cellSize p_cellSize]
         (int (JR/unchecked-negate (JR/c2i 1)))))
 (JR/signature 'TrueTypeFontUtilBase :jm_getCellSize_1 "I" 'jm_getCellSize_1)
 

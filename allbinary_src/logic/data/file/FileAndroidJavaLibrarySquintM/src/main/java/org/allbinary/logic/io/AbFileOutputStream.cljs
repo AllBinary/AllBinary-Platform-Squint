@@ -32,29 +32,29 @@
 
     
 (defn jm_createFromAbFile_1 [p_file]
-  (let [this nil l_file (volatile! p_file)]
-        (AbFileOutputStream/jnew_1 (JR/jvm-new java.io.FileOutputStream (JR/scall 'AbFileNativeUtil :jm_get_1 @l_file)))))
+  (let [this nil l_file p_file]
+        (AbFileOutputStream/jnew_1 (JR/jvm-new java.io.FileOutputStream (JR/scall 'AbFileNativeUtil :jm_get_1 l_file)))))
 
     
 (defn jm_createFromAbFileAppend_2 [p_file p_append]
-  (let [this nil l_file (volatile! p_file) l_append (volatile! p_append)]
-        (AbFileOutputStream/jnew_1 (JR/jvm-new java.io.FileOutputStream (JR/invoke @l_file :jm_getPath_0)))))
+  (let [this nil l_file p_file l_append p_append]
+        (AbFileOutputStream/jnew_1 (JR/jvm-new java.io.FileOutputStream (JR/invoke l_file :jm_getPath_0)))))
 
     
 (defn jm_createFromFilePath_1 [p_name]
-  (let [this nil l_name (volatile! p_name)]
-        (AbFileOutputStream/jnew_1 (JR/jvm-new java.io.FileOutputStream @l_name))))
+  (let [this nil l_name p_name]
+        (AbFileOutputStream/jnew_1 (JR/jvm-new java.io.FileOutputStream l_name))))
 
     
 (defn jm_createFromFilePathAppend_2 [p_name p_append]
-  (let [this nil l_name (volatile! p_name) l_append (volatile! p_append)]
-        (AbFileOutputStream/jnew_1 (JR/jvm-new java.io.FileOutputStream @l_name))))
+  (let [this nil l_name p_name l_append p_append]
+        (AbFileOutputStream/jnew_1 (JR/jvm-new java.io.FileOutputStream l_name))))
 
     
 (defn jinit_1 [this p_fileOutputStream]
-  (let [ l_fileOutputStream (volatile! p_fileOutputStream)]
+  (let [ l_fileOutputStream p_fileOutputStream]
     (JR/jsuper-init this 'java.io.OutputStream []) (jinitfields this)
-        (JR/fset this :fileOutputStream @l_fileOutputStream))
+        (JR/fset this :fileOutputStream l_fileOutputStream))
   this)
 
 (defn jnew_1 [p_fileOutputStream ]
@@ -72,8 +72,8 @@
 
     
 (defn jm_write_1_oAB [this p_buffer]
-  (let [ l_buffer (volatile! p_buffer)]
-        (JR/invoke (JR/fget this :fileOutputStream) :jm_write_1 @l_buffer)))
+  (let [ l_buffer p_buffer]
+        (JR/invoke (JR/fget this :fileOutputStream) :jm_write_1 l_buffer)))
 (JR/signature 'AbFileOutputStream :jm_write_1 "[B" 'jm_write_1_oAB)
 
 (declare jm_write_1_oAB jm_write_1_oI)
@@ -82,14 +82,14 @@
 
     
 (defn jm_write_3 [this p_buffer p_offset p_count]
-  (let [ l_buffer (volatile! p_buffer) l_offset (volatile! p_offset) l_count (volatile! p_count)]
-        (JR/invoke (JR/fget this :fileOutputStream) :jm_write_3 @l_buffer @l_offset @l_count)))
+  (let [ l_buffer p_buffer l_offset p_offset l_count p_count]
+        (JR/invoke (JR/fget this :fileOutputStream) :jm_write_3 l_buffer l_offset l_count)))
 (JR/signature 'AbFileOutputStream :jm_write_3 "[BII" 'jm_write_3)
 
     
 (defn jm_write_1_oI [this p_b]
-  (let [ l_b (volatile! p_b)]
-        (JR/invoke (JR/fget this :fileOutputStream) :jm_write_1 @l_b)))
+  (let [ l_b p_b]
+        (JR/invoke (JR/fget this :fileOutputStream) :jm_write_1 l_b)))
 (JR/signature 'AbFileOutputStream :jm_write_1 "I" 'jm_write_1_oI)
 
 

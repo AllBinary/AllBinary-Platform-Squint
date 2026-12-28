@@ -49,11 +49,11 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
     (Validation/jinit_0 this) (jinitfields this)
         (JR/fset this :isFile false)
-        (JR/fset this :logoAbPath (AbPath/jnew_2 (JR/invoke (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :IMAGEPATH) (JR/invoke @l_node :jm_getChildNodes_0)) :jm_getNodeValue_0) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
-        (JR/fset this :logoFile (JR/invoke (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :IMAGEFILENAME) (JR/invoke @l_node :jm_getChildNodes_0)) :jm_getNodeValue_0)))
+        (JR/fset this :logoAbPath (AbPath/jnew_2 (JR/invoke (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :IMAGEPATH) (JR/invoke l_node :jm_getChildNodes_0)) :jm_getNodeValue_0) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+        (JR/fset this :logoFile (JR/invoke (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :IMAGEFILENAME) (JR/invoke l_node :jm_getChildNodes_0)) :jm_getNodeValue_0)))
   this)
 
 (declare jinit_1_oLorg_w3c_dom_Node_ jinit_1_oLjava_util_HashMap_)
@@ -65,17 +65,17 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     (Validation/jinit_0 this) (jinitfields this)
         (JR/fset this :isFile true)
-        (JR/invoke this :jm_getFormData_1 @l_hashMap))
+        (JR/invoke this :jm_getFormData_1 l_hashMap))
   this)
 
     
 (defn jm_getFormData_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_stringBuffer (volatile! nil)]
-        (JR/fset this :logoFileItem (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :IMAGE)))
-        (JR/fset this :logoAbPath (AbPath/jnew_2 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :IMAGEPATH)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+  (let [ l_hashMap p_hashMap l_stringBuffer (volatile! nil)]
+        (JR/fset this :logoFileItem (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :IMAGE)))
+        (JR/fset this :logoAbPath (AbPath/jnew_2 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :IMAGEPATH)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
         (if (some? (JR/fget this :logoFileItem))
             (do
             (JR/fset this :logoFile (JR/invoke (JR/scall 'HttpRequestUtil :jm_getInstance_0) :jm_generateFileName_1 (JR/invoke (JR/fget this :logoFileItem) :jm_getName_0)))))
@@ -83,7 +83,7 @@
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "HashMap: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_hashMap))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_hashMap))
             (JR/invoke @l_stringBuffer :jm_append_1 "\nLogoFileName: ")
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :logoFile))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "getFormData()")))))
@@ -153,7 +153,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'LogoValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
@@ -174,9 +174,9 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil)]
+  (let [ l_document p_document l_hashMap (volatile! nil)]
         (vreset! l_hashMap (JR/invoke this :jm_toHashMap_0))
-        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :NAME) @l_hashMap)))
+        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/scall 'LogoData :jm_getInstance_0) :NAME) @l_hashMap)))
 (JR/signature 'LogoValidation :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     

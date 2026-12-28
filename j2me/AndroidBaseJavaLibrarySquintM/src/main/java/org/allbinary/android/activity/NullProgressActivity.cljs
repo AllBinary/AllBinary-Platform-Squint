@@ -42,7 +42,7 @@
 
     
 (defn jm_runOnUiThread_1 [this p_action]
-  (let [ l_action (volatile! p_action)]
+  (let [ l_action p_action]
         nil))
 (JR/signature 'NullProgressActivity :jm_runOnUiThread_1 "Ljava/lang/Runnable;" 'jm_runOnUiThread_1)
 
@@ -53,13 +53,13 @@
 
     
 (defn jm_onShowTitleProgressBar_2 [this p_value p_indeterminate]
-  (let [ l_value (volatile! p_value) l_indeterminate (volatile! p_indeterminate)]
+  (let [ l_value p_value l_indeterminate p_indeterminate]
         nil))
 (JR/signature 'NullProgressActivity :jm_onShowTitleProgressBar_2 "IZ" 'jm_onShowTitleProgressBar_2)
 
     
 (defn jm_onTitleProgressBarSetProgress_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'NullProgressActivity :jm_onTitleProgressBarSetProgress_1 "I" 'jm_onTitleProgressBarSetProgress_1)
 

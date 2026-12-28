@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath) l_xmlFile (volatile! nil)]
+  (let [ l_filePath p_filePath l_xmlFile (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_xmlFile (JR/scall 'AbFile :jm_createAbFile_1 @l_filePath))
+        (vreset! l_xmlFile (JR/scall 'AbFile :jm_createAbFile_1 l_filePath))
         (JR/fset this :document (JR/scall 'DomDocumentFileHelper :jm_createDocument_1 @l_xmlFile)))
   this)
 

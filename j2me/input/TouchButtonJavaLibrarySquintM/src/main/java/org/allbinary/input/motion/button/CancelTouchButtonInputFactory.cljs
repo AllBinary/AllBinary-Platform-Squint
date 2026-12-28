@@ -62,8 +62,8 @@
 
     
 (defn jm_getCancel_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/aget* (JR/fget this :cancelInputArray) (JR/invoke @l_touchButtonInput :jm_getSourceId_0))))
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (JR/aget* (JR/fget this :cancelInputArray) (JR/invoke l_touchButtonInput :jm_getSourceId_0))))
 (JR/signature 'CancelTouchButtonInputFactory :jm_getCancel_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_getCancel_1)
 
 

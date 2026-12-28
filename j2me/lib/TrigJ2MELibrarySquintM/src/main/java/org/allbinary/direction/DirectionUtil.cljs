@@ -63,14 +63,14 @@
 
     
 (defn jm_getAngle_1 [this p_direction]
-  (let [ l_direction (volatile! p_direction)]
-        (JR/aget* (JR/fget this :directionArray2) (JR/invoke @l_direction :jm_getValue_0))))
+  (let [ l_direction p_direction]
+        (JR/aget* (JR/fget this :directionArray2) (JR/invoke l_direction :jm_getValue_0))))
 (JR/signature 'DirectionUtil :jm_getAngle_1 "Lorg/allbinary/direction/Direction;" 'jm_getAngle_1)
 
     
 (defn jm_getFrameAngle_1 [this p_direction]
-  (let [ l_direction (volatile! p_direction)]
-        (JR/aget* (JR/fget this :directionArray) (JR/invoke @l_direction :jm_getValue_0))))
+  (let [ l_direction p_direction]
+        (JR/aget* (JR/fget this :directionArray) (JR/invoke l_direction :jm_getValue_0))))
 (JR/signature 'DirectionUtil :jm_getFrameAngle_1 "Lorg/allbinary/direction/Direction;" 'jm_getFrameAngle_1)
 
 

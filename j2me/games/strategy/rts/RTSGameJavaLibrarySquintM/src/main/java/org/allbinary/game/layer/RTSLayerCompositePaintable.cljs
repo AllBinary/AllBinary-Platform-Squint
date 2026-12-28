@@ -40,9 +40,9 @@
 
     
 (defn jinit_1 [this p_upgradableRTSLayerHudPaintable]
-  (let [ l_upgradableRTSLayerHudPaintable (volatile! p_upgradableRTSLayerHudPaintable)]
+  (let [ l_upgradableRTSLayerHudPaintable p_upgradableRTSLayerHudPaintable]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :upgradableRTSLayerHudPaintable @l_upgradableRTSLayerHudPaintable))
+        (JR/fset this :upgradableRTSLayerHudPaintable l_upgradableRTSLayerHudPaintable))
   this)
 
 (defn jnew_1 [p_upgradableRTSLayerHudPaintable ]
@@ -50,30 +50,30 @@
 
     
 (defn jm_update_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (if (JR/invoke @l_rtsLayer :jm_isUpgradeable_0)
+  (let [ l_rtsLayer p_rtsLayer]
+        (if (JR/invoke l_rtsLayer :jm_isUpgradeable_0)
             (do
-            (JR/invoke this :jm_setUpgradeCost_1 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :UPGRADE)) :jm_appendint_1 (JR/i32 (JR/invoke @l_rtsLayer :jm_getUpgradeCost_0))))))
+            (JR/invoke this :jm_setUpgradeCost_1 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :UPGRADE)) :jm_appendint_1 (JR/i32 (JR/invoke l_rtsLayer :jm_getUpgradeCost_0))))))
             (do
             (JR/invoke this :jm_setUpgradeCost_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
-        (if (JR/invoke @l_rtsLayer :jm_isDowngradeable_0)
+        (if (JR/invoke l_rtsLayer :jm_isDowngradeable_0)
             (do
-            (JR/invoke this :jm_setDownGradeCost_1 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :DOWNGRADE)) :jm_appendint_1 (JR/invoke @l_rtsLayer :jm_getDowngradeCost_0)))))
+            (JR/invoke this :jm_setDownGradeCost_1 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :DOWNGRADE)) :jm_appendint_1 (JR/invoke l_rtsLayer :jm_getDowngradeCost_0)))))
             (do
             (JR/invoke this :jm_setDownGradeCost_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))))
 (JR/signature 'RTSLayerCompositePaintable :jm_update_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_update_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/invoke this :jm_getDownGradeCost_0) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :textX) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :costY1) 0)
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/invoke this :jm_getUpgradeCost_0) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :textX) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :costY) 0)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke l_graphics :jm_drawString_4 (JR/invoke this :jm_getDownGradeCost_0) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :textX) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :costY1) 0)
+        (JR/invoke l_graphics :jm_drawString_4 (JR/invoke this :jm_getUpgradeCost_0) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :textX) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :costY) 0)))
 (JR/signature 'RTSLayerCompositePaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_setUpgradeCost_1 [this p_upgradeCost]
-  (let [ l_upgradeCost (volatile! p_upgradeCost)]
-        (JR/fset this :upgradeCost @l_upgradeCost)))
+  (let [ l_upgradeCost p_upgradeCost]
+        (JR/fset this :upgradeCost l_upgradeCost)))
 (JR/signature 'RTSLayerCompositePaintable :jm_setUpgradeCost_1 "Ljava/lang/String;" 'jm_setUpgradeCost_1)
 
     
@@ -83,8 +83,8 @@
 
     
 (defn jm_setDownGradeCost_1 [this p_downGradeCost]
-  (let [ l_downGradeCost (volatile! p_downGradeCost)]
-        (JR/fset this :downGradeCost @l_downGradeCost)))
+  (let [ l_downGradeCost p_downGradeCost]
+        (JR/fset this :downGradeCost l_downGradeCost)))
 (JR/signature 'RTSLayerCompositePaintable :jm_setDownGradeCost_1 "Ljava/lang/String;" 'jm_setDownGradeCost_1)
 
     

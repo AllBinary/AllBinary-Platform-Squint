@@ -38,7 +38,7 @@
 
     
 (defn jm_visit_2 [this p_lastMap p_mapData]
-  (let [ l_lastMap (volatile! p_lastMap) l_mapData (volatile! p_mapData)]
+  (let [ l_lastMap p_lastMap l_mapData p_mapData]
         nil))
 (JR/signature 'TileMapPlacementVisitor :jm_visit_2 "Lorg/mapeditor/core/TiledMap;[[I" 'jm_visit_2)
 

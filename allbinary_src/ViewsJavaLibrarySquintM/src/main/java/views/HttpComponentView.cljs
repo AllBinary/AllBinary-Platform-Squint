@@ -39,11 +39,11 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (TransformInfoHttpComposite/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (TransformInfoHttpComposite/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "View Name: ") (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "View Name: ") (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
         (JR/fset this :domNodeInterfaceVector (BasicArrayListD/jnew_0))
         (JR/invoke this :jm_setTransformDocumentInterface_1 (JR/scall 'TransformHttpRequestDocumentFactory :jm_getInstance_2 (JR/invoke this :jm_getPageContext_0) (JR/invoke this :jm_getWeblisketSession_0))))
   this)
@@ -63,14 +63,14 @@
 
     
 (defn jm_setTransformDocumentInterface_1 [this p_transformDocumentInterface]
-  (let [ l_transformDocumentInterface (volatile! p_transformDocumentInterface)]
-        (JR/fset this :transformDocumentInterface @l_transformDocumentInterface)))
+  (let [ l_transformDocumentInterface p_transformDocumentInterface]
+        (JR/fset this :transformDocumentInterface l_transformDocumentInterface)))
 (JR/signature 'HttpComponentView :jm_setTransformDocumentInterface_1 "Lorg/allbinary/logic/visual/transform/data/TransformDocumentInterface;" 'jm_setTransformDocumentInterface_1)
 
     
 (defn jm_addDomNodeInterface_1 [this p_domNodeInterface]
-  (let [ l_domNodeInterface (volatile! p_domNodeInterface)]
-        (JR/invoke (JR/fget this :domNodeInterfaceVector) :jm_add_1 @l_domNodeInterface)))
+  (let [ l_domNodeInterface p_domNodeInterface]
+        (JR/invoke (JR/fget this :domNodeInterfaceVector) :jm_add_1 l_domNodeInterface)))
 (JR/signature 'HttpComponentView :jm_addDomNodeInterface_1 "Lorg/allbinary/data/tree/dom/DomNodeInterface;" 'jm_addDomNodeInterface_1)
 
     

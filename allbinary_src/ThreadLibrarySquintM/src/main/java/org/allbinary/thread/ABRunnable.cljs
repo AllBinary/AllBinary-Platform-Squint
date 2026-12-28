@@ -27,7 +27,9 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :running false)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :running false)
   this)
 
@@ -40,19 +42,21 @@
 
     
 (defn jm_setThread_1 [this p_thread]
-  (let [ l_thread (volatile! p_thread)]
+  (let [ l_thread p_thread]
         nil))
 (JR/signature 'ABRunnable :jm_setThread_1 "Ljava/lang/Thread;" 'jm_setThread_1)
 
     
 (defn jm_isRunning_0 [this]
-  (JR/locking this (let []
-        (JR/fget this :running))))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn (JR/fget this :running))))))
 
     
 (defn jm_setRunning_1 [this p_running]
-  (JR/locking this (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running))))
+  (let [ l_running p_running]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/fset this :running l_running))))
 (JR/signature 'ABRunnable :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     

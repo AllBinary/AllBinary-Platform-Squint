@@ -38,7 +38,7 @@
 
     
 (defn jm_setCustom_3 [this p_width p_height p_ratio]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height) l_ratio (volatile! p_ratio)]
+  (let [ l_width p_width l_height p_height l_ratio p_ratio]
         nil))
 (JR/signature 'RatioProcessor :jm_setCustom_3 "IIF" 'jm_setCustom_3)
 

@@ -52,10 +52,10 @@
 
     
 (defn jm_getInstance_1 [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName) l_storeFronts (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_storeName p_storeName l_storeFronts (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_storeFronts (BasicStoreFrontsEntity/jnew_0))
-            (JR/jreturn (JR/invoke @l_storeFronts :jm_getStoreFrontInterface_1 @l_storeName)))
+            (JR/jreturn (JR/invoke @l_storeFronts :jm_getStoreFrontInterface_1 l_storeName)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :FACTORYERROR))

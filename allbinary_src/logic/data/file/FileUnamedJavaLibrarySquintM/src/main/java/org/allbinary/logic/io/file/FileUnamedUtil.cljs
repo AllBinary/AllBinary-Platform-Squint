@@ -49,8 +49,8 @@
 
     
 (defn jm_process_1 [this p_string]
-  (let [ l_string (volatile! p_string) l_simplifiedString (volatile! nil)]
-        (vreset! l_simplifiedString (JR/invoke @l_string :jm_toLowerCase_0))
+  (let [ l_string p_string l_simplifiedString (volatile! nil)]
+        (vreset! l_simplifiedString (JR/invoke l_string :jm_toLowerCase_0))
         (vreset! l_simplifiedString (JR/invoke @l_simplifiedString :jm_replace_2 (JR/fget (JR/fget this :commonSeps) :SPACE) (JR/fget (JR/fget this :commonSeps) :UNDERSCORE)))
         (vreset! l_simplifiedString (JR/invoke @l_simplifiedString :jm_replace_2 (JR/fget (JR/fget this :commonSeps) :DASH) (JR/fget (JR/fget this :commonSeps) :UNDERSCORE)))
         @l_simplifiedString))

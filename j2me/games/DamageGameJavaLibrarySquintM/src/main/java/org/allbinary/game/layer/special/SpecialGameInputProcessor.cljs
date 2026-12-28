@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_collidableDestroyableDamageableLayer]
-  (let [ l_collidableDestroyableDamageableLayer (volatile! p_collidableDestroyableDamageableLayer)]
+  (let [ l_collidableDestroyableDamageableLayer p_collidableDestroyableDamageableLayer]
     (GameInputProcessor/jinit_0 this) (jinitfields this)
-        (JR/fset this :collidableDestroyableDamageableLayer @l_collidableDestroyableDamageableLayer))
+        (JR/fset this :collidableDestroyableDamageableLayer l_collidableDestroyableDamageableLayer))
   this)
 
 (defn jnew_1 [p_collidableDestroyableDamageableLayer ]

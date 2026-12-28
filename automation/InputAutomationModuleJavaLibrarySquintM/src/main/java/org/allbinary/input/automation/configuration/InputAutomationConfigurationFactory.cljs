@@ -54,7 +54,7 @@
 
     
 (defn jm_init_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_INPUT_AUTOMATION_CONFIGURATION (volatile! nil) l_file (volatile! nil) l_jaxbContext (volatile! nil) l_unmarshaller (volatile! nil) l_root (volatile! nil) l_inputAutomationModuleConfigurationList (volatile! nil) l_size (volatile! nil) l_inputAutomationModuleConfiguration (volatile! nil) l_index (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_INPUT_AUTOMATION_CONFIGURATION (volatile! nil) l_file (volatile! nil) l_jaxbContext (volatile! nil) l_unmarshaller (volatile! nil) l_root (volatile! nil) l_inputAutomationModuleConfigurationList (volatile! nil) l_size (volatile! nil) l_inputAutomationModuleConfiguration (volatile! nil) l_index (volatile! nil)]
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (vreset! l_INPUT_AUTOMATION_CONFIGURATION "InputAutomationConfiguration")
@@ -75,7 +75,7 @@
                 (do (vreset! l_index 0)
                     (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                     (vreset! l_inputAutomationModuleConfiguration (JR/invoke @l_inputAutomationModuleConfigurationList :jm_get_1 @l_index))
-                    (JR/invoke @l_inputAutomationModuleConfiguration :jm_init_1 @l_abeClientInformation)))))
+                    (JR/invoke @l_inputAutomationModuleConfiguration :jm_init_1 l_abeClientInformation)))))
             (JR/invoke @l_logUtil :jm_putF_3 "LoadedConfiguration" @l_INPUT_AUTOMATION_CONFIGURATION (JR/fget @l_commonStrings :INIT)))
             (do
             (JR/invoke @l_logUtil :jm_putF_3 "New Configuration" @l_INPUT_AUTOMATION_CONFIGURATION (JR/fget @l_commonStrings :INIT))

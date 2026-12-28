@@ -59,14 +59,14 @@
 
     
 (defn jm_add_1 [this p_string]
-  (let [ l_string (volatile! p_string)]
-        (JR/invoke (JR/fget this :vector) :jm_add_1 @l_string)))
+  (let [ l_string p_string]
+        (JR/invoke (JR/fget this :vector) :jm_add_1 l_string)))
 (JR/signature 'DefaultListModelHelper :jm_add_1 "Ljava/lang/String;" 'jm_add_1)
 
     
 (defn jm_remove_1 [this p_string]
-  (let [ l_string (volatile! p_string)]
-        (JR/invoke (JR/fget this :vector) :jm_remove_1 @l_string)))
+  (let [ l_string p_string]
+        (JR/invoke (JR/fget this :vector) :jm_remove_1 l_string)))
 (JR/signature 'DefaultListModelHelper :jm_remove_1 "Ljava/lang/String;" 'jm_remove_1)
 
 

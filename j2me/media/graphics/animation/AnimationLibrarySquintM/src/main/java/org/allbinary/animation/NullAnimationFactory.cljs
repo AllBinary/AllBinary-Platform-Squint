@@ -37,9 +37,9 @@
 (defn jinitfields [this]
   (JR/fdefault this :NULL_ANIMATION nil)
   (JR/fdefault this :EMPTY_ARRAY nil)
-    (JR/fset this :NULL_ANIMATION (let [] (JR/anon 'Animation this {
-        :jm_paintXY_3 (fn [jthis p_graphics p_x p_y] (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-            nil))} [])))
+    (JR/fset this :NULL_ANIMATION (let [ jthis (JR/anon 'Animation this {
+        :jm_paintXY_3 (fn [jthis p_graphics p_x p_y] (let [ l_graphics p_graphics l_x p_x l_y p_y]
+            nil))} [])] jthis))
     (JR/fset this :EMPTY_ARRAY (JR/anew "Object" 1 0))
   this)
 
@@ -60,19 +60,19 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (JR/fget this :NULL_ANIMATION)))
 (JR/signature 'NullAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface)]
+  (let [ l_animationInterface p_animationInterface]
         (JR/fget this :NULL_ANIMATION)))
 (JR/signature 'NullAnimationFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'NullAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

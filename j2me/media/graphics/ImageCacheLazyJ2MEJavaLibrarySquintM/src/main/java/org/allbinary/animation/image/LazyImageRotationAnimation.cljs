@@ -44,17 +44,17 @@
 
     
 (defn jinit_5 [this p_layoutIndex p_instanceId p_scaleProperties p_animationInterfaceFactoryInterface p_animationBehavior]
-  (let [ l_layoutIndex (volatile! p_layoutIndex) l_instanceId (volatile! p_instanceId) l_scaleProperties (volatile! p_scaleProperties) l_animationInterfaceFactoryInterface (volatile! p_animationInterfaceFactoryInterface) l_animationBehavior (volatile! p_animationBehavior) l_imageCache (volatile! nil)]
-        (RotationAnimation/jinit_3 this (JR/scall 'AngleInfo :jm_getInstance_1 (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :QUARTER_TOTAL_ANGLE)) (JR/scall 'CircularIndexUtil :jm_createInstance_1 4) @l_animationBehavior) (jinitfields this)
-        (JR/fset this :layoutIndex @l_layoutIndex)
-        (JR/fset this :instanceId @l_instanceId)
-        (JR/fset this :animationInterfaceFactoryInterface @l_animationInterfaceFactoryInterface)
+  (let [ l_layoutIndex p_layoutIndex l_instanceId p_instanceId l_scaleProperties p_scaleProperties l_animationInterfaceFactoryInterface p_animationInterfaceFactoryInterface l_animationBehavior p_animationBehavior l_imageCache (volatile! nil)]
+        (RotationAnimation/jinit_3 this (JR/scall 'AngleInfo :jm_getInstance_1 (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :QUARTER_TOTAL_ANGLE)) (JR/scall 'CircularIndexUtil :jm_createInstance_1 4) l_animationBehavior) (jinitfields this)
+        (JR/fset this :layoutIndex l_layoutIndex)
+        (JR/fset this :instanceId l_instanceId)
+        (JR/fset this :animationInterfaceFactoryInterface l_animationInterfaceFactoryInterface)
         (vreset! l_imageCache (JR/scall 'ImageCacheFactory :jm_getInstance_0))
         (JR/invoke @l_imageCache :jm_add_1 this)
-        (JR/fset this :scaleProperties @l_scaleProperties)
+        (JR/fset this :scaleProperties l_scaleProperties)
         (JR/fset this :NULL_INDEX_ANIMATION (JR/invoke (JR/scall 'NullRotationAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0))
         nil
-        (JR/fset this :animation (let [jlocal (LazyImageRotationAnimation_ActualRotationAnimation/jnew_1 this)] (JR/fset jlocal :jcap_animationBehavior @l_animationBehavior) jlocal)))
+        (JR/fset this :animation (let [jlocal (LazyImageRotationAnimation_ActualRotationAnimation/jnew_1 this)] (JR/fset jlocal :jcap_animationBehavior l_animationBehavior) jlocal)))
   this)
 
 (defn jnew_5 [p_layoutIndex p_instanceId p_scaleProperties p_animationInterfaceFactoryInterface p_animationBehavior ]
@@ -74,8 +74,8 @@
 
     
 (defn jm_setScale_2 [this p_scaleX p_scaleY]
-  (let [ l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY)]
-        (JR/invoke (JR/fget this :animation) :jm_setScale_2 @l_scaleX @l_scaleY)))
+  (let [ l_scaleX p_scaleX l_scaleY p_scaleY]
+        (JR/invoke (JR/fget this :animation) :jm_setScale_2 l_scaleX l_scaleY)))
 (JR/signature 'LazyImageRotationAnimation :jm_setScale_2 "FF" 'jm_setScale_2)
 
     
@@ -85,32 +85,32 @@
 
     
 (defn jm_set_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
-        (JR/invoke (JR/fget this :animation) :jm_set_1 @l_gl)))
+  (let [ l_gl p_gl]
+        (JR/invoke (JR/fget this :animation) :jm_set_1 l_gl)))
 (JR/signature 'LazyImageRotationAnimation :jm_set_1 "Ljavax/microedition/khronos/opengles/GL;" 'jm_set_1)
 
     
 (defn jm_setAlpha_1 [this p_alpha]
-  (let [ l_alpha (volatile! p_alpha)]
-        (JR/invoke (JR/fget this :animation) :jm_setAlpha_1 @l_alpha)))
+  (let [ l_alpha p_alpha]
+        (JR/invoke (JR/fget this :animation) :jm_setAlpha_1 l_alpha)))
 (JR/signature 'LazyImageRotationAnimation :jm_setAlpha_1 "I" 'jm_setAlpha_1)
 
     
 (defn jm_setDx_1 [this p_dx]
-  (let [ l_dx (volatile! p_dx)]
-        (JR/invoke (JR/fget this :animation) :jm_setDx_1 @l_dx)))
+  (let [ l_dx p_dx]
+        (JR/invoke (JR/fget this :animation) :jm_setDx_1 l_dx)))
 (JR/signature 'LazyImageRotationAnimation :jm_setDx_1 "I" 'jm_setDx_1)
 
     
 (defn jm_setDy_1 [this p_dy]
-  (let [ l_dy (volatile! p_dy)]
-        (JR/invoke (JR/fget this :animation) :jm_setDy_1 @l_dy)))
+  (let [ l_dy p_dy]
+        (JR/invoke (JR/fget this :animation) :jm_setDy_1 l_dy)))
 (JR/signature 'LazyImageRotationAnimation :jm_setDy_1 "I" 'jm_setDy_1)
 
     
 (defn jm_setMaxScale_2 [this p_maxScaleX p_maxScaleY]
-  (let [ l_maxScaleX (volatile! p_maxScaleX) l_maxScaleY (volatile! p_maxScaleY)]
-        (JR/invoke (JR/fget this :animation) :jm_setMaxScale_2 @l_maxScaleX @l_maxScaleY)))
+  (let [ l_maxScaleX p_maxScaleX l_maxScaleY p_maxScaleY]
+        (JR/invoke (JR/fget this :animation) :jm_setMaxScale_2 l_maxScaleX l_maxScaleY)))
 (JR/signature 'LazyImageRotationAnimation :jm_setMaxScale_2 "FF" 'jm_setMaxScale_2)
 
     
@@ -151,8 +151,8 @@
 
     
 (defn jm_changeBasicColor_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/invoke (JR/fget this :animation) :jm_changeBasicColor_1 @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/invoke (JR/fget this :animation) :jm_changeBasicColor_1 l_basicColor)))
 (JR/signature 'LazyImageRotationAnimation :jm_changeBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_changeBasicColor_1)
 
     
@@ -202,8 +202,8 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :animation) :jm_setFrame_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :animation) :jm_setFrame_1 l_index)))
 (JR/signature 'LazyImageRotationAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
@@ -233,8 +233,8 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
-        (JR/invoke (JR/fget this :animation) :jm_setSequence_1 @l_sequence)))
+  (let [ l_sequence p_sequence]
+        (JR/invoke (JR/fget this :animation) :jm_setSequence_1 l_sequence)))
 (JR/signature 'LazyImageRotationAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
     
@@ -249,9 +249,9 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_e (volatile! nil)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_e (volatile! nil)]
         (try (do
-            (JR/invoke (JR/fget this :animation) :jm_paintXY_3 @l_graphics @l_x @l_y))
+            (JR/invoke (JR/fget this :animation) :jm_paintXY_3 l_graphics l_x l_y))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :PROCESS) @l_e)) :else (throw jt)))))))
@@ -259,9 +259,9 @@
 
     
 (defn jm_paintThreedXYZ_4 [this p_graphics p_x p_y p_z]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z) l_e (volatile! nil)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_z p_z l_e (volatile! nil)]
         (try (do
-            (JR/invoke (JR/fget this :animation) :jm_paintThreedXYZ_4 @l_graphics @l_x @l_y @l_z))
+            (JR/invoke (JR/fget this :animation) :jm_paintThreedXYZ_4 l_graphics l_x l_y l_z))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :PROCESS) @l_e)) :else (throw jt)))))))
@@ -296,9 +296,9 @@
 
             
 (defn jinit_1 [this p_lazyImageRotationAnimation]
-  (let [ l_lazyImageRotationAnimation (volatile! p_lazyImageRotationAnimation)]
+  (let [ l_lazyImageRotationAnimation p_lazyImageRotationAnimation]
                 (RotationAnimation/jinit_3 this (JR/scall 'AngleInfo :jm_getInstance_1 (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :QUARTER_TOTAL_ANGLE)) (JR/scall 'CircularIndexUtil :jm_createInstance_1 4) (JR/fget this :jcap_animationBehavior)) (jinitfields this)
-                (JR/fset this :lazyImageRotationAnimation @l_lazyImageRotationAnimation))
+                (JR/fset this :lazyImageRotationAnimation l_lazyImageRotationAnimation))
   this)
 
 (defn jnew_1 [p_lazyImageRotationAnimation ]
@@ -306,8 +306,8 @@
 
             
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-                (JR/fset this :index @l_index)))
+  (let [ l_index p_index]
+                (JR/fset this :index l_index)))
 (JR/signature 'LazyImageRotationAnimation_ActualRotationAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
             
@@ -317,7 +317,7 @@
 
             
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_logUtil (volatile! nil) l_e (volatile! nil)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_logUtil (volatile! nil) l_e (volatile! nil)]
                 (try (do
                     (JR/invoke (JR/scall 'ImageCacheFactory :jm_getInstance_0) :jm_insertFirst_1 (JR/enclosing this 'LazyImageRotationAnimation))
                     (JR/fset (JR/fget this :lazyImageRotationAnimation) :animation (JR/fget (JR/fget this :lazyImageRotationAnimation) :NULL_INDEX_ANIMATION)))
@@ -329,7 +329,7 @@
 
             
 (defn jm_paintThreedXYZ_4 [this p_graphics p_x p_y p_z]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z) l_logUtil (volatile! nil) l_e (volatile! nil)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_z p_z l_logUtil (volatile! nil) l_e (volatile! nil)]
                 (try (do
                     (JR/invoke (JR/scall 'ImageCacheFactory :jm_getInstance_0) :jm_insertFirst_1 (JR/enclosing this 'LazyImageRotationAnimation))
                     (JR/fset (JR/fget this :lazyImageRotationAnimation) :animation (JR/fget (JR/fget this :lazyImageRotationAnimation) :NULL_INDEX_ANIMATION)))

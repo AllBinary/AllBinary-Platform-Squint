@@ -44,9 +44,9 @@
 
     
 (defn jinit_1 [this p_context]
-  (let [ l_context (volatile! p_context)]
+  (let [ l_context p_context]
     nil (jinitfields this)
-        (JR/fset this :context @l_context))
+        (JR/fset this :context l_context))
   this)
 
 (defn jnew_1 [p_context ]
@@ -54,22 +54,22 @@
 
     
 (defn jm_getFileInputStreamInstance_2 [this p_path p_fileName]
-  (let [ l_path (volatile! p_path) l_fileName (volatile! p_fileName)]
-        (AbFileInputStream/jnew_1 (JR/invoke (JR/invoke this :jm_getContext_0) :jm_openFileInput_1 @l_fileName))))
+  (let [ l_path p_path l_fileName p_fileName]
+        (AbFileInputStream/jnew_1 (JR/invoke (FileStreamFactory/jm_getContext_0 this) :jm_openFileInput_1 l_fileName))))
 (JR/signature 'FileStreamFactory :jm_getFileInputStreamInstance_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_getFileInputStreamInstance_2)
 
     
 (defn jm_getFileOutputStreamInstance_2 [this p_path p_fileName]
-  (let [ l_path (volatile! p_path) l_fileName (volatile! p_fileName) l_context (volatile! nil)]
-        (vreset! l_context (JR/invoke this :jm_getContext_0))
-        (JR/invoke @l_context :jm_deleteFile_1 @l_fileName)
-        (AbFileOutputStream/jnew_1 (JR/invoke @l_context :jm_openFileOutput_2 @l_fileName 0))))
+  (let [ l_path p_path l_fileName p_fileName l_context (volatile! nil)]
+        (vreset! l_context (FileStreamFactory/jm_getContext_0 this))
+        (JR/invoke @l_context :jm_deleteFile_1 l_fileName)
+        (AbFileOutputStream/jnew_1 (JR/invoke @l_context :jm_openFileOutput_2 l_fileName 0))))
 (JR/signature 'FileStreamFactory :jm_getFileOutputStreamInstance_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_getFileOutputStreamInstance_2)
 
     
 (defn jm_delete_2 [this p_path p_fileName]
-  (let [ l_path (volatile! p_path) l_fileName (volatile! p_fileName)]
-        (JR/invoke (JR/invoke this :jm_getContext_0) :jm_deleteFile_1 @l_fileName)))
+  (let [ l_path p_path l_fileName p_fileName]
+        (JR/invoke (FileStreamFactory/jm_getContext_0 this) :jm_deleteFile_1 l_fileName)))
 (JR/signature 'FileStreamFactory :jm_delete_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_delete_2)
 
     

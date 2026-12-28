@@ -58,9 +58,9 @@
 
     
 (defn jinit_2 [this p_musicServiceClass p_songList]
-  (let [ l_musicServiceClass (volatile! p_musicServiceClass) l_songList (volatile! p_songList)]
+  (let [ l_musicServiceClass p_musicServiceClass l_songList p_songList]
     nil (jinitfields this)
-        (JR/fset this :songList @l_songList))
+        (JR/fset this :songList l_songList))
   this)
 
 (defn jnew_2 [p_musicServiceClass p_songList ]
@@ -77,9 +77,9 @@
 
     
 (defn jm_nextSong_3 [this p_nextSongSound p_leftVolume p_rightVolume]
-  (let [ l_nextSongSound (volatile! p_nextSongSound) l_leftVolume (volatile! p_leftVolume) l_rightVolume (volatile! p_rightVolume)]
-        (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :NEXT_SONG)) :jm_append_1 (JR/invoke @l_nextSongSound :jm_getResource_0))) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
-        (JR/fset this :nextSongSound @l_nextSongSound)
+  (let [ l_nextSongSound p_nextSongSound l_leftVolume p_leftVolume l_rightVolume p_rightVolume]
+        (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :NEXT_SONG)) :jm_append_1 (JR/invoke l_nextSongSound :jm_getResource_0))) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
+        (JR/fset this :nextSongSound l_nextSongSound)
         (JR/invoke this :jm_reset_0)
         (JR/fset this :stopped false)))
 (JR/signature 'MusicManager :jm_nextSong_3 "Lorg/allbinary/media/audio/Sound;II" 'jm_nextSong_3)
@@ -127,13 +127,13 @@
                         (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :ALREADY_PLAYING)) :jm_append_1 (JR/invoke @l_endingCurrentSongSound :jm_getResource_0))) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
                         (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :STOPPING)) :jm_append_1 (JR/invoke @l_endingCurrentSongSound :jm_getResource_0)) :jm_append_1 (JR/fget this :SONG)) :jm_appendlong_1 @l_duration)) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
                         (JR/invoke (JR/invoke @l_endingCurrentSongSound :jm_getPlayerP_0) :jm_stop_0)
-                        (JR/invoke this :jm_waitForStateChange_2 @l_endingCurrentSongSound @l_startingCurrentSongSound))
+                        (MusicManager/jm_waitForStateChange_2 this @l_endingCurrentSongSound @l_startingCurrentSongSound))
                         (do
                         (if (JR/eq (JR/invoke (JR/invoke @l_endingCurrentSongSound :jm_getPlayerP_0) :jm_getState_0) (JR/sget 'Player "STARTED"))
                             (do
                             (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :STOPPING)) :jm_append_1 (JR/invoke @l_endingCurrentSongSound :jm_getResource_0)) :jm_append_1 (JR/fget this :SONG)) :jm_appendlong_1 @l_duration)) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
                             (JR/invoke (JR/invoke @l_endingCurrentSongSound :jm_getPlayerP_0) :jm_stop_0)
-                            (JR/invoke this :jm_waitForStateChange_2 @l_endingCurrentSongSound @l_startingCurrentSongSound))
+                            (MusicManager/jm_waitForStateChange_2 this @l_endingCurrentSongSound @l_startingCurrentSongSound))
                             (do
                             (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :ALREADY_ENDED)) :jm_append_1 (JR/fget this :PLAY)) :jm_append_1 (JR/invoke @l_startingCurrentSongSound :jm_getResource_0))) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
                             (if (JR/scall 'AvianUtil :jm_isAvian_0)
@@ -154,12 +154,12 @@
 
     
 (defn jm_waitForStateChange_2 [this p_endingCurrentSongSound p_startingCurrentSongSound]
-  (let [ l_endingCurrentSongSound (volatile! p_endingCurrentSongSound) l_startingCurrentSongSound (volatile! p_startingCurrentSongSound)]
-        (JR/jwhile false false (JR/eq (JR/invoke (JR/invoke @l_endingCurrentSongSound :jm_getPlayerP_0) :jm_getState_0) (JR/sget 'Player "STARTED"))
+  (let [ l_endingCurrentSongSound p_endingCurrentSongSound l_startingCurrentSongSound p_startingCurrentSongSound]
+        (JR/jwhile false false (JR/eq (JR/invoke (JR/invoke l_endingCurrentSongSound :jm_getPlayerP_0) :jm_getState_0) (JR/sget 'Player "STARTED"))
             (JR/scall 'PreLogUtil :jm_put_3 (JR/fget this :WAITING_FOR_MEDIA_TO_END) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
             (java.lang.Thread/sleep 100))
-        (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke (JR/fget this :playerStateUtil) :jm_convert_1 (JR/invoke (JR/invoke @l_endingCurrentSongSound :jm_getPlayerP_0) :jm_getState_0))) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE)) :jm_append_1 (JR/fget this :PLAY)) :jm_append_1 (JR/invoke @l_startingCurrentSongSound :jm_getResource_0))) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
-        (JR/invoke (JR/invoke @l_startingCurrentSongSound :jm_getPlayerP_0) :jm_start_0)))
+        (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke (JR/fget this :playerStateUtil) :jm_convert_1 (JR/invoke (JR/invoke l_endingCurrentSongSound :jm_getPlayerP_0) :jm_getState_0))) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE)) :jm_append_1 (JR/fget this :PLAY)) :jm_append_1 (JR/invoke l_startingCurrentSongSound :jm_getResource_0))) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
+        (JR/invoke (JR/invoke l_startingCurrentSongSound :jm_getPlayerP_0) :jm_start_0)))
 (JR/signature 'MusicManager :jm_waitForStateChange_2 "Lorg/allbinary/media/audio/Sound;Lorg/allbinary/media/audio/Sound;" 'jm_waitForStateChange_2)
 
     
@@ -203,9 +203,9 @@
 
         
 (defn jinit_1 [this p_musicManager]
-  (let [ l_musicManager (volatile! p_musicManager)]
+  (let [ l_musicManager p_musicManager]
     nil (jinitfields this)
-            (JR/fset this :musicManager @l_musicManager))
+            (JR/fset this :musicManager l_musicManager))
   this)
 
 (defn jnew_1 [jouter p_musicManager ]
@@ -213,9 +213,9 @@
 
         
 (defn jm_playerUpdate_3 [this p_player p_event p_eventData]
-  (let [ l_player (volatile! p_player) l_event (volatile! p_event) l_eventData (volatile! p_eventData)]
-            (JR/scall 'PreLogUtil :jm_put_3 @l_event this (JR/fget (JR/fget (JR/fget this :musicManager) :commonStrings) :PROCESS))
-            (if (or (or (JR/eq @l_event (JR/sget 'PlayerListener "END_OF_MEDIA")) (JR/eq @l_event (JR/sget 'PlayerListener "STOPPED"))) (JR/eq @l_event (JR/sget 'PlayerListener "CLOSED")))
+  (let [ l_player p_player l_event p_event l_eventData p_eventData]
+            (JR/scall 'PreLogUtil :jm_put_3 l_event this (JR/fget (JR/fget (JR/fget this :musicManager) :commonStrings) :PROCESS))
+            (if (or (or (JR/eq l_event (JR/sget 'PlayerListener "END_OF_MEDIA")) (JR/eq l_event (JR/sget 'PlayerListener "STOPPED"))) (JR/eq l_event (JR/sget 'PlayerListener "CLOSED")))
                 (do
                 (JR/invoke (JR/fget this :musicManager) :jm_reset_0)))))
 (JR/signature 'MusicManager_MusicManagerPlayerListener :jm_playerUpdate_3 "Ljavax/microedition/media/Player;Ljava/lang/String;Ljava/lang/Object;" 'jm_playerUpdate_3)

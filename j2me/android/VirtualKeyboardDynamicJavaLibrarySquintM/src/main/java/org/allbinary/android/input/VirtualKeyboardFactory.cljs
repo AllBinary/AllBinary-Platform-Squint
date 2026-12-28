@@ -42,13 +42,13 @@
 
     
 (defn jm_init_1 [p_activity]
-  (let [this nil l_activity (volatile! p_activity) l_SDK_VERSION (volatile! nil)]
+  (let [this nil l_activity p_activity l_SDK_VERSION (volatile! nil)]
         (vreset! l_SDK_VERSION (JR/invoke (JR/scall 'AndroidInfoFactory :jm_getInstance_0) :jm_getVersion_0))
         (if (<= @l_SDK_VERSION 2)
             (do
-            (VirtualKeyboardFactory/jstatic_set_virtualKeyboard (VirtualKeyboardAPI1/jnew_1 @l_activity)))
+            (VirtualKeyboardFactory/jstatic_set_virtualKeyboard (VirtualKeyboardAPI1/jnew_1 l_activity)))
             (do
-            (VirtualKeyboardFactory/jstatic_set_virtualKeyboard (VirtualKeyboardAPI3/jnew_1 @l_activity))))))
+            (VirtualKeyboardFactory/jstatic_set_virtualKeyboard (VirtualKeyboardAPI3/jnew_1 l_activity))))))
 
     
 (defn jm_getInstance_0 []

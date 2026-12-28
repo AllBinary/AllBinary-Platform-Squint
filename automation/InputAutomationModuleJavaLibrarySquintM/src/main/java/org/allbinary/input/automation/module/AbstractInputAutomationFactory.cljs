@@ -34,11 +34,11 @@
 
     
 (defn jinit_3 [this p_name p_jPanel p_helpSet]
-  (let [ l_name (volatile! p_name) l_jPanel (volatile! p_jPanel) l_helpSet (volatile! p_helpSet)]
+  (let [ l_name p_name l_jPanel p_jPanel l_helpSet p_helpSet]
     (InputAutomationModuleFactoryInterface/jinit_0 this) (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :jPanel @l_jPanel)
-        (JR/fset this :helpSet @l_helpSet))
+        (JR/fset this :name l_name)
+        (JR/fset this :jPanel l_jPanel)
+        (JR/fset this :helpSet l_helpSet))
   this)
 
 (defn jnew_3 [p_name p_jPanel p_helpSet ]
@@ -46,10 +46,10 @@
 
     
 (defn jinit_2 [this p_name p_jPanel]
-  (let [ l_name (volatile! p_name) l_jPanel (volatile! p_jPanel) l_url (volatile! nil)]
+  (let [ l_name p_name l_jPanel p_jPanel l_url (volatile! nil)]
     (InputAutomationModuleFactoryInterface/jinit_0 this) (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :jPanel @l_jPanel)
+        (JR/fset this :name l_name)
+        (JR/fset this :jPanel l_jPanel)
         (vreset! l_url (JR/invoke (JR/class-name this) :jm_getResource_1 "/help/Help.hs"))
         (JR/fset this :helpSet (JR/invoke (JR/scall 'JavaHelpUtil :jm_getInstance_0) :jm_getHelpSet_1 @l_url)))
   this)

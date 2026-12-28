@@ -51,15 +51,15 @@
 
     
 (defn jm_add_2 [this p_command p_url]
-  (let [ l_command (volatile! p_command) l_url (volatile! p_url)]
-        (JR/invoke (JR/fget this :hashtable) :jm_put_2 @l_command @l_url)))
+  (let [ l_command p_command l_url p_url]
+        (JR/invoke (JR/fget this :hashtable) :jm_put_2 l_command l_url)))
 (JR/signature 'CommandUriAction :jm_add_2 "Ljavax/microedition/lcdui/Command;Ljava/lang/String;" 'jm_add_2)
 
     
 (defn jm_process_1 [this p_command]
-  (let [ l_command (volatile! p_command) l_intent (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_command p_command l_intent (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_intent (JR/invoke this :jm_getIntent_1 @l_command))
+            (vreset! l_intent (JR/invoke this :jm_getIntent_1 l_command))
             (JR/invoke (JR/invoke (JR/scall 'ResourceUtil :jm_getInstance_0) :jm_getContext_0) :jm_startActivity_1 @l_intent))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -69,8 +69,8 @@
 
     
 (defn jm_getIntent_1 [this p_command]
-  (let [ l_command (volatile! p_command) l_url (volatile! nil) l_uri (volatile! nil) l_intent (volatile! nil)]
-        (vreset! l_url (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_command))
+  (let [ l_command p_command l_url (volatile! nil) l_uri (volatile! nil) l_intent (volatile! nil)]
+        (vreset! l_url (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_command))
         (vreset! l_uri (JR/scall 'Uri :jm_parse_1 @l_url))
         (vreset! l_intent (Intent/jnew_2 (JR/sget 'Intent "ACTION_VIEW") @l_uri))
         @l_intent))

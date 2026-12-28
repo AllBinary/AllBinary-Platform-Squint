@@ -55,7 +55,7 @@
 
     
 (defn jm_process_3 [this p_midletCommandListener p_command p_canvas]
-  (let [ l_midletCommandListener (volatile! p_midletCommandListener) l_command (volatile! p_command) l_canvas (volatile! p_canvas) l_context (volatile! nil) l_intent (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_midletCommandListener p_midletCommandListener l_command p_command l_canvas p_canvas l_context (volatile! nil) l_intent (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_context (JR/invoke (JR/fget this :aboutCommandProcessor) :jm_getContext_0))
             (vreset! l_intent (Intent/jnew_2 @l_context (JR/invoke (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_getClassClassLoader_1 this) :jm_loadClass_1 (JR/fget this :WEB_VIEW_ACTIVITY))))

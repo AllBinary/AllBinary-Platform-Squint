@@ -37,10 +37,10 @@
 
     
 (defn jinit_2 [this p_path p_basicURIResolver]
-  (let [ l_path (volatile! p_path) l_basicURIResolver (volatile! p_basicURIResolver)]
+  (let [ l_path p_path l_basicURIResolver p_basicURIResolver]
     nil (jinitfields this)
-        (JR/fset this :path @l_path)
-        (JR/fset this :basicURIResolver @l_basicURIResolver))
+        (JR/fset this :path l_path)
+        (JR/fset this :basicURIResolver l_basicURIResolver))
   this)
 
 (defn jnew_2 [p_path p_basicURIResolver ]
@@ -48,20 +48,20 @@
 
     
 (defn jm_resolve_2 [this p_href p_base]
-  (let [ l_href (volatile! p_href) l_base (volatile! p_base) l_stringBuffer (volatile! nil) l_fileAbPath (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_href p_href l_base p_base l_stringBuffer (volatile! nil) l_fileAbPath (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :path))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_href)
+            (JR/invoke @l_stringBuffer :jm_append_1 l_href)
             (vreset! l_fileAbPath (AbFilePath/jnew_1 (JR/to-string-of @l_stringBuffer)))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :XMLLOGGING))
                 (do
                 (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :uriResolverStrings) :ATTEMPT))
-                (JR/invoke @l_stringBuffer :jm_append_1 @l_href)
+                (JR/invoke @l_stringBuffer :jm_append_1 l_href)
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :uriResolverStrings) :BASE))
-                (JR/invoke @l_stringBuffer :jm_append_1 @l_base)
+                (JR/invoke @l_stringBuffer :jm_append_1 l_base)
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :uriResolverStrings) :NEW_PATH))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_fileAbPath))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :uriResolverStrings) :NOTE))

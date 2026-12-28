@@ -40,9 +40,9 @@
 
     
 (defn jinit_1 [this p_sound]
-  (let [ l_sound (volatile! p_sound)]
+  (let [ l_sound p_sound]
     nil (jinitfields this)
-        (JR/fset this :sound @l_sound))
+        (JR/fset this :sound l_sound))
   this)
 
 (defn jnew_1 [p_sound ]
@@ -55,8 +55,8 @@
 
     
 (defn jm_setAllBinaryGameLayerManager_1 [this p_allBinaryGameLayerManager]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager)]
-        (JR/fset this :allBinaryGameLayerManagerP @l_allBinaryGameLayerManager)))
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager]
+        (JR/fset this :allBinaryGameLayerManagerP l_allBinaryGameLayerManager)))
 (JR/signature 'WaypointBase :jm_setAllBinaryGameLayerManager_1 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;" 'jm_setAllBinaryGameLayerManager_1)
 
     
@@ -66,37 +66,37 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'WaypointBase :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_getPathFindingInfo_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'WaypointBase :jm_getPathFindingInfo_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getPathFindingInfo_1)
 
     
 (defn jm_getPathsList_3 [this p_geographicMapCellPosition p_pathFindingInfo p_multipassState]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition) l_pathFindingInfo (volatile! p_pathFindingInfo) l_multipassState (volatile! p_multipassState)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition l_pathFindingInfo p_pathFindingInfo l_multipassState p_multipassState]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'WaypointBase :jm_getPathsList_3 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingInfo;Lorg/allbinary/media/graphics/geography/pathfinding/MultipassState;" 'jm_getPathsList_3)
 
     
 (defn jm_getPathsListRunnable_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'WaypointBase :jm_getPathsListRunnable_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getPathsListRunnable_1)
 
     
 (defn jm_getPathsListFromCacheOnly_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'WaypointBase :jm_getPathsListFromCacheOnly_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getPathsListFromCacheOnly_1)
 
     
 (defn jm_visit_1 [this p_unitLayer]
-  (let [ l_unitLayer (volatile! p_unitLayer)]
+  (let [ l_unitLayer p_unitLayer]
         nil))
 (JR/signature 'WaypointBase :jm_visit_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_visit_1)
 

@@ -49,17 +49,17 @@
 
     
 (defn jm_getEfficiencyPerLevel_1 [this p_buildingLayer]
-  (let [ l_buildingLayer (volatile! p_buildingLayer)]
-        (int (JR/unchecked-add (JR/idiv 10000 (JR/invoke @l_buildingLayer :jm_getMaxLevel_0)) (rem 10000 (JR/invoke @l_buildingLayer :jm_getMaxLevel_0))))))
+  (let [ l_buildingLayer p_buildingLayer]
+        (int (JR/unchecked-add (JR/idiv 10000 (JR/invoke l_buildingLayer :jm_getMaxLevel_0)) (rem 10000 (JR/invoke l_buildingLayer :jm_getMaxLevel_0))))))
 (JR/signature 'BuildingPropertiesFactory :jm_getEfficiencyPerLevel_1 "Lorg/allbinary/game/layer/building/BuildingLayer;" 'jm_getEfficiencyPerLevel_1)
 
     
 (defn jm_getDamageFloaters_1 [this p_buildingLayer]
-  (let [ l_buildingLayer (volatile! p_buildingLayer) l_damageFloaters (volatile! nil)]
+  (let [ l_buildingLayer p_buildingLayer l_damageFloaters (volatile! nil)]
         (vreset! l_damageFloaters (JR/scall 'DamageFloaters :jm_getInstance_0))
         (if (JR/invoke (JR/scall 'Features :jm_getInstance_0) :jm_isFeature_1 (JR/fget (JR/scall 'GameFeatureFactory :jm_getInstance_0) :DAMAGE_FLOATERS))
             (do
-            (vreset! l_damageFloaters (PtsDamageFloaters/jnew_1 @l_buildingLayer))
+            (vreset! l_damageFloaters (PtsDamageFloaters/jnew_1 l_buildingLayer))
             (JR/fset this :damageFloatersPaintableInterface @l_damageFloaters))
             (do
             (vreset! l_damageFloaters (DamageFloaters/jnew_0))))
@@ -68,11 +68,11 @@
 
     
 (defn jm_getHealthBar_1 [this p_buildingLayer]
-  (let [ l_buildingLayer (volatile! p_buildingLayer) l_healthBar (volatile! nil)]
+  (let [ l_buildingLayer p_buildingLayer l_healthBar (volatile! nil)]
         (vreset! l_healthBar (JR/scall 'NullPaintable :jm_getInstance_0))
         (if (JR/invoke (JR/scall 'Features :jm_getInstance_0) :jm_isFeature_1 (JR/fget (JR/scall 'GameFeatureFactory :jm_getInstance_0) :HEALTH_BARS))
             (do
-            (vreset! l_healthBar (HealthBar/jnew_4 @l_buildingLayer (JR/invoke @l_buildingLayer :jm_getHealthInterface_0) (HealthBarTwodAnimation/jnew_2 @l_buildingLayer (JR/fget (JR/scall 'BasicHudFactory :jm_getInstance_0) :BOTTOMLEFT)) (int (JR/unchecked-negate (JR/c2i 1)))))))
+            (vreset! l_healthBar (HealthBar/jnew_4 l_buildingLayer (JR/invoke l_buildingLayer :jm_getHealthInterface_0) (HealthBarTwodAnimation/jnew_2 l_buildingLayer (JR/fget (JR/scall 'BasicHudFactory :jm_getInstance_0) :BOTTOMLEFT)) (int (JR/unchecked-negate (JR/c2i 1)))))))
         @l_healthBar))
 (JR/signature 'BuildingPropertiesFactory :jm_getHealthBar_1 "Lorg/allbinary/game/layer/building/BuildingLayer;" 'jm_getHealthBar_1)
 
@@ -83,8 +83,8 @@
 
     
 (defn jm_getTrackingEvent_1 [this p_buildingLayer]
-  (let [ l_buildingLayer (volatile! p_buildingLayer)]
-        (TrackingEvent/jnew_1 @l_buildingLayer)))
+  (let [ l_buildingLayer p_buildingLayer]
+        (TrackingEvent/jnew_1 l_buildingLayer)))
 (JR/signature 'BuildingPropertiesFactory :jm_getTrackingEvent_1 "Lorg/allbinary/game/layer/building/BuildingLayer;" 'jm_getTrackingEvent_1)
 
 

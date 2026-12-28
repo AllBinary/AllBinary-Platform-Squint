@@ -60,14 +60,14 @@
 
     
 (defn jm_putL_1 [this p_log]
-  (let [ l_log (volatile! p_log) l_exception (volatile! nil) l_specialMessage (volatile! nil) l_anyType (volatile! nil) l_functionName (volatile! nil) l_className (volatile! nil) l_clazz (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)]
-        (vreset! l_exception (JR/invoke @l_log :jm_getThrowable_0))
+  (let [ l_log p_log l_exception (volatile! nil) l_specialMessage (volatile! nil) l_anyType (volatile! nil) l_functionName (volatile! nil) l_className (volatile! nil) l_clazz (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)]
+        (vreset! l_exception (JR/invoke l_log :jm_getThrowable_0))
         (try (do
             (if (some? @l_exception)
                 (do
-                (vreset! l_specialMessage (JR/invoke @l_log :jm_getSpecialMessage_0))
-                (vreset! l_anyType (JR/invoke @l_log :jm_getObject_0))
-                (vreset! l_functionName (JR/invoke @l_log :jm_getFunctionName_0))
+                (vreset! l_specialMessage (JR/invoke l_log :jm_getSpecialMessage_0))
+                (vreset! l_anyType (JR/invoke l_log :jm_getObject_0))
+                (vreset! l_functionName (JR/invoke l_log :jm_getFunctionName_0))
                 (vreset! l_className (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :EMPTY))
                 (vreset! l_clazz (JR/class-name @l_anyType))
                 (if (some? (JR/invoke @l_clazz :jm_getName_0))
@@ -82,17 +82,17 @@
 
     
 (defn jm_put_4 [this p_specialMessage p_anyType p_functionName p_exception]
-  (let [ l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_className (volatile! nil) l_clazz (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)]
+  (let [ l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception l_className (volatile! nil) l_clazz (volatile! nil) l_message (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_className (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :EMPTY))
-            (vreset! l_clazz (JR/class-name @l_anyType))
+            (vreset! l_clazz (JR/class-name l_anyType))
             (if (some? (JR/invoke @l_clazz :jm_getName_0))
                 (do
                 (vreset! l_className (JR/invoke @l_clazz :jm_getName_0))))
-            (vreset! l_message (JR/invoke (JR/fget this :logFormatUtil) :jm_getS_3 @l_className @l_functionName @l_specialMessage))
-            (if (some? @l_exception)
+            (vreset! l_message (JR/invoke (JR/fget this :logFormatUtil) :jm_getS_3 @l_className l_functionName l_specialMessage))
+            (if (some? l_exception)
                 (do
-                (JR/invoke (JR/fget this :logger) :jm_log_3 java.util.logging.Level/SEVERE @l_message @l_exception))
+                (JR/invoke (JR/fget this :logger) :jm_log_3 java.util.logging.Level/SEVERE @l_message l_exception))
                 (do
                 (JR/invoke (JR/fget this :logger) :jm_log_2 java.util.logging.Level/INFO @l_message))))
             (catch :default jt (let [je (JR/caught jt)] (cond

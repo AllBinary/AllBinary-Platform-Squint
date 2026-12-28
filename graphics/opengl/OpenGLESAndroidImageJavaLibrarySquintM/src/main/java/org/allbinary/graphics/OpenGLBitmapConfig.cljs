@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_bitmapConfig]
-  (let [ l_bitmapConfig (volatile! p_bitmapConfig)]
+  (let [ l_bitmapConfig p_bitmapConfig]
     nil (jinitfields this)
-        (JR/fset this :bitmapConfig @l_bitmapConfig))
+        (JR/fset this :bitmapConfig l_bitmapConfig))
   this)
 
 (defn jnew_1 [p_bitmapConfig ]

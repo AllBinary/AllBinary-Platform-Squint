@@ -40,9 +40,9 @@
 
     
 (defn jinit_1 [this p_maxGravityActionIndex]
-  (let [ l_maxGravityActionIndex (volatile! p_maxGravityActionIndex)]
+  (let [ l_maxGravityActionIndex p_maxGravityActionIndex]
     (GameLayerBehavior/jinit_0 this) (jinitfields this)
-        (JR/fset this :maxGravityActionIndex @l_maxGravityActionIndex))
+        (JR/fset this :maxGravityActionIndex l_maxGravityActionIndex))
   this)
 
 (defn jnew_1 [p_maxGravityActionIndex ]
@@ -58,8 +58,8 @@
 
     
 (defn jm_land_1 [this p_velocityProperties]
-  (let [ l_velocityProperties (volatile! p_velocityProperties)]
-        (JR/invoke (JR/invoke @l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_setint_1 0)
+  (let [ l_velocityProperties p_velocityProperties]
+        (JR/invoke (JR/invoke l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_setint_1 0)
         (JR/invoke this :jm_landReset_0)))
 (JR/signature 'TopViewGameLayerBehavior :jm_land_1 "Lorg/allbinary/game/physics/velocity/VelocityProperties;" 'jm_land_1)
 
@@ -73,14 +73,14 @@
 
     
 (defn jm_up_4 [this p_velocityProperties p_acceleration p_jumpBehavior p_accelerationMultiplier]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_acceleration (volatile! p_acceleration) l_jumpBehavior (volatile! p_jumpBehavior) l_accelerationMultiplier (volatile! p_accelerationMultiplier) l_acceleration2 (volatile! nil)]
+  (let [ l_velocityProperties p_velocityProperties l_acceleration p_acceleration l_jumpBehavior p_jumpBehavior l_accelerationMultiplier p_accelerationMultiplier l_acceleration2 (volatile! nil)]
         (if (not (JR/fget this :isJumpOver))
             (do
             (if (< (JR/fget this :gravityActionIndex) (JR/fget this :maxGravityActionIndex))
                 (do
-                (vreset! l_acceleration2 (JR/imul (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_acceleration :jm_getForward_0)))) @l_accelerationMultiplier))
-                (JR/invoke (JR/invoke @l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_addint_1 @l_acceleration2)
-                (JR/invoke @l_velocityProperties :jm_limitXYToForwardAndReverseMaxVelocity_0)
+                (vreset! l_acceleration2 (JR/imul (int (JR/unchecked-negate (JR/c2i (JR/invoke l_acceleration :jm_getForward_0)))) l_accelerationMultiplier))
+                (JR/invoke (JR/invoke l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_addint_1 @l_acceleration2)
+                (JR/invoke l_velocityProperties :jm_limitXYToForwardAndReverseMaxVelocity_0)
                 (JR/finc this :gravityActionIndex 1 :int false))
                 (do
                 nil)))
@@ -88,14 +88,14 @@
             nil))
         (if (JR/fget this :isJumpAction)
             (do
-            (JR/invoke @l_jumpBehavior :jm_process_0)
+            (JR/invoke l_jumpBehavior :jm_process_0)
             (JR/fset this :isJumpAction false)))))
 (JR/signature 'TopViewGameLayerBehavior :jm_up_4 "Lorg/allbinary/game/physics/velocity/VelocityProperties;Lorg/allbinary/game/physics/acceleration/BasicAccelerationProperties;Lorg/allbinary/game/behavior/topview/InitialJumpBehavior;I" 'jm_up_4)
 
     
 (defn jm_inputFrames_1 [this p_velocityProperties]
-  (let [ l_velocityProperties (volatile! p_velocityProperties)]
-        (if (and (> (JR/fget this :gravityActionIndex) 0) (> (JR/invoke (JR/invoke @l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_getUnscaled_0) 0))
+  (let [ l_velocityProperties p_velocityProperties]
+        (if (and (> (JR/fget this :gravityActionIndex) 0) (> (JR/invoke (JR/invoke l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_getUnscaled_0) 0))
             (do
             (JR/fset this :isJumpOver true)))))
 (JR/signature 'TopViewGameLayerBehavior :jm_inputFrames_1 "Lorg/allbinary/game/physics/velocity/VelocityProperties;" 'jm_inputFrames_1)

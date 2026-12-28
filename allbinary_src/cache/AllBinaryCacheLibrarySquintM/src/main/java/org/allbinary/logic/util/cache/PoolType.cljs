@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_cacheType]
-  (let [ l_cacheType (volatile! p_cacheType)]
+  (let [ l_cacheType p_cacheType]
     nil (jinitfields this)
-        (JR/fset this :cacheType @l_cacheType))
+        (JR/fset this :cacheType l_cacheType))
   this)
 
 (defn jnew_1 [p_cacheType ]

@@ -37,10 +37,10 @@
 
     
 (defn jinit_3 [this p_name p_path p_lastFrame]
-  (let [ l_name (volatile! p_name) l_path (volatile! p_path) l_lastFrame (volatile! p_lastFrame)]
-        (GenericProfileDataWorkerType/jinit_1 this @l_name) (jinitfields this)
-        (JR/invoke this :jm_setPath_1 @l_path)
-        (JR/invoke this :jm_setLastFrame_1 @l_lastFrame))
+  (let [ l_name p_name l_path p_path l_lastFrame p_lastFrame]
+        (GenericProfileDataWorkerType/jinit_1 this l_name) (jinitfields this)
+        (JR/invoke this :jm_setPath_1 l_path)
+        (JR/invoke this :jm_setLastFrame_1 l_lastFrame))
   this)
 
 (defn jnew_3 [p_name p_path p_lastFrame ]
@@ -53,8 +53,8 @@
 
     
 (defn jm_setPath_1 [this p_path]
-  (let [ l_path (volatile! p_path)]
-        (JR/fset this :path @l_path)))
+  (let [ l_path p_path]
+        (JR/fset this :path l_path)))
 (JR/signature 'SavedCaptureGenericProfileDataWorkerType :jm_setPath_1 "Ljava/lang/String;" 'jm_setPath_1)
 
     
@@ -64,8 +64,8 @@
 
     
 (defn jm_setLastFrame_1 [this p_lastFrame]
-  (let [ l_lastFrame (volatile! p_lastFrame)]
-        (JR/fset this :lastFrame @l_lastFrame)))
+  (let [ l_lastFrame p_lastFrame]
+        (JR/fset this :lastFrame l_lastFrame)))
 (JR/signature 'SavedCaptureGenericProfileDataWorkerType :jm_setLastFrame_1 "I" 'jm_setLastFrame_1)
 
 

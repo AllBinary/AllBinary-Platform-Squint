@@ -53,13 +53,13 @@
 
     
 (defn jm_add_2 [this p_command p_url]
-  (let [ l_command (volatile! p_command) l_url (volatile! p_url)]
-        (JR/invoke (JR/fget this :hashtable) :jm_put_2 @l_command @l_url)))
+  (let [ l_command p_command l_url p_url]
+        (JR/invoke (JR/fget this :hashtable) :jm_put_2 l_command l_url)))
 (JR/signature 'CommandUriAction :jm_add_2 "Ljavax/microedition/lcdui/Command;Ljava/lang/String;" 'jm_add_2)
 
     
 (defn jm_process_1 [this p_command]
-  (let [ l_command (volatile! p_command) l_e (volatile! nil)]
+  (let [ l_command p_command l_e (volatile! nil)]
         (try (do
             nil)
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -69,8 +69,8 @@
 
     
 (defn jm_getIntent_1 [this p_command]
-  (let [ l_command (volatile! p_command) l_url (volatile! nil)]
-        (vreset! l_url (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_command))
+  (let [ l_command p_command l_url (volatile! nil)]
+        (vreset! l_url (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_command))
         (JR/fget this :intent)))
 (JR/signature 'CommandUriAction :jm_getIntent_1 "Ljavax/microedition/lcdui/Command;" 'jm_getIntent_1)
 

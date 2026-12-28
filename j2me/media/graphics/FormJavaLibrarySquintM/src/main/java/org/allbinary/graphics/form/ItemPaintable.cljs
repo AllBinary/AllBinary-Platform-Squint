@@ -38,7 +38,7 @@
 
     
 (defn jm_paint_4 [this p_graphics p_currentIndex p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_currentIndex (volatile! p_currentIndex) l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_graphics p_graphics l_currentIndex p_currentIndex l_x p_x l_y p_y]
         nil))
 (JR/signature 'ItemPaintable :jm_paint_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paint_4)
 

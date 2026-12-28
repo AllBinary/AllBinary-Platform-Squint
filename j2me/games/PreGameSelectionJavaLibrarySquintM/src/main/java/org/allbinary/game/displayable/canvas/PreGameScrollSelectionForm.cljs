@@ -31,8 +31,8 @@
 
     
 (defn jinit_5 [this p_title p_items p_formPaintableFactory p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_title (volatile! p_title) l_items (volatile! p_items) l_formPaintableFactory (volatile! p_formPaintableFactory) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (ScrollCurrentSelectionForm/jinit_8 this @l_title @l_items @l_formPaintableFactory 0 3 false @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this))
+  (let [ l_title p_title l_items p_items l_formPaintableFactory p_formPaintableFactory l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (ScrollCurrentSelectionForm/jinit_8 this l_title l_items l_formPaintableFactory 0 3 false l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this))
   this)
 
 (defn jnew_5 [p_title p_items p_formPaintableFactory p_backgroundBasicColor p_foregroundBasicColor ]
@@ -40,8 +40,8 @@
 
     
 (defn jm_init_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
-        (JR/invoke-super 'ScrollCurrentSelectionForm this :jm_init_2 @l_rectangle (JR/fget (JR/scall 'FormTypeFactory :jm_getInstance_0) :TEMP_HORIZONTAL_FORM))))
+  (let [ l_rectangle p_rectangle]
+        (JR/invoke-super 'ScrollCurrentSelectionForm this :jm_init_2 l_rectangle (JR/fget (JR/scall 'FormTypeFactory :jm_getInstance_0) :TEMP_HORIZONTAL_FORM))))
 (JR/signature 'PreGameScrollSelectionForm :jm_init_1 "Lorg/allbinary/graphics/Rectangle;" 'jm_init_1)
 
 

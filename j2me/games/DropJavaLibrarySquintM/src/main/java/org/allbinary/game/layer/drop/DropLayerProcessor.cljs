@@ -50,7 +50,7 @@
 
     
 (defn jm_process_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_list (volatile! nil) l_size (volatile! nil) l_layerInterface (volatile! nil) l_dropLayerInterface (volatile! nil) l_index (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_list (volatile! nil) l_size (volatile! nil) l_layerInterface (volatile! nil) l_dropLayerInterface (volatile! nil) l_index (volatile! nil)]
         (vreset! l_list (JR/invoke this :jm_getList_0))
         (vreset! l_size (JR/invoke @l_list :jm_size_0))
         (vreset! l_layerInterface nil)
@@ -60,7 +60,7 @@
             (vreset! l_layerInterface (JR/aget* (JR/fget @l_list :objectArray) @l_index))
             (vreset! l_dropLayerInterface @l_layerInterface)
             (vreset! l_layerInterface (JR/invoke @l_dropLayerInterface :jm_getDroppedLayer_0))
-            (JR/invoke @l_allBinaryLayerManager :jm_append_1 @l_layerInterface)))
+            (JR/invoke l_allBinaryLayerManager :jm_append_1 @l_layerInterface)))
         (JR/invoke @l_list :jm_clear_0)))
 (JR/signature 'DropLayerProcessor :jm_process_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_process_1)
 

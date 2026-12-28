@@ -38,11 +38,11 @@
 
     
 (defn jm_toString_1 [p_floats]
-  (let [this nil l_floats (volatile! p_floats) l_stringBuffer (volatile! nil) l_index (volatile! nil)]
+  (let [this nil l_floats p_floats l_stringBuffer (volatile! nil) l_index (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (do (vreset! l_index 0)
-            (JR/jfor false false (< @l_index (JR/alen @l_floats)) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke @l_stringBuffer :jm_appendfloat_1 (JR/aget* @l_floats @l_index))))
+            (JR/jfor false false (< @l_index (JR/alen l_floats)) (do (JR/vinc l_index 1 :int false))
+            (JR/invoke @l_stringBuffer :jm_appendfloat_1 (JR/aget* l_floats @l_index))))
         (JR/to-string-of @l_stringBuffer)))
 
 

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_categoryPropertiesInterface]
-  (let [ l_categoryPropertiesInterface (volatile! p_categoryPropertiesInterface)]
+  (let [ l_categoryPropertiesInterface p_categoryPropertiesInterface]
     nil (jinitfields this)
-        (JR/fset this :categoryPropertiesInterface @l_categoryPropertiesInterface))
+        (JR/fset this :categoryPropertiesInterface l_categoryPropertiesInterface))
   this)
 
 (defn jnew_1 [p_categoryPropertiesInterface ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_categoryNode (volatile! nil) l_newCategoryNode (volatile! nil)]
-        (vreset! l_categoryNode (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME)))
+  (let [ l_document p_document l_categoryNode (volatile! nil) l_newCategoryNode (volatile! nil)]
+        (vreset! l_categoryNode (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME)))
         (vreset! l_newCategoryNode @l_categoryNode)
         (JR/invoke @l_newCategoryNode :jm_setAttribute_2 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :LABEL) (JR/invoke (JR/fget this :categoryPropertiesInterface) :jm_getValue_0))
         @l_categoryNode))

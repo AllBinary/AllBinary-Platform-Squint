@@ -52,13 +52,13 @@
 
     
 (defn jm_damage_2 [this p_damage p_damageType]
-  (let [ l_damage (volatile! p_damage) l_damageType (volatile! p_damageType)]
+  (let [ l_damage p_damage l_damageType p_damageType]
         nil))
 (JR/signature 'DamageableBaseBehavior :jm_damage_2 "II" 'jm_damage_2)
 
     
 (defn jm_getDamage_1 [this p_damageType]
-  (let [ l_damageType (volatile! p_damageType)]
+  (let [ l_damageType p_damageType]
         6000))
 (JR/signature 'DamageableBaseBehavior :jm_getDamage_1 "I" 'jm_getDamage_1)
 

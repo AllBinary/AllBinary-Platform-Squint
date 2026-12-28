@@ -84,10 +84,10 @@
 
     
 (defn jinit_2 [this p_label p_node]
-  (let [ l_label (volatile! p_label) l_node (volatile! p_node)]
-        (JR/jsuper-init this 'javax.swing.tree.DefaultMutableTreeNode [@l_label]) (jinitfields this)
-        (JR/invoke this :jm_init_0)
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Label: ") (JR/s @l_label)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))
+  (let [ l_label p_label l_node p_node]
+        (JR/jsuper-init this 'javax.swing.tree.DefaultMutableTreeNode [l_label]) (jinitfields this)
+        (ProfileActionScriptItem/jm_init_0 this)
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Label: ") (JR/s l_label)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))
   this)
 
 (defn jnew_2 [p_label p_node ]
@@ -95,10 +95,10 @@
 
     
 (defn jinit_1 [this p_label]
-  (let [ l_label (volatile! p_label)]
-        (JR/jsuper-init this 'javax.swing.tree.DefaultMutableTreeNode [@l_label]) (jinitfields this)
-        (JR/invoke this :jm_init_0)
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Label: ") (JR/s @l_label)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))
+  (let [ l_label p_label]
+        (JR/jsuper-init this 'javax.swing.tree.DefaultMutableTreeNode [l_label]) (jinitfields this)
+        (ProfileActionScriptItem/jm_init_0 this)
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Label: ") (JR/s l_label)) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))
   this)
 
 (defn jnew_1 [p_label ]
@@ -117,7 +117,7 @@
 
     
 (defn jm_process_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
+  (let [ l_frame p_frame]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'ProfileActionScriptItem :jm_process_1 "Ljava/lang/Long;" 'jm_process_1)
 
@@ -133,16 +133,16 @@
 
     
 (defn jm_actionPerformed_1 [this p_actionEvent]
-  (let [ l_actionEvent (volatile! p_actionEvent)]
-        (if (== (JR/invoke (JR/invoke @l_actionEvent :jm_getActionCommand_0) :jm_compareTo_1 (ProfileActionScriptItem/jstatic_EDIT)) 0)
+  (let [ l_actionEvent p_actionEvent]
+        (if (== (JR/invoke (JR/invoke l_actionEvent :jm_getActionCommand_0) :jm_compareTo_1 (ProfileActionScriptItem/jstatic_EDIT)) 0)
             (do
             (JR/invoke this :jm_showDialog_0)))))
 (JR/signature 'ProfileActionScriptItem :jm_actionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_actionPerformed_1)
 
     
 (defn jm_setJPopupMenu_1 [this p_jPopupMenu]
-  (let [ l_jPopupMenu (volatile! p_jPopupMenu)]
-        (JR/fset this :jPopupMenu @l_jPopupMenu)))
+  (let [ l_jPopupMenu p_jPopupMenu]
+        (JR/fset this :jPopupMenu l_jPopupMenu)))
 (JR/signature 'ProfileActionScriptItem :jm_setJPopupMenu_1 "Ljavax/swing/JPopupMenu;" 'jm_setJPopupMenu_1)
 
 

@@ -31,7 +31,7 @@
 
     
 (defn jinit_1 [this p_max]
-  (let [ l_max (volatile! p_max)]
+  (let [ l_max p_max]
     (PathFindingNodeCostInfoFactoryBase/jinit_0 this) (jinitfields this)
         nil)
   this)
@@ -41,15 +41,15 @@
 
     
 (defn jm_create_5 [this p_geographicMapInterface p_goingToGeographicMapCellPosition p_geographicMapCellPosition p_costFromStart p_costToEnd]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_goingToGeographicMapCellPosition (volatile! p_goingToGeographicMapCellPosition) l_geographicMapCellPosition (volatile! p_geographicMapCellPosition) l_costFromStart (volatile! p_costFromStart) l_costToEnd (volatile! p_costToEnd)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_goingToGeographicMapCellPosition p_goingToGeographicMapCellPosition l_geographicMapCellPosition p_geographicMapCellPosition l_costFromStart p_costFromStart l_costToEnd p_costToEnd]
         nil))
 (JR/signature 'PathFindingNodeCostInfoFactory :jm_create_5 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;JJ" 'jm_create_5)
 
     
 (defn jm_getTotalCost_3 [this p_geographicMapInterface p_comingFromGeographicMapCellPosition p_geographicMapCellPosition]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_comingFromGeographicMapCellPosition (volatile! p_comingFromGeographicMapCellPosition) l_geographicMapCellPosition (volatile! p_geographicMapCellPosition) l_geographicMapCellType (volatile! nil) l_geographicMapCellType2 (volatile! nil) l_raceTrackGeographicMapCellType (volatile! nil) l_raceTrackGeographicMapCellType2 (volatile! nil)]
-        (vreset! l_geographicMapCellType (JR/invoke @l_geographicMapInterface :jm_getCellTypeAt_1 @l_comingFromGeographicMapCellPosition))
-        (vreset! l_geographicMapCellType2 (JR/invoke @l_geographicMapInterface :jm_getCellTypeAt_1 @l_geographicMapCellPosition))
+  (let [ l_geographicMapInterface p_geographicMapInterface l_comingFromGeographicMapCellPosition p_comingFromGeographicMapCellPosition l_geographicMapCellPosition p_geographicMapCellPosition l_geographicMapCellType (volatile! nil) l_geographicMapCellType2 (volatile! nil) l_raceTrackGeographicMapCellType (volatile! nil) l_raceTrackGeographicMapCellType2 (volatile! nil)]
+        (vreset! l_geographicMapCellType (JR/invoke l_geographicMapInterface :jm_getCellTypeAt_1 l_comingFromGeographicMapCellPosition))
+        (vreset! l_geographicMapCellType2 (JR/invoke l_geographicMapInterface :jm_getCellTypeAt_1 l_geographicMapCellPosition))
         (vreset! l_raceTrackGeographicMapCellType @l_geographicMapCellType)
         (vreset! l_raceTrackGeographicMapCellType2 @l_geographicMapCellType2)
         (JR/unchecked-add (JR/invoke @l_raceTrackGeographicMapCellType :jm_getTravelCost_0) (JR/invoke @l_raceTrackGeographicMapCellType2 :jm_getTravelCost_0))))

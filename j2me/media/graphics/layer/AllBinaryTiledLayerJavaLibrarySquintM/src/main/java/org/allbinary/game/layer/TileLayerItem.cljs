@@ -32,9 +32,9 @@
 
     
 (defn jinit_6 [this p_label p_tiledLayer p_layout p_altText p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_label (volatile! p_label) l_tiledLayer (volatile! p_tiledLayer) l_layout (volatile! p_layout) l_altText (volatile! p_altText) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (ABCustomItem/jinit_3 this @l_label @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this)
-        (JR/fset this :tiledLayer @l_tiledLayer))
+  (let [ l_label p_label l_tiledLayer p_tiledLayer l_layout p_layout l_altText p_altText l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (ABCustomItem/jinit_3 this l_label l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this)
+        (JR/fset this :tiledLayer l_tiledLayer))
   this)
 
 (defn jnew_6 [p_label p_tiledLayer p_layout p_altText p_backgroundBasicColor p_foregroundBasicColor ]
@@ -42,7 +42,7 @@
 
     
 (defn jm_setOwner_1 [this p_owner]
-  (let [ l_owner (volatile! p_owner)]
+  (let [ l_owner p_owner]
         nil))
 (JR/signature 'TileLayerItem :jm_setOwner_1 "Ljavax/microedition/lcdui/Screen;" 'jm_setOwner_1)
 
@@ -68,26 +68,26 @@
 
     
 (defn jm_getPrefContentHeight_1 [this p_width]
-  (let [ l_width (volatile! p_width)]
+  (let [ l_width p_width]
         (JR/invoke (JR/fget this :tiledLayer) :jm_getHeight_0)))
 (JR/signature 'TileLayerItem :jm_getPrefContentHeight_1 "I" 'jm_getPrefContentHeight_1)
 
     
 (defn jm_getPrefContentWidth_1 [this p_height]
-  (let [ l_height (volatile! p_height)]
+  (let [ l_height p_height]
         (JR/invoke (JR/fget this :tiledLayer) :jm_getWidth_0)))
 (JR/signature 'TileLayerItem :jm_getPrefContentWidth_1 "I" 'jm_getPrefContentWidth_1)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/fget this :tiledLayer) :jm_setPosition_3 @l_x @l_y (JR/invoke (JR/fget this :tiledLayer) :jm_getZP_0))
-        (JR/invoke (JR/fget this :tiledLayer) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke (JR/fget this :tiledLayer) :jm_setPosition_3 l_x l_y (JR/invoke (JR/fget this :tiledLayer) :jm_getZP_0))
+        (JR/invoke (JR/fget this :tiledLayer) :jm_paint_1 l_graphics)))
 (JR/signature 'TileLayerItem :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paintUnselected_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
         nil))
 (JR/signature 'TileLayerItem :jm_paintUnselected_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintUnselected_3)
 

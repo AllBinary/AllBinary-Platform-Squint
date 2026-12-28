@@ -44,11 +44,11 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_indexPropertyValueHashMap (volatile! nil) l_cssPropertyNodeVector (volatile! nil) l_size (volatile! nil) l_cssPropertyValueNode (volatile! nil) l_valueNode (volatile! nil) l_propertyValue (volatile! nil) l_indexNode (volatile! nil) l_indexValue (volatile! nil) l_index (volatile! nil) l_size2 (volatile! nil) l_indexInt (volatile! nil)]
+  (let [ l_node p_node l_indexPropertyValueHashMap (volatile! nil) l_cssPropertyNodeVector (volatile! nil) l_size (volatile! nil) l_cssPropertyValueNode (volatile! nil) l_valueNode (volatile! nil) l_propertyValue (volatile! nil) l_indexNode (volatile! nil) l_indexValue (volatile! nil) l_index (volatile! nil) l_size2 (volatile! nil) l_indexInt (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_indexPropertyValueHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (JR/fset this :propertyValueVector (BasicArrayListD/jnew_0))
-        (vreset! l_cssPropertyNodeVector (JR/scall 'DomSearchHelper :jm_getAllNodes_2 (JR/fget (JR/scall 'CssPropertyValueData :jm_getInstance_0) :NAME) (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_cssPropertyNodeVector (JR/scall 'DomSearchHelper :jm_getAllNodes_2 (JR/fget (JR/scall 'CssPropertyValueData :jm_getInstance_0) :NAME) (JR/invoke l_node :jm_getChildNodes_0)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :STYLE))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Number Of Properties: ") (JR/s (JR/invoke @l_cssPropertyNodeVector :jm_size_0))) this "CssProperties()")))
@@ -97,12 +97,12 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil)]
+  (let [ l_document p_document l_hashMap (volatile! nil)]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
             (vreset! l_hashMap (JR/invoke this :jm_toHashMap_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "CssPropertyValues HashMap: ") (JR/s (JR/to-string-of @l_hashMap))) this "toXmlNode()")))
-        (JR/scall 'ModDomHelper :jm_createNameValueIndexNodes_4 @l_document (JR/fget (JR/scall 'CssPropertyData :jm_getInstance_0) :VALUES) (JR/fget (JR/scall 'CssPropertyValueData :jm_getInstance_0) :NAME) (JR/fget this :propertyValueVector))))
+        (JR/scall 'ModDomHelper :jm_createNameValueIndexNodes_4 l_document (JR/fget (JR/scall 'CssPropertyData :jm_getInstance_0) :VALUES) (JR/fget (JR/scall 'CssPropertyValueData :jm_getInstance_0) :NAME) (JR/fget this :propertyValueVector))))
 (JR/signature 'CssPropertyValues :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
 

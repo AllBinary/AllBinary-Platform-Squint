@@ -40,23 +40,23 @@
 
     
 (defn jm_init_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
+  (let [ l_abeClientInformation p_abeClientInformation]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :INIT))
         (JR/scall 'PCKeyFactory :jm_getInstance_0)
         (JR/scall 'TouchMotionGestureFactory :jm_getInstance_0)
         (JR/scall 'TrackballMotionGestureFactory :jm_getInstance_0)
         (JR/scall 'BasicTouchInputFactory :jm_getInstance_0)
-        (JR/invoke-super 'PersistentInputMapping this :jm_init_1 @l_abeClientInformation)
+        (JR/invoke-super 'PersistentInputMapping this :jm_init_1 l_abeClientInformation)
         (if (or (== (JR/invoke this :jm_getTotalMapped_0) 0) (JR/invoke this :jm_isDefaultNew_0))
             (do
             (JR/invoke (JR/invoke this :jm_getInputMapping_0) :jm_addMapping_1 (JR/invoke this :jm_getDefault_0))
-            (JR/invoke this :jm_save_1 @l_abeClientInformation)))))
+            (JR/invoke this :jm_save_1 l_abeClientInformation)))))
 (JR/signature 'PCGameInputMapping :jm_init_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_init_1)
 
     
 (defn jm_isDelete_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (if (JR/eq @l_input (JR/fget (JR/scall 'PCKeyFactory :jm_getInstance_0) :DEL))
+  (let [ l_input p_input]
+        (if (JR/eq l_input (JR/fget (JR/scall 'PCKeyFactory :jm_getInstance_0) :DEL))
             (do
             true)
             (do
@@ -65,7 +65,7 @@
 
     
 (defn jm_isSystemInput_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
+  (let [ l_input p_input]
         false))
 (JR/signature 'PCGameInputMapping :jm_isSystemInput_1 "Lorg/allbinary/game/input/Input;" 'jm_isSystemInput_1)
 

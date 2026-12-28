@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_progressCanvas]
-  (let [ l_progressCanvas (volatile! p_progressCanvas)]
+  (let [ l_progressCanvas p_progressCanvas]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :progressCanvas @l_progressCanvas))
+        (JR/fset this :progressCanvas l_progressCanvas))
   this)
 
 (defn jnew_1 [p_progressCanvas ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :progressCanvas) :jm_paint2_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :progressCanvas) :jm_paint2_1 l_graphics)))
 (JR/signature 'ProgressPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

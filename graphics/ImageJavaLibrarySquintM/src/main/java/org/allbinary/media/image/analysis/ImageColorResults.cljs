@@ -55,8 +55,8 @@
 
     
 (defn jm_setColorRange_1 [this p_colorRange]
-  (let [ l_colorRange (volatile! p_colorRange)]
-        (JR/fset this :colorRange @l_colorRange)))
+  (let [ l_colorRange p_colorRange]
+        (JR/fset this :colorRange l_colorRange)))
 (JR/signature 'ImageColorResults :jm_setColorRange_1 "Lorg/allbinary/media/image/analysis/ColorRange;" 'jm_setColorRange_1)
 
     
@@ -66,8 +66,8 @@
 
     
 (defn jm_setColorAverage_1 [this p_colorAverage]
-  (let [ l_colorAverage (volatile! p_colorAverage)]
-        (JR/fset this :colorAverage @l_colorAverage)))
+  (let [ l_colorAverage p_colorAverage]
+        (JR/fset this :colorAverage l_colorAverage)))
 (JR/signature 'ImageColorResults :jm_setColorAverage_1 "Lorg/allbinary/media/image/analysis/ColorAverage;" 'jm_setColorAverage_1)
 
 

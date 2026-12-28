@@ -46,14 +46,14 @@
 
     
 (defn jm_setCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
-        (JR/fset this :command @l_command)))
+  (let [ l_command p_command]
+        (JR/fset this :command l_command)))
 (JR/signature 'StoreFrontTag :jm_setCommand_1 "Ljava/lang/String;" 'jm_setCommand_1)
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :storeName l_value)))
 (JR/signature 'StoreFrontTag :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
@@ -102,10 +102,10 @@
                 (JR/invoke (JR/fget this :propertiesHashMap) :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/fget this :storeName))
                 (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'GLOBALS2 "GETCURRENTLOCATION")) 0)
                     (do
-                    (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_getCurrentLocation_0)))
+                    (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (StoreFrontTag/jm_getCurrentLocation_0 this)))
                     (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'GLOBALS2 "GETCURRENTHOMELOCATION")) 0)
                     (do
-                    (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_getCurrentHomeLocation_0)))))))
+                    (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (StoreFrontTag/jm_getCurrentHomeLocation_0 this)))))))
             (JR/jreturn (JR/sget 'StoreFrontTag "SKIP_BODY")))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'LicensingException) (do (vreset! l_e je)

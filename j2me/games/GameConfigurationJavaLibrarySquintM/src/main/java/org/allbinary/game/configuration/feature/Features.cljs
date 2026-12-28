@@ -53,7 +53,7 @@
     nil (jinitfields this)
         (JR/fset this :list (BasicArrayListD/jnew_0))
         (JR/fset this :defaultList (BasicArrayListD/jnew_0))
-        (JR/invoke this :jm_init_0))
+        (Features/jm_init_0 this))
   this)
 
 (defn jnew_0 []
@@ -61,39 +61,39 @@
 
     
 (defn jm_addDefault_1 [this p_gameFeature]
-  (let [ l_gameFeature (volatile! p_gameFeature)]
-        (JR/invoke this :jm_add_1 @l_gameFeature)
-        (if (not (JR/invoke (JR/fget this :defaultList) :jm_contains_1 @l_gameFeature))
+  (let [ l_gameFeature p_gameFeature]
+        (JR/invoke this :jm_add_1 l_gameFeature)
+        (if (not (JR/invoke (JR/fget this :defaultList) :jm_contains_1 l_gameFeature))
             (do
-            (JR/invoke (JR/fget this :defaultList) :jm_add_1 @l_gameFeature)))))
+            (JR/invoke (JR/fget this :defaultList) :jm_add_1 l_gameFeature)))))
 (JR/signature 'Features :jm_addDefault_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_addDefault_1)
 
     
 (defn jm_add_1 [this p_gameFeature]
-  (let [ l_gameFeature (volatile! p_gameFeature)]
-        (if (not (JR/invoke (JR/fget this :list) :jm_contains_1 @l_gameFeature))
+  (let [ l_gameFeature p_gameFeature]
+        (if (not (JR/invoke (JR/fget this :list) :jm_contains_1 l_gameFeature))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 (JR/to-string-of @l_gameFeature))) this (JR/fget (JR/fget this :commonStrings) :ADD))
-            (JR/invoke (JR/fget this :list) :jm_add_1 @l_gameFeature)
-            (JR/invoke (JR/scall 'GameFeatureEventHandler :jm_getInstance_0) :jm_fireEvent_1 (GameFeatureEvent/jnew_2 @l_gameFeature (JR/to-string-of @l_gameFeature)))))))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 (JR/to-string-of l_gameFeature))) this (JR/fget (JR/fget this :commonStrings) :ADD))
+            (JR/invoke (JR/fget this :list) :jm_add_1 l_gameFeature)
+            (JR/invoke (JR/scall 'GameFeatureEventHandler :jm_getInstance_0) :jm_fireEvent_1 (GameFeatureEvent/jnew_2 l_gameFeature (JR/to-string-of l_gameFeature)))))))
 (JR/signature 'Features :jm_add_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_add_1)
 
     
 (defn jm_removeDefault_1 [this p_gameFeature]
-  (let [ l_gameFeature (volatile! p_gameFeature)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 (JR/to-string-of @l_gameFeature))) this "removeDefault")
-        (JR/invoke this :jm_remove_1 @l_gameFeature)
-        (JR/invoke (JR/fget this :defaultList) :jm_remove_1 @l_gameFeature)))
+  (let [ l_gameFeature p_gameFeature]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 (JR/to-string-of l_gameFeature))) this "removeDefault")
+        (JR/invoke this :jm_remove_1 l_gameFeature)
+        (JR/invoke (JR/fget this :defaultList) :jm_remove_1 l_gameFeature)))
 (JR/signature 'Features :jm_removeDefault_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_removeDefault_1)
 
     
 (defn jm_remove_1 [this p_gameFeature]
-  (let [ l_gameFeature (volatile! p_gameFeature)]
-        (if (JR/invoke (JR/fget this :list) :jm_contains_1 @l_gameFeature)
+  (let [ l_gameFeature p_gameFeature]
+        (if (JR/invoke (JR/fget this :list) :jm_contains_1 l_gameFeature)
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :REMOVE))
-            (JR/invoke (JR/fget this :list) :jm_remove_1 @l_gameFeature)
-            (JR/invoke (JR/scall 'GameFeatureEventHandler :jm_getInstance_0) :jm_fireEvent_1 (GameFeatureEvent/jnew_2 @l_gameFeature (JR/to-string-of @l_gameFeature)))))))
+            (JR/invoke (JR/fget this :list) :jm_remove_1 l_gameFeature)
+            (JR/invoke (JR/scall 'GameFeatureEventHandler :jm_getInstance_0) :jm_fireEvent_1 (GameFeatureEvent/jnew_2 l_gameFeature (JR/to-string-of l_gameFeature)))))))
 (JR/signature 'Features :jm_remove_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_remove_1)
 
     
@@ -129,24 +129,24 @@
 
     
 (defn jm_isDefault_1 [this p_gameFeature]
-  (let [ l_gameFeature (volatile! p_gameFeature)]
-        (JR/invoke (JR/fget this :defaultList) :jm_contains_1 @l_gameFeature)))
+  (let [ l_gameFeature p_gameFeature]
+        (JR/invoke (JR/fget this :defaultList) :jm_contains_1 l_gameFeature)))
 (JR/signature 'Features :jm_isDefault_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_isDefault_1)
 
     
 (defn jm_isFeature_1 [this p_gameFeature]
-  (let [ l_gameFeature (volatile! p_gameFeature)]
-        (JR/invoke (JR/fget this :list) :jm_contains_1 @l_gameFeature)))
+  (let [ l_gameFeature p_gameFeature]
+        (JR/invoke (JR/fget this :list) :jm_contains_1 l_gameFeature)))
 (JR/signature 'Features :jm_isFeature_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_isFeature_1)
 
     
 (defn jm_toggle_1 [this p_gameFeature]
-  (let [ l_gameFeature (volatile! p_gameFeature)]
-        (if (JR/invoke this :jm_isFeature_1 @l_gameFeature)
+  (let [ l_gameFeature p_gameFeature]
+        (if (JR/invoke this :jm_isFeature_1 l_gameFeature)
             (do
-            (JR/invoke this :jm_remove_1 @l_gameFeature))
+            (JR/invoke this :jm_remove_1 l_gameFeature))
             (do
-            (JR/invoke this :jm_add_1 @l_gameFeature)))))
+            (JR/invoke this :jm_add_1 l_gameFeature)))))
 (JR/signature 'Features :jm_toggle_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_toggle_1)
 
 

@@ -33,10 +33,10 @@
 
     
 (defn jinit_1 [this p_clientInformationFactory]
-  (let [ l_clientInformationFactory (volatile! p_clientInformationFactory)]
+  (let [ l_clientInformationFactory p_clientInformationFactory]
     (AllBinaryMidlet/jinit_0 this) (jinitfields this)
         (JR/invoke this :jm_preInit_0)
-        (JR/fset this :abeClientInformation (JR/invoke @l_clientInformationFactory :jm_getInstance_0)))
+        (JR/fset this :abeClientInformation (JR/invoke l_clientInformationFactory :jm_getInstance_0)))
   this)
 
 (defn jnew_1 [p_clientInformationFactory ]
@@ -49,11 +49,11 @@
 
     
 (defn jm_exitProgress_1 [this p_isProgress]
-  (let [ l_isProgress (volatile! p_isProgress) l_processor (volatile! nil) l_primaryThreadPool (volatile! nil) l_runnable (volatile! nil) l_e2 (volatile! nil) l_e (volatile! nil)]
+  (let [ l_isProgress p_isProgress l_processor (volatile! nil) l_primaryThreadPool (volatile! nil) l_runnable (volatile! nil) l_e2 (volatile! nil) l_e (volatile! nil)]
         (vreset! l_processor (JR/invoke (JR/scall 'MidletExitProcessorFactory :jm_getInstance_0) :jm_getExitInstance_1 this))
         (try (do
             (vreset! l_primaryThreadPool (JR/scall 'PrimaryThreadPool :jm_getInstance_0))
-            (vreset! l_runnable (ExitRunnable/jnew_3 this @l_processor @l_isProgress))
+            (vreset! l_runnable (ExitRunnable/jnew_3 this @l_processor l_isProgress))
             (JR/invoke @l_primaryThreadPool :jm_runTask_1 @l_runnable))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

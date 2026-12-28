@@ -31,7 +31,7 @@
 
     
 (defn jinit_3 [this p_label p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_label (volatile! p_label) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
+  (let [ l_label p_label l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
     nil (jinitfields this)
         nil)
   this)
@@ -41,19 +41,19 @@
 
     
 (defn jm_setOwner_1 [this p_owner]
-  (let [ l_owner (volatile! p_owner)]
+  (let [ l_owner p_owner]
         nil))
 (JR/signature 'ABCustomItem :jm_setOwner_1 "Ljavax/microedition/lcdui/Screen;" 'jm_setOwner_1)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
         nil))
 (JR/signature 'ABCustomItem :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paintUnselected_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
         nil))
 (JR/signature 'ABCustomItem :jm_paintUnselected_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintUnselected_3)
 
@@ -69,7 +69,7 @@
 
     
 (defn jm_setLabel_1 [this p_label]
-  (let [ l_label (volatile! p_label)]
+  (let [ l_label p_label]
         nil))
 (JR/signature 'ABCustomItem :jm_setLabel_1 "Ljava/lang/String;" 'jm_setLabel_1)
 
@@ -80,7 +80,7 @@
 
     
 (defn jm_setHeight_1 [this p_height]
-  (let [ l_height (volatile! p_height)]
+  (let [ l_height p_height]
         nil))
 (JR/signature 'ABCustomItem :jm_setHeight_1 "I" 'jm_setHeight_1)
 
@@ -91,7 +91,7 @@
 
     
 (defn jm_setValue_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         nil))
 (JR/signature 'ABCustomItem :jm_setValue_1 "F" 'jm_setValue_1)
 
@@ -107,7 +107,7 @@
 
     
 (defn jm_preMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'ABCustomItem :jm_preMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_preMeasurement_1)
 

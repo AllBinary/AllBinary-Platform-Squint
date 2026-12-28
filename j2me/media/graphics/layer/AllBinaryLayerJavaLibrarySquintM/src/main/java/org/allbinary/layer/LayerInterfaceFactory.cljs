@@ -58,18 +58,18 @@
 
     
 (defn jm_getNexInstance_4 [this p_hashtable p_x p_y p_z]
-  (let [ l_hashtable (volatile! p_hashtable) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z) l_commonStrings (volatile! nil) l_typeInteger (volatile! nil) l_layerInterfaceFactoryInterface (volatile! nil)]
+  (let [ l_hashtable p_hashtable l_x p_x l_y p_y l_z p_z l_commonStrings (volatile! nil) l_typeInteger (volatile! nil) l_layerInterfaceFactoryInterface (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :HASHTABLE_LABEL)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_hashtable))) this (JR/fget @l_commonStrings :GET_INSTANCE))
-        (vreset! l_typeInteger (JR/invoke @l_hashtable :jm_get_1 (JR/sget 'Layer "ID")))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :HASHTABLE_LABEL)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 l_hashtable))) this (JR/fget @l_commonStrings :GET_INSTANCE))
+        (vreset! l_typeInteger (JR/invoke l_hashtable :jm_get_1 (JR/sget 'Layer "ID")))
         (vreset! l_layerInterfaceFactoryInterface (JR/aget* (JR/fget (JR/fget this :list) :objectArray) (int (JR/unchecked-subtract (JR/invoke @l_typeInteger :jm_intValue_0) 1))))
-        (JR/invoke @l_layerInterfaceFactoryInterface :jm_getNextInstance_4 @l_hashtable @l_x @l_y @l_z)))
+        (JR/invoke @l_layerInterfaceFactoryInterface :jm_getNextInstance_4 l_hashtable l_x l_y l_z)))
 (JR/signature 'LayerInterfaceFactory :jm_getNexInstance_4 "Lorg/allbinary/util/ABHashtable;III" 'jm_getNexInstance_4)
 
     
 (defn jm_add_1 [this p_layerInterfaceFactoryInterface]
-  (let [ l_layerInterfaceFactoryInterface (volatile! p_layerInterfaceFactoryInterface)]
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_layerInterfaceFactoryInterface)))
+  (let [ l_layerInterfaceFactoryInterface p_layerInterfaceFactoryInterface]
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_layerInterfaceFactoryInterface)))
 (JR/signature 'LayerInterfaceFactory :jm_add_1 "Lorg/allbinary/layer/LayerInterfaceFactoryInterface;" 'jm_add_1)
 
 

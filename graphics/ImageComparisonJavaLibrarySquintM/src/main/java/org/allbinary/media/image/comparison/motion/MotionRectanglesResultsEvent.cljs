@@ -33,10 +33,10 @@
 
     
 (defn jinit_3 [this p_anyType p_frame p_motionRectangles]
-  (let [ l_anyType (volatile! p_anyType) l_frame (volatile! p_frame) l_motionRectangles (volatile! p_motionRectangles)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this)
-        (JR/fset this :frame @l_frame)
-        (JR/invoke this :jm_setMotionRectangles_1 @l_motionRectangles))
+  (let [ l_anyType p_anyType l_frame p_frame l_motionRectangles p_motionRectangles]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this)
+        (JR/fset this :frame l_frame)
+        (JR/invoke this :jm_setMotionRectangles_1 l_motionRectangles))
   this)
 
 (defn jnew_3 [p_anyType p_frame p_motionRectangles ]
@@ -49,8 +49,8 @@
 
     
 (defn jm_setMotionRectangles_1 [this p_motionRectangles]
-  (let [ l_motionRectangles (volatile! p_motionRectangles)]
-        (JR/fset this :motionRectangles @l_motionRectangles)))
+  (let [ l_motionRectangles p_motionRectangles]
+        (JR/fset this :motionRectangles l_motionRectangles)))
 (JR/signature 'MotionRectanglesResultsEvent :jm_setMotionRectangles_1 "Lorg/allbinary/media/image/comparison/motion/MotionRectangles;" 'jm_setMotionRectangles_1)
 
     

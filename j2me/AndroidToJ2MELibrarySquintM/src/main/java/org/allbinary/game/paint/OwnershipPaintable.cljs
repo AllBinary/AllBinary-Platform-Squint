@@ -63,8 +63,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :COPYRIGHT_Y (JR/imul 2 (JR/invoke @l_font :jm_getHeight_0)))
         (JR/fset this :beginWidth (JR/ishr (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :COPYRIGHT)) 1))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
@@ -72,9 +72,9 @@
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/fset this :basicColor @l_basicColor)
-        (JR/fset this :color (JR/invoke @l_basicColor :jm_intValue_0))))
+  (let [ l_basicColor p_basicColor]
+        (JR/fset this :basicColor l_basicColor)
+        (JR/fset this :color (JR/invoke l_basicColor :jm_intValue_0))))
 (JR/signature 'OwnershipPaintable :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
@@ -84,12 +84,12 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_halfWidth (volatile! nil) l_height (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/fget this :color))
+  (let [ l_graphics p_graphics l_halfWidth (volatile! nil) l_height (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
+        (JR/invoke l_graphics :jm_setColor_1 (JR/fget this :color))
         (vreset! l_halfWidth (JR/invoke (JR/fget this :displayInfo) :jm_getLastHalfWidth_0))
         (vreset! l_height (JR/invoke (JR/fget this :displayInfo) :jm_getLastHeight_0))
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :COPYRIGHT) (int (JR/unchecked-subtract @l_halfWidth (JR/fget this :beginWidth))) (int (JR/unchecked-subtract @l_height (JR/fget this :COPYRIGHT_Y))) (JR/fget this :anchor))))
+        (JR/invoke l_graphics :jm_drawString_4 (JR/fget this :COPYRIGHT) (int (JR/unchecked-subtract @l_halfWidth (JR/fget this :beginWidth))) (int (JR/unchecked-subtract @l_height (JR/fget this :COPYRIGHT_Y))) (JR/fget this :anchor))))
 (JR/signature 'OwnershipPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

@@ -74,25 +74,25 @@
 
     
 (defn jm_loadFileAsList_3 [this p_inputStream p_max p_byteArray1]
-  (let [ l_inputStream (volatile! p_inputStream) l_max (volatile! p_max) l_byteArray1 (volatile! p_byteArray1)]
-        (JR/invoke this :jm_loadFileAsListReturnLine_4 @l_inputStream @l_max @l_byteArray1 0)))
+  (let [ l_inputStream p_inputStream l_max p_max l_byteArray1 p_byteArray1]
+        (JR/invoke this :jm_loadFileAsListReturnLine_4 l_inputStream l_max l_byteArray1 0)))
 (JR/signature 'SimpleFileUtil :jm_loadFileAsList_3 "Ljava/io/InputStream;I[B" 'jm_loadFileAsList_3)
 
     
 (defn jm_loadFileAsListReturnLine_4 [this p_inputStream p_max p_byteArray1 p_includeReturnLine]
-  (let [ l_inputStream (volatile! p_inputStream) l_max (volatile! p_max) l_byteArray1 (volatile! p_byteArray1) l_includeReturnLine (volatile! p_includeReturnLine) l_stringList (volatile! nil) l_byteArray (volatile! nil) l_outputStream2 (volatile! nil) l_e (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_startIndex (volatile! nil) l_returnLine (volatile! nil) l_s (volatile! nil)](JR/method
+  (let [ l_inputStream p_inputStream l_max p_max l_byteArray1 p_byteArray1 l_includeReturnLine p_includeReturnLine l_stringList (volatile! nil) l_byteArray (volatile! nil) l_outputStream2 (volatile! nil) l_e (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_startIndex (volatile! nil) l_returnLine (volatile! nil) l_s (volatile! nil)](JR/method
         (vreset! l_stringList (BasicArrayListD/jnew_0))
-        (if (nil? @l_inputStream)
+        (if (nil? l_inputStream)
             (do
             (JR/jreturn @l_stringList)))
         (vreset! l_byteArray (JR/fget (JR/fget this :nullUtil) :NULL_BYTE_ARRAY))
         (try (do
-            (vreset! l_outputStream2 (JR/jvm-new java.io.ByteArrayOutputStream @l_max))
-            (vreset! l_byteArray (JR/invoke (JR/fget this :streamUtil) :jm_getByteArray_3 @l_inputStream @l_outputStream2 @l_byteArray1))
-            (JR/invoke (JR/fget this :streamUtil) :jm_close_1 @l_inputStream))
+            (vreset! l_outputStream2 (JR/jvm-new java.io.ByteArrayOutputStream l_max))
+            (vreset! l_byteArray (JR/invoke (JR/fget this :streamUtil) :jm_getByteArray_3 l_inputStream @l_outputStream2 l_byteArray1))
+            (JR/invoke (JR/fget this :streamUtil) :jm_close_1 l_inputStream))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/invoke (JR/fget this :streamUtil) :jm_close_1 @l_inputStream)
+            (JR/invoke (JR/fget this :streamUtil) :jm_close_1 l_inputStream)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :ADD) @l_e)) :else (throw jt)))))
         (if (nil? @l_byteArray)
             (do
@@ -105,14 +105,14 @@
             (vreset! l_startIndex @l_index)
             (JR/jwhile false false (and (< @l_index (int (JR/unchecked-subtract @l_size 1))) (not (== (JR/aget* @l_byteArray @l_index) (JR/i8 \newline))))
                 (JR/vinc l_index 1 :int false))
-            (if (== @l_includeReturnLine 0)
+            (if (== l_includeReturnLine 0)
                 (do
                 (if (and (> @l_index 0) (== (JR/aget* @l_byteArray (int (JR/unchecked-subtract @l_index 1))) (JR/i8 \return)))
                     (do
                     (vreset! l_returnLine 1))
                     (do
                     (vreset! l_returnLine 0)))))
-            (vreset! l_s (JR/new-string @l_byteArray @l_startIndex (int (JR/unchecked-subtract (int (JR/unchecked-subtract (int (JR/unchecked-add @l_index @l_includeReturnLine)) @l_returnLine)) @l_startIndex))))
+            (vreset! l_s (JR/new-string @l_byteArray @l_startIndex (int (JR/unchecked-subtract (int (JR/unchecked-subtract (int (JR/unchecked-add @l_index l_includeReturnLine)) @l_returnLine)) @l_startIndex))))
             (JR/invoke @l_stringList :jm_add_1 @l_s)
             (JR/vinc l_index 1 :int false))
         @l_stringList)))
@@ -120,12 +120,12 @@
 
     
 (defn jm_createStringFromArrayOfStrings_1 [this p_stringArray]
-  (let [ l_stringArray (volatile! p_stringArray) l_stringMaker (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_stringArray p_stringArray l_stringMaker (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (vreset! l_stringMaker (StringMaker/jnew_0))
-        (vreset! l_size (JR/alen @l_stringArray))
+        (vreset! l_size (JR/alen l_stringArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke @l_stringMaker :jm_append_1 (JR/aget* @l_stringArray @l_index))))
+            (JR/invoke @l_stringMaker :jm_append_1 (JR/aget* l_stringArray @l_index))))
         (JR/to-string-of @l_stringMaker)))
 (JR/signature 'SimpleFileUtil :jm_createStringFromArrayOfStrings_1 "[Ljava/lang/String;" 'jm_createStringFromArrayOfStrings_1)
 

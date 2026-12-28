@@ -41,10 +41,10 @@
 
     
 (defn jm_viewAll_2_oLjava_lang_Object_Ljava_lang_String_ [p_anyType p_lineBreak]
-  (let [this nil l_anyType (volatile! p_anyType) l_lineBreak (volatile! p_lineBreak)]
-        (if (some? @l_anyType)
+  (let [this nil l_anyType p_anyType l_lineBreak p_lineBreak]
+        (if (some? l_anyType)
             (do
-            (ClassUtil/jm_viewAll_2 (JR/class-name @l_anyType) @l_lineBreak))
+            (ClassUtil/jm_viewAll_2 (JR/class-name l_anyType) l_lineBreak))
             (do
             "Object Null"))))
 
@@ -54,31 +54,31 @@
 
     
 (defn jm_viewAll_2_oLjava_lang_Class_Ljava_lang_String_ [p_myClass p_lineBreak]
-  (let [this nil l_myClass (volatile! p_myClass) l_lineBreak (volatile! p_lineBreak) l_stringBuffer (volatile! nil) l_classes (volatile! nil) l_index (volatile! nil)]
-        (if (some? @l_myClass)
+  (let [this nil l_myClass p_myClass l_lineBreak p_lineBreak l_stringBuffer (volatile! nil) l_classes (volatile! nil) l_index (volatile! nil)]
+        (if (some? l_myClass)
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
-            (vreset! l_classes (JR/invoke @l_myClass :jm_getClasses_0))
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_lineBreak)
+            (vreset! l_classes (JR/invoke l_myClass :jm_getClasses_0))
+            (JR/invoke @l_stringBuffer :jm_append_1 l_lineBreak)
             (JR/invoke @l_stringBuffer :jm_append_1 "Class: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_myClass :jm_getName_0))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_myClass :jm_getName_0))
             (JR/invoke @l_stringBuffer :jm_append_1 " uses ")
             (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/alen @l_classes))
             (JR/invoke @l_stringBuffer :jm_append_1 " other classes")
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_lineBreak)
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_lineBreak)
+            (JR/invoke @l_stringBuffer :jm_append_1 l_lineBreak)
+            (JR/invoke @l_stringBuffer :jm_append_1 l_lineBreak)
             (JR/invoke @l_stringBuffer :jm_append_1 "Classes: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_lineBreak)
+            (JR/invoke @l_stringBuffer :jm_append_1 l_lineBreak)
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index (JR/alen @l_classes)) (do (JR/vinc l_index 1 :int false))
                 (JR/invoke @l_stringBuffer :jm_append_1 "Class: ")
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/aget* @l_classes @l_index) :jm_getName_0))
-                (JR/invoke @l_stringBuffer :jm_append_1 @l_lineBreak)))
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'InterfaceUtil :jm_viewAll_2 @l_myClass @l_lineBreak))
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_lineBreak)
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'ConstructorUtil :jm_viewAll_2 @l_myClass @l_lineBreak))
-            (JR/invoke @l_stringBuffer :jm_append_1 @l_lineBreak)
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'MethodUtil :jm_viewAll_2 @l_myClass @l_lineBreak))
+                (JR/invoke @l_stringBuffer :jm_append_1 l_lineBreak)))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'InterfaceUtil :jm_viewAll_2 l_myClass l_lineBreak))
+            (JR/invoke @l_stringBuffer :jm_append_1 l_lineBreak)
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'ConstructorUtil :jm_viewAll_2 l_myClass l_lineBreak))
+            (JR/invoke @l_stringBuffer :jm_append_1 l_lineBreak)
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'MethodUtil :jm_viewAll_2 l_myClass l_lineBreak))
             (JR/to-string-of @l_stringBuffer))
             (do
             "Class Null"))))

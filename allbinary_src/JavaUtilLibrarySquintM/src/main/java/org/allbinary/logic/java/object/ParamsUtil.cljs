@@ -41,14 +41,14 @@
 
     
 (defn jm_viewParams_1 [p_params]
-  (let [this nil l_params (volatile! p_params) l_stringBuffer (volatile! nil) l_index (volatile! nil)]
-        (if (some? @l_params)
+  (let [this nil l_params p_params l_stringBuffer (volatile! nil) l_index (volatile! nil)]
+        (if (some? l_params)
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (do (vreset! l_index 0)
-                (JR/jfor false false (< @l_index (JR/alen @l_params)) (do (JR/vinc l_index 1 :int false))
+                (JR/jfor false false (< @l_index (JR/alen l_params)) (do (JR/vinc l_index 1 :int false))
                 (JR/invoke @l_stringBuffer :jm_append_1 " ")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/aget* @l_params @l_index) :jm_getName_0))))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/aget* l_params @l_index) :jm_getName_0))))
             (JR/to-string-of @l_stringBuffer))
             (do
             "Params Null"))))

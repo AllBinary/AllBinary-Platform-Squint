@@ -44,8 +44,8 @@
 
     
 (defn jm_add_1 [this p_log]
-  (let [ l_log (volatile! p_log)]
-        (JR/invoke (JR/fget this :logEntryVector) :jm_add_1 @l_log)))
+  (let [ l_log p_log]
+        (JR/invoke (JR/fget this :logEntryVector) :jm_add_1 l_log)))
 (JR/signature 'LogBuffer :jm_add_1 "Lorg/allbinary/logic/communication/log/Log;" 'jm_add_1)
 
     

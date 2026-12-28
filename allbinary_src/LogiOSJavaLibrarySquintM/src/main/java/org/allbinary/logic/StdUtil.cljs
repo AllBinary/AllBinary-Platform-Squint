@@ -35,9 +35,9 @@
   (JR/fdefault this :EMPTY_VECTOR nil)
   (JR/fdefault this :NULL_TABLE nil)
   (JR/fdefault this :NULL_MAP nil)
-    (JR/fset this :EMPTY_VECTOR (JR/invoke this :jm_createVector_0))
-    (JR/fset this :NULL_TABLE (JR/invoke this :jm_createHashtable_0))
-    (JR/fset this :NULL_MAP (JR/invoke this :jm_createHashMap_0))
+    (JR/fset this :EMPTY_VECTOR (StdUtil/jm_createVector_0 this))
+    (JR/fset this :NULL_TABLE (StdUtil/jm_createHashtable_0 this))
+    (JR/fset this :NULL_MAP (StdUtil/jm_createHashMap_0 this))
   this)
 
 (defn jinit_0 [this]

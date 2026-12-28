@@ -38,8 +38,8 @@
 
     
 (defn jinit_2 [this p_ownerLayerInterface p_gameInput]
-  (let [ l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput) l_rotationAnimationInterfaceCompositeInterface (volatile! nil) l_velocityInterfaceCompositeInterface (volatile! nil) l_rotationAnimationInterface (volatile! nil) l_angleIncrementInfo (volatile! nil)]
-        (BasicAI/jinit_2 this @l_ownerLayerInterface @l_gameInput) (jinitfields this)
+  (let [ l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput l_rotationAnimationInterfaceCompositeInterface (volatile! nil) l_velocityInterfaceCompositeInterface (volatile! nil) l_rotationAnimationInterface (volatile! nil) l_angleIncrementInfo (volatile! nil)]
+        (BasicAI/jinit_2 this l_ownerLayerInterface l_gameInput) (jinitfields this)
         (vreset! l_rotationAnimationInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface_0))
         (JR/fset this :rotationAnimationInterface (JR/invoke @l_rotationAnimationInterfaceCompositeInterface :jm_getRotationAnimationInterface_0))
         (vreset! l_velocityInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface_0))
@@ -65,7 +65,7 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_rotationAnimationInterface (volatile! nil) l_angleIncrementInfo (volatile! nil) l_frame (volatile! nil) l_ownerLayerInterface (volatile! nil) l_displayInfo (volatile! nil) l_index (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_rotationAnimationInterface (volatile! nil) l_angleIncrementInfo (volatile! nil) l_frame (volatile! nil) l_ownerLayerInterface (volatile! nil) l_displayInfo (volatile! nil) l_index (volatile! nil)]
         (vreset! l_rotationAnimationInterface (JR/fget this :rotationAnimationInterface))
         (vreset! l_angleIncrementInfo (JR/invoke (JR/invoke @l_rotationAnimationInterface :jm_getAngleInfoP_0) :jm_getAngleIncrementInfo_0))
         (vreset! l_frame (JR/invoke (JR/fget this :rotationAnimationInterface) :jm_getFrame_0))
@@ -73,13 +73,13 @@
         (if (and (<= (int (JR/unchecked-subtract (JR/invoke @l_ownerLayerInterface :jm_getXP_0) (JR/invoke @l_ownerLayerInterface :jm_getWidth_0))) 0) (== @l_frame (JR/invoke (JR/fget @l_angleIncrementInfo :LEFT_FRAME) :jm_intValue_0)))
             (do
             (JR/invoke this :jm_reverse_0)
-            (JR/invoke this :jm_drop_0)))
+            (HorizontaRotationManeuverAI/jm_drop_0 this)))
         (vreset! l_displayInfo (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
         (if (and (> (int (JR/unchecked-add (JR/invoke @l_ownerLayerInterface :jm_getX2_0) (JR/invoke @l_ownerLayerInterface :jm_getWidth_0))) (JR/invoke @l_displayInfo :jm_getLastWidth_0)) (== @l_frame (JR/invoke (JR/fget @l_angleIncrementInfo :RIGHT_FRAME) :jm_intValue_0)))
             (do
             (JR/invoke this :jm_reverse_0)
-            (JR/invoke this :jm_accelerate_0)
-            (JR/invoke this :jm_drop_0)))
+            (HorizontaRotationManeuverAI/jm_accelerate_0 this)
+            (HorizontaRotationManeuverAI/jm_drop_0 this)))
         (vreset! l_index (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0))
         (if (and (== (rem @l_index (JR/fget this :currentSpeedDivisor)) 0) (== (rem @l_index 2) 0))
             (do

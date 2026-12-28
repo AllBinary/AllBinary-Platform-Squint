@@ -40,7 +40,7 @@
 
     
 (defn jm_authorize_1 [this p_clientInformationInterface]
-  (let [ l_clientInformationInterface (volatile! p_clientInformationInterface)]
+  (let [ l_clientInformationInterface p_clientInformationInterface]
         (JR/invoke this :jm_setAuthorized_1 true)))
 (JR/signature 'NoThirdPartyStore :jm_authorize_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_authorize_1)
 

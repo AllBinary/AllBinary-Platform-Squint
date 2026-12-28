@@ -41,14 +41,14 @@
 
     
 (defn jm_getInstance_1 [p_hashMap]
-  (let [this nil l_hashMap (volatile! p_hashMap) l_roleString (volatile! nil) l_role (volatile! nil)]
-        (if (some? @l_hashMap)
+  (let [this nil l_hashMap p_hashMap l_roleString (volatile! nil) l_role (volatile! nil)]
+        (if (some? l_hashMap)
             (do
-            (vreset! l_roleString (JR/invoke @l_hashMap :jm_get_1 (JR/to-string-of (JR/sget 'UserRoleData "NAME"))))
+            (vreset! l_roleString (JR/invoke l_hashMap :jm_get_1 (JR/to-string-of (JR/sget 'UserRoleData "NAME"))))
             (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_roleString))
                 (do
                 (vreset! l_role (JR/scall 'UserRoleB :jm_getRole_1 @l_roleString))
-                (JR/invoke (JR/invoke @l_role :jm_getUserFactory_0) :jm_getInstance_1 @l_hashMap))
+                (JR/invoke (JR/invoke @l_role :jm_getUserFactory_0) :jm_getInstance_1 l_hashMap))
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception "No Role Specified")))))
             (do

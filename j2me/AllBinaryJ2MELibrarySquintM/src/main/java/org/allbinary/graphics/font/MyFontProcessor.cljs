@@ -42,13 +42,13 @@
 
     
 (defn jm_defaultCharWidth_1 [p_font]
-  (let [this nil l_font (volatile! p_font)]
-        (JR/invoke @l_font :jm_charWidth_1 \C)))
+  (let [this nil l_font p_font]
+        (JR/invoke l_font :jm_charWidth_1 \C)))
 
     
 (defn jm_defaultStringWidth_2 [p_font p_size]
-  (let [this nil l_font (volatile! p_font) l_size (volatile! p_size)]
-        (* (MyFontProcessor/jm_defaultCharWidth_1 @l_font) @l_size)))
+  (let [this nil l_font p_font l_size p_size]
+        (* (MyFontProcessor/jm_defaultCharWidth_1 l_font) l_size)))
 
     
 (defn jm_getInstance_0 []
@@ -57,7 +57,7 @@
 
     
 (defn jm_process_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'MyFontProcessor :jm_process_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_process_1)
 

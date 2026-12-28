@@ -49,11 +49,11 @@
 
     
 (defn jm_waitForMediaPlayer_1 [this p_mediaPlayer]
-  (let [ l_mediaPlayer (volatile! p_mediaPlayer) l_MESSAGE (volatile! nil) l_METHOD_NAME (volatile! nil) l_index (volatile! nil)]
+  (let [ l_mediaPlayer p_mediaPlayer l_MESSAGE (volatile! nil) l_METHOD_NAME (volatile! nil) l_index (volatile! nil)]
         (vreset! l_MESSAGE "Not Stopped Waiting")
         (vreset! l_METHOD_NAME "wait")
         (vreset! l_index 0)
-        (JR/jwhile false false (and (JR/invoke @l_mediaPlayer :jm_isPlaying_0) (< @l_index 50))
+        (JR/jwhile false false (and (JR/invoke l_mediaPlayer :jm_isPlaying_0) (< @l_index 50))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_MESSAGE this @l_METHOD_NAME)
             (java.lang.Thread/sleep 100)
             (JR/vinc l_index 1 :int false))))

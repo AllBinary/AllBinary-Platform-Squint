@@ -41,8 +41,8 @@
 
     
 (defn jm_getInstance_3 [p_cacheableInterfaceFactoryInterface p_cacheType p_cachePolicy]
-  (let [this nil l_cacheableInterfaceFactoryInterface (volatile! p_cacheableInterfaceFactoryInterface) l_cacheType (volatile! p_cacheType) l_cachePolicy (volatile! p_cachePolicy)]
-        (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No such ") (JR/s (JR/to-string-of @l_cacheType)))))))
+  (let [this nil l_cacheableInterfaceFactoryInterface p_cacheableInterfaceFactoryInterface l_cacheType p_cacheType l_cachePolicy p_cachePolicy]
+        (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No such ") (JR/s (JR/to-string-of l_cacheType)))))))
 
 
 

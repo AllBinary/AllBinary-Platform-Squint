@@ -44,15 +44,15 @@
 
     
 (defn jm_setRole_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :role @l_value)
+  (let [ l_value p_value]
+        (JR/fset this :role l_value)
         (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/sget 'UserRoleData "NAME") (JR/fget this :role))))
 (JR/signature 'UserTag :jm_setRole_1 "Ljava/lang/String;" 'jm_setRole_1)
 
     
 (defn jm_setEnable_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :enable @l_value)
+  (let [ l_value p_value]
+        (JR/fset this :enable l_value)
         (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ENABLE) (JR/fget this :enable))))
 (JR/signature 'UserTag :jm_setEnable_1 "Ljava/lang/String;" 'jm_setEnable_1)
 

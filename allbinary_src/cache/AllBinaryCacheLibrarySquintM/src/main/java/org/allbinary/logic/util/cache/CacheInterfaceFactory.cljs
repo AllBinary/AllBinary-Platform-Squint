@@ -41,8 +41,8 @@
 
     
 (defn jm_getInstance_2 [p_cacheType p_cachePolicy]
-  (let [this nil l_cacheType (volatile! p_cacheType) l_cachePolicy (volatile! p_cachePolicy)]
-        (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No such ") (JR/s (JR/to-string-of @l_cacheType)))))))
+  (let [this nil l_cacheType p_cacheType l_cachePolicy p_cachePolicy]
+        (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No such ") (JR/s (JR/to-string-of l_cacheType)))))))
 
 
 

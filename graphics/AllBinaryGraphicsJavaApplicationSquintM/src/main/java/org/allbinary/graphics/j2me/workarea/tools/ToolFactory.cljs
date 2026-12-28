@@ -57,10 +57,10 @@
 
     
 (defn jm_setSelectedTool_1 [this p_tool]
-  (let [ l_tool (volatile! p_tool) l_e (volatile! nil)]
+  (let [ l_tool p_tool l_e (volatile! nil)]
         (try (do
-            (JR/invoke (JR/scall 'StatusFactory :jm_getInstance_0) :jm_setStatus_1 (str (JR/s (JR/fget this :SELECTED_LABEL)) (JR/s @l_tool)))
-            (JR/fset this :tool @l_tool))
+            (JR/invoke (JR/scall 'StatusFactory :jm_getInstance_0) :jm_setStatus_1 (str (JR/s (JR/fget this :SELECTED_LABEL)) (JR/s l_tool)))
+            (JR/fset this :tool l_tool))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "setSelectionTool" @l_e)) :else (throw jt)))))))

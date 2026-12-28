@@ -43,9 +43,9 @@
 
     
 (defn jm_getInstance_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_e (volatile! nil)](JR/method
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (StoreFrontsHelper/jnew_2 @l_hashMap @l_pageContext)))
+            (JR/jreturn (StoreFrontsHelper/jnew_2 l_hashMap l_pageContext)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))

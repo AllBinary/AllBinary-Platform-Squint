@@ -27,10 +27,12 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :layerManagerEventHandler nil)
   (JR/fdefault this :createLayerManagerEvent nil)
   (JR/fdefault this :deleteLayerManagerEvent nil)
   (JR/fdefault this :basicLayerProcessorArray nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :layerManagerEventHandler (JR/scall 'LayerManagerEventHandler :jm_getInstance_0))
     (JR/fset this :createLayerManagerEvent (LayerManagerEvent/jnew_2 this (JR/fget (JR/fget this :layerManagerEventHandler) :CREATE)))
     (JR/fset this :deleteLayerManagerEvent (LayerManagerEvent/jnew_2 this (JR/fget (JR/fget this :layerManagerEventHandler) :DELETE)))
@@ -53,8 +55,8 @@
 
     
 (defn jm_setLayerProcessorArray_1 [this p_layerProcessorArray]
-  (let [ l_layerProcessorArray (volatile! p_layerProcessorArray)]
-        (JR/fset this :basicLayerProcessorArray @l_layerProcessorArray)))
+  (let [ l_layerProcessorArray p_layerProcessorArray]
+        (JR/fset this :basicLayerProcessorArray l_layerProcessorArray)))
 (JR/signature 'AllBinaryLayerManager :jm_setLayerProcessorArray_1 "[Lorg/allbinary/layer/LayerProcessor;" 'jm_setLayerProcessorArray_1)
 
     
@@ -67,47 +69,48 @@
 
     
 (defn jm_append_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
-        (if (not (JR/invoke this :jm_contains_1 @l_layerInterface))
+  (let [ l_layerInterface p_layerInterface]
+        (if (not (JR/invoke this :jm_contains_1 l_layerInterface))
             (do
-            (JR/invoke this :jm_appendProcessors_1 @l_layerInterface)
-            (JR/invoke-super 'LayerManager this :jm_append_1 @l_layerInterface)))))
+            (AllBinaryLayerManager/jm_appendProcessors_1 this l_layerInterface)
+            (JR/invoke-super 'LayerManager this :jm_append_1 l_layerInterface)))))
 (JR/signature 'AllBinaryLayerManager :jm_append_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_append_1)
 
     
 (defn jm_appendAt_2 [this p_layerInterface p_index]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_index (volatile! p_index)]
-        (if (not (JR/invoke this :jm_contains_1 @l_layerInterface))
+  (let [ l_layerInterface p_layerInterface l_index p_index]
+        (if (not (JR/invoke this :jm_contains_1 l_layerInterface))
             (do
-            (JR/invoke this :jm_appendProcessors_1 @l_layerInterface)
-            (JR/invoke-super 'LayerManager this :jm_appendAt_2 @l_layerInterface @l_index)))))
+            (AllBinaryLayerManager/jm_appendProcessors_1 this l_layerInterface)
+            (JR/invoke-super 'LayerManager this :jm_appendAt_2 l_layerInterface l_index)))))
 (JR/signature 'AllBinaryLayerManager :jm_appendAt_2 "Lorg/allbinary/layer/AllBinaryLayer;I" 'jm_appendAt_2)
 
     
 (defn jm_appendProcessors_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_layerProcessorInterface (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke (JR/fget this :createLayerManagerEvent) :jm_setLayerInterface_1 @l_layerInterface)
+  (let [ l_layerInterface p_layerInterface l_layerProcessorInterface (volatile! nil) l_index (volatile! nil)]
+        (JR/invoke (JR/fget this :createLayerManagerEvent) :jm_setLayerInterface_1 l_layerInterface)
         (JR/invoke (JR/fget this :layerManagerEventHandler) :jm_fireEvent_1 (JR/fget this :createLayerManagerEvent))
         (vreset! l_layerProcessorInterface nil)
         (do (vreset! l_index (JR/alen (JR/fget this :basicLayerProcessorArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
             (vreset! l_layerProcessorInterface (JR/aget* (JR/fget this :basicLayerProcessorArray) @l_index))
-            (if (JR/invoke @l_layerProcessorInterface :jm_isProcessorLayer_1 @l_layerInterface)
+            (if (JR/invoke @l_layerProcessorInterface :jm_isProcessorLayer_1 l_layerInterface)
                 (do
-                (JR/invoke (JR/invoke @l_layerProcessorInterface :jm_getLayerManager_0) :jm_append_1 @l_layerInterface)))))))
+                (JR/invoke (JR/invoke @l_layerProcessorInterface :jm_getLayerManager_0) :jm_append_1 l_layerInterface)))))))
 (JR/signature 'AllBinaryLayerManager :jm_appendProcessors_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_appendProcessors_1)
 
     
 (defn jm_remove_1 [this p_layerInterface]
-  (JR/locking this (let [ l_layerInterface (volatile! p_layerInterface) l_layerProcessorInterface (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke (JR/fget this :deleteLayerManagerEvent) :jm_setLayerInterface_1 @l_layerInterface)
-        (JR/invoke (JR/fget this :layerManagerEventHandler) :jm_fireDeleteEvent_1 (JR/fget this :deleteLayerManagerEvent))
-        (vreset! l_layerProcessorInterface nil)
-        (do (vreset! l_index (JR/alen (JR/fget this :basicLayerProcessorArray)))
-            (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (vreset! l_layerProcessorInterface (JR/aget* (JR/fget this :basicLayerProcessorArray) @l_index))
-            (JR/invoke (JR/invoke @l_layerProcessorInterface :jm_getLayerManager_0) :jm_remove_1 @l_layerInterface)))
-        (JR/invoke-super 'LayerManager this :jm_remove_1 @l_layerInterface))))
+  (let [ l_layerInterface p_layerInterface l_layerProcessorInterface (volatile! nil) l_index (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke (JR/fget this :deleteLayerManagerEvent) :jm_setLayerInterface_1 l_layerInterface)
+            (JR/invoke (JR/fget this :layerManagerEventHandler) :jm_fireDeleteEvent_1 (JR/fget this :deleteLayerManagerEvent))
+            (vreset! l_layerProcessorInterface nil)
+            (do (vreset! l_index (JR/alen (JR/fget this :basicLayerProcessorArray)))
+                (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
+                (vreset! l_layerProcessorInterface (JR/aget* (JR/fget this :basicLayerProcessorArray) @l_index))
+                (JR/invoke (JR/invoke @l_layerProcessorInterface :jm_getLayerManager_0) :jm_remove_1 l_layerInterface)))
+            (JR/invoke-super 'LayerManager this :jm_remove_1 l_layerInterface))))
 (JR/signature 'AllBinaryLayerManager :jm_remove_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_remove_1)
 
     

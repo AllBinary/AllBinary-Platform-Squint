@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_scoreVectorGraphic]
-  (let [ l_scoreVectorGraphic (volatile! p_scoreVectorGraphic)]
+  (let [ l_scoreVectorGraphic p_scoreVectorGraphic]
         (Scoreable/jinit_1 this 0) (jinitfields this)
-        (JR/fset this :scoreHudWidget @l_scoreVectorGraphic)
+        (JR/fset this :scoreHudWidget l_scoreVectorGraphic)
         (JR/invoke (JR/invoke this :jm_getScoreHudWidget_0) :jm_set_1 0))
   this)
 
@@ -43,15 +43,15 @@
 
     
 (defn jm_removePoints_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
+  (let [ l_points p_points]
         nil))
 (JR/signature 'ScoreableAddOnlyForHud :jm_removePoints_1 "I" 'jm_removePoints_1)
 
     
 (defn jm_addPoints_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
-        (JR/invoke-super 'Scoreable this :jm_addPoints_1 @l_points)
-        (JR/invoke (JR/invoke this :jm_getScoreHudWidget_0) :jm_add_1 @l_points)))
+  (let [ l_points p_points]
+        (JR/invoke-super 'Scoreable this :jm_addPoints_1 l_points)
+        (JR/invoke (JR/invoke this :jm_getScoreHudWidget_0) :jm_add_1 l_points)))
 (JR/signature 'ScoreableAddOnlyForHud :jm_addPoints_1 "I" 'jm_addPoints_1)
 
     

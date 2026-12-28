@@ -48,68 +48,68 @@
 
     
 (defn jm_hashCode_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke @l_anyType :jm_hashCode_0)))
+  (let [ l_anyType p_anyType]
+        (JR/invoke l_anyType :jm_hashCode_0)))
 (JR/signature 'TsUtil :jm_hashCode_1 "Ljava/lang/Object;" 'jm_hashCode_1)
 
     
 (defn jm_waitFor_2 [this p_any p_timeoutMillis]
-  (let [ l_any (volatile! p_any) l_timeoutMillis (volatile! p_timeoutMillis) l_anyType (volatile! nil)]
-        (vreset! l_anyType @l_any)
-        (JR/invoke @l_anyType :jm_wait_1 @l_timeoutMillis)))
+  (let [ l_any p_any l_timeoutMillis p_timeoutMillis l_anyType (volatile! nil)]
+        (vreset! l_anyType l_any)
+        (JR/invoke @l_anyType :jm_wait_1 l_timeoutMillis)))
 (JR/signature 'TsUtil :jm_waitFor_2 "Ljava/lang/Object;J" 'jm_waitFor_2)
 
     
 (defn jm_getRecord_2 [this p_anyType p_recordId]
-  (let [ l_anyType (volatile! p_anyType) l_recordId (volatile! p_recordId)]
+  (let [ l_anyType p_anyType l_recordId p_recordId]
         (JR/anew "BYTE" 1 0)))
 (JR/signature 'TsUtil :jm_getRecord_2 "Ljava/lang/Object;I" 'jm_getRecord_2)
 
     
 (defn jm_compareTo_2 [this p_a p_b]
-  (let [ l_a (volatile! p_a) l_b (volatile! p_b)]
-        (JR/invoke @l_a :jm_compareTo_1 @l_b)))
+  (let [ l_a p_a l_b p_b]
+        (JR/invoke l_a :jm_compareTo_1 l_b)))
 (JR/signature 'TsUtil :jm_compareTo_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_compareTo_2)
 
     
 (defn jm_equalIgnoreCase_2 [this p_a p_b]
-  (let [ l_a (volatile! p_a) l_b (volatile! p_b)]
-        (JR/invoke @l_a :jm_equalsIgnoreCase_1 @l_b)))
+  (let [ l_a p_a l_b p_b]
+        (JR/invoke l_a :jm_equalsIgnoreCase_1 l_b)))
 (JR/signature 'TsUtil :jm_equalIgnoreCase_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_equalIgnoreCase_2)
 
     
 (defn jm_equalsNotstring_2 [this p_anyType p_object2]
-  (let [ l_anyType (volatile! p_anyType) l_object2 (volatile! p_object2)]
-        (JR/invoke @l_anyType :jm_equals_1 @l_object2)))
+  (let [ l_anyType p_anyType l_object2 p_object2]
+        (JR/invoke l_anyType :jm_equals_1 l_object2)))
 (JR/signature 'TsUtil :jm_equalsNotstring_2 "Ljava/lang/Object;Ljava/lang/Object;" 'jm_equalsNotstring_2)
 
     
 (defn jm_toNumberFromChar_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/c2i @l_value)))
+  (let [ l_value p_value]
+        (JR/c2i l_value)))
 (JR/signature 'TsUtil :jm_toNumberFromChar_1 "C" 'jm_toNumberFromChar_1)
 
     
 (defn jm_toNumber_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        @l_value))
+  (let [ l_value p_value]
+        l_value))
 (JR/signature 'TsUtil :jm_toNumber_1 "I" 'jm_toNumber_1)
 
     
 (defn jm_getByteArray_1 [this p_string]
-  (let [ l_string (volatile! p_string)]
-        (JR/invoke @l_string :jm_getBytes_0)))
+  (let [ l_string p_string]
+        (JR/invoke l_string :jm_getBytes_0)))
 (JR/signature 'TsUtil :jm_getByteArray_1 "Ljava/lang/String;" 'jm_getByteArray_1)
 
     
 (defn jm_isItemListener_1 [this p_owner]
-  (let [ l_owner (volatile! p_owner)]
+  (let [ l_owner p_owner]
         false))
 (JR/signature 'TsUtil :jm_isItemListener_1 "Ljava/lang/Object;" 'jm_isItemListener_1)
 
     
 (defn jm_printAvailableMethods_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         nil))
 (JR/signature 'TsUtil :jm_printAvailableMethods_1 "Ljava/lang/Object;" 'jm_printAvailableMethods_1)
 

@@ -51,10 +51,10 @@
 
     
 (defn jm_set_2 [this p_unitLayer p_ownerAdvancedRTSGameLayer]
-  (let [ l_unitLayer (volatile! p_unitLayer) l_ownerAdvancedRTSGameLayer (volatile! p_ownerAdvancedRTSGameLayer) l_list (volatile! nil) l_unitWaypointBehavior (volatile! nil) l_ownedWaypointLayer (volatile! nil) l_index (volatile! nil) l_waypointLayer (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_unitLayer p_unitLayer l_ownerAdvancedRTSGameLayer p_ownerAdvancedRTSGameLayer l_list (volatile! nil) l_unitWaypointBehavior (volatile! nil) l_ownedWaypointLayer (volatile! nil) l_index (volatile! nil) l_waypointLayer (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_list (JR/invoke (JR/invoke @l_ownerAdvancedRTSGameLayer :jm_getWaypointBehavior_0) :jm_getOwnedWaypointList_0))
-            (vreset! l_unitWaypointBehavior (JR/invoke @l_unitLayer :jm_getWaypointBehavior_0))
+            (vreset! l_list (JR/invoke (JR/invoke l_ownerAdvancedRTSGameLayer :jm_getWaypointBehavior_0) :jm_getOwnedWaypointList_0))
+            (vreset! l_unitWaypointBehavior (JR/invoke l_unitLayer :jm_getWaypointBehavior_0))
             (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke @l_list :jm_size_0) 1)))
                 (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
                 (vreset! l_ownedWaypointLayer (JR/invoke @l_list :jm_get_1 @l_index))

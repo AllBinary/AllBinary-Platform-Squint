@@ -34,13 +34,13 @@
 
     
 (defn jinit_3 [this p_storeFrontInterface p_subject p_textBody]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface) l_subject (volatile! p_subject) l_textBody (volatile! p_textBody) l_commonStrings (volatile! nil)]
-        (BasicEmailInfo/jinit_2 this @l_subject @l_textBody) (jinitfields this)
+  (let [ l_storeFrontInterface p_storeFrontInterface l_subject p_subject l_textBody p_textBody l_commonStrings (volatile! nil)]
+        (BasicEmailInfo/jinit_2 this l_subject l_textBody) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :START) this (JR/fget @l_commonStrings :CONSTRUCTOR))))
-        (JR/fset this :storeFrontInterface @l_storeFrontInterface)
+        (JR/fset this :storeFrontInterface l_storeFrontInterface)
         (JR/invoke this :jm_init_0))
   this)
 

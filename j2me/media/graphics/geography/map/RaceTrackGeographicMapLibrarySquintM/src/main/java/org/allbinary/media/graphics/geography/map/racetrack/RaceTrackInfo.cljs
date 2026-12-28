@@ -39,16 +39,16 @@
 
     
 (defn jinit_8 [this p_id p_name p_raceTrackFrictionProperties p_foregroundBasicColor p_backgroundBasicColor p_qualifyTime p_worstContinuePosition p_totalLaps]
-  (let [ l_id (volatile! p_id) l_name (volatile! p_name) l_raceTrackFrictionProperties (volatile! p_raceTrackFrictionProperties) l_foregroundBasicColor (volatile! p_foregroundBasicColor) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_qualifyTime (volatile! p_qualifyTime) l_worstContinuePosition (volatile! p_worstContinuePosition) l_totalLaps (volatile! p_totalLaps)]
+  (let [ l_id p_id l_name p_name l_raceTrackFrictionProperties p_raceTrackFrictionProperties l_foregroundBasicColor p_foregroundBasicColor l_backgroundBasicColor p_backgroundBasicColor l_qualifyTime p_qualifyTime l_worstContinuePosition p_worstContinuePosition l_totalLaps p_totalLaps]
     nil (jinitfields this)
-        (JR/fset this :id @l_id)
-        (JR/fset this :name @l_name)
-        (JR/fset this :raceTrackFrictionProperties @l_raceTrackFrictionProperties)
-        (JR/fset this :backgroundBasicColor @l_backgroundBasicColor)
-        (JR/fset this :foregroundBasicColor @l_foregroundBasicColor)
-        (JR/fset this :qualifyTime @l_qualifyTime)
-        (JR/fset this :worstContinuePosition @l_worstContinuePosition)
-        (JR/fset this :totalLaps @l_totalLaps))
+        (JR/fset this :id l_id)
+        (JR/fset this :name l_name)
+        (JR/fset this :raceTrackFrictionProperties l_raceTrackFrictionProperties)
+        (JR/fset this :backgroundBasicColor l_backgroundBasicColor)
+        (JR/fset this :foregroundBasicColor l_foregroundBasicColor)
+        (JR/fset this :qualifyTime l_qualifyTime)
+        (JR/fset this :worstContinuePosition l_worstContinuePosition)
+        (JR/fset this :totalLaps l_totalLaps))
   this)
 
 (defn jnew_8 [p_id p_name p_raceTrackFrictionProperties p_foregroundBasicColor p_backgroundBasicColor p_qualifyTime p_worstContinuePosition p_totalLaps ]
@@ -61,8 +61,8 @@
 
     
 (defn jm_setId_1 [this p_id]
-  (let [ l_id (volatile! p_id)]
-        (JR/fset this :id @l_id)))
+  (let [ l_id p_id]
+        (JR/fset this :id l_id)))
 (JR/signature 'RaceTrackInfo :jm_setId_1 "Ljava/lang/Integer;" 'jm_setId_1)
 
     
@@ -72,8 +72,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'RaceTrackInfo :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
@@ -83,8 +83,8 @@
 
     
 (defn jm_setQualifyTime_1 [this p_qualifyTime]
-  (let [ l_qualifyTime (volatile! p_qualifyTime)]
-        (JR/fset this :qualifyTime @l_qualifyTime)))
+  (let [ l_qualifyTime p_qualifyTime]
+        (JR/fset this :qualifyTime l_qualifyTime)))
 (JR/signature 'RaceTrackInfo :jm_setQualifyTime_1 "I" 'jm_setQualifyTime_1)
 
     
@@ -94,8 +94,8 @@
 
     
 (defn jm_setWorstContinuePosition_1 [this p_worstContinuePosition]
-  (let [ l_worstContinuePosition (volatile! p_worstContinuePosition)]
-        (JR/fset this :worstContinuePosition @l_worstContinuePosition)))
+  (let [ l_worstContinuePosition p_worstContinuePosition]
+        (JR/fset this :worstContinuePosition l_worstContinuePosition)))
 (JR/signature 'RaceTrackInfo :jm_setWorstContinuePosition_1 "I" 'jm_setWorstContinuePosition_1)
 
     
@@ -105,8 +105,8 @@
 
     
 (defn jm_setTotalLaps_1 [this p_totalLaps]
-  (let [ l_totalLaps (volatile! p_totalLaps)]
-        (JR/fset this :totalLaps @l_totalLaps)))
+  (let [ l_totalLaps p_totalLaps]
+        (JR/fset this :totalLaps l_totalLaps)))
 (JR/signature 'RaceTrackInfo :jm_setTotalLaps_1 "I" 'jm_setTotalLaps_1)
 
     
@@ -116,8 +116,8 @@
 
     
 (defn jm_setForegroundBasicColor_1 [this p_foregroundBasicColor]
-  (let [ l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (JR/fset this :foregroundBasicColor @l_foregroundBasicColor)))
+  (let [ l_foregroundBasicColor p_foregroundBasicColor]
+        (JR/fset this :foregroundBasicColor l_foregroundBasicColor)))
 (JR/signature 'RaceTrackInfo :jm_setForegroundBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setForegroundBasicColor_1)
 
     
@@ -127,8 +127,8 @@
 
     
 (defn jm_setBackgroundBasicColor_1 [this p_backgroundBasicColor]
-  (let [ l_backgroundBasicColor (volatile! p_backgroundBasicColor)]
-        (JR/fset this :backgroundBasicColor @l_backgroundBasicColor)))
+  (let [ l_backgroundBasicColor p_backgroundBasicColor]
+        (JR/fset this :backgroundBasicColor l_backgroundBasicColor)))
 (JR/signature 'RaceTrackInfo :jm_setBackgroundBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBackgroundBasicColor_1)
 
     
@@ -138,8 +138,8 @@
 
     
 (defn jm_setRaceTrackFrictionProperties_1 [this p_raceTrackFrictionProperties]
-  (let [ l_raceTrackFrictionProperties (volatile! p_raceTrackFrictionProperties)]
-        (JR/fset this :raceTrackFrictionProperties @l_raceTrackFrictionProperties)))
+  (let [ l_raceTrackFrictionProperties p_raceTrackFrictionProperties]
+        (JR/fset this :raceTrackFrictionProperties l_raceTrackFrictionProperties)))
 (JR/signature 'RaceTrackInfo :jm_setRaceTrackFrictionProperties_1 "Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties;" 'jm_setRaceTrackFrictionProperties_1)
 
 

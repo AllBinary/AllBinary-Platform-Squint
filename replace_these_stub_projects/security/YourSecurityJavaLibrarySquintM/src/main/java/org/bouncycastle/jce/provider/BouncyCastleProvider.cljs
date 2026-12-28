@@ -36,7 +36,7 @@
 
     
 (defn jm_setParameter_2 [this p_parameterName p_parameter]
-  (let [ l_parameterName (volatile! p_parameterName) l_parameter (volatile! p_parameter)]
+  (let [ l_parameterName p_parameterName l_parameter p_parameter]
         nil))
 (JR/signature 'BouncyCastleProvider :jm_setParameter_2 "Ljava/lang/String;Ljava/lang/Object;" 'jm_setParameter_2)
 

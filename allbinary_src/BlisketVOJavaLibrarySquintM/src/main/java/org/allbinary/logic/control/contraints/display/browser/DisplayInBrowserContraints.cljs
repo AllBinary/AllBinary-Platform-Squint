@@ -35,7 +35,7 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
     nil (jinitfields this)
         nil)
   this)
@@ -50,8 +50,8 @@
 
     
 (defn jm_setMountable_1 [this p_mountable]
-  (let [ l_mountable (volatile! p_mountable)]
-        (JR/fset this :mountable @l_mountable)))
+  (let [ l_mountable p_mountable]
+        (JR/fset this :mountable l_mountable)))
 (JR/signature 'DisplayInBrowserContraints :jm_setMountable_1 "Z" 'jm_setMountable_1)
 
     
@@ -61,8 +61,8 @@
 
     
 (defn jm_setFrameable_1 [this p_frameable]
-  (let [ l_frameable (volatile! p_frameable)]
-        (JR/fset this :frameable @l_frameable)))
+  (let [ l_frameable p_frameable]
+        (JR/fset this :frameable l_frameable)))
 (JR/signature 'DisplayInBrowserContraints :jm_setFrameable_1 "Z" 'jm_setFrameable_1)
 
     
@@ -72,8 +72,8 @@
 
     
 (defn jm_setQuickFrameable_1 [this p_quickFrameable]
-  (let [ l_quickFrameable (volatile! p_quickFrameable)]
-        (JR/fset this :quickFrameable @l_quickFrameable)))
+  (let [ l_quickFrameable p_quickFrameable]
+        (JR/fset this :quickFrameable l_quickFrameable)))
 (JR/signature 'DisplayInBrowserContraints :jm_setQuickFrameable_1 "Z" 'jm_setQuickFrameable_1)
 
     
@@ -83,8 +83,8 @@
 
     
 (defn jm_setMountedLink_1 [this p_mountedLink]
-  (let [ l_mountedLink (volatile! p_mountedLink)]
-        (JR/fset this :mountedLink @l_mountedLink)))
+  (let [ l_mountedLink p_mountedLink]
+        (JR/fset this :mountedLink l_mountedLink)))
 (JR/signature 'DisplayInBrowserContraints :jm_setMountedLink_1 "Ljava/lang/String;" 'jm_setMountedLink_1)
 
 

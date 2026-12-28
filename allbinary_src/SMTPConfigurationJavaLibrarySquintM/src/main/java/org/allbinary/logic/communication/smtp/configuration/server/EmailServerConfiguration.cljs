@@ -50,15 +50,15 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_commonStrings (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_commonStrings (volatile! nil)]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :START) this "EmailServerConfiguration(HashMap)")))
-        (JR/invoke this :jm_setAccountName_1 (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'EmailServerConfigurationData "ACCOUNT")))
-        (JR/invoke this :jm_setPassword_1 (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'EmailServerConfigurationData "PASSWORD")))
-        (JR/invoke this :jm_setSmtpServer_1 (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'EmailServerConfigurationData "SERVER")))
+        (JR/invoke this :jm_setAccountName_1 (JR/invoke l_hashMap :jm_get_1 (JR/sget 'EmailServerConfigurationData "ACCOUNT")))
+        (JR/invoke this :jm_setPassword_1 (JR/invoke l_hashMap :jm_get_1 (JR/sget 'EmailServerConfigurationData "PASSWORD")))
+        (JR/invoke this :jm_setSmtpServer_1 (JR/invoke l_hashMap :jm_get_1 (JR/sget 'EmailServerConfigurationData "SERVER")))
         (JR/invoke this :jm_log_0))
   this)
 
@@ -67,15 +67,15 @@
 
     
 (defn jinit_3 [this p_account p_password p_server]
-  (let [ l_account (volatile! p_account) l_password (volatile! p_password) l_server (volatile! p_server) l_commonStrings (volatile! nil)]
+  (let [ l_account p_account l_password p_password l_server p_server l_commonStrings (volatile! nil)]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :START) this "EmailServerConfiguration(HashMap)")))
-        (JR/invoke this :jm_setAccountName_1 @l_account)
-        (JR/invoke this :jm_setPassword_1 @l_password)
-        (JR/invoke this :jm_setSmtpServer_1 @l_server)
+        (JR/invoke this :jm_setAccountName_1 l_account)
+        (JR/invoke this :jm_setPassword_1 l_password)
+        (JR/invoke this :jm_setSmtpServer_1 l_server)
         (JR/invoke this :jm_log_0))
   this)
 
@@ -84,8 +84,8 @@
 
     
 (defn jm_setSmtpServer_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :smtpServer @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :smtpServer l_value)))
 (JR/signature 'EmailServerConfiguration :jm_setSmtpServer_1 "Ljava/lang/String;" 'jm_setSmtpServer_1)
 
     
@@ -100,8 +100,8 @@
 
     
 (defn jm_setAccountName_1 [this p_accountName]
-  (let [ l_accountName (volatile! p_accountName)]
-        (JR/fset this :accountName @l_accountName)))
+  (let [ l_accountName p_accountName]
+        (JR/fset this :accountName l_accountName)))
 (JR/signature 'EmailServerConfiguration :jm_setAccountName_1 "Ljava/lang/String;" 'jm_setAccountName_1)
 
     
@@ -111,8 +111,8 @@
 
     
 (defn jm_setPassword_1 [this p_password]
-  (let [ l_password (volatile! p_password)]
-        (JR/fset this :password @l_password)))
+  (let [ l_password p_password]
+        (JR/fset this :password l_password)))
 (JR/signature 'EmailServerConfiguration :jm_setPassword_1 "Ljava/lang/String;" 'jm_setPassword_1)
 
     

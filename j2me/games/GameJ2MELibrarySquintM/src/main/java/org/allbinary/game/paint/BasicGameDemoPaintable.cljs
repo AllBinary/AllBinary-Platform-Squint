@@ -36,12 +36,12 @@
 
     
 (defn jinit_3 [this p_mainDemoStatePaintable p_ownershipPaintable p_helpPaintableInterface]
-  (let [ l_mainDemoStatePaintable (volatile! p_mainDemoStatePaintable) l_ownershipPaintable (volatile! p_ownershipPaintable) l_helpPaintableInterface (volatile! p_helpPaintableInterface)]
+  (let [ l_mainDemoStatePaintable p_mainDemoStatePaintable l_ownershipPaintable p_ownershipPaintable l_helpPaintableInterface p_helpPaintableInterface]
     (StatePaintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :mainDemoStatePaintable @l_mainDemoStatePaintable)
+        (JR/fset this :mainDemoStatePaintable l_mainDemoStatePaintable)
         (JR/invoke this :jm_setCurrentStatePaintable_1 (JR/scall 'NullPaintable :jm_getInstance_0))
-        (JR/fset this :ownershipPaintable @l_ownershipPaintable)
-        (JR/fset this :helpPaintableInterface @l_helpPaintableInterface))
+        (JR/fset this :ownershipPaintable l_ownershipPaintable)
+        (JR/fset this :helpPaintableInterface l_helpPaintableInterface))
   this)
 
 (defn jnew_3 [p_mainDemoStatePaintable p_ownershipPaintable p_helpPaintableInterface ]
@@ -49,11 +49,11 @@
 
     
 (defn jm_setState_1 [this p_state]
-  (let [ l_state (volatile! p_state)]
-        (if (== @l_state 0)
+  (let [ l_state p_state]
+        (if (== l_state 0)
             (do
             (JR/invoke this :jm_setCurrentStatePaintable_1 (JR/invoke this :jm_getMainDemoStatePaintable_0)))
-            (if (== @l_state 1)
+            (if (== l_state 1)
             (do
             (JR/invoke this :jm_setCurrentStatePaintable_1 (JR/fget this :helpPaintableInterface)))
             (do
@@ -62,8 +62,8 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/invoke this :jm_getCurrentStatePaintable_0) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/invoke this :jm_getCurrentStatePaintable_0) :jm_paint_1 l_graphics)))
 (JR/signature 'BasicGameDemoPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
@@ -73,8 +73,8 @@
 
     
 (defn jm_setCurrentStatePaintable_1 [this p_currentStatePaintable]
-  (let [ l_currentStatePaintable (volatile! p_currentStatePaintable)]
-        (JR/fset this :currentStatePaintable @l_currentStatePaintable)))
+  (let [ l_currentStatePaintable p_currentStatePaintable]
+        (JR/fset this :currentStatePaintable l_currentStatePaintable)))
 (JR/signature 'BasicGameDemoPaintable :jm_setCurrentStatePaintable_1 "Lorg/allbinary/graphics/paint/Paintable;" 'jm_setCurrentStatePaintable_1)
 
     

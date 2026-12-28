@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_layer]
-  (let [ l_layer (volatile! p_layer)]
-        (RelativeLayerRelationship/jinit_3 this @l_layer (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 (JR/invoke @l_layer :jm_getHalfWidth_0) (JR/invoke @l_layer :jm_getHalfHeight_0)) (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0)) (jinitfields this))
+  (let [ l_layer p_layer]
+        (RelativeLayerRelationship/jinit_3 this l_layer (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 (JR/invoke l_layer :jm_getHalfWidth_0) (JR/invoke l_layer :jm_getHalfHeight_0)) (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0)) (jinitfields this))
   this)
 
 (defn jnew_1 [p_layer ]

@@ -37,12 +37,12 @@
 
     
 (defn jinit_5 [this p_anyType p_string p_seconds p_basicColor p_permanent]
-  (let [ l_anyType (volatile! p_anyType) l_string (volatile! p_string) l_seconds (volatile! p_seconds) l_basicColor (volatile! p_basicColor) l_permanent (volatile! p_permanent)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this)
-        (JR/invoke this :jm_setString_1 @l_string)
-        (JR/fset this :seconds @l_seconds)
-        (JR/invoke this :jm_setBasicColorP_1 @l_basicColor)
-        (JR/fset this :removeable @l_permanent))
+  (let [ l_anyType p_anyType l_string p_string l_seconds p_seconds l_basicColor p_basicColor l_permanent p_permanent]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this)
+        (JR/invoke this :jm_setString_1 l_string)
+        (JR/fset this :seconds l_seconds)
+        (JR/invoke this :jm_setBasicColorP_1 l_basicColor)
+        (JR/fset this :removeable l_permanent))
   this)
 
 (defn jnew_5 [p_anyType p_string p_seconds p_basicColor p_permanent ]
@@ -70,14 +70,14 @@
 
     
 (defn jm_setString_1 [this p_string]
-  (let [ l_string (volatile! p_string)]
-        (JR/fset this :string @l_string)))
+  (let [ l_string p_string]
+        (JR/fset this :string l_string)))
 (JR/signature 'GameNotificationEvent :jm_setString_1 "Ljava/lang/String;" 'jm_setString_1)
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/fset this :basicColor @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/fset this :basicColor l_basicColor)))
 (JR/signature 'GameNotificationEvent :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
 

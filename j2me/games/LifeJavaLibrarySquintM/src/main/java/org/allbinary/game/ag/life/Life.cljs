@@ -47,14 +47,14 @@
 
     
 (defn jinit_2 [this p_lives p_maxlives]
-  (let [ l_lives (volatile! p_lives) l_maxlives (volatile! p_maxlives)]
+  (let [ l_lives p_lives l_maxlives p_maxlives]
     nil (jinitfields this)
-        (JR/fset this :maxlives @l_maxlives)
-        (if (> @l_lives (JR/fget this :maxlives))
+        (JR/fset this :maxlives l_maxlives)
+        (if (> l_lives (JR/fget this :maxlives))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "To Many Lives"))))
-        (JR/fset this :lives @l_lives)
-        (JR/fset this :startLives @l_lives))
+        (JR/fset this :lives l_lives)
+        (JR/fset this :startLives l_lives))
   this)
 
 (defn jnew_2 [p_lives p_maxlives ]
@@ -67,8 +67,8 @@
 
     
 (defn jm_set_1 [this p_lives]
-  (let [ l_lives (volatile! p_lives)]
-        (JR/fset this :lives @l_lives)))
+  (let [ l_lives p_lives]
+        (JR/fset this :lives l_lives)))
 (JR/signature 'Life :jm_set_1 "S" 'jm_set_1)
 
     
@@ -78,12 +78,12 @@
 
     
 (defn jm_add_1 [this p_lives]
-  (let [ l_lives (volatile! p_lives)]
-        (if (not (JR/invoke this :jm_reachedLimit_0))
+  (let [ l_lives p_lives]
+        (if (not (Life/jm_reachedLimit_0 this))
             (do
-            (if (<= (int (JR/unchecked-add (JR/fget this :lives) @l_lives)) (JR/invoke this :jm_getMaxlives_0))
+            (if (<= (int (JR/unchecked-add (JR/fget this :lives) l_lives)) (JR/invoke this :jm_getMaxlives_0))
                 (do
-                (JR/fset this :lives (JR/i16 (int (JR/unchecked-add (JR/fget this :lives) @l_lives)))))
+                (JR/fset this :lives (JR/i16 (int (JR/unchecked-add (JR/fget this :lives) l_lives)))))
                 (do
                 (JR/fset this :lives (JR/invoke this :jm_getMaxlives_0))))))))
 (JR/signature 'Life :jm_add_1 "S" 'jm_add_1)
@@ -113,12 +113,12 @@
 
     
 (defn jm_deaths_1 [this p_lives]
-  (let [ l_lives (volatile! p_lives)]
-        (if (not (JR/invoke this :jm_reachedLimit_0))
+  (let [ l_lives p_lives]
+        (if (not (Life/jm_reachedLimit_0 this))
             (do
-            (if (>= (int (JR/unchecked-subtract (JR/fget this :lives) @l_lives)) 0)
+            (if (>= (int (JR/unchecked-subtract (JR/fget this :lives) l_lives)) 0)
                 (do
-                (JR/fset this :lives (JR/i16 (int (JR/unchecked-subtract (JR/fget this :lives) @l_lives)))))
+                (JR/fset this :lives (JR/i16 (int (JR/unchecked-subtract (JR/fget this :lives) l_lives)))))
                 (do
                 (JR/fset this :lives 0)))))))
 (JR/signature 'Life :jm_deaths_1 "S" 'jm_deaths_1)
@@ -130,8 +130,8 @@
 
     
 (defn jm_setStartLives_1 [this p_startLives]
-  (let [ l_startLives (volatile! p_startLives)]
-        (JR/fset this :startLives @l_startLives)))
+  (let [ l_startLives p_startLives]
+        (JR/fset this :startLives l_startLives)))
 (JR/signature 'Life :jm_setStartLives_1 "S" 'jm_setStartLives_1)
 
 

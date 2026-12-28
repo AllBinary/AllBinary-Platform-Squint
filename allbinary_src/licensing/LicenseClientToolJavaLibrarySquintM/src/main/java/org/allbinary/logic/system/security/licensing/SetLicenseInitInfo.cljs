@@ -37,12 +37,12 @@
 
     
 (defn jinit_1 [this p_options]
-  (let [ l_options (volatile! p_options) l_index (volatile! nil)]
+  (let [ l_options p_options l_index (volatile! nil)]
     nil (jinitfields this)
         (JR/invoke (JR/scall 'LicenseInitInfoUtil :jm_getInstance_0) :jm_setFilePath_1 (str (JR/s (JR/sget 'PrintLicenseInitInfo "PATH")) (JR/s (JR/fget (JR/scall 'PATH_GLOBALS :jm_getInstance_0) :INIT_PATH))))
         (do (vreset! l_index 1)
-            (JR/jfor false false (< @l_index (JR/alen @l_options)) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke (JR/fget this :vector) :jm_add_1 (JR/aget* @l_options @l_index)))))
+            (JR/jfor false false (< @l_index (JR/alen l_options)) (do (JR/vinc l_index 1 :int false))
+            (JR/invoke (JR/fget this :vector) :jm_add_1 (JR/aget* l_options @l_index)))))
   this)
 
 (defn jnew_1 [p_options ]
@@ -60,9 +60,9 @@
 
     
 (defn jm_createNewLicenseInitInfo_1 [this p_licenceServerVector]
-  (let [ l_licenceServerVector (volatile! p_licenceServerVector) l_licenseInitInfo (volatile! nil) l_file (volatile! nil) l_reader (volatile! nil) l_lineNumberReader (volatile! nil) l_e (volatile! nil)]
+  (let [ l_licenceServerVector p_licenceServerVector l_licenseInitInfo (volatile! nil) l_file (volatile! nil) l_reader (volatile! nil) l_lineNumberReader (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (if (nil? @l_licenceServerVector)
+            (if (nil? l_licenceServerVector)
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception "null BasicArrayList Passed - Just Make Empty if you want"))))
             (vreset! l_licenseInitInfo (JR/invoke this :jm_getLicenseInitInfo_0))
@@ -83,8 +83,8 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_initInfo (volatile! nil)]
-        (vreset! l_initInfo (SetLicenseInitInfo/jnew_1 @l_args))
+  (let [this nil l_args p_args l_initInfo (volatile! nil)]
+        (vreset! l_initInfo (SetLicenseInitInfo/jnew_1 l_args))
         (JR/invoke @l_initInfo :jm_createNewLicenseInitInfo_1 (BasicArrayListD/jnew_0))))
 
 

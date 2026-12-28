@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
-        (JR/fset this :hashMap @l_hashMap))
+        (JR/fset this :hashMap l_hashMap))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -52,19 +52,19 @@
 
     
 (defn jm_setComponentName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/invoke (JR/fget this :hashMap) :jm_put_2 (JR/sget 'DynamicObjectData "NAME") @l_name)))
+  (let [ l_name p_name]
+        (JR/invoke (JR/fget this :hashMap) :jm_put_2 (JR/sget 'DynamicObjectData "NAME") l_name)))
 (JR/signature 'AdvertisementCampaign :jm_setComponentName_1 "Ljava/lang/String;" 'jm_setComponentName_1)
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/invoke (JR/fget this :hashMap) :jm_put_2 (JR/fget (JR/scall 'AdvertisementCampaignData :jm_getInstance_0) :NAME) @l_name)))
+  (let [ l_name p_name]
+        (JR/invoke (JR/fget this :hashMap) :jm_put_2 (JR/fget (JR/scall 'AdvertisementCampaignData :jm_getInstance_0) :NAME) l_name)))
 (JR/signature 'AdvertisementCampaign :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_search_1 [this p_advertisementSearchInterface]
-  (let [ l_advertisementSearchInterface (volatile! p_advertisementSearchInterface)]
+  (let [ l_advertisementSearchInterface p_advertisementSearchInterface]
         nil))
 (JR/signature 'AdvertisementCampaign :jm_search_1 "Lorg/allbinary/business/advertisement/search/AdvertisementSearchInterface;" 'jm_search_1)
 

@@ -33,7 +33,7 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (BasicTable/jinit_0 this) (jinitfields this)
         nil)
   this)

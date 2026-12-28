@@ -50,12 +50,12 @@
 
     
 (defn jm_getInstancePathFindingInfo_2 [this p_geographicMapInterface p_graphArray]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_graphArray (volatile! p_graphArray) l_commonStrings (volatile! nil) l_pathFindingInfo (volatile! nil)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_graphArray p_graphArray l_commonStrings (volatile! nil) l_pathFindingInfo (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (JR/scall 'PreLogUtil :jm_put_3 (JR/fget @l_commonStrings :START) this (JR/fget @l_commonStrings :GET_INSTANCE))
         (vreset! l_pathFindingInfo (PathFindingInfo/jnew_3 (PathFindingNodeCostInfoFactoryBase/jnew_0) (BasicArrayListS/jnew_1 1) (BasicArrayListS/jnew_1 1)))
         (JR/invoke (JR/scall 'RaceTrackRoadsGeographicMapCellHistoryFactory :jm_getInstance_0) :jm_init_0)
-        (JR/invoke this :jm_init_3 @l_geographicMapInterface @l_pathFindingInfo @l_graphArray)
+        (JR/invoke this :jm_init_3 l_geographicMapInterface @l_pathFindingInfo l_graphArray)
         @l_pathFindingInfo))
 (JR/signature 'PathFindingInfoFactory :jm_getInstancePathFindingInfo_2 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;[[I" 'jm_getInstancePathFindingInfo_2)
 

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1_oLorg_allbinary_business_time_modified_TimeLastModified_ [this p_timeLastModified]
-  (let [ l_timeLastModified (volatile! p_timeLastModified)]
+  (let [ l_timeLastModified p_timeLastModified]
     nil (jinitfields this)
-        (JR/invoke this :jm_setTimeLastModified_1 @l_timeLastModified))
+        (JR/invoke this :jm_setTimeLastModified_1 l_timeLastModified))
   this)
 
 (declare jinit_1_oLorg_allbinary_business_time_modified_TimeLastModified_ jinit_1_oLorg_w3c_dom_Node_)
@@ -46,15 +46,15 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
     nil (jinitfields this)
-        (JR/invoke this :jm_setTimeLastModified_1 (TimeLastModified/jnew_1 (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_node))))
+        (JR/invoke this :jm_setTimeLastModified_1 (TimeLastModified/jnew_1 (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 l_node))))
   this)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/scall 'ModDomHelper :jm_createTextNode_3 @l_document (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED) (JR/to-string-of (JR/invoke this :jm_getTimeLastModified_0)))))
+  (let [ l_document p_document]
+        (JR/scall 'ModDomHelper :jm_createTextNode_3 l_document (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED) (JR/to-string-of (JR/invoke this :jm_getTimeLastModified_0)))))
 (JR/signature 'TimeLastModifiedView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     
@@ -64,8 +64,8 @@
 
     
 (defn jm_setTimeLastModified_1 [this p_timeLastModified]
-  (let [ l_timeLastModified (volatile! p_timeLastModified)]
-        (JR/fset this :timeLastModified @l_timeLastModified)))
+  (let [ l_timeLastModified p_timeLastModified]
+        (JR/fset this :timeLastModified l_timeLastModified)))
 (JR/signature 'TimeLastModifiedView :jm_setTimeLastModified_1 "Lorg/allbinary/business/time/modified/TimeLastModified;" 'jm_setTimeLastModified_1)
 
 

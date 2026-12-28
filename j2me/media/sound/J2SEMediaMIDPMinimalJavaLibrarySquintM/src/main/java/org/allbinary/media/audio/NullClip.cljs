@@ -42,13 +42,13 @@
 
     
 (defn jm_open_4 [this p_format p_data p_offset p_bufferSize]
-  (let [ l_format (volatile! p_format) l_data (volatile! p_data) l_offset (volatile! p_offset) l_bufferSize (volatile! p_bufferSize)]
+  (let [ l_format p_format l_data p_data l_offset p_offset l_bufferSize p_bufferSize]
         nil))
 (JR/signature 'NullClip :jm_open_4 "Ljavax/sound/sampled/AudioFormat;[BII" 'jm_open_4)
 
     
 (defn jm_open_1 [this p_stream]
-  (let [ l_stream (volatile! p_stream)]
+  (let [ l_stream p_stream]
         nil))
 (JR/signature 'NullClip :jm_open_1 "Ljavax/sound/sampled/AudioInputStream;" 'jm_open_1)
 
@@ -64,25 +64,25 @@
 
     
 (defn jm_setFramePosition_1 [this p_frames]
-  (let [ l_frames (volatile! p_frames)]
+  (let [ l_frames p_frames]
         nil))
 (JR/signature 'NullClip :jm_setFramePosition_1 "I" 'jm_setFramePosition_1)
 
     
 (defn jm_setMicrosecondPosition_1 [this p_microseconds]
-  (let [ l_microseconds (volatile! p_microseconds)]
+  (let [ l_microseconds p_microseconds]
         nil))
 (JR/signature 'NullClip :jm_setMicrosecondPosition_1 "J" 'jm_setMicrosecondPosition_1)
 
     
 (defn jm_setLoopPoints_2 [this p_start p_end]
-  (let [ l_start (volatile! p_start) l_end (volatile! p_end)]
+  (let [ l_start p_start l_end p_end]
         nil))
 (JR/signature 'NullClip :jm_setLoopPoints_2 "II" 'jm_setLoopPoints_2)
 
     
 (defn jm_loop_1 [this p_count]
-  (let [ l_count (volatile! p_count)]
+  (let [ l_count p_count]
         nil))
 (JR/signature 'NullClip :jm_loop_1 "I" 'jm_loop_1)
 
@@ -178,25 +178,25 @@
 
     
 (defn jm_isControlSupported_1 [this p_control]
-  (let [ l_control (volatile! p_control)]
+  (let [ l_control p_control]
         false))
 (JR/signature 'NullClip :jm_isControlSupported_1 "Ljavax/sound/sampled/Control/Type;" 'jm_isControlSupported_1)
 
     
 (defn jm_getControl_1 [this p_control]
-  (let [ l_control (volatile! p_control)]
+  (let [ l_control p_control]
         (NullClip/jstatic_NULL_CONTROL)))
 (JR/signature 'NullClip :jm_getControl_1 "Ljavax/sound/sampled/Control/Type;" 'jm_getControl_1)
 
     
 (defn jm_addLineListener_1 [this p_listener]
-  (let [ l_listener (volatile! p_listener)]
+  (let [ l_listener p_listener]
         nil))
 (JR/signature 'NullClip :jm_addLineListener_1 "Ljavax/sound/sampled/LineListener;" 'jm_addLineListener_1)
 
     
 (defn jm_removeLineListener_1 [this p_listener]
-  (let [ l_listener (volatile! p_listener)]
+  (let [ l_listener p_listener]
         nil))
 (JR/signature 'NullClip :jm_removeLineListener_1 "Ljavax/sound/sampled/LineListener;" 'jm_removeLineListener_1)
 

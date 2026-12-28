@@ -54,8 +54,8 @@
 
     
 (defn jm_getInstanceFromCollection_1 [this p_hashtable]
-  (let [ l_hashtable (volatile! p_hashtable) l_typeInteger (volatile! nil) l_type (volatile! nil) l_artificialIntelligenceInterfaceFactoryInterface (volatile! nil)]
-        (vreset! l_typeInteger (JR/invoke @l_hashtable :jm_get_1 (JR/sget 'BasicAI "ID")))
+  (let [ l_hashtable p_hashtable l_typeInteger (volatile! nil) l_type (volatile! nil) l_artificialIntelligenceInterfaceFactoryInterface (volatile! nil)]
+        (vreset! l_typeInteger (JR/invoke l_hashtable :jm_get_1 (JR/sget 'BasicAI "ID")))
         (vreset! l_type (JR/invoke @l_typeInteger :jm_intValue_0))
         (vreset! l_artificialIntelligenceInterfaceFactoryInterface (JR/aget* (JR/fget (JR/fget this :list) :objectArray) (int (JR/unchecked-subtract @l_type 1))))
         @l_artificialIntelligenceInterfaceFactoryInterface))
@@ -63,8 +63,8 @@
 
     
 (defn jm_add_1 [this p_artificialIntelligenceInterfaceFactoryInterface]
-  (let [ l_artificialIntelligenceInterfaceFactoryInterface (volatile! p_artificialIntelligenceInterfaceFactoryInterface)]
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_artificialIntelligenceInterfaceFactoryInterface)))
+  (let [ l_artificialIntelligenceInterfaceFactoryInterface p_artificialIntelligenceInterfaceFactoryInterface]
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_artificialIntelligenceInterfaceFactoryInterface)))
 (JR/signature 'ArtificialIntelligenceInterfaceFactoryInterfaceFactory :jm_add_1 "Lorg/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface;" 'jm_add_1)
 
 

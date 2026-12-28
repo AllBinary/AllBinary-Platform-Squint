@@ -33,10 +33,10 @@
 
     
 (defn jinit_5 [this p_text p_fontSize p_dx p_dy p_animationBehavior]
-  (let [ l_text (volatile! p_text) l_fontSize (volatile! p_fontSize) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_animationBehavior (volatile! p_animationBehavior)]
-        (CustomTextAnimation/jinit_3 this @l_text @l_fontSize @l_animationBehavior) (jinitfields this)
-        (JR/fset this :dx @l_dx)
-        (JR/fset this :dy @l_dy))
+  (let [ l_text p_text l_fontSize p_fontSize l_dx p_dx l_dy p_dy l_animationBehavior p_animationBehavior]
+        (CustomTextAnimation/jinit_3 this l_text l_fontSize l_animationBehavior) (jinitfields this)
+        (JR/fset this :dx l_dx)
+        (JR/fset this :dy l_dy))
   this)
 
 (defn jnew_5 [p_text p_fontSize p_dx p_dy p_animationBehavior ]
@@ -49,8 +49,8 @@
 
     
 (defn jm_setDx_1 [this p_dx]
-  (let [ l_dx (volatile! p_dx)]
-        (JR/fset this :dx @l_dx)))
+  (let [ l_dx p_dx]
+        (JR/fset this :dx l_dx)))
 (JR/signature 'AdjustCustomTextAnimation :jm_setDx_1 "I" 'jm_setDx_1)
 
     
@@ -60,14 +60,14 @@
 
     
 (defn jm_setDy_1 [this p_dy]
-  (let [ l_dy (volatile! p_dy)]
-        (JR/fset this :dy @l_dy)))
+  (let [ l_dy p_dy]
+        (JR/fset this :dy l_dy)))
 (JR/signature 'AdjustCustomTextAnimation :jm_setDy_1 "I" 'jm_setDy_1)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke-super 'CustomTextAnimation this :jm_paintXY_3 @l_graphics (int (JR/unchecked-add @l_x (JR/fget this :dx))) (int (JR/unchecked-add @l_y (JR/fget this :dy))))))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke-super 'CustomTextAnimation this :jm_paintXY_3 l_graphics (int (JR/unchecked-add l_x (JR/fget this :dx))) (int (JR/unchecked-add l_y (JR/fget this :dy))))))
 (JR/signature 'AdjustCustomTextAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

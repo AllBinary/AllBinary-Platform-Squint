@@ -41,9 +41,9 @@
 
     
 (defn jm_getInstance_1 [p_extension]
-  (let [this nil l_extension (volatile! p_extension) l_vector (volatile! nil) l_includeFileExtensionsBooleanFileVisitor (volatile! nil)]
+  (let [this nil l_extension p_extension l_vector (volatile! nil) l_includeFileExtensionsBooleanFileVisitor (volatile! nil)]
         (vreset! l_vector (BasicArrayListD/jnew_0))
-        (JR/invoke @l_vector :jm_add_1 @l_extension)
+        (JR/invoke @l_vector :jm_add_1 l_extension)
         (vreset! l_includeFileExtensionsBooleanFileVisitor (IncludeFileExtensionsBooleanFileVisitor/jnew_1 @l_vector))
         (VisitorFileFilter/jnew_1 @l_includeFileExtensionsBooleanFileVisitor)))
 

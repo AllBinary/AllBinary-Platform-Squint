@@ -49,8 +49,8 @@
 
     
 (defn jm_setInitialized_1 [this p_initialized]
-  (let [ l_initialized (volatile! p_initialized)]
-        (JR/fset this :initialized @l_initialized)))
+  (let [ l_initialized p_initialized]
+        (JR/fset this :initialized l_initialized)))
 (JR/signature 'BaseSoundsFactory :jm_setInitialized_1 "Z" 'jm_setInitialized_1)
 
     

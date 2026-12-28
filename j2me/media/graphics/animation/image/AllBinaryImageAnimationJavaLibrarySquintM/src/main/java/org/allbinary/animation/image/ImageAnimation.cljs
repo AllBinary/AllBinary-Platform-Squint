@@ -34,9 +34,9 @@
 
     
 (defn jinit_2 [this p_image p_animationBehavior]
-  (let [ l_image (volatile! p_image) l_animationBehavior (volatile! p_animationBehavior)]
-        (IndexedAnimation/jinit_1 this @l_animationBehavior) (jinitfields this)
-        (JR/fset this :image @l_image))
+  (let [ l_image p_image l_animationBehavior p_animationBehavior]
+        (IndexedAnimation/jinit_1 this l_animationBehavior) (jinitfields this)
+        (JR/fset this :image l_image))
   this)
 
 (defn jnew_2 [p_image p_animationBehavior ]
@@ -59,7 +59,7 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         nil))
 (JR/signature 'ImageAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
@@ -75,7 +75,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'ImageAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
@@ -86,8 +86,8 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke @l_graphics :jm_drawImage_4 (JR/fget this :image) @l_x @l_y (JR/fget this :anchor))))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke l_graphics :jm_drawImage_4 (JR/fget this :image) l_x l_y (JR/fget this :anchor))))
 (JR/signature 'ImageAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     

@@ -53,62 +53,62 @@
 
     
 (defn jm_steeringUp_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Up")) this (JR/fget this :TRACK_TO_FIRE_OR_MOVE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Up")) this (JR/fget this :TRACK_TO_FIRE_OR_MOVE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_steeringUp_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_steeringUp_1)
 
     
 (defn jm_steeringFireOrStop_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Fire/All Stop")) this (JR/fget this :TRACK_TO_FIRE_OR_MOVE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Fire/All Stop")) this (JR/fget this :TRACK_TO_FIRE_OR_MOVE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_steeringFireOrStop_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_steeringFireOrStop_1)
 
     
 (defn jm_buildingAbove_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " Building Above")) this (JR/fget this :BUILDING_CHASE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " Building Above")) this (JR/fget this :BUILDING_CHASE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_buildingAbove_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_buildingAbove_1)
 
     
 (defn jm_buildingChaseLeft_2 [this p_pathFindingLayerInterface p_angle]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface) l_angle (volatile! p_angle)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Going Left: ") :jm_appendint_1 @l_angle)) this (JR/fget this :BUILDING_CHASE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface l_angle p_angle]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Going Left: ") :jm_appendint_1 l_angle)) this (JR/fget this :BUILDING_CHASE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_buildingChaseLeft_2 "Lorg/allbinary/game/layer/PathFindingLayerInterface;I" 'jm_buildingChaseLeft_2)
 
     
 (defn jm_buildingChaseRight_2 [this p_pathFindingLayerInterface p_angle]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface) l_angle (volatile! p_angle)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Going Right: ") :jm_appendint_1 @l_angle)) this (JR/fget this :BUILDING_CHASE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface l_angle p_angle]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Going Right: ") :jm_appendint_1 l_angle)) this (JR/fget this :BUILDING_CHASE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_buildingChaseRight_2 "Lorg/allbinary/game/layer/PathFindingLayerInterface;I" 'jm_buildingChaseRight_2)
 
     
 (defn jm_buildingDown_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " Building Below")) this (JR/fget this :BUILDING_CHASE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " Building Below")) this (JR/fget this :BUILDING_CHASE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_buildingDown_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_buildingDown_1)
 
     
 (defn jm_buildingChaseDown_2 [this p_pathFindingLayerInterface p_angle]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface) l_angle (volatile! p_angle)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Going Down: ") :jm_appendint_1 @l_angle)) this (JR/fget this :BUILDING_CHASE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface l_angle p_angle]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Going Down: ") :jm_appendint_1 l_angle)) this (JR/fget this :BUILDING_CHASE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_buildingChaseDown_2 "Lorg/allbinary/game/layer/PathFindingLayerInterface;I" 'jm_buildingChaseDown_2)
 
     
 (defn jm_buildingChaseUp_2 [this p_pathFindingLayerInterface p_angle]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface) l_angle (volatile! p_angle)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Going Up: ") :jm_appendint_1 @l_angle)) this (JR/fget this :BUILDING_CHASE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface l_angle p_angle]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " steering - Going Up: ") :jm_appendint_1 l_angle)) this (JR/fget this :BUILDING_CHASE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_buildingChaseUp_2 "Lorg/allbinary/game/layer/PathFindingLayerInterface;I" 'jm_buildingChaseUp_2)
 
     
 (defn jm_buildingLeft_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " Building Left")) this (JR/fget this :BUILDING_CHASE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " Building Left")) this (JR/fget this :BUILDING_CHASE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_buildingLeft_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_buildingLeft_1)
 
     
 (defn jm_buildingRight_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " Building Right")) this (JR/fget this :BUILDING_CHASE))))
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_pathFindingLayerInterface :jm_getName_0)) :jm_append_1 " Building Right")) this (JR/fget this :BUILDING_CHASE))))
 (JR/signature 'RTSLayer2SelectedLogHelper :jm_buildingRight_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_buildingRight_1)
 
 

@@ -57,8 +57,8 @@
 
     
 (defn jm_setWaypointLayer_1 [this p_waypointLayer]
-  (let [ l_waypointLayer (volatile! p_waypointLayer)]
-        (JR/fset this :waypointLayer @l_waypointLayer)))
+  (let [ l_waypointLayer p_waypointLayer]
+        (JR/fset this :waypointLayer l_waypointLayer)))
 (JR/signature 'PrimaryWaypointHelper :jm_setWaypointLayer_1 "Lorg/allbinary/game/layer/waypoint/WaypointLayer;" 'jm_setWaypointLayer_1)
 
 

@@ -47,31 +47,31 @@
 
     
 (defn jm_waitForImage_2 [this p_image p_name]
-  (let [ l_image (volatile! p_image) l_name (volatile! p_name)]
+  (let [ l_image p_image l_name p_name]
         (JR/invoke (JR/fget this :timeDelayHelper) :jm_setStartTimeTNT_0)
-        (JR/invoke this :jm_waitForATime_3 @l_image @l_name (JR/fget this :timeDelayHelper))))
+        (ImageWaitCompleteUtil/jm_waitForATime_3 this l_image l_name (JR/fget this :timeDelayHelper))))
 (JR/signature 'ImageWaitCompleteUtil :jm_waitForImage_2 "Ljavax/microedition/lcdui/Image;Ljava/lang/String;" 'jm_waitForImage_2)
 
     
 (defn jm_handleTimeout_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
         (if (JR/invoke (JR/fget this :timeDelayHelper) :jm_isTimeTNT_0)
             (do
-            (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ") (JR/s @l_name))))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ") (JR/s l_name))))))))
 (JR/signature 'ImageWaitCompleteUtil :jm_handleTimeout_1 "Ljava/lang/String;" 'jm_handleTimeout_1)
 
     
 (defn jm_waitForATime_3 [this p_image p_name p_timeDelayHelper]
-  (let [ l_image (volatile! p_image) l_name (volatile! p_name) l_timeDelayHelper (volatile! p_timeDelayHelper) l_playnImage (volatile! nil) l_playnCoreImage (volatile! nil)]
-        (vreset! l_playnImage @l_image)
+  (let [ l_image p_image l_name p_name l_timeDelayHelper p_timeDelayHelper l_playnImage (volatile! nil) l_playnCoreImage (volatile! nil)]
+        (vreset! l_playnImage l_image)
         (vreset! l_playnCoreImage (JR/invoke @l_playnImage :jm_getImage_0))
         (JR/jwhile false false (or (not (JR/invoke @l_playnCoreImage :jm_isReady_0)) (<= (JR/add (JR/invoke @l_playnCoreImage :jm_width_0) (JR/invoke @l_playnCoreImage :jm_height_0)) 0))
-            (if (JR/invoke @l_timeDelayHelper :jm_isTimeTNT_0)
+            (if (JR/invoke l_timeDelayHelper :jm_isTimeTNT_0)
                 (do
-                (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ") (JR/s @l_name)))))))
-        (if (not (JR/invoke @l_image :jm_isReady_0))
+                (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ") (JR/s l_name)))))))
+        (if (not (JR/invoke l_image :jm_isReady_0))
             (do
-            (JR/invoke @l_image :jm_init_1 (JR/invoke @l_image :jm_getImage_0))))))
+            (JR/invoke l_image :jm_init_1 (JR/invoke l_image :jm_getImage_0))))))
 (JR/signature 'ImageWaitCompleteUtil :jm_waitForATime_3 "Ljavax/microedition/lcdui/Image;Ljava/lang/String;Lorg/allbinary/time/TimeDelayHelper;" 'jm_waitForATime_3)
 
     
@@ -84,7 +84,7 @@
         (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s "Image Total: ") (JR/s @l_size)) this "waitForAll")
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke this :jm_waitForATime_3 (JR/invoke @l_hashtable :jm_get_1 (JR/aget* @l_objectArray @l_index)) (JR/aget* @l_objectArray @l_index) (JR/fget this :allTimeDelayHelper))))))
+            (ImageWaitCompleteUtil/jm_waitForATime_3 this (JR/invoke @l_hashtable :jm_get_1 (JR/aget* @l_objectArray @l_index)) (JR/aget* @l_objectArray @l_index) (JR/fget this :allTimeDelayHelper))))))
 
 
 

@@ -45,8 +45,8 @@
 
     
 (defn jinit_3 [this p_cmdListener p_backgrounBasicColor p_foregroundBasicColor]
-  (let [ l_cmdListener (volatile! p_cmdListener) l_backgrounBasicColor (volatile! p_backgrounBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (CustomTextBox/jinit_8 this @l_cmdListener "Enter Registration Code:" (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) 60 (JR/sget 'TextField "ANY") (JR/scall 'Font :jm_getDefaultFont_0) @l_backgrounBasicColor @l_foregroundBasicColor) (jinitfields this))
+  (let [ l_cmdListener p_cmdListener l_backgrounBasicColor p_backgrounBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (CustomTextBox/jinit_8 this l_cmdListener "Enter Registration Code:" (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) 60 (JR/sget 'TextField "ANY") (JR/scall 'Font :jm_getDefaultFont_0) l_backgrounBasicColor l_foregroundBasicColor) (jinitfields this))
   this)
 
 (defn jnew_3 [p_cmdListener p_backgrounBasicColor p_foregroundBasicColor ]
@@ -54,12 +54,12 @@
 
     
 (defn jm_initCommands_1 [this p_cmdListener]
-  (let [ l_cmdListener (volatile! p_cmdListener)]
+  (let [ l_cmdListener p_cmdListener]
         (JR/invoke this :jm_removeAllCommands_0)
         (JR/invoke this :jm_addCommand_1 (JR/fget (JR/scall 'GameCommandsFactory :jm_getInstance_0) :CLOSE_AND_SHOW_GAME_CANVAS))
         (JR/invoke this :jm_addCommand_1 (JR/fget (JR/scall 'GameCommandsFactory :jm_getInstance_0) :TOGGLE_KEYBOARD))
         (JR/invoke this :jm_addCommand_1 (LicenseRegistrationTextBox/jstatic_SUBMIT_COMMAND))
-        (JR/invoke this :jm_setCommandListener_1 @l_cmdListener)))
+        (JR/invoke this :jm_setCommandListener_1 l_cmdListener)))
 (JR/signature 'LicenseRegistrationTextBox :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
@@ -90,9 +90,9 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke-super 'CustomTextBox this :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/fget this :paintable) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke-super 'CustomTextBox this :jm_paint_1 l_graphics)
+        (JR/invoke (JR/fget this :paintable) :jm_paint_1 l_graphics)))
 (JR/signature 'LicenseRegistrationTextBox :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     

@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_2 [this p_points p_basicColor]
-  (let [ l_points (volatile! p_points) l_basicColor (volatile! p_basicColor)]
-        (VectorAnimation/jnew_3 @l_points @l_basicColor (JR/scall 'AnimationBehavior :jm_getInstance_0))))
+  (let [ l_points p_points l_basicColor p_basicColor]
+        (VectorAnimation/jnew_3 l_points l_basicColor (JR/scall 'AnimationBehavior :jm_getInstance_0))))
 (JR/signature 'VectorAnimationFactory :jm_getInstance_2 "[[[ILorg/allbinary/graphics/color/BasicColor;" 'jm_getInstance_2)
 
 

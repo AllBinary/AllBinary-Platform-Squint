@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this))
+  (let [ l_anyType p_anyType]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this))
   this)
 
 (defn jnew_1 [p_anyType ]

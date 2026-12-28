@@ -47,10 +47,10 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "ContextConfiguration(HashMap)")
-        (JR/invoke this :jm_setEmailServerConfigurationInterface_1 (EmailServerConfiguration/jnew_1 @l_hashMap)))
+        (JR/invoke this :jm_setEmailServerConfigurationInterface_1 (EmailServerConfiguration/jnew_1 l_hashMap)))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -63,8 +63,8 @@
 
     
 (defn jm_setEmailServerConfigurationInterface_1 [this p_emailServerConfigurationInterface]
-  (let [ l_emailServerConfigurationInterface (volatile! p_emailServerConfigurationInterface)]
-        (JR/fset this :emailServerConfigurationInterface @l_emailServerConfigurationInterface)))
+  (let [ l_emailServerConfigurationInterface p_emailServerConfigurationInterface]
+        (JR/fset this :emailServerConfigurationInterface l_emailServerConfigurationInterface)))
 (JR/signature 'ContextConfiguration :jm_setEmailServerConfigurationInterface_1 "Lorg/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationInterface;" 'jm_setEmailServerConfigurationInterface_1)
 
 

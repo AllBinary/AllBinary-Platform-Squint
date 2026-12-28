@@ -54,17 +54,17 @@
 
     
 (defn jm_getInstance_2_oAAAII [this p_points p_width]
-  (let [ l_points (volatile! p_points) l_width (volatile! p_width) l_pointFactory (volatile! nil) l_pointBasicArrayList (volatile! nil) l_nextPoints (volatile! nil) l_size2 (volatile! nil) l_size (volatile! nil) l_pointsBasicArrayList (volatile! nil) l_index (volatile! nil) l_frame (volatile! nil) l_newPoints (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_points p_points l_width p_width l_pointFactory (volatile! nil) l_pointBasicArrayList (volatile! nil) l_nextPoints (volatile! nil) l_size2 (volatile! nil) l_size (volatile! nil) l_pointsBasicArrayList (volatile! nil) l_index (volatile! nil) l_frame (volatile! nil) l_newPoints (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_pointFactory (JR/scall 'PointFactory :jm_getInstance_0))
             (vreset! l_pointBasicArrayList nil)
             (vreset! l_nextPoints nil)
             (vreset! l_size2 0)
-            (vreset! l_size (JR/alen @l_points))
+            (vreset! l_size (JR/alen l_points))
             (vreset! l_pointsBasicArrayList (BasicArrayListS/jnew_1 @l_size))
             (do (vreset! l_frame 0)
                 (JR/jfor false false (< @l_frame @l_size) (do (JR/vinc l_frame 1 :int false))
-                (vreset! l_nextPoints (JR/aget* @l_points @l_frame))
+                (vreset! l_nextPoints (JR/aget* l_points @l_frame))
                 (vreset! l_size2 (JR/alen @l_nextPoints))
                 (vreset! l_pointBasicArrayList (BasicArrayListS/jnew_1 @l_size2))
                 (do (vreset! l_index 0)
@@ -72,8 +72,8 @@
                     (JR/invoke @l_pointBasicArrayList :jm_add_1 (JR/invoke @l_pointFactory :jm_createXY_2 (JR/aget* (JR/aget* @l_nextPoints @l_index) 0) (JR/aget* (JR/aget* @l_nextPoints @l_index) 1)))))
                 (JR/invoke @l_pointsBasicArrayList :jm_add_1 @l_pointBasicArrayList)))
             (do (vreset! l_index 0)
-                (JR/jfor false false (< @l_index (JR/alen @l_points)) (do (JR/vinc l_index 1 :int false))
-                (JR/invoke @l_pointsBasicArrayList :jm_add_1 (JR/invoke this :jm_getInstance_2 (JR/aget* (JR/fget @l_pointsBasicArrayList :objectArray) @l_index) @l_width))))
+                (JR/jfor false false (< @l_index (JR/alen l_points)) (do (JR/vinc l_index 1 :int false))
+                (JR/invoke @l_pointsBasicArrayList :jm_add_1 (JR/invoke this :jm_getInstance_2 (JR/aget* (JR/fget @l_pointsBasicArrayList :objectArray) @l_index) l_width))))
             (vreset! l_newPoints (JR/invoke (JR/fget this :vectorAnimationUtil) :jm_toAnimationArrayFromListOfPointList_1 @l_pointsBasicArrayList))
             (JR/jreturn @l_newPoints))
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -89,10 +89,10 @@
 
     
 (defn jm_getInstance_2_oLorg_allbinary_util_BasicArrayList_I [this p_pointBasicArrayList p_width]
-  (let [ l_pointBasicArrayList (volatile! p_pointBasicArrayList) l_width (volatile! p_width) l_graphicsPipe (volatile! nil)]
-        (vreset! l_graphicsPipe (BasicGraphicsPipeline/jnew_1 @l_pointBasicArrayList))
+  (let [ l_pointBasicArrayList p_pointBasicArrayList l_width p_width l_graphicsPipe (volatile! nil)]
+        (vreset! l_graphicsPipe (BasicGraphicsPipeline/jnew_1 l_pointBasicArrayList))
         (JR/invoke @l_graphicsPipe :jm_createMatrix_0)
-        (JR/invoke @l_graphicsPipe :jm_mirror_1 @l_width)
+        (JR/invoke @l_graphicsPipe :jm_mirror_1 l_width)
         (JR/invoke @l_graphicsPipe :jm_getMatrix_0)))
 (JR/signature 'VectorMirrorGenerator :jm_getInstance_2 "Lorg/allbinary/util/BasicArrayList;I" 'jm_getInstance_2_oLorg_allbinary_util_BasicArrayList_I)
 

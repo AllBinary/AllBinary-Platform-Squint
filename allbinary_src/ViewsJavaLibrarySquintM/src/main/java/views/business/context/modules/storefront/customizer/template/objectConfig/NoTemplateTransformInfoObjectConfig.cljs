@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (TransformInfoObjectConfig/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (TransformInfoObjectConfig/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -42,8 +42,8 @@
 
     
 (defn jinit_2 [this p_transformInfoInterface p_document]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_document (volatile! p_document)]
-        (TransformInfoObjectConfig/jinit_2 this @l_transformInfoInterface @l_document) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_document p_document]
+        (TransformInfoObjectConfig/jinit_2 this l_transformInfoInterface l_document) (jinitfields this)
         (JR/invoke this :jm_setDocument_1 (JR/invoke this :jm_generate_1 (JR/invoke this :jm_toXmlDoc_0))))
   this)
 
@@ -52,8 +52,8 @@
 
     
 (defn jinit_3 [this p_transformInfoInterface p_name p_type]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_name (volatile! p_name) l_type (volatile! p_type)]
-        (TransformInfoObjectConfig/jinit_3 this @l_transformInfoInterface @l_name @l_type) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_name p_name l_type p_type]
+        (TransformInfoObjectConfig/jinit_3 this l_transformInfoInterface l_name l_type) (jinitfields this)
         (JR/invoke this :jm_setDocument_1 (JR/invoke this :jm_generate_1 (JR/invoke this :jm_toXmlDoc_0))))
   this)
 
@@ -62,8 +62,8 @@
 
     
 (defn jm_generate_1 [this p_objectConfigDocument]
-  (let [ l_objectConfigDocument (volatile! p_objectConfigDocument) l_docString (volatile! nil) l_storeName (volatile! nil) l_viewName (volatile! nil) l_hashMap (volatile! nil) l_VARKEY (volatile! nil) l_pageName (volatile! nil) l_replace (volatile! nil) l_newObjectConfigDocument (volatile! nil)]
-        (vreset! l_docString (JR/scall 'XmlDocumentHelper :jm_toString_1 @l_objectConfigDocument))
+  (let [ l_objectConfigDocument p_objectConfigDocument l_docString (volatile! nil) l_storeName (volatile! nil) l_viewName (volatile! nil) l_hashMap (volatile! nil) l_VARKEY (volatile! nil) l_pageName (volatile! nil) l_replace (volatile! nil) l_newObjectConfigDocument (volatile! nil)]
+        (vreset! l_docString (JR/scall 'XmlDocumentHelper :jm_toString_1 l_objectConfigDocument))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Initial ObjectConfig: ") (JR/s @l_docString)) this "generate()")))

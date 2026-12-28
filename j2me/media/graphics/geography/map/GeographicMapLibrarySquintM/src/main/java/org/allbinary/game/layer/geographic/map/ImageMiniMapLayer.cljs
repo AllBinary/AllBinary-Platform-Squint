@@ -35,8 +35,8 @@
 
     
 (defn jinit_2 [this p_geographicMapInterface p_viewPosition]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_viewPosition (volatile! p_viewPosition)]
-        (MiniMapLayer/jinit_2 this @l_geographicMapInterface @l_viewPosition) (jinitfields this))
+  (let [ l_geographicMapInterface p_geographicMapInterface l_viewPosition p_viewPosition]
+        (MiniMapLayer/jinit_2 this l_geographicMapInterface l_viewPosition) (jinitfields this))
   this)
 
 (defn jnew_2 [p_geographicMapInterface p_viewPosition ]
@@ -51,9 +51,9 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke @l_graphics :jm_drawImage_4 (JR/fget this :image) (JR/fget this :x) (JR/fget this :y) (JR/fget this :anchor))
-        (JR/invoke this :jm_paintDots_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke l_graphics :jm_drawImage_4 (JR/fget this :image) (JR/fget this :x) (JR/fget this :y) (JR/fget this :anchor))
+        (JR/invoke this :jm_paintDots_1 l_graphics)))
 (JR/signature 'ImageMiniMapLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

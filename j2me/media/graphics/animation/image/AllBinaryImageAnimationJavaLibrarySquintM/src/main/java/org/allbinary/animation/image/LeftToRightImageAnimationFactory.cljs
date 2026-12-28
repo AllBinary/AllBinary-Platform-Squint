@@ -31,8 +31,8 @@
 
     
 (defn jinit_5 [this p_image p_sequenceArray p_dx p_dy p_animationBehaviorFactory]
-  (let [ l_image (volatile! p_image) l_sequenceArray (volatile! p_sequenceArray) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (BaseImageAnimationFactory/jinit_7 this @l_image @l_sequenceArray (JR/invoke @l_image :jm_getWidth_0) (JR/invoke @l_image :jm_getHeight_0) @l_dx @l_dy @l_animationBehaviorFactory) (jinitfields this))
+  (let [ l_image p_image l_sequenceArray p_sequenceArray l_dx p_dx l_dy p_dy l_animationBehaviorFactory p_animationBehaviorFactory]
+        (BaseImageAnimationFactory/jinit_7 this l_image l_sequenceArray (JR/invoke l_image :jm_getWidth_0) (JR/invoke l_image :jm_getHeight_0) l_dx l_dy l_animationBehaviorFactory) (jinitfields this))
   this)
 
 (defn jnew_5 [p_image p_sequenceArray p_dx p_dy p_animationBehaviorFactory ]
@@ -40,7 +40,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_scaledImage (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_scaledImage (volatile! nil)]
         (vreset! l_scaledImage (JR/invoke (JR/fget this :animationFactoryImageScaleUtil) :jm_createImage_5 (JR/invoke this :jm_getImage_0) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :height) (JR/fget (JR/fget this :scaleProperties) :scaleWidth) (JR/fget (JR/fget this :scaleProperties) :scaleHeight)))
         (if (or (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) 0)) (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) 0)))
             (do

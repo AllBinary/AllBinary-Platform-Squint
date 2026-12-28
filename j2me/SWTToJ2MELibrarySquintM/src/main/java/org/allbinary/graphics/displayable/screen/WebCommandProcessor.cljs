@@ -53,7 +53,7 @@
 
     
 (defn jm_process_3 [this p_midletCommandListener p_command p_canvas]
-  (let [ l_midletCommandListener (volatile! p_midletCommandListener) l_command (volatile! p_command) l_canvas (volatile! p_canvas) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_midletCommandListener p_midletCommandListener l_command p_command l_canvas p_canvas l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (if (and (java.awt.Desktop/isDesktopSupported) (JR/invoke (java.awt.Desktop/getDesktop) :jm_isSupported_1 java.awt.Desktop$Action/BROWSE))
                 (do

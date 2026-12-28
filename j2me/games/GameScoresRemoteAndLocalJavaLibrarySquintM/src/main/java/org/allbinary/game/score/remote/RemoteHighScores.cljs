@@ -17,14 +17,18 @@
 
 (JR/register 'RemoteHighScores 'HighScores '[])
 
+(def jsv_CLASS_LOCK_OBJECT (atom nil))
 (def jsv_hashTable (atom nil))
 (def jclinit-state (atom 0))
 (declare jclinit)
+(defn jstatic_CLASS_LOCK_OBJECT [] (JR/ensure-init jclinit-state jclinit) @jsv_CLASS_LOCK_OBJECT)
+(defn jstatic_set_CLASS_LOCK_OBJECT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CLASS_LOCK_OBJECT v))
 (defn jstatic_hashTable [] (JR/ensure-init jclinit-state jclinit) @jsv_hashTable)
 (defn jstatic_set_hashTable [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_hashTable v))
 
 (defn jclinit_p1 []
   (let [this nil]
+    (reset! jsv_CLASS_LOCK_OBJECT (SynchObject/jnew_0))
     (reset! jsv_hashTable (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0))
     nil))
 
@@ -44,14 +48,14 @@
 
     
 (defn jinit_7 [this p_abeClientInformation p_softwareInformation p_gameInfo p_heading p_columnTwoHeading p_ascending p_preload]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_softwareInformation (volatile! p_softwareInformation) l_gameInfo (volatile! p_gameInfo) l_heading (volatile! p_heading) l_columnTwoHeading (volatile! p_columnTwoHeading) l_ascending (volatile! p_ascending) l_preload (volatile! p_preload)]
-        (HighScores/jinit_3 this (JR/to-string-of @l_gameInfo) @l_heading @l_columnTwoHeading) (jinitfields this)
-        (JR/fset this :abeClientInformation @l_abeClientInformation)
-        (JR/fset this :softwareInformation @l_softwareInformation)
-        (JR/invoke this :jm_setAscending_1 @l_ascending)
-        (if @l_preload
+  (let [ l_abeClientInformation p_abeClientInformation l_softwareInformation p_softwareInformation l_gameInfo p_gameInfo l_heading p_heading l_columnTwoHeading p_columnTwoHeading l_ascending p_ascending l_preload p_preload]
+        (HighScores/jinit_3 this (JR/to-string-of l_gameInfo) l_heading l_columnTwoHeading) (jinitfields this)
+        (JR/fset this :abeClientInformation l_abeClientInformation)
+        (JR/fset this :softwareInformation l_softwareInformation)
+        (RemoteHighScores/jm_setAscending_1 this l_ascending)
+        (if l_preload
             (do
-            (JR/invoke (JR/scall 'RemoteHighScoresProcessorFactory :jm_getInstance_0) :jm_process_3 this (JR/fget this :abeClientInformation) @l_gameInfo))))
+            (JR/invoke (JR/scall 'RemoteHighScoresProcessorFactory :jm_getInstance_0) :jm_process_3 this (JR/fget this :abeClientInformation) l_gameInfo))))
   this)
 
 (defn jnew_7 [p_abeClientInformation p_softwareInformation p_gameInfo p_heading p_columnTwoHeading p_ascending p_preload ]
@@ -59,37 +63,39 @@
 
     
 (defn jm_getInstance_6 [p_abeClientInformation p_softwareInformation p_gameInfo p_heading p_columnTwoHeading p_isAscending]
-  (JR/locking (JR/the-ns 'RemoteHighScores) (let [this nil l_abeClientInformation (volatile! p_abeClientInformation) l_softwareInformation (volatile! p_softwareInformation) l_gameInfo (volatile! p_gameInfo) l_heading (volatile! p_heading) l_columnTwoHeading (volatile! p_columnTwoHeading) l_isAscending (volatile! p_isAscending)]
-        (RemoteHighScores/jm_getInstancePreload_7 @l_abeClientInformation @l_softwareInformation @l_gameInfo @l_heading @l_columnTwoHeading @l_isAscending true))))
+  (let [this nil l_abeClientInformation p_abeClientInformation l_softwareInformation p_softwareInformation l_gameInfo p_gameInfo l_heading p_heading l_columnTwoHeading p_columnTwoHeading l_isAscending p_isAscending](JR/method
+        (JR/locking (RemoteHighScores/jstatic_CLASS_LOCK_OBJECT)
+            (JR/jreturn (RemoteHighScores/jm_getInstancePreload_7 l_abeClientInformation l_softwareInformation l_gameInfo l_heading l_columnTwoHeading l_isAscending true))))))
 
     
 (defn jm_getInstancePreload_7 [p_abeClientInformation p_softwareInformation p_gameInfo p_heading p_columnTwoHeading p_isAscending p_preload]
-  (JR/locking (JR/the-ns 'RemoteHighScores) (let [this nil l_abeClientInformation (volatile! p_abeClientInformation) l_softwareInformation (volatile! p_softwareInformation) l_gameInfo (volatile! p_gameInfo) l_heading (volatile! p_heading) l_columnTwoHeading (volatile! p_columnTwoHeading) l_isAscending (volatile! p_isAscending) l_preload (volatile! p_preload) l_logUtil (volatile! nil) l_highScores (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
-        (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
-        (try (do
-            (vreset! l_highScores (JR/invoke (RemoteHighScores/jstatic_hashTable) :jm_get_1 @l_gameInfo))
-            (if (nil? @l_highScores)
-                (do
-                (vreset! l_highScores (RemoteHighScores/jnew_7 @l_abeClientInformation @l_softwareInformation @l_gameInfo @l_heading @l_columnTwoHeading @l_isAscending @l_preload))
-                (JR/invoke (RemoteHighScores/jstatic_hashTable) :jm_put_2 @l_gameInfo @l_highScores)))
-            (JR/jreturn @l_highScores))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-            (JR/invoke @l_logUtil :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) (JR/scall 'RemoteErrorHighScoresSingletonFactory :jm_getInstance_0) (JR/fget @l_commonStrings :GET_INSTANCE) @l_e)
-            (JR/jreturn (JR/scall 'RemoteErrorHighScoresSingletonFactory :jm_getInstance_0))) :else (throw jt)))))))))
+  (let [this nil l_abeClientInformation p_abeClientInformation l_softwareInformation p_softwareInformation l_gameInfo p_gameInfo l_heading p_heading l_columnTwoHeading p_columnTwoHeading l_isAscending p_isAscending l_preload p_preload l_logUtil (volatile! nil) l_highScores (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+        (JR/locking (RemoteHighScores/jstatic_CLASS_LOCK_OBJECT)
+            (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
+            (try (do
+                (vreset! l_highScores (JR/invoke (RemoteHighScores/jstatic_hashTable) :jm_get_1 l_gameInfo))
+                (if (nil? @l_highScores)
+                    (do
+                    (vreset! l_highScores (RemoteHighScores/jnew_7 l_abeClientInformation l_softwareInformation l_gameInfo l_heading l_columnTwoHeading l_isAscending l_preload))
+                    (JR/invoke (RemoteHighScores/jstatic_hashTable) :jm_put_2 l_gameInfo @l_highScores)))
+                (JR/jreturn @l_highScores))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
+                (JR/invoke @l_logUtil :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) (JR/scall 'RemoteErrorHighScoresSingletonFactory :jm_getInstance_0) (JR/fget @l_commonStrings :GET_INSTANCE) @l_e)
+                (JR/jreturn (JR/scall 'RemoteErrorHighScoresSingletonFactory :jm_getInstance_0))) :else (throw jt)))))))))
 
     
 (defn jm_addHighScore_1 [this p_newHighScore]
-  (let [ l_newHighScore (volatile! p_newHighScore)]
-        (JR/invoke (JR/scall 'RemoteHighScoresSubmissionProcessorFactory :jm_getInstance_0) :jm_process_3 this (JR/fget this :abeClientInformation) @l_newHighScore)))
+  (let [ l_newHighScore p_newHighScore]
+        (JR/invoke (JR/scall 'RemoteHighScoresSubmissionProcessorFactory :jm_getInstance_0) :jm_process_3 this (JR/fget this :abeClientInformation) l_newHighScore)))
 (JR/signature 'RemoteHighScores :jm_addHighScore_1 "Lorg/allbinary/game/score/HighScore;" 'jm_addHighScore_1)
 
     
 (defn jm_update_1 [this p_hashtable]
-  (let [ l_hashtable (volatile! p_hashtable) l_vector (volatile! nil) l_NEXT_ELEMENT (volatile! nil) l_commonStrings (volatile! nil) l_enumeration (volatile! nil) l_nextElement (volatile! nil) l_size (volatile! nil) l_highScoreVector (volatile! nil) l_displayName (volatile! nil) l_score (volatile! nil) l_longScore (volatile! nil) l_highScore (volatile! nil) l_index (volatile! nil)]
+  (let [ l_hashtable p_hashtable l_vector (volatile! nil) l_NEXT_ELEMENT (volatile! nil) l_commonStrings (volatile! nil) l_enumeration (volatile! nil) l_nextElement (volatile! nil) l_size (volatile! nil) l_highScoreVector (volatile! nil) l_displayName (volatile! nil) l_score (volatile! nil) l_longScore (volatile! nil) l_highScore (volatile! nil) l_index (volatile! nil)]
         (JR/invoke (JR/invoke this :jm_getList_0) :jm_clear_0)
-        (vreset! l_vector (JR/invoke @l_hashtable :jm_get_1 (JR/fget (JR/scall 'RemoteHighScoresData :jm_getInstance_0) :HIGH_SCORES)))
+        (vreset! l_vector (JR/invoke l_hashtable :jm_get_1 (JR/fget (JR/scall 'RemoteHighScoresData :jm_getInstance_0) :HIGH_SCORES)))
         (if (some? @l_vector)
             (do
             (vreset! l_size (JR/invoke @l_vector :jm_size_0))
@@ -104,7 +110,7 @@
             (do
             (vreset! l_NEXT_ELEMENT (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :NEXT)) :jm_append_1 "Element: ")))
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-            (vreset! l_enumeration (JR/invoke @l_hashtable :jm_elements_0))
+            (vreset! l_enumeration (JR/invoke l_hashtable :jm_elements_0))
             (vreset! l_nextElement nil)
             (JR/jwhile false false (JR/invoke (JR/fget this :enumerationUtil) :jm_hasMoreElements_1 @l_enumeration)
                 (vreset! l_nextElement (JR/invoke (JR/fget this :enumerationUtil) :jm_nextElement_1 @l_enumeration))
@@ -113,8 +119,8 @@
 
     
 (defn jm_setAscending_1 [this p_ascending]
-  (let [ l_ascending (volatile! p_ascending)]
-        (JR/fset this :ascending @l_ascending)))
+  (let [ l_ascending p_ascending]
+        (JR/fset this :ascending l_ascending)))
 (JR/signature 'RemoteHighScores :jm_setAscending_1 "Ljava/lang/Boolean;" 'jm_setAscending_1)
 
     

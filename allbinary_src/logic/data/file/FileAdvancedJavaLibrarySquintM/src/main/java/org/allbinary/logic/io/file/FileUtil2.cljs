@@ -56,14 +56,14 @@
 
     
 (defn jm_loadFileAsList_3 [this p_file p_max p_byteArray1]
-  (let [ l_file (volatile! p_file) l_max (volatile! p_max) l_byteArray1 (volatile! p_byteArray1) l_inputStream (volatile! nil) l_e (volatile! nil)]
+  (let [ l_file p_file l_max p_max l_byteArray1 p_byteArray1 l_inputStream (volatile! nil) l_e (volatile! nil)]
         (vreset! l_inputStream nil)
         (try (do
-            (vreset! l_inputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 @l_file)))
+            (vreset! l_inputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 l_file)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :ADD) @l_e)) :else (throw jt)))))
-        (JR/invoke (JR/scall 'SimpleFileUtil :jm_getInstance_0) :jm_loadFileAsList_3 @l_inputStream @l_max @l_byteArray1)))
+        (JR/invoke (JR/scall 'SimpleFileUtil :jm_getInstance_0) :jm_loadFileAsList_3 @l_inputStream l_max l_byteArray1)))
 (JR/signature 'FileUtil2 :jm_loadFileAsList_3 "Lorg/allbinary/logic/io/file/AbFile;I[B" 'jm_loadFileAsList_3)
 
 

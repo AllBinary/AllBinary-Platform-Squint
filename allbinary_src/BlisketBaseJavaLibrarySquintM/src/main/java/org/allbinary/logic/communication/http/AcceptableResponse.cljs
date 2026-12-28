@@ -35,12 +35,12 @@
 
     
 (defn jinit_3 [this p_candidate p_tagName p_index]
-  (let [ l_candidate (volatile! p_candidate) l_tagName (volatile! p_tagName) l_index (volatile! p_index) l_acceptableResponseUtil (volatile! nil)]
+  (let [ l_candidate p_candidate l_tagName p_tagName l_index p_index l_acceptableResponseUtil (volatile! nil)]
     nil (jinitfields this)
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_tagName this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 l_tagName this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
         (vreset! l_acceptableResponseUtil (JR/scall 'AcceptableResponseUtil :jm_getInstance_0))
-        (JR/invoke (JR/fget @l_acceptableResponseUtil :candidateVector) :jm_addAt_2 @l_index @l_candidate)
-        (JR/invoke (JR/fget @l_acceptableResponseUtil :tagNameVector) :jm_addAt_2 @l_index @l_tagName))
+        (JR/invoke (JR/fget @l_acceptableResponseUtil :candidateVector) :jm_addAt_2 l_index l_candidate)
+        (JR/invoke (JR/fget @l_acceptableResponseUtil :tagNameVector) :jm_addAt_2 l_index l_tagName))
   this)
 
 (defn jnew_3 [p_candidate p_tagName p_index ]

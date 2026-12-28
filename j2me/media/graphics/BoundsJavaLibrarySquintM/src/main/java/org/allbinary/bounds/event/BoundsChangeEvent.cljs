@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
-        (AllBinaryEventObject/jinit_1 this @l_rectangle) (jinitfields this))
+  (let [ l_rectangle p_rectangle]
+        (AllBinaryEventObject/jinit_1 this l_rectangle) (jinitfields this))
   this)
 
 (defn jnew_1 [p_rectangle ]

@@ -37,18 +37,18 @@
 
     
 (defn jinit_2 [this p_layerInterface p_location]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_location (volatile! p_location) l_basicHudFactory (volatile! nil)]
+  (let [ l_layerInterface p_layerInterface l_location p_location l_basicHudFactory (volatile! nil)]
     (Animation/jinit_0 this) (jinitfields this)
-        (JR/fset this :allbinaryLayer @l_layerInterface)
-        (JR/fset this :location @l_location)
+        (JR/fset this :allbinaryLayer l_layerInterface)
+        (JR/fset this :location l_location)
         (vreset! l_basicHudFactory (JR/scall 'BasicHudFactory :jm_getInstance_0))
         (if (and (not (== (JR/fget this :location) (JR/fget @l_basicHudFactory :TOPLEFT))) (not (== (JR/fget this :location) (JR/fget @l_basicHudFactory :BOTTOMLEFT))))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Location Not Valid"))))
-        (if (> (JR/invoke @l_layerInterface :jm_getWidth_0) 40)
+        (if (> (JR/invoke l_layerInterface :jm_getWidth_0) 40)
             (do
             (JR/fset this :thickness 3))
-            (if (> (JR/invoke @l_layerInterface :jm_getWidth_0) 20)
+            (if (> (JR/invoke l_layerInterface :jm_getWidth_0) 20)
             (do
             (JR/fset this :thickness 2))
             (do
@@ -60,8 +60,8 @@
 
     
 (defn jm_onHealthChange_1 [this p_newX2]
-  (let [ l_newX2 (volatile! p_newX2) l_quarter (volatile! nil)]
-        (JR/fset this :x2 @l_newX2)
+  (let [ l_newX2 p_newX2 l_quarter (volatile! nil)]
+        (JR/fset this :x2 l_newX2)
         (vreset! l_quarter (JR/ishr (JR/invoke (JR/fget this :allbinaryLayer) :jm_getWidth_0) 2))
         (if (> (JR/fget this :x2) (JR/imul @l_quarter 3))
             (do

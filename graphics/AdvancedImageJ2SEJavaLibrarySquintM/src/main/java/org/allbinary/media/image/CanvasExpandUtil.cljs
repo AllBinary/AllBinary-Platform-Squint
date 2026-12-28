@@ -51,17 +51,17 @@
 
     
 (defn jm_process_4 [this p_imageProcessorInput p_increaseX p_increaseY p_visitor]
-  (let [ l_imageProcessorInput (volatile! p_imageProcessorInput) l_increaseX (volatile! p_increaseX) l_increaseY (volatile! p_increaseY) l_visitor (volatile! p_visitor) l_imageUtil (volatile! nil) l_bufferedImageArray (volatile! nil) l_subBufferedImageArray (volatile! nil) l_size (volatile! nil) l_bufferedImage (volatile! nil) l_index (volatile! nil)]
+  (let [ l_imageProcessorInput p_imageProcessorInput l_increaseX p_increaseX l_increaseY p_increaseY l_visitor p_visitor l_imageUtil (volatile! nil) l_bufferedImageArray (volatile! nil) l_subBufferedImageArray (volatile! nil) l_size (volatile! nil) l_bufferedImage (volatile! nil) l_index (volatile! nil)]
         (vreset! l_imageUtil (JR/scall 'ImageUtil :jm_getInstance_0))
-        (vreset! l_bufferedImageArray (JR/invoke @l_imageProcessorInput :jm_getBufferedImageArray_0))
+        (vreset! l_bufferedImageArray (JR/invoke l_imageProcessorInput :jm_getBufferedImageArray_0))
         (vreset! l_subBufferedImageArray (JR/anew "Object" 1 (JR/alen @l_bufferedImageArray)))
         (vreset! l_size (JR/alen @l_bufferedImageArray))
         (vreset! l_bufferedImage nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_bufferedImage (JR/aget* @l_bufferedImageArray @l_index))
-            (JR/aset* @l_subBufferedImageArray @l_index (JR/invoke @l_imageUtil :jm_createBufferedImage_4 @l_bufferedImage (int (JR/unchecked-add (JR/invoke @l_bufferedImage :jm_getWidth_0) @l_increaseX)) (int (JR/unchecked-add (JR/invoke @l_bufferedImage :jm_getHeight_0) @l_increaseY)) false))
-            (JR/invoke @l_visitor :jm_visit_3 (JR/aget* @l_subBufferedImageArray @l_index) (JR/fget (JR/fget this :stringUtil) :EMPTY_STRING) @l_index)))))
+            (JR/aset* @l_subBufferedImageArray @l_index (JR/invoke @l_imageUtil :jm_createBufferedImage_4 @l_bufferedImage (int (JR/unchecked-add (JR/invoke @l_bufferedImage :jm_getWidth_0) l_increaseX)) (int (JR/unchecked-add (JR/invoke @l_bufferedImage :jm_getHeight_0) l_increaseY)) false))
+            (JR/invoke l_visitor :jm_visit_3 (JR/aget* @l_subBufferedImageArray @l_index) (JR/fget (JR/fget this :stringUtil) :EMPTY_STRING) @l_index)))))
 (JR/signature 'CanvasExpandUtil :jm_process_4 "Lorg/allbinary/media/image/ImageProcessorInput;IILorg/allbinary/media/image/ImageProcessedVisitor;" 'jm_process_4)
 
 

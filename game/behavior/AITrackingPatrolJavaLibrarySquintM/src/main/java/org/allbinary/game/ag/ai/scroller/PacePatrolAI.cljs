@@ -35,8 +35,8 @@
 
     
 (defn jinit_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (BasePatrolAI/jinit_3 this @l_hashtable @l_ownerLayerInterface @l_gameInput) (jinitfields this)
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (BasePatrolAI/jinit_3 this l_hashtable l_ownerLayerInterface l_gameInput) (jinitfields this)
         (JR/invoke (JR/scall 'TrackingEventHandler :jm_getInstance_0) :jm_addListenerInterface_1 this)
         (JR/fset this :trackingList (BasicArrayListD/jnew_0)))
   this)
@@ -46,9 +46,9 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_direction (volatile! nil) l_directionFactory (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_direction (volatile! nil) l_directionFactory (volatile! nil)]
         (JR/invoke this :jm_update_0)
-        (vreset! l_direction (JR/invoke this :jm_setFiringDirectionForTargetIfInRange_0))
+        (vreset! l_direction (PacePatrolAI/jm_setFiringDirectionForTargetIfInRange_0 this))
         (vreset! l_directionFactory (JR/scall 'DirectionFactory :jm_getInstance_0))
         (if (JR/eq @l_direction (JR/fget @l_directionFactory :LEFT))
             (do
@@ -112,15 +112,15 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'PacePatrolAI :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onMovement_1 [this p_trackingEvent]
-  (let [ l_trackingEvent (volatile! p_trackingEvent)]
+  (let [ l_trackingEvent p_trackingEvent]
         (JR/invoke (JR/fget this :trackingList) :jm_clear_0)
-        (JR/invoke (JR/fget this :trackingList) :jm_add_1 @l_trackingEvent)))
+        (JR/invoke (JR/fget this :trackingList) :jm_add_1 l_trackingEvent)))
 (JR/signature 'PacePatrolAI :jm_onMovement_1 "Lorg/allbinary/game/tracking/TrackingEvent;" 'jm_onMovement_1)
 
     
@@ -130,8 +130,8 @@
 
     
 (defn jm_setFiringDistance_1 [this p_firingDistance]
-  (let [ l_firingDistance (volatile! p_firingDistance)]
-        (JR/fset this :firingDistance @l_firingDistance)))
+  (let [ l_firingDistance p_firingDistance]
+        (JR/fset this :firingDistance l_firingDistance)))
 (JR/signature 'PacePatrolAI :jm_setFiringDistance_1 "I" 'jm_setFiringDistance_1)
 
 

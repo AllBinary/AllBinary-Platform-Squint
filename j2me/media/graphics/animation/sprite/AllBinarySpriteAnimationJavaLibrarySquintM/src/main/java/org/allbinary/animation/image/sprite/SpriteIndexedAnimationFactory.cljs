@@ -35,26 +35,26 @@
 
     
 (defn jm_createCWHDXY_7 [p_image p_basicColorArray p_width p_height p_dx p_dy p_animationBehaviorFactory]
-  (let [this nil l_image (volatile! p_image) l_basicColorArray (volatile! p_basicColorArray) l_width (volatile! p_width) l_height (volatile! p_height) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (SpriteIndexedAnimationFactory/jnew_8 @l_image @l_basicColorArray (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) @l_width @l_height @l_dx @l_dy @l_animationBehaviorFactory)))
+  (let [this nil l_image p_image l_basicColorArray p_basicColorArray l_width p_width l_height p_height l_dx p_dx l_dy p_dy l_animationBehaviorFactory p_animationBehaviorFactory]
+        (SpriteIndexedAnimationFactory/jnew_8 l_image l_basicColorArray (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) l_width l_height l_dx l_dy l_animationBehaviorFactory)))
 
     
 (defn jm_createCWH_5 [p_image p_basicColorArray p_width p_height p_animationBehaviorFactory]
-  (let [this nil l_image (volatile! p_image) l_basicColorArray (volatile! p_basicColorArray) l_width (volatile! p_width) l_height (volatile! p_height) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory) l_spriteIndexedAnimationFactory (volatile! nil)]
-        (vreset! l_spriteIndexedAnimationFactory (SpriteIndexedAnimationFactory/jnew_8 @l_image @l_basicColorArray (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) @l_width @l_height 0 0 @l_animationBehaviorFactory))
+  (let [this nil l_image p_image l_basicColorArray p_basicColorArray l_width p_width l_height p_height l_animationBehaviorFactory p_animationBehaviorFactory l_spriteIndexedAnimationFactory (volatile! nil)]
+        (vreset! l_spriteIndexedAnimationFactory (SpriteIndexedAnimationFactory/jnew_8 l_image l_basicColorArray (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) l_width l_height 0 0 l_animationBehaviorFactory))
         (JR/invoke @l_spriteIndexedAnimationFactory :jm_initHWH_0)
         @l_spriteIndexedAnimationFactory))
 
     
 (defn jm_createWH_4 [p_image p_width p_height p_animationBehaviorFactory]
-  (let [this nil l_image (volatile! p_image) l_width (volatile! p_width) l_height (volatile! p_height) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (SpriteIndexedAnimationFactory/jnew_8 @l_image (JR/fget (JR/scall 'BasicColorUtil :jm_getInstance_0) :ZERO_ARRAY) (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) @l_width @l_height 0 0 @l_animationBehaviorFactory)))
+  (let [this nil l_image p_image l_width p_width l_height p_height l_animationBehaviorFactory p_animationBehaviorFactory]
+        (SpriteIndexedAnimationFactory/jnew_8 l_image (JR/fget (JR/scall 'BasicColorUtil :jm_getInstance_0) :ZERO_ARRAY) (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) l_width l_height 0 0 l_animationBehaviorFactory)))
 
     
 (defn jinit_8 [this p_image p_basicColorArray p_sequenceArray p_width p_height p_dx p_dy p_animationBehaviorFactory]
-  (let [ l_image (volatile! p_image) l_basicColorArray (volatile! p_basicColorArray) l_sequenceArray (volatile! p_sequenceArray) l_width (volatile! p_width) l_height (volatile! p_height) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (BaseImageAnimationFactory/jinit_7 this @l_image @l_sequenceArray @l_width @l_height @l_dx @l_dy @l_animationBehaviorFactory) (jinitfields this)
-        (JR/fset this :basicColorArray @l_basicColorArray))
+  (let [ l_image p_image l_basicColorArray p_basicColorArray l_sequenceArray p_sequenceArray l_width p_width l_height p_height l_dx p_dx l_dy p_dy l_animationBehaviorFactory p_animationBehaviorFactory]
+        (BaseImageAnimationFactory/jinit_7 this l_image l_sequenceArray l_width l_height l_dx l_dy l_animationBehaviorFactory) (jinitfields this)
+        (JR/fset this :basicColorArray l_basicColorArray))
   this)
 
 (defn jnew_8 [p_image p_basicColorArray p_sequenceArray p_width p_height p_dx p_dy p_animationBehaviorFactory ]
@@ -71,7 +71,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_sprite (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_sprite (volatile! nil)]
         (vreset! l_sprite (JR/invoke (JR/fget this :animationFactorySpriteScaleUtil) :jm_createImage_5 (JR/invoke this :jm_getImage_0) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :height) (JR/fget (JR/fget this :scaleProperties) :scaleWidth) (JR/fget (JR/fget this :scaleProperties) :scaleHeight)))
         (if (or (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) 0)) (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) 0)))
             (do
@@ -82,7 +82,7 @@
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface)]
+  (let [ l_animationInterface p_animationInterface]
         (JR/invoke this :jm_getInstance_1 0)))
 (JR/signature 'SpriteIndexedAnimationFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 

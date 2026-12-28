@@ -37,8 +37,8 @@
 
     
 (defn jm_setListener_1 [this p_completeMotionGestureInputEventListenerInterface]
-  (let [ l_completeMotionGestureInputEventListenerInterface (volatile! p_completeMotionGestureInputEventListenerInterface)]
-        (JR/fset this :listener @l_completeMotionGestureInputEventListenerInterface)))
+  (let [ l_completeMotionGestureInputEventListenerInterface p_completeMotionGestureInputEventListenerInterface]
+        (JR/fset this :listener l_completeMotionGestureInputEventListenerInterface)))
 (JR/signature 'AllBinaryOrientationSensor :jm_setListener_1 "Lorg/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface;" 'jm_setListener_1)
 
     

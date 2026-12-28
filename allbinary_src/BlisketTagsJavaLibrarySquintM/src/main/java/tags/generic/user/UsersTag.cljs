@@ -42,8 +42,8 @@
 
     
 (defn jm_setRole_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :role @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :role l_value)))
 (JR/signature 'UsersTag :jm_setRole_1 "Ljava/lang/String;" 'jm_setRole_1)
 
     

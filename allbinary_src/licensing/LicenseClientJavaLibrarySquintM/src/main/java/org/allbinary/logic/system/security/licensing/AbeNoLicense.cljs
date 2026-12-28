@@ -57,7 +57,7 @@
 
     
 (defn jm_getKey_1 [this p_keyName]
-  (let [ l_keyName (volatile! p_keyName)]
+  (let [ l_keyName p_keyName]
         (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
 (JR/signature 'AbeNoLicense :jm_getKey_1 "Ljava/lang/String;" 'jm_getKey_1)
 

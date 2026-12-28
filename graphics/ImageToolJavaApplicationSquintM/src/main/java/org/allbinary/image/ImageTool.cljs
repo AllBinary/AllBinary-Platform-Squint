@@ -43,8 +43,8 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args)]
-        (java.awt.EventQueue/invokeLater (let [] (JR/anon 'ARunnable nil {
+  (let [this nil l_args p_args]
+        (java.awt.EventQueue/invokeLater (let [ jthis (JR/anon 'ARunnable nil {
             :jm_run_0 (fn [jthis] (let [ l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
                 (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
                 (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -53,7 +53,7 @@
                     (JR/invoke (ImageToolJFrame/jnew_0) :jm_setVisible_1 true))
                     (catch :default jt (let [je (JR/caught jt)] (cond
                         (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-                    (JR/invoke @l_logUtil :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) jthis (JR/fget @l_commonStrings :RUN) @l_e)) :else (throw jt)))))))} [])))))
+                    (JR/invoke @l_logUtil :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) jthis (JR/fget @l_commonStrings :RUN) @l_e)) :else (throw jt)))))))} [])] jthis))))
 
 
 

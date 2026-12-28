@@ -70,64 +70,64 @@
 
     
 (defn jm_remove_2 [this p_input p_mappedToInput]
-  (let [ l_input (volatile! p_input) l_mappedToInput (volatile! p_mappedToInput) l_stringBuffer (volatile! nil) l_stringUtil (volatile! nil) l_list (volatile! nil)]
+  (let [ l_input p_input l_mappedToInput p_mappedToInput l_stringBuffer (volatile! nil) l_stringUtil (volatile! nil) l_list (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 @l_input))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 l_input))
         (JR/invoke @l_stringBuffer :jm_append_1 " == ")
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 @l_mappedToInput))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 l_mappedToInput))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "InputMapping::remove")
-        (vreset! l_list (JR/invoke this :jm_getMappedInput_1 @l_input))
-        (if (JR/invoke @l_list :jm_contains_1 @l_mappedToInput)
+        (vreset! l_list (JR/invoke this :jm_getMappedInput_1 l_input))
+        (if (JR/invoke @l_list :jm_contains_1 l_mappedToInput)
             (do
-            (JR/invoke @l_list :jm_remove_1 @l_mappedToInput)
-            (JR/invoke (JR/fget this :mappedList) :jm_remove_1 @l_mappedToInput)
+            (JR/invoke @l_list :jm_remove_1 l_mappedToInput)
+            (JR/invoke (JR/fget this :mappedList) :jm_remove_1 l_mappedToInput)
             (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "Removed: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 @l_input))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 l_input))
             (JR/invoke @l_stringBuffer :jm_append_1 " == ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 @l_mappedToInput))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 l_mappedToInput))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "InputMapping::remove"))
             (do
             (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "Not Deleted: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 @l_input))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 l_input))
             (JR/invoke @l_stringBuffer :jm_append_1 " == ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 @l_mappedToInput))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 l_mappedToInput))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "InputMapping::remove")))))
 (JR/signature 'InputMapping :jm_remove_2 "Lorg/allbinary/game/input/Input;Lorg/allbinary/game/input/Input;" 'jm_remove_2)
 
     
 (defn jm_addMapping_1 [this p_inputToGameKeyMapping]
-  (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
+  (let [ l_inputToGameKeyMapping p_inputToGameKeyMapping]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'InputMapping :jm_addMapping_1 "Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_addMapping_1)
 
     
 (defn jm_add_2 [this p_input p_mappedToInput]
-  (let [ l_input (volatile! p_input) l_mappedToInput (volatile! p_mappedToInput) l_list (volatile! nil)]
-        (vreset! l_list (JR/invoke this :jm_getMappedInput_1 @l_input))
-        (if (not (JR/invoke @l_list :jm_contains_1 @l_mappedToInput))
+  (let [ l_input p_input l_mappedToInput p_mappedToInput l_list (volatile! nil)]
+        (vreset! l_list (JR/invoke this :jm_getMappedInput_1 l_input))
+        (if (not (JR/invoke @l_list :jm_contains_1 l_mappedToInput))
             (do
-            (JR/invoke @l_list :jm_add_1 @l_mappedToInput)
-            (JR/invoke (JR/fget this :mappedList) :jm_add_1 @l_mappedToInput)))))
+            (JR/invoke @l_list :jm_add_1 l_mappedToInput)
+            (JR/invoke (JR/fget this :mappedList) :jm_add_1 l_mappedToInput)))))
 (JR/signature 'InputMapping :jm_add_2 "Lorg/allbinary/game/input/Input;Lorg/allbinary/game/input/Input;" 'jm_add_2)
 
     
 (defn jm_isMapped_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
-        (JR/invoke (JR/fget this :mappedList) :jm_contains_1 @l_input)))
+  (let [ l_input p_input]
+        (JR/invoke (JR/fget this :mappedList) :jm_contains_1 l_input)))
 (JR/signature 'InputMapping :jm_isMapped_1 "Lorg/allbinary/game/input/Input;" 'jm_isMapped_1)
 
     
 (defn jm_getMappedInput_1 [this p_id]
-  (let [ l_id (volatile! p_id) l_mappingInputCanBeNullList (volatile! nil) l_list (volatile! nil)](JR/method
-        (vreset! l_mappingInputCanBeNullList (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_id))
+  (let [ l_id p_id l_mappingInputCanBeNullList (volatile! nil) l_list (volatile! nil)](JR/method
+        (vreset! l_mappingInputCanBeNullList (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_id))
         (if (nil? @l_mappingInputCanBeNullList)
             (do
             (vreset! l_list (BasicArrayListD/jnew_0))
-            (JR/invoke (JR/fget this :hashtable) :jm_put_2 @l_id @l_list)
+            (JR/invoke (JR/fget this :hashtable) :jm_put_2 l_id @l_list)
             (JR/jreturn @l_list)))
         @l_mappingInputCanBeNullList)))
 (JR/signature 'InputMapping :jm_getMappedInput_1 "Lorg/allbinary/game/input/Input;" 'jm_getMappedInput_1)

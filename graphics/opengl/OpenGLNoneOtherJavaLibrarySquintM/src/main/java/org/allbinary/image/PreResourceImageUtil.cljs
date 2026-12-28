@@ -47,19 +47,19 @@
 
     
 (defn jm_encapsulate_1 [this p_image]
-  (let [ l_image (volatile! p_image)]
-        @l_image))
+  (let [ l_image p_image]
+        l_image))
 (JR/signature 'PreResourceImageUtil :jm_encapsulate_1 "Ljavax/microedition/lcdui/Image;" 'jm_encapsulate_1)
 
     
 (defn jm_updateGL_2 [this p_gl p_image]
-  (let [ l_gl (volatile! p_gl) l_image (volatile! p_image)]
+  (let [ l_gl p_gl l_image p_image]
         nil))
 (JR/signature 'PreResourceImageUtil :jm_updateGL_2 "Ljavax/microedition/khronos/opengles/GL;Ljavax/microedition/lcdui/Image;" 'jm_updateGL_2)
 
     
 (defn jm_update_2 [this p_graphics p_image]
-  (let [ l_graphics (volatile! p_graphics) l_image (volatile! p_image)]
+  (let [ l_graphics p_graphics l_image p_image]
         nil))
 (JR/signature 'PreResourceImageUtil :jm_update_2 "Ljavax/microedition/lcdui/Graphics;Ljavax/microedition/lcdui/Image;" 'jm_update_2)
 

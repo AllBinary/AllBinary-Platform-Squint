@@ -31,8 +31,8 @@
 
     
 (defn jinit_2 [this p_label p_node]
-  (let [ l_label (volatile! p_label) l_node (volatile! p_node)]
-        (BasicProfileActionScriptProcessor/jinit_2 this @l_label @l_node) (jinitfields this))
+  (let [ l_label p_label l_node p_node]
+        (BasicProfileActionScriptProcessor/jinit_2 this l_label l_node) (jinitfields this))
   this)
 
 (defn jnew_2 [p_label p_node ]
@@ -40,8 +40,8 @@
 
     
 (defn jinit_1 [this p_label]
-  (let [ l_label (volatile! p_label)]
-        (BasicProfileActionScriptProcessor/jinit_1 this @l_label) (jinitfields this))
+  (let [ l_label p_label]
+        (BasicProfileActionScriptProcessor/jinit_1 this l_label) (jinitfields this))
   this)
 
 (defn jnew_1 [p_label ]
@@ -49,8 +49,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'GenericProfileActionScriptOutputData "NAME")))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'GenericProfileActionScriptOutputData "NAME")))
         @l_node))
 (JR/signature 'BasicProfileActionScriptOutput :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

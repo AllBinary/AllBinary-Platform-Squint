@@ -38,7 +38,7 @@
 
     
 (defn jm_getInstance_1 [this p_diveBombAI]
-  (let [ l_diveBombAI (volatile! p_diveBombAI)]
+  (let [ l_diveBombAI p_diveBombAI]
         (JR/scall 'Visitor :jm_getInstance_0)))
 (JR/signature 'DiveAndDirectionalTrackingAICompositeVisitorFactory :jm_getInstance_1 "Lorg/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI;" 'jm_getInstance_1)
 

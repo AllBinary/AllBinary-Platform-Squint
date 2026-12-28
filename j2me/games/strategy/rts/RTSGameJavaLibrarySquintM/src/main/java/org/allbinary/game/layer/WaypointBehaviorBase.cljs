@@ -58,7 +58,7 @@
 
     
 (defn jm_processTick_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager]
         nil))
 (JR/signature 'WaypointBehaviorBase :jm_processTick_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processTick_1)
 
@@ -74,8 +74,8 @@
 
     
 (defn jm_setWaypoint_1 [this p_waypoint]
-  (let [ l_waypoint (volatile! p_waypoint)]
-        (JR/fset this :waypoint @l_waypoint)))
+  (let [ l_waypoint p_waypoint]
+        (JR/fset this :waypoint l_waypoint)))
 (JR/signature 'WaypointBehaviorBase :jm_setWaypoint_1 "Lorg/allbinary/game/layer/waypoint/WaypointBase;" 'jm_setWaypoint_1)
 
     
@@ -95,7 +95,7 @@
 
     
 (defn jm_isInSensorRange_2 [this p_layerInterface p_targetDistance]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_targetDistance (volatile! p_targetDistance)]
+  (let [ l_layerInterface p_layerInterface l_targetDistance p_targetDistance]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'WaypointBehaviorBase :jm_isInSensorRange_2 "Lorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;I" 'jm_isInSensorRange_2)
 
@@ -141,7 +141,7 @@
 
     
 (defn jm_setWaypointPathsList_1 [this p_waypointPathsList]
-  (let [ l_waypointPathsList (volatile! p_waypointPathsList)]
+  (let [ l_waypointPathsList p_waypointPathsList]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'WaypointBehaviorBase :jm_setWaypointPathsList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setWaypointPathsList_1)
 
@@ -152,13 +152,13 @@
 
     
 (defn jm_setTarget_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
+  (let [ l_layerInterface p_layerInterface]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'WaypointBehaviorBase :jm_setTarget_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_setTarget_1)
 
     
 (defn jm_setTargetWithDistance_2 [this p_layerInterface p_anotherTargetDistance]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_anotherTargetDistance (volatile! p_anotherTargetDistance)]
+  (let [ l_layerInterface p_layerInterface l_anotherTargetDistance p_anotherTargetDistance]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'WaypointBehaviorBase :jm_setTargetWithDistance_2 "Lorg/allbinary/game/layer/PathFindingLayerInterface;I" 'jm_setTargetWithDistance_2)
 
@@ -169,7 +169,7 @@
 
     
 (defn jm_updatePathOnTargetMove_1 [this p_reason]
-  (let [ l_reason (volatile! p_reason)]
+  (let [ l_reason p_reason]
         nil))
 (JR/signature 'WaypointBehaviorBase :jm_updatePathOnTargetMove_1 "Ljava/lang/String;" 'jm_updatePathOnTargetMove_1)
 

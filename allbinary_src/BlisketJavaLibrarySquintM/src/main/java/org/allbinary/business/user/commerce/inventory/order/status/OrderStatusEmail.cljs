@@ -39,13 +39,13 @@
 
     
 (defn jinit_2 [this p_abeClientInformation p_orderHistory]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_orderHistory (volatile! p_orderHistory) l_storeName (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_orderHistory p_orderHistory l_storeName (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :abeClientInformation @l_abeClientInformation)
-        (JR/fset this :orderHistory @l_orderHistory)
-        (vreset! l_storeName (JR/invoke @l_orderHistory :jm_getStoreName_0))
+        (JR/fset this :abeClientInformation l_abeClientInformation)
+        (JR/fset this :orderHistory l_orderHistory)
+        (vreset! l_storeName (JR/invoke l_orderHistory :jm_getStoreName_0))
         (JR/fset this :storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 @l_storeName))
-        (JR/fset this :user (JR/invoke (JR/scall 'UserEntityFactory :jm_getInstance_0) :jm_getUser_1 (JR/invoke @l_orderHistory :jm_getUserName_0))))
+        (JR/fset this :user (JR/invoke (JR/scall 'UserEntityFactory :jm_getInstance_0) :jm_getUser_1 (JR/invoke l_orderHistory :jm_getUserName_0))))
   this)
 
 (defn jnew_2 [p_abeClientInformation p_orderHistory ]
@@ -54,8 +54,8 @@
     
 (defn jm_process_0 [this]
   (let []
-        (JR/invoke this :jm_notifyStoreAdmin_0)
-        (JR/invoke this :jm_notifyUser_0)))
+        (OrderStatusEmail/jm_notifyStoreAdmin_0 this)
+        (OrderStatusEmail/jm_notifyUser_0 this)))
 
     
 (defn jm_notifyStoreAdmin_0 [this]

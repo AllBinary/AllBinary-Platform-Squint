@@ -39,9 +39,9 @@
 
     
 (defn jinit_1 [this p_collidable]
-  (let [ l_collidable (volatile! p_collidable)]
+  (let [ l_collidable p_collidable]
     nil (jinitfields this)
-        (JR/fset this :collidable @l_collidable))
+        (JR/fset this :collidable l_collidable))
   this)
 
 (defn jnew_1 [p_collidable ]
@@ -59,49 +59,49 @@
 
     
 (defn jm_setCollidable_1 [this p_collidable]
-  (let [ l_collidable (volatile! p_collidable)]
-        (JR/fset this :collidable @l_collidable)))
+  (let [ l_collidable p_collidable]
+        (JR/fset this :collidable l_collidable)))
 (JR/signature 'CollidableBaseBehavior :jm_setCollidable_1 "Z" 'jm_setCollidable_1)
 
     
 (defn jm_isCollidable_1 [this p_ownerLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer)]
+  (let [ l_ownerLayer p_ownerLayer]
         (JR/fget this :collidable)))
 (JR/signature 'CollidableBaseBehavior :jm_isCollidable_1 "Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_isCollidable_1)
 
     
 (defn jm_collide_2 [this p_ownerLayer p_allbinaryCollidableLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_allbinaryCollidableLayer (volatile! p_allbinaryCollidableLayer)]
+  (let [ l_ownerLayer p_ownerLayer l_allbinaryCollidableLayer p_allbinaryCollidableLayer]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :COLON_SEP)) :jm_append_1 (JR/class-name this)))))))
 (JR/signature 'CollidableBaseBehavior :jm_collide_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_collide_2)
 
     
 (defn jm_isCollision_2 [this p_ownerLayer p_collisionLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collisionLayer (volatile! p_collisionLayer)]
-        (JR/invoke (JR/fget this :layerCollisionUtil) :jm_isCollision_2 @l_ownerLayer @l_collisionLayer)))
+  (let [ l_ownerLayer p_ownerLayer l_collisionLayer p_collisionLayer]
+        (JR/invoke (JR/fget this :layerCollisionUtil) :jm_isCollision_2 l_ownerLayer l_collisionLayer)))
 (JR/signature 'CollidableBaseBehavior :jm_isCollision_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_isCollision_2)
 
     
 (defn jm_isCollisionInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterfaceCompositeInterface (volatile! p_collidableInterfaceCompositeInterface)]
-        (JR/invoke (JR/fget this :layerCollisionUtil) :jm_isCollision_2 @l_ownerLayer @l_collidableInterfaceCompositeInterface)))
+  (let [ l_ownerLayer p_ownerLayer l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface]
+        (JR/invoke (JR/fget this :layerCollisionUtil) :jm_isCollision_2 l_ownerLayer l_collidableInterfaceCompositeInterface)))
 (JR/signature 'CollidableBaseBehavior :jm_isCollisionInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_isCollisionInterface_2)
 
     
 (defn jm_collideInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterfaceCompositeInterface (volatile! p_collidableInterfaceCompositeInterface)]
+  (let [ l_ownerLayer p_ownerLayer l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'CollidableBaseBehavior :jm_collideInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_collideInterface_2)
 
     
 (defn jm_paint_2 [this p_ownerLayer p_graphics]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_graphics (volatile! p_graphics)]
+  (let [ l_ownerLayer p_ownerLayer l_graphics p_graphics]
         nil))
 (JR/signature 'CollidableBaseBehavior :jm_paint_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Ljavax/microedition/lcdui/Graphics;" 'jm_paint_2)
 
     
 (defn jm_getCollisionTypeWith_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
+  (let [ l_layerInterface p_layerInterface]
         (JR/fget (JR/scall 'CollisionTypeFactory :jm_getInstance_0) :NONE)))
 (JR/signature 'CollidableBaseBehavior :jm_getCollisionTypeWith_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_getCollisionTypeWith_1)
 

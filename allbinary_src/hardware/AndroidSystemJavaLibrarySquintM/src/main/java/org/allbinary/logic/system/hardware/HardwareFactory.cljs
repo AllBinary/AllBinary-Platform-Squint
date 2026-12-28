@@ -54,16 +54,16 @@
 
     
 (defn jm_getInstance_1 [this p_os]
-  (let [ l_os (volatile! p_os) l_operatingSystems (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_os p_os l_operatingSystems (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_operatingSystems (JR/scall 'OperatingSystems :jm_getInstance_0))
-            (if (== (JR/invoke (JR/fget this :tsUtil) :jm_compareTo_2 (JR/invoke @l_os :jm_getName_0) (JR/fget @l_operatingSystems :ANDROID)) 0)
+            (if (== (JR/invoke (JR/fget this :tsUtil) :jm_compareTo_2 (JR/invoke l_os :jm_getName_0) (JR/fget @l_operatingSystems :ANDROID)) 0)
                 (do
                 (JR/jreturn (AndroidHardware/jnew_0)))
-                (if (== (JR/invoke (JR/fget this :tsUtil) :jm_compareTo_2 (JR/invoke @l_os :jm_getName_0) (JR/fget @l_operatingSystems :HARMONY)) 0)
+                (if (== (JR/invoke (JR/fget this :tsUtil) :jm_compareTo_2 (JR/invoke l_os :jm_getName_0) (JR/fget @l_operatingSystems :HARMONY)) 0)
                 (do
                 (JR/jreturn (AndroidHardware/jnew_0)))))
-            (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No Hardware Imp for: ") (JR/s (JR/invoke @l_os :jm_getName_0))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No Hardware Imp for: ") (JR/s (JR/invoke l_os :jm_getName_0))))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

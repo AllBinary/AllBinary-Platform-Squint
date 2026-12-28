@@ -36,8 +36,8 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (BaseResourceAnimationInterfaceFactoryInterfaceFactory/jinit_4 this @l_name (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0) (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0) (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0)) (jinitfields this))
+  (let [ l_name p_name]
+        (BaseResourceAnimationInterfaceFactoryInterfaceFactory/jinit_4 this l_name (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0) (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0) (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0)) (jinitfields this))
   this)
 
 (defn jnew_1 [p_name ]
@@ -45,13 +45,13 @@
 
     
 (defn jm_init_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
-        (JR/invoke this :jm_initImageCache_2 (JR/scall 'ImageCacheFactory :jm_getInstance_0) @l_level)))
+  (let [ l_level p_level]
+        (JR/invoke this :jm_initImageCache_2 (JR/scall 'ImageCacheFactory :jm_getInstance_0) l_level)))
 (JR/signature 'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :jm_init_1 "I" 'jm_init_1)
 
     
 (defn jm_initImageCache_2 [this p_imageCache p_level]
-  (let [ l_imageCache (volatile! p_imageCache) l_level (volatile! p_level) l_portion (volatile! nil) l_loadingString (volatile! nil) l_index (volatile! nil) l_progressCanvas (volatile! nil) l_touchButtonBlankResource (volatile! nil) l_touchButtonGenericActionResource (volatile! nil) l_touchButtonStartResource (volatile! nil) l_touchButtonUpResource (volatile! nil) l_touchButtonDownResource (volatile! nil) l_touchButtonTurnLeftResource (volatile! nil) l_touchButtonTurnRightResource (volatile! nil) l_touchButtonStrafeLeftResource (volatile! nil) l_touchButtonStrafeRightResource (volatile! nil) l_touchButtonBlankResourceImage (volatile! nil) l_touchButtonGenericActionResourceImage (volatile! nil) l_touchButtonStartResourceImage (volatile! nil) l_touchButtonUpResourceImage (volatile! nil) l_touchButtonDownResourceImage (volatile! nil) l_touchButtonTurnLeftResourceImage (volatile! nil) l_touchButtonTurnRightResourceImage (volatile! nil) l_touchButtonStrafeLeftResourceImage (volatile! nil) l_touchButtonStrafeRightResourceImage (volatile! nil) l_nullAnimationFactory (volatile! nil) l_imageCompleteUtil (volatile! nil) l_touchButtonStartHintResource (volatile! nil)](JR/method
+  (let [ l_imageCache p_imageCache l_level p_level l_portion (volatile! nil) l_loadingString (volatile! nil) l_index (volatile! nil) l_progressCanvas (volatile! nil) l_touchButtonBlankResource (volatile! nil) l_touchButtonGenericActionResource (volatile! nil) l_touchButtonStartResource (volatile! nil) l_touchButtonUpResource (volatile! nil) l_touchButtonDownResource (volatile! nil) l_touchButtonTurnLeftResource (volatile! nil) l_touchButtonTurnRightResource (volatile! nil) l_touchButtonStrafeLeftResource (volatile! nil) l_touchButtonStrafeRightResource (volatile! nil) l_touchButtonBlankResourceImage (volatile! nil) l_touchButtonGenericActionResourceImage (volatile! nil) l_touchButtonStartResourceImage (volatile! nil) l_touchButtonUpResourceImage (volatile! nil) l_touchButtonDownResourceImage (volatile! nil) l_touchButtonTurnLeftResourceImage (volatile! nil) l_touchButtonTurnRightResourceImage (volatile! nil) l_touchButtonStrafeLeftResourceImage (volatile! nil) l_touchButtonStrafeRightResourceImage (volatile! nil) l_nullAnimationFactory (volatile! nil) l_imageCompleteUtil (volatile! nil) l_touchButtonStartHintResource (volatile! nil)](JR/method
         (if (JR/invoke this :jm_isInitialized_0)
             (do
             (JR/jreturn)))
@@ -69,19 +69,19 @@
         (vreset! l_touchButtonTurnRightResource (JR/scall 'TouchButtonTurnRightResource :jm_getInstance_0))
         (vreset! l_touchButtonStrafeLeftResource (JR/scall 'TouchButtonStrafeLeftResource :jm_getInstance_0))
         (vreset! l_touchButtonStrafeRightResource (JR/scall 'TouchButtonStrafeRightResource :jm_getInstance_0))
-        (vreset! l_touchButtonBlankResourceImage (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonBlankResource :RESOURCE)))
-        (vreset! l_touchButtonGenericActionResourceImage (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonGenericActionResource :RESOURCE)))
-        (vreset! l_touchButtonStartResourceImage (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonStartResource :RESOURCE)))
-        (vreset! l_touchButtonUpResourceImage (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonUpResource :RESOURCE)))
-        (vreset! l_touchButtonDownResourceImage (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonDownResource :RESOURCE)))
-        (vreset! l_touchButtonTurnLeftResourceImage (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonTurnLeftResource :RESOURCE)))
-        (vreset! l_touchButtonTurnRightResourceImage (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonTurnRightResource :RESOURCE)))
-        (vreset! l_touchButtonStrafeLeftResourceImage (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonStrafeLeftResource :RESOURCE)))
-        (vreset! l_touchButtonStrafeRightResourceImage (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonStrafeRightResource :RESOURCE)))
+        (vreset! l_touchButtonBlankResourceImage (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonBlankResource :RESOURCE)))
+        (vreset! l_touchButtonGenericActionResourceImage (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonGenericActionResource :RESOURCE)))
+        (vreset! l_touchButtonStartResourceImage (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonStartResource :RESOURCE)))
+        (vreset! l_touchButtonUpResourceImage (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonUpResource :RESOURCE)))
+        (vreset! l_touchButtonDownResourceImage (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonDownResource :RESOURCE)))
+        (vreset! l_touchButtonTurnLeftResourceImage (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonTurnLeftResource :RESOURCE)))
+        (vreset! l_touchButtonTurnRightResourceImage (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonTurnRightResource :RESOURCE)))
+        (vreset! l_touchButtonStrafeLeftResourceImage (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonStrafeLeftResource :RESOURCE)))
+        (vreset! l_touchButtonStrafeRightResourceImage (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget @l_touchButtonStrafeRightResource :RESOURCE)))
         (vreset! l_nullAnimationFactory (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0))
         (if (JR/invoke (JR/invoke (JR/scall 'OperatingSystemFactory :jm_getInstance_0) :jm_getOperatingSystemInstance_0) :jm_isOverScan_0)
             (do
-            (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget (JR/scall 'TouchButtonStartResource :jm_getInstance_0) :HINT))))
+            (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget (JR/scall 'TouchButtonStartResource :jm_getInstance_0) :HINT))))
         (JR/invoke @l_progressCanvas :jm_addPortion_3 @l_portion @l_loadingString (JR/vinc l_index 1 :int true))
         (vreset! l_imageCompleteUtil (JR/scall 'ImageCompleteUtil :jm_getInstance_0))
         (JR/invoke @l_progressCanvas :jm_addPortion_3 @l_portion @l_loadingString (JR/vinc l_index 1 :int true))
@@ -121,22 +121,22 @@
         (JR/invoke this :jm_add_2 (JR/fget @l_touchButtonStrafeRightResource :HINT) @l_nullAnimationFactory)
         (if (JR/invoke (JR/invoke (JR/scall 'OperatingSystemFactory :jm_getInstance_0) :jm_getOperatingSystemInstance_0) :jm_isOverScan_0)
             (do
-            (vreset! l_touchButtonStartHintResource (JR/invoke @l_imageCache :jm_getWithKey_1 (JR/fget (JR/scall 'TouchButtonStartResource :jm_getInstance_0) :HINT)))
+            (vreset! l_touchButtonStartHintResource (JR/invoke l_imageCache :jm_getWithKey_1 (JR/fget (JR/scall 'TouchButtonStartResource :jm_getInstance_0) :HINT)))
             (JR/invoke this :jm_add_2 (JR/fget @l_touchButtonStartResource :HINT) (JR/scall 'OneRowSpriteIndexedAnimationFactory :jm_createFactory_2 @l_touchButtonStartHintResource (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0))))
             (do
             (JR/invoke this :jm_add_2 (JR/fget @l_touchButtonStartResource :HINT) @l_nullAnimationFactory)))
-        (JR/invoke-super 'BaseResourceAnimationInterfaceFactoryInterfaceFactory this :jm_init_1 @l_level))))
+        (JR/invoke-super 'BaseResourceAnimationInterfaceFactoryInterfaceFactory this :jm_init_1 l_level))))
 (JR/signature 'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :jm_initImageCache_2 "Lorg/allbinary/image/ImageCache;I" 'jm_initImageCache_2)
 
     
 (defn jm_isLoadingLevel_1 [this p_level]
-  (let [ l_level (volatile! p_level) l_resourceLoadingLevelFactory (volatile! nil)]
+  (let [ l_level p_level l_resourceLoadingLevelFactory (volatile! nil)]
         (vreset! l_resourceLoadingLevelFactory (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0))
-        (if (== @l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_TOUCH) :jm_getLevel_0))
+        (if (== l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_TOUCH) :jm_getLevel_0))
             (do
             true)
             (do
-            (JR/invoke-super 'BaseResourceAnimationInterfaceFactoryInterfaceFactory this :jm_isLoadingLevel_1 @l_level)))))
+            (JR/invoke-super 'BaseResourceAnimationInterfaceFactoryInterfaceFactory this :jm_isLoadingLevel_1 l_level)))))
 (JR/signature 'TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :jm_isLoadingLevel_1 "I" 'jm_isLoadingLevel_1)
 
     

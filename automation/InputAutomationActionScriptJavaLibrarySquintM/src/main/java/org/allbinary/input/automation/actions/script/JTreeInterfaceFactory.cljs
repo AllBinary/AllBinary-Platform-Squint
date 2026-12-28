@@ -40,8 +40,8 @@
 
     
 (defn jm_set_1 [this p_jTreeInterface]
-  (let [ l_jTreeInterface (volatile! p_jTreeInterface)]
-        (JR/fset this :jTreeInterface @l_jTreeInterface)))
+  (let [ l_jTreeInterface p_jTreeInterface]
+        (JR/fset this :jTreeInterface l_jTreeInterface)))
 (JR/signature 'JTreeInterfaceFactory :jm_set_1 "Lorg/allbinary/input/automation/actions/script/JTreeInterface;" 'jm_set_1)
 
     

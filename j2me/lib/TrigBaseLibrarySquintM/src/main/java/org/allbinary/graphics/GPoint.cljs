@@ -38,16 +38,16 @@
 
     
 (defn jm_getInstance_1 [p_point]
-  (let [this nil l_point (volatile! p_point)]
-        (GPoint/jnew_3 (JR/invoke @l_point :jm_getX_0) (JR/invoke @l_point :jm_getY_0) (JR/invoke @l_point :jm_getZ_0))))
+  (let [this nil l_point p_point]
+        (GPoint/jnew_3 (JR/invoke l_point :jm_getX_0) (JR/invoke l_point :jm_getY_0) (JR/invoke l_point :jm_getZ_0))))
 
     
 (defn jinit_3 [this p_x p_y p_z]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
+  (let [ l_x p_x l_y p_y l_z p_z]
     nil (jinitfields this)
-        (JR/fset this :x @l_x)
-        (JR/fset this :y @l_y)
-        (JR/fset this :z @l_z))
+        (JR/fset this :x l_x)
+        (JR/fset this :y l_y)
+        (JR/fset this :z l_z))
   this)
 
 (defn jnew_3 [p_x p_y p_z ]
@@ -90,18 +90,18 @@
 
     
 (defn jm_toStringStatic_3 [p_x p_y p_z]
-  (let [this nil l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z) l_stringBuffer (volatile! nil) l_positionStrings (volatile! nil)]
+  (let [this nil l_x p_x l_y p_y l_z p_z l_stringBuffer (volatile! nil) l_positionStrings (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (vreset! l_positionStrings (JR/scall 'PositionStrings :jm_getInstance_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (GPoint/jstatic_POINT_LABEL))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :X_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 @l_x)
+        (JR/invoke @l_stringBuffer :jm_appendint_1 l_x)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :Y_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 @l_y)
+        (JR/invoke @l_stringBuffer :jm_appendint_1 l_y)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :Z_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 @l_z)
+        (JR/invoke @l_stringBuffer :jm_appendint_1 l_z)
         (JR/to-string-of @l_stringBuffer)))
 
 

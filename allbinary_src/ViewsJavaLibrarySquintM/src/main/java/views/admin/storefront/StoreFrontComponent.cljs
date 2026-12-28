@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :newStoreFrontInterface (StoreFront/jnew_1 (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0)))
         (if (nil? (JR/invoke (JR/fget this :newStoreFrontInterface) :jm_getName_0))
             (do

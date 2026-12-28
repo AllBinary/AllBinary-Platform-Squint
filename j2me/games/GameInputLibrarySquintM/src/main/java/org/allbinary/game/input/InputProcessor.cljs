@@ -40,13 +40,13 @@
 
     
 (defn jm_keyPressedByDevice_2 [this p_keyCode p_deviceId]
-  (let [ l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
+  (let [ l_keyCode p_keyCode l_deviceId p_deviceId]
         nil))
 (JR/signature 'InputProcessor :jm_keyPressedByDevice_2 "II" 'jm_keyPressedByDevice_2)
 
     
 (defn jm_keyReleasedByDevice_3 [this p_canvas p_keyCode p_deviceId]
-  (let [ l_canvas (volatile! p_canvas) l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
+  (let [ l_canvas p_canvas l_keyCode p_keyCode l_deviceId p_deviceId]
         nil))
 (JR/signature 'InputProcessor :jm_keyReleasedByDevice_3 "Ljavax/microedition/lcdui/Canvas;II" 'jm_keyReleasedByDevice_3)
 

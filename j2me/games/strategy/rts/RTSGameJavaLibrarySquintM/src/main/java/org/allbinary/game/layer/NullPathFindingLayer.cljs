@@ -67,7 +67,7 @@
 
     
 (defn jm_handleCost_1 [this p_ownerLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer)]
+  (let [ l_ownerLayer p_ownerLayer]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_handleCost_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_handleCost_1)
 
@@ -83,37 +83,37 @@
 
     
 (defn jm_setTarget_1 [this p_targetGameLayer]
-  (let [ l_targetGameLayer (volatile! p_targetGameLayer)]
+  (let [ l_targetGameLayer p_targetGameLayer]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_setTarget_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_setTarget_1)
 
     
 (defn jm_init_2 [this p_geographicMapCellHistory p_geographicMapCellPositionBasicArrayList]
-  (let [ l_geographicMapCellHistory (volatile! p_geographicMapCellHistory) l_geographicMapCellPositionBasicArrayList (volatile! p_geographicMapCellPositionBasicArrayList)]
+  (let [ l_geographicMapCellHistory p_geographicMapCellHistory l_geographicMapCellPositionBasicArrayList p_geographicMapCellPositionBasicArrayList]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_init_2 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellHistory;Lorg/allbinary/util/BasicArrayList;" 'jm_init_2)
 
     
 (defn jm_getMoveOutOfBuildAreaPath_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_getMoveOutOfBuildAreaPath_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getMoveOutOfBuildAreaPath_1)
 
     
 (defn jm_setClosestGeographicMapCellHistory_1 [this p_pathsList]
-  (let [ l_pathsList (volatile! p_pathsList)]
+  (let [ l_pathsList p_pathsList]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_setClosestGeographicMapCellHistory_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setClosestGeographicMapCellHistory_1)
 
     
 (defn jm_teleportTo_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_teleportTo_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_teleportTo_1)
 
     
 (defn jm_setLoad_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource)]
+  (let [ l_resource p_resource]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_setLoad_1 "I" 'jm_setLoad_1)
 
@@ -139,19 +139,19 @@
 
     
 (defn jm_trackTo_1 [this p_reason]
-  (let [ l_reason (volatile! p_reason)]
+  (let [ l_reason p_reason]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_trackTo_1 "Ljava/lang/String;" 'jm_trackTo_1)
 
     
 (defn jm_trackToDXY_2 [this p_dx p_dy]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
+  (let [ l_dx p_dx l_dy p_dy]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_trackToDXY_2 "II" 'jm_trackToDXY_2)
 
     
 (defn jm_buildingChase_2 [this p_allbinaryLayer p_cellPosition]
-  (let [ l_allbinaryLayer (volatile! p_allbinaryLayer) l_cellPosition (volatile! p_cellPosition)]
+  (let [ l_allbinaryLayer p_allbinaryLayer l_cellPosition p_cellPosition]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullPathFindingLayer :jm_buildingChase_2 "Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_buildingChase_2)
 

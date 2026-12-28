@@ -43,9 +43,9 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_nodeList (volatile! nil) l_childNode (volatile! nil) l_nextImageTypeString (volatile! nil) l_index (volatile! nil)]
+  (let [ l_node p_node l_nodeList (volatile! nil) l_childNode (volatile! nil) l_nextImageTypeString (volatile! nil) l_index (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_nodeList (JR/invoke @l_node :jm_getChildNodes_0))
+        (vreset! l_nodeList (JR/invoke l_node :jm_getChildNodes_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/invoke @l_nodeList :jm_getLength_0)) (do (JR/vinc l_index 1 :int false))
             (vreset! l_childNode (JR/invoke @l_nodeList :jm_item_1 @l_index))
@@ -62,11 +62,11 @@
 
     
 (defn jm_valueOf_1 [p_anyType]
-  (let [this nil l_anyType (volatile! p_anyType) l_imageTypes (volatile! nil) l_imageType (volatile! nil) l_index (volatile! nil)]
+  (let [this nil l_anyType p_anyType l_imageTypes (volatile! nil) l_imageType (volatile! nil) l_index (volatile! nil)]
         (vreset! l_imageTypes (ImageTypes/jnew_0))
         (do (vreset! l_index 0)
-            (JR/jfor false false (< @l_index (JR/alen @l_anyType)) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_imageType (JR/scall 'InputImageType :jm_getInstance_1 (JR/aget* @l_anyType @l_index)))
+            (JR/jfor false false (< @l_index (JR/alen l_anyType)) (do (JR/vinc l_index 1 :int false))
+            (vreset! l_imageType (JR/scall 'InputImageType :jm_getInstance_1 (JR/aget* l_anyType @l_index)))
             (JR/invoke (JR/invoke @l_imageTypes :jm_getVector_0) :jm_add_1 @l_imageType)))
         @l_imageTypes))
 
@@ -77,13 +77,13 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_newNode (volatile! nil) l_size (volatile! nil) l_imageType (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_newNode (JR/invoke @l_document :jm_createElement_1 (JR/sget 'ImageActionScriptOutputData "TYPES")))
+  (let [ l_document p_document l_newNode (volatile! nil) l_size (volatile! nil) l_imageType (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_newNode (JR/invoke l_document :jm_createElement_1 (JR/sget 'ImageActionScriptOutputData "TYPES")))
         (vreset! l_size (JR/invoke (JR/fget this :vector) :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_imageType (JR/invoke (JR/fget this :vector) :jm_get_1 @l_index))
-            (JR/invoke @l_newNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createTextNode_3 @l_document (JR/sget 'ImageActionScriptOutputData "TYPE") (JR/invoke @l_imageType :jm_getName_0)))))
+            (JR/invoke @l_newNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createTextNode_3 l_document (JR/sget 'ImageActionScriptOutputData "TYPE") (JR/invoke @l_imageType :jm_getName_0)))))
         @l_newNode))
 (JR/signature 'ImageTypes :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

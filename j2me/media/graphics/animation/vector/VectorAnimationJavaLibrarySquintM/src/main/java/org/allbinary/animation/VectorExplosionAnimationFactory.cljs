@@ -36,10 +36,10 @@
 
     
 (defn jinit_2 [this p_basicColor p_animationBehaviorFactory]
-  (let [ l_basicColor (volatile! p_basicColor) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
+  (let [ l_basicColor p_basicColor l_animationBehaviorFactory p_animationBehaviorFactory]
     nil (jinitfields this)
-        (JR/fset this :animationBehaviorFactory @l_animationBehaviorFactory)
-        (JR/invoke this :jm_setBasicColorP_1 @l_basicColor))
+        (JR/fset this :animationBehaviorFactory l_animationBehaviorFactory)
+        (VectorExplosionAnimationFactory/jm_setBasicColorP_1 this l_basicColor))
   this)
 
 (defn jnew_2 [p_basicColor p_animationBehaviorFactory ]
@@ -47,18 +47,18 @@
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface) l_vectorRotationAnimationInterface (volatile! nil) l_frame (volatile! nil) l_framePoints (volatile! nil) l_points (volatile! nil)]
-        (vreset! l_vectorRotationAnimationInterface @l_animationInterface)
+  (let [ l_animationInterface p_animationInterface l_vectorRotationAnimationInterface (volatile! nil) l_frame (volatile! nil) l_framePoints (volatile! nil) l_points (volatile! nil)]
+        (vreset! l_vectorRotationAnimationInterface l_animationInterface)
         (vreset! l_frame (JR/invoke @l_vectorRotationAnimationInterface :jm_getFrame_0))
         (vreset! l_framePoints (JR/invoke @l_vectorRotationAnimationInterface :jm_getPoints_1 @l_frame))
         (vreset! l_points (JR/invoke (JR/fget this :vectorExplosionGenerator) :jm_getInstance_3 @l_framePoints 6 (JR/fget (JR/fget this :vectorExplosionGenerator) :ROTATION)))
-        (VectorRotationAnimation/jnew_3 @l_points (JR/invoke this :jm_getBasicColorP_0) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
+        (VectorRotationAnimation/jnew_3 @l_points (VectorExplosionAnimationFactory/jm_getBasicColorP_0 this) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
 (JR/signature 'VectorExplosionAnimationFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/fset this :basicColor @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/fset this :basicColor l_basicColor)))
 (JR/signature 'VectorExplosionAnimationFactory :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     

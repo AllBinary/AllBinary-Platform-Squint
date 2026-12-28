@@ -36,11 +36,11 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (BasicTable/jinit_0 this) (jinitfields this)
-        (JR/fset this :hashMap @l_hashMap)
-        (JR/fset this :pageContext @l_pageContext)
-        (JR/fset this :portion (Portion/jnew_1 @l_hashMap)))
+        (JR/fset this :hashMap l_hashMap)
+        (JR/fset this :pageContext l_pageContext)
+        (JR/fset this :portion (Portion/jnew_1 l_hashMap)))
   this)
 
 (defn jnew_2 [p_hashMap p_pageContext ]

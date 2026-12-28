@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_combatGameCanvas]
-  (let [ l_combatGameCanvas (volatile! p_combatGameCanvas)]
+  (let [ l_combatGameCanvas p_combatGameCanvas]
     nil (jinitfields this)
-        (JR/fset this :combatGameCanvas @l_combatGameCanvas))
+        (JR/fset this :combatGameCanvas l_combatGameCanvas))
   this)
 
 (defn jnew_1 [p_combatGameCanvas ]

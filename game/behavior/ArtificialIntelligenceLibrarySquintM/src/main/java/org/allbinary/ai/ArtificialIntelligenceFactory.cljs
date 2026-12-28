@@ -38,7 +38,7 @@
 
     
 (defn jm_getInstance_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'ArtificialIntelligenceFactory :jm_getInstance_1 "Ljava/lang/Object;" 'jm_getInstance_1)
 

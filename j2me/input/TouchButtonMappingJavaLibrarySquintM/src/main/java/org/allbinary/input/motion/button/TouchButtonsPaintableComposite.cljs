@@ -49,11 +49,11 @@
 
     
 (defn jinit_2 [this p_inputMappingInterface p_basicColor]
-  (let [ l_inputMappingInterface (volatile! p_inputMappingInterface) l_basicColor (volatile! p_basicColor)]
+  (let [ l_inputMappingInterface p_inputMappingInterface l_basicColor p_basicColor]
     (ProcessPaintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :inputMappingInterface @l_inputMappingInterface)
+        (JR/fset this :inputMappingInterface l_inputMappingInterface)
         (JR/invoke (JR/scall 'CompleteMotionGestureInputEventHandler :jm_getInstance_0) :jm_addListenerInterface_1 this)
-        (JR/fset this :touchButtonsPaintable (TouchButtonsMappingPaintable/jnew_1 @l_basicColor)))
+        (JR/fset this :touchButtonsPaintable (TouchButtonsMappingPaintable/jnew_1 l_basicColor)))
   this)
 
 (defn jnew_2 [p_inputMappingInterface p_basicColor ]
@@ -61,19 +61,19 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'TouchButtonsPaintableComposite :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onCompleteMotionGestureInputEvent_1 [this p_completeMotionGestureInputEvent]
-  (let [ l_completeMotionGestureInputEvent (volatile! p_completeMotionGestureInputEvent) l_touchMotionGestureFactory (volatile! nil) l_gameKeyCompleteMotionGestureInputEvent (volatile! nil) l_gameKey (volatile! nil) l_motionGestureInput (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_completeMotionGestureInputEvent p_completeMotionGestureInputEvent l_touchMotionGestureFactory (volatile! nil) l_gameKeyCompleteMotionGestureInputEvent (volatile! nil) l_gameKey (volatile! nil) l_motionGestureInput (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "onCompleteMotionGestureInputEvent")
             (vreset! l_touchMotionGestureFactory (JR/scall 'TouchMotionGestureFactory :jm_getInstance_0))
-            (vreset! l_gameKeyCompleteMotionGestureInputEvent @l_completeMotionGestureInputEvent)
+            (vreset! l_gameKeyCompleteMotionGestureInputEvent l_completeMotionGestureInputEvent)
             (vreset! l_gameKey (JR/invoke @l_gameKeyCompleteMotionGestureInputEvent :jm_getGameKey_0))
-            (vreset! l_motionGestureInput (JR/invoke @l_completeMotionGestureInputEvent :jm_getMotionGestureInput_0))
+            (vreset! l_motionGestureInput (JR/invoke l_completeMotionGestureInputEvent :jm_getMotionGestureInput_0))
             (if (JR/eq @l_motionGestureInput (JR/fget @l_touchMotionGestureFactory :RELEASED))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget this :RELEASE) this (JR/fget this :METHOD_NAME))

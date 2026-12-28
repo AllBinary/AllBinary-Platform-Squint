@@ -46,8 +46,8 @@
 
     
 (defn jm_createFakeRTSLayerHashtable_1 [this p_baseRaceTrackGeographicMap]
-  (let [ l_baseRaceTrackGeographicMap (volatile! p_baseRaceTrackGeographicMap) l_hashtable (volatile! nil)]
-        (vreset! l_hashtable (JR/invoke (JR/scall 'RTSLayerUtil :jm_getInstance_0) :jm_createFakeRTSLayerHashtable_1 @l_baseRaceTrackGeographicMap))
+  (let [ l_baseRaceTrackGeographicMap p_baseRaceTrackGeographicMap l_hashtable (volatile! nil)]
+        (vreset! l_hashtable (JR/invoke (JR/scall 'RTSLayerUtil :jm_getInstance_0) :jm_createFakeRTSLayerHashtable_1 l_baseRaceTrackGeographicMap))
         (JR/invoke @l_hashtable :jm_put_2 (JR/sget 'WorkWaypoint "ID") (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 50))
         @l_hashtable))
 (JR/signature 'AdvancedRTSLayerUtil :jm_createFakeRTSLayerHashtable_1 "Lorg/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap;" 'jm_createFakeRTSLayerHashtable_1)

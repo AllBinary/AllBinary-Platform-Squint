@@ -40,7 +40,7 @@
 
     
 (defn jm_process_1 [this p_layer]
-  (let [ l_layer (volatile! p_layer)]
+  (let [ l_layer p_layer]
         nil))
 (JR/signature 'NoBasicConstantVelocityMovement :jm_process_1 "Lorg/allbinary/game/layer/AllBinaryGameLayer;" 'jm_process_1)
 

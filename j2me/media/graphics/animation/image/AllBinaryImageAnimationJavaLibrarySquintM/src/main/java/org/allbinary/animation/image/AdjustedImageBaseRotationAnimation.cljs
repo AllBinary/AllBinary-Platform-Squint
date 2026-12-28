@@ -33,9 +33,9 @@
 
     
 (defn jinit_6 [this p_image p_angleInfo p_totalAngle p_dx p_dy p_animationBehavior]
-  (let [ l_image (volatile! p_image) l_angleInfo (volatile! p_angleInfo) l_totalAngle (volatile! p_totalAngle) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_animationBehavior (volatile! p_animationBehavior)]
-        (ImageBaseRotationAnimation/jinit_4 this @l_image @l_angleInfo @l_totalAngle @l_animationBehavior) (jinitfields this)
-        (JR/invoke this :jm_init_2 @l_dx @l_dy))
+  (let [ l_image p_image l_angleInfo p_angleInfo l_totalAngle p_totalAngle l_dx p_dx l_dy p_dy l_animationBehavior p_animationBehavior]
+        (ImageBaseRotationAnimation/jinit_4 this l_image l_angleInfo l_totalAngle l_animationBehavior) (jinitfields this)
+        (JR/invoke this :jm_init_2 l_dx l_dy))
   this)
 
 (defn jnew_6 [p_image p_angleInfo p_totalAngle p_dx p_dy p_animationBehavior ]
@@ -43,15 +43,15 @@
 
     
 (defn jm_init_2 [this p_dx p_dy]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (JR/fset this :dx @l_dx)
-        (JR/fset this :dy @l_dy)))
+  (let [ l_dx p_dx l_dy p_dy]
+        (JR/fset this :dx l_dx)
+        (JR/fset this :dy l_dy)))
 (JR/signature 'AdjustedImageBaseRotationAnimation :jm_init_2 "II" 'jm_init_2)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke-super 'ImageBaseRotationAnimation this :jm_paintXY_3 @l_graphics (int (JR/unchecked-add @l_x (JR/fget this :dx))) (int (JR/unchecked-add @l_y (JR/fget this :dy))))))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke-super 'ImageBaseRotationAnimation this :jm_paintXY_3 l_graphics (int (JR/unchecked-add l_x (JR/fget this :dx))) (int (JR/unchecked-add l_y (JR/fget this :dy))))))
 (JR/signature 'AdjustedImageBaseRotationAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

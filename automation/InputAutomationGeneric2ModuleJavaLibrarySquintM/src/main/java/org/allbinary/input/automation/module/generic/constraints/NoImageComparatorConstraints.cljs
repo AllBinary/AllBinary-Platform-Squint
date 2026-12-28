@@ -41,13 +41,13 @@
 
     
 (defn jm_isColorAllowed_3 [this p_frame p_point p_color]
-  (let [ l_frame (volatile! p_frame) l_point (volatile! p_point) l_color (volatile! p_color)]
+  (let [ l_frame p_frame l_point p_point l_color p_color]
         true))
 (JR/signature 'NoImageComparatorConstraints :jm_isColorAllowed_3 "ILorg/allbinary/graphics/GPoint;Ljava/awt/Color;" 'jm_isColorAllowed_3)
 
     
 (defn jm_isImageValid_1 [this p_bufferedImage]
-  (let [ l_bufferedImage (volatile! p_bufferedImage)]
+  (let [ l_bufferedImage p_bufferedImage]
         true))
 (JR/signature 'NoImageComparatorConstraints :jm_isImageValid_1 "Ljava/awt/image/BufferedImage;" 'jm_isImageValid_1)
 

@@ -40,8 +40,8 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node)]
-        (CssPropertyView/jinit_1 this (CssProperty/jnew_1 @l_node)) (jinitfields this))
+  (let [ l_node p_node]
+        (CssPropertyView/jinit_1 this (CssProperty/jnew_1 l_node)) (jinitfields this))
   this)
 
 (defn jnew_1 [p_node ]

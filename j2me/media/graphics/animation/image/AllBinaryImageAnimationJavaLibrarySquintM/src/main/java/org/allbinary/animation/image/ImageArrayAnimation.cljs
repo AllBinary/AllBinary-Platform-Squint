@@ -38,9 +38,9 @@
 
     
 (defn jinit_2 [this p_imageArray p_animationBehavior]
-  (let [ l_imageArray (volatile! p_imageArray) l_animationBehavior (volatile! p_animationBehavior)]
-        (IndexedAnimation/jinit_1 this @l_animationBehavior) (jinitfields this)
-        (JR/invoke this :jm_setImageArray_1 @l_imageArray))
+  (let [ l_imageArray p_imageArray l_animationBehavior p_animationBehavior]
+        (IndexedAnimation/jinit_1 this l_animationBehavior) (jinitfields this)
+        (JR/invoke this :jm_setImageArray_1 l_imageArray))
   this)
 
 (defn jnew_2 [p_imageArray p_animationBehavior ]
@@ -63,8 +63,8 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 l_index)))
 (JR/signature 'ImageArrayAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
@@ -79,7 +79,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'ImageArrayAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
@@ -90,8 +90,8 @@
 
     
 (defn jm_getImage_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/aget* (JR/fget this :imageArray) @l_index)))
+  (let [ l_index p_index]
+        (JR/aget* (JR/fget this :imageArray) l_index)))
 (JR/signature 'ImageArrayAnimation :jm_getImage_1 "I" 'jm_getImage_1)
 
     
@@ -101,16 +101,16 @@
 
     
 (defn jm_setImageArray_1 [this p_imageArray]
-  (let [ l_imageArray (volatile! p_imageArray)]
-        (JR/fset this :imageArray @l_imageArray)
-        (JR/fset this :totalFrames (JR/alen @l_imageArray))
+  (let [ l_imageArray p_imageArray]
+        (JR/fset this :imageArray l_imageArray)
+        (JR/fset this :totalFrames (JR/alen l_imageArray))
         (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/fget this :totalFrames)))))
 (JR/signature 'ImageArrayAnimation :jm_setImageArray_1 "[Ljavax/microedition/lcdui/Image;" 'jm_setImageArray_1)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke @l_graphics :jm_drawImage_4 (JR/aget* (JR/fget this :imageArray) (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)) @l_x @l_y (JR/fget this :anchor))))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke l_graphics :jm_drawImage_4 (JR/aget* (JR/fget this :imageArray) (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)) l_x l_y (JR/fget this :anchor))))
 (JR/signature 'ImageArrayAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

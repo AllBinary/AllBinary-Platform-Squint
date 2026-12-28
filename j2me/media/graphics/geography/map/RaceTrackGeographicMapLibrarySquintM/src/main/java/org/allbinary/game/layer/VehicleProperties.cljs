@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_velocityProperties p_vehicleFrictionProperties]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_vehicleFrictionProperties (volatile! p_vehicleFrictionProperties)]
+  (let [ l_velocityProperties p_velocityProperties l_vehicleFrictionProperties p_vehicleFrictionProperties]
     nil (jinitfields this)
-        (JR/fset this :velocityProperties @l_velocityProperties)
-        (JR/fset this :vehicleFrictionProperties @l_vehicleFrictionProperties))
+        (JR/fset this :velocityProperties l_velocityProperties)
+        (JR/fset this :vehicleFrictionProperties l_vehicleFrictionProperties))
   this)
 
 (defn jnew_2 [p_velocityProperties p_vehicleFrictionProperties ]
@@ -49,8 +49,8 @@
 
     
 (defn jm_setVehicleFrictionProperties_1 [this p_vehicleFrictionProperties]
-  (let [ l_vehicleFrictionProperties (volatile! p_vehicleFrictionProperties)]
-        (JR/fset this :vehicleFrictionProperties @l_vehicleFrictionProperties)))
+  (let [ l_vehicleFrictionProperties p_vehicleFrictionProperties]
+        (JR/fset this :vehicleFrictionProperties l_vehicleFrictionProperties)))
 (JR/signature 'VehicleProperties :jm_setVehicleFrictionProperties_1 "Lorg/allbinary/game/layer/VehicleFrictionProperties;" 'jm_setVehicleFrictionProperties_1)
 
     

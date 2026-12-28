@@ -39,12 +39,12 @@
 
     
 (defn jinit_4 [this p_likelyhoodIntegerArray p_repeatLikelyhoodIntegerArray p_max p_timeDelayHelper]
-  (let [ l_likelyhoodIntegerArray (volatile! p_likelyhoodIntegerArray) l_repeatLikelyhoodIntegerArray (volatile! p_repeatLikelyhoodIntegerArray) l_max (volatile! p_max) l_timeDelayHelper (volatile! p_timeDelayHelper)]
+  (let [ l_likelyhoodIntegerArray p_likelyhoodIntegerArray l_repeatLikelyhoodIntegerArray p_repeatLikelyhoodIntegerArray l_max p_max l_timeDelayHelper p_timeDelayHelper]
     nil (jinitfields this)
-        (JR/fset this :likelyhoodIntegerArray @l_likelyhoodIntegerArray)
-        (JR/fset this :repeatLikelyhoodIntegerArray @l_repeatLikelyhoodIntegerArray)
-        (JR/fset this :max @l_max)
-        (JR/fset this :timeDelayHelper @l_timeDelayHelper))
+        (JR/fset this :likelyhoodIntegerArray l_likelyhoodIntegerArray)
+        (JR/fset this :repeatLikelyhoodIntegerArray l_repeatLikelyhoodIntegerArray)
+        (JR/fset this :max l_max)
+        (JR/fset this :timeDelayHelper l_timeDelayHelper))
   this)
 
 (defn jnew_4 [p_likelyhoodIntegerArray p_repeatLikelyhoodIntegerArray p_max p_timeDelayHelper ]

@@ -45,17 +45,17 @@
 
     
 (defn jm_insert_2 [this p_userName p_order]
-  (let [ l_userName (volatile! p_userName) l_order (volatile! p_order) l_vector (volatile! nil) l_paymentInterface (volatile! nil) l_billingAddress (volatile! nil) l_shippingAddress (volatile! nil) l_abeClientInformation (volatile! nil) l_storeFrontInterface (volatile! nil) l_shippingInterface (volatile! nil) l_shippingCost (volatile! nil) l_basketInterface (volatile! nil) l_subTotal (volatile! nil) l_taxRate (volatile! nil) l_tax (volatile! nil) l_total (volatile! nil) l_empty (volatile! nil) l_ZERO (volatile! nil) l_calendar (volatile! nil) l_time (volatile! nil) l_random (volatile! nil) l_e (volatile! nil)]
+  (let [ l_userName p_userName l_order p_order l_vector (volatile! nil) l_paymentInterface (volatile! nil) l_billingAddress (volatile! nil) l_shippingAddress (volatile! nil) l_abeClientInformation (volatile! nil) l_storeFrontInterface (volatile! nil) l_shippingInterface (volatile! nil) l_shippingCost (volatile! nil) l_basketInterface (volatile! nil) l_subTotal (volatile! nil) l_taxRate (volatile! nil) l_tax (volatile! nil) l_total (volatile! nil) l_empty (volatile! nil) l_ZERO (volatile! nil) l_calendar (volatile! nil) l_time (volatile! nil) l_random (volatile! nil) l_e (volatile! nil)]
         (vreset! l_vector (BasicArrayListD/jnew_0))
         (try (do
-            (vreset! l_paymentInterface (JR/invoke (PaymentEntity/jnew_0) :jm_getDefault_1 @l_userName))
-            (vreset! l_billingAddress (JR/invoke (BillingAddressesEntity/jnew_1 @l_userName) :jm_getDefault_0))
-            (vreset! l_shippingAddress (JR/invoke (ShippingAddressesEntity/jnew_1 @l_userName) :jm_getDefault_0))
+            (vreset! l_paymentInterface (JR/invoke (PaymentEntity/jnew_0) :jm_getDefault_1 l_userName))
+            (vreset! l_billingAddress (JR/invoke (BillingAddressesEntity/jnew_1 l_userName) :jm_getDefault_0))
+            (vreset! l_shippingAddress (JR/invoke (ShippingAddressesEntity/jnew_1 l_userName) :jm_getDefault_0))
             (vreset! l_abeClientInformation (JR/scall 'ServiceClientInformationInterfaceFactory :jm_getInstance_0))
-            (vreset! l_storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 (JR/invoke @l_order :jm_getStoreName_0)))
-            (vreset! l_shippingInterface (JR/invoke (ShippingMethods/jnew_2 @l_abeClientInformation @l_storeFrontInterface) :jm_getShippingInterface_1 (JR/invoke @l_order :jm_getShippingMethod_0)))
-            (vreset! l_shippingCost (JR/invoke @l_shippingInterface :jm_getCost_1 @l_order))
-            (vreset! l_basketInterface (JR/invoke @l_order :jm_getBasket_0))
+            (vreset! l_storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 (JR/invoke l_order :jm_getStoreName_0)))
+            (vreset! l_shippingInterface (JR/invoke (ShippingMethods/jnew_2 @l_abeClientInformation @l_storeFrontInterface) :jm_getShippingInterface_1 (JR/invoke l_order :jm_getShippingMethod_0)))
+            (vreset! l_shippingCost (JR/invoke @l_shippingInterface :jm_getCost_1 l_order))
+            (vreset! l_basketInterface (JR/invoke l_order :jm_getBasket_0))
             (vreset! l_subTotal (JR/invoke @l_basketInterface :jm_getSubTotal_0))
             (vreset! l_taxRate (JR/invoke (JR/invoke (JR/scall 'TaxFactory :jm_getInstance_0) :jm_getInstance_2 @l_abeClientInformation @l_storeFrontInterface) :jm_getTaxRate_2 @l_shippingAddress @l_storeFrontInterface))
             (vreset! l_tax (Money/jnew_0))
@@ -68,9 +68,9 @@
             (vreset! l_empty (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
             (JR/invoke @l_vector :jm_add_1 (JR/invoke (OrderHistoryIdGenerator/jnew_0) :jm_getNext_0))
             (vreset! l_ZERO (JR/fget (JR/scall 'TableDataFactory :jm_getInstance_0) :ZERO_STRING))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_order :jm_getId_0))
-            (JR/invoke @l_vector :jm_add_1 @l_userName)
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_order :jm_getStoreName_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_order :jm_getId_0))
+            (JR/invoke @l_vector :jm_add_1 l_userName)
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_order :jm_getStoreName_0))
             (vreset! l_calendar (java.util.Calendar/getInstance))
             (vreset! l_time (JR/new-string (JR/to-string-of (long (JR/invoke @l_calendar :jm_getTimeInMillis_0)))))
             (JR/invoke @l_vector :jm_add_1 @l_ZERO)
@@ -78,7 +78,7 @@
             (JR/invoke @l_vector :jm_add_1 @l_ZERO)
             (JR/invoke @l_vector :jm_add_1 @l_ZERO)
             (JR/invoke @l_vector :jm_add_1 (JR/sget 'OrderHistoryData "PREPROCESSING"))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_order :jm_getPaymentMethod_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_order :jm_getPaymentMethod_0))
             (if (some? @l_paymentInterface)
                 (do
                 (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_paymentInterface :jm_getName_0))
@@ -123,16 +123,16 @@
                 (JR/invoke @l_vector :jm_add_1 @l_empty)
                 (JR/invoke @l_vector :jm_add_1 @l_empty)
                 (JR/invoke @l_vector :jm_add_1 @l_empty)))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_order :jm_getShippingMethod_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_order :jm_getShippingMethod_0))
             (JR/invoke @l_vector :jm_add_1 (JR/to-string-of @l_subTotal))
             (JR/invoke @l_vector :jm_add_1 (JR/to-string-of @l_shippingCost))
             (JR/invoke @l_vector :jm_add_1 (JR/to-string-of @l_tax))
             (JR/invoke @l_vector :jm_add_1 (JR/to-string-of @l_total))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_order :jm_getSpecial_0))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_order :jm_getUserComments_0))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_order :jm_getUserCancelComments_0))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_order :jm_getStoreComments_0))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_order :jm_getStoreCancelComments_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_order :jm_getSpecial_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_order :jm_getUserComments_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_order :jm_getUserCancelComments_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_order :jm_getStoreComments_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_order :jm_getStoreCancelComments_0))
             (JR/invoke this :jm_insert_1 @l_vector)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
@@ -146,9 +146,9 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values) l_e (volatile! nil)]
+  (let [ l_values p_values l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)
+            (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget this :INSERT)))))
@@ -161,19 +161,19 @@
 
     
 (defn jm_setStatus_2 [this p_orderId p_status]
-  (let [ l_orderId (volatile! p_orderId) l_status (volatile! p_status) l_calendar (volatile! nil) l_time (volatile! nil) l_updateHashMap (volatile! nil) l_e (volatile! nil)]
+  (let [ l_orderId p_orderId l_status p_status l_calendar (volatile! nil) l_time (volatile! nil) l_updateHashMap (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_calendar (java.util.Calendar/getInstance))
             (vreset! l_time (JR/new-string (JR/to-string-of (long (JR/invoke @l_calendar :jm_getTimeInMillis_0)))))
             (vreset! l_updateHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_updateHashMap :jm_put_2 (JR/sget 'OrderHistoryData "STATUS") @l_status)
-            (if (== (JR/invoke @l_status :jm_compareTo_1 (JR/sget 'OrderHistoryData "CANCELLED")) 0)
+            (JR/invoke @l_updateHashMap :jm_put_2 (JR/sget 'OrderHistoryData "STATUS") l_status)
+            (if (== (JR/invoke l_status :jm_compareTo_1 (JR/sget 'OrderHistoryData "CANCELLED")) 0)
                 (do
                 (JR/invoke @l_updateHashMap :jm_put_2 (JR/sget 'OrderHistoryData "CANCELDATE") @l_time))
-                (if (== (JR/invoke @l_status :jm_compareTo_1 (JR/sget 'OrderHistoryData "SHIPPED")) 0)
+                (if (== (JR/invoke l_status :jm_compareTo_1 (JR/sget 'OrderHistoryData "SHIPPED")) 0)
                 (do
                 (JR/invoke @l_updateHashMap :jm_put_2 (JR/sget 'OrderHistoryData "SHIPPEDDATE") @l_time))))
-            (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/sget 'OrderData "ID") @l_orderId @l_updateHashMap))
+            (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/sget 'OrderData "ID") l_orderId @l_updateHashMap))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
@@ -183,14 +183,14 @@
 
     
 (defn jm_setPaymentMethod_2 [this p_orderId p_paymentMethod]
-  (let [ l_orderId (volatile! p_orderId) l_paymentMethod (volatile! p_paymentMethod) l_calendar (volatile! nil) l_time (volatile! nil) l_updateHashMap (volatile! nil) l_e (volatile! nil)]
+  (let [ l_orderId p_orderId l_paymentMethod p_paymentMethod l_calendar (volatile! nil) l_time (volatile! nil) l_updateHashMap (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_calendar (java.util.Calendar/getInstance))
             (vreset! l_time (JR/new-string (JR/to-string-of (long (JR/invoke @l_calendar :jm_getTimeInMillis_0)))))
             (vreset! l_updateHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_updateHashMap :jm_put_2 (JR/sget 'PaymentData "METHOD") @l_paymentMethod)
+            (JR/invoke @l_updateHashMap :jm_put_2 (JR/sget 'PaymentData "METHOD") l_paymentMethod)
             (JR/invoke @l_updateHashMap :jm_put_2 (JR/sget 'OrderHistoryData "TRANSDATE") @l_time)
-            (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/sget 'OrderData "ID") @l_orderId @l_updateHashMap))
+            (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/sget 'OrderData "ID") l_orderId @l_updateHashMap))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
@@ -200,10 +200,10 @@
 
     
 (defn jm_getStoreOrders_1 [this p_storeFrontInterface]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface) l_orderReviewVector (volatile! nil) l_whereHashMap (volatile! nil) l_orderHashMapVector (volatile! nil) l_size (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderReview (volatile! nil) l_i (volatile! nil)]
+  (let [ l_storeFrontInterface p_storeFrontInterface l_orderReviewVector (volatile! nil) l_whereHashMap (volatile! nil) l_orderHashMapVector (volatile! nil) l_size (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderReview (volatile! nil) l_i (volatile! nil)]
         (vreset! l_orderReviewVector (BasicArrayListD/jnew_0))
         (vreset! l_whereHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_whereHashMap :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/invoke @l_storeFrontInterface :jm_getName_0))
+        (JR/invoke @l_whereHashMap :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/invoke l_storeFrontInterface :jm_getName_0))
         (vreset! l_orderHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRows_1 @l_whereHashMap))
         (vreset! l_size (JR/invoke @l_orderHashMapVector :jm_size_0))
         (do (vreset! l_i 0)
@@ -216,10 +216,10 @@
 
     
 (defn jm_getOrders_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName) l_orderReviewVector (volatile! nil) l_whereHashMap (volatile! nil) l_orderHashMapVector (volatile! nil) l_size (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderReview (volatile! nil) l_index (volatile! nil)]
+  (let [ l_userName p_userName l_orderReviewVector (volatile! nil) l_whereHashMap (volatile! nil) l_orderHashMapVector (volatile! nil) l_size (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderReview (volatile! nil) l_index (volatile! nil)]
         (vreset! l_orderReviewVector (BasicArrayListD/jnew_0))
         (vreset! l_whereHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'UserData "USERNAME") @l_userName)
+        (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'UserData "USERNAME") l_userName)
         (vreset! l_orderHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRows_1 @l_whereHashMap))
         (vreset! l_size (JR/invoke @l_orderHashMapVector :jm_size_0))
         (do (vreset! l_index 0)
@@ -232,11 +232,11 @@
 
     
 (defn jm_getOrders_3 [this p_status p_fromDate p_toDate]
-  (let [ l_status (volatile! p_status) l_fromDate (volatile! p_fromDate) l_toDate (volatile! p_toDate) l_orderReviewVector (volatile! nil) l_whereHashMap (volatile! nil) l_orderHashMapVector (volatile! nil) l_size (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderReview (volatile! nil) l_index (volatile! nil)]
+  (let [ l_status p_status l_fromDate p_fromDate l_toDate p_toDate l_orderReviewVector (volatile! nil) l_whereHashMap (volatile! nil) l_orderHashMapVector (volatile! nil) l_size (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderReview (volatile! nil) l_index (volatile! nil)]
         (vreset! l_orderReviewVector (BasicArrayListD/jnew_0))
         (vreset! l_whereHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'OrderHistoryData "STATUS") @l_status)
-        (vreset! l_orderHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRowsWhereBetween_4 @l_whereHashMap (JR/sget 'OrderHistoryData "ORDERDATE") @l_fromDate @l_toDate))
+        (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'OrderHistoryData "STATUS") l_status)
+        (vreset! l_orderHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRowsWhereBetween_4 @l_whereHashMap (JR/sget 'OrderHistoryData "ORDERDATE") l_fromDate l_toDate))
         (vreset! l_size (JR/invoke @l_orderHashMapVector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
@@ -248,9 +248,9 @@
 
     
 (defn jm_getOrders_2 [this p_fromDate p_toDate]
-  (let [ l_fromDate (volatile! p_fromDate) l_toDate (volatile! p_toDate) l_orderReviewVector (volatile! nil) l_orderHashMapVector (volatile! nil) l_size (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderReview (volatile! nil) l_index (volatile! nil)]
+  (let [ l_fromDate p_fromDate l_toDate p_toDate l_orderReviewVector (volatile! nil) l_orderHashMapVector (volatile! nil) l_size (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderReview (volatile! nil) l_index (volatile! nil)]
         (vreset! l_orderReviewVector (BasicArrayListD/jnew_0))
-        (vreset! l_orderHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRowsWhereBetween_3 (JR/sget 'OrderHistoryData "ORDERDATE") @l_fromDate @l_toDate))
+        (vreset! l_orderHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRowsWhereBetween_3 (JR/sget 'OrderHistoryData "ORDERDATE") l_fromDate l_toDate))
         (vreset! l_size (JR/invoke @l_orderHashMapVector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
@@ -262,9 +262,9 @@
 
     
 (defn jm_getOrder_1 [this p_id]
-  (let [ l_id (volatile! p_id) l_whereHashMap (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderHistory (volatile! nil)]
+  (let [ l_id p_id l_whereHashMap (volatile! nil) l_orderReviewHashMap (volatile! nil) l_orderHistory (volatile! nil)]
         (vreset! l_whereHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'OrderData "ID") @l_id)
+        (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'OrderData "ID") l_id)
         (vreset! l_orderReviewHashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_whereHashMap))
         (if (some? @l_orderReviewHashMap)
             (do
@@ -364,7 +364,7 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (OrderHistoryEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_dropTable_0 [this]
@@ -373,9 +373,9 @@
 
     
 (defn jm_update_2 [this p_whereHashMap p_orderHashMap]
-  (let [ l_whereHashMap (volatile! p_whereHashMap) l_orderHashMap (volatile! p_orderHashMap) l_e (volatile! nil)]
+  (let [ l_whereHashMap p_whereHashMap l_orderHashMap p_orderHashMap l_e (volatile! nil)]
         (try (do
-            (JR/invoke this :jm_updateWhere_2 @l_whereHashMap @l_orderHashMap))
+            (JR/invoke this :jm_updateWhere_2 l_whereHashMap l_orderHashMap))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/jthrow @l_e)) :else (throw jt)))))))

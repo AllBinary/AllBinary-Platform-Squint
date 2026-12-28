@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_view]
-  (let [ l_view (volatile! p_view)]
+  (let [ l_view p_view]
     (BaseViewWrapper/jinit_0 this) (jinitfields this)
-        (JR/fset this :view @l_view))
+        (JR/fset this :view l_view))
   this)
 
 (defn jnew_1 [p_view ]

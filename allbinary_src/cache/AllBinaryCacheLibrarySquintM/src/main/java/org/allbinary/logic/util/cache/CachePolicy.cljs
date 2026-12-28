@@ -34,11 +34,11 @@
 
     
 (defn jinit_3 [this p_name p_maxTime p_maxSize]
-  (let [ l_name (volatile! p_name) l_maxTime (volatile! p_maxTime) l_maxSize (volatile! p_maxSize)]
+  (let [ l_name p_name l_maxTime p_maxTime l_maxSize p_maxSize]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/invoke this :jm_setMaxTime_1 @l_maxTime)
-        (JR/invoke this :jm_setMaxSize_1 @l_maxSize))
+        (JR/fset this :name l_name)
+        (JR/invoke this :jm_setMaxTime_1 l_maxTime)
+        (JR/invoke this :jm_setMaxSize_1 l_maxSize))
   this)
 
 (defn jnew_3 [p_name p_maxTime p_maxSize ]
@@ -51,8 +51,8 @@
 
     
 (defn jm_setMaxTime_1 [this p_maxTime]
-  (let [ l_maxTime (volatile! p_maxTime)]
-        (JR/fset this :maxTime @l_maxTime)))
+  (let [ l_maxTime p_maxTime]
+        (JR/fset this :maxTime l_maxTime)))
 (JR/signature 'CachePolicy :jm_setMaxTime_1 "J" 'jm_setMaxTime_1)
 
     
@@ -62,8 +62,8 @@
 
     
 (defn jm_setMaxSize_1 [this p_maxSize]
-  (let [ l_maxSize (volatile! p_maxSize)]
-        (JR/fset this :maxSize @l_maxSize)))
+  (let [ l_maxSize p_maxSize]
+        (JR/fset this :maxSize l_maxSize)))
 (JR/signature 'CachePolicy :jm_setMaxSize_1 "J" 'jm_setMaxSize_1)
 
     

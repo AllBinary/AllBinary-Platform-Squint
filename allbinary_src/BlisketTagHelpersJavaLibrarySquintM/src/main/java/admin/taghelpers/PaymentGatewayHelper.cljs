@@ -36,12 +36,12 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_e (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_e (volatile! nil)]
     (BasicTable/jinit_0 this) (jinitfields this)
         (try (do
-            (JR/fset this :weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_pageContext))
-            (JR/fset this :httpServletRequest (JR/invoke @l_pageContext :jm_getRequest_0))
-            (JR/fset this :portion (Portion/jnew_1 @l_hashMap)))
+            (JR/fset this :weblisketSession (WeblisketSession/jnew_2 l_hashMap l_pageContext))
+            (JR/fset this :httpServletRequest (JR/invoke l_pageContext :jm_getRequest_0))
+            (JR/fset this :portion (Portion/jnew_1 l_hashMap)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PAYMENTERROR))

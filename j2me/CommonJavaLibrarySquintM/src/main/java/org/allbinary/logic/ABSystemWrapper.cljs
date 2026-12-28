@@ -47,8 +47,8 @@
 
     
 (defn jm_arraycopy_5 [this p_src p_srcPos p_dest p_destPos p_length]
-  (let [ l_src (volatile! p_src) l_srcPos (volatile! p_srcPos) l_dest (volatile! p_dest) l_destPos (volatile! p_destPos) l_length (volatile! p_length)]
-        (JR/arraycopy @l_src @l_srcPos @l_dest @l_destPos @l_length)))
+  (let [ l_src p_src l_srcPos p_srcPos l_dest p_dest l_destPos p_destPos l_length p_length]
+        (JR/arraycopy l_src l_srcPos l_dest l_destPos l_length)))
 (JR/signature 'ABSystemWrapper :jm_arraycopy_5 "Ljava/lang/Object;ILjava/lang/Object;II" 'jm_arraycopy_5)
 
     

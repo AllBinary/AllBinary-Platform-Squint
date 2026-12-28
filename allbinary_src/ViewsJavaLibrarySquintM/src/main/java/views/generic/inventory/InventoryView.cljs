@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -42,22 +42,22 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_inventoryEntityInterface (volatile! nil) l_inventoryNode (volatile! nil) l_itemVector (volatile! nil) l_size (volatile! nil) l_itemInterface (volatile! nil) l_node (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_inventoryEntityInterface (volatile! nil) l_inventoryNode (volatile! nil) l_itemVector (volatile! nil) l_size (volatile! nil) l_itemInterface (volatile! nil) l_node (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this "toXmlNode")))
             (vreset! l_inventoryEntityInterface (JR/invoke (JR/scall 'InventoryEntityFactory :jm_getInstance_0) :jm_getInventoryEntityInstance_0))
-            (vreset! l_inventoryNode (JR/invoke @l_document :jm_createElement_1 (JR/sget 'InventoryData "INVENTORY")))
+            (vreset! l_inventoryNode (JR/invoke l_document :jm_createElement_1 (JR/sget 'InventoryData "INVENTORY")))
             (vreset! l_itemVector (JR/invoke @l_inventoryEntityInterface :jm_getItems_1 (JR/scall 'StoreFrontFactory :jm_getInstance_1 (JR/invoke (JR/invoke this :jm_getTransformInfoInterface_0) :jm_getStoreName_0))))
-            (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'SearchData "TOTAL_NUMBER_ITEMS_ON_THIS_PAGE") (JR/to-string-of (long (JR/invoke @l_itemVector :jm_size_0)))))
+            (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'SearchData "TOTAL_NUMBER_ITEMS_ON_THIS_PAGE") (JR/to-string-of (long (JR/invoke @l_itemVector :jm_size_0)))))
             (vreset! l_size (JR/invoke @l_itemVector :jm_size_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_itemInterface (JR/invoke @l_itemVector :jm_get_1 @l_index))
                 (if (some? @l_itemInterface)
                     (do
-                    (vreset! l_node (JR/invoke (BasicItemView/jnew_2 @l_itemInterface (BasicArrayListD/jnew_0)) :jm_toXmlNode_1 @l_document))
+                    (vreset! l_node (JR/invoke (BasicItemView/jnew_2 @l_itemInterface (BasicArrayListD/jnew_0)) :jm_toXmlNode_1 l_document))
                     (JR/invoke @l_inventoryNode :jm_appendChild_1 @l_node))
                     (do
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Inventory" this "toXmlNode")))))

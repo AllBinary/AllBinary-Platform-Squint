@@ -50,18 +50,18 @@
 
     
 (defn jm_scaleArray_3 [this p_images p_width p_height]
-  (let [ l_images (volatile! p_images) l_width (volatile! p_width) l_height (volatile! p_height) l_scaledImages (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_scaledImages (JR/anew "Object" 1 (JR/alen @l_images)))
-        (do (vreset! l_index (JR/alen @l_images))
+  (let [ l_images p_images l_width p_width l_height p_height l_scaledImages (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_scaledImages (JR/anew "Object" 1 (JR/alen l_images)))
+        (do (vreset! l_index (JR/alen l_images))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/aset* @l_scaledImages @l_index (JR/invoke this :jm_scale_3 (JR/aget* @l_images @l_index) @l_width @l_height))))
+            (JR/aset* @l_scaledImages @l_index (JR/invoke this :jm_scale_3 (JR/aget* l_images @l_index) l_width l_height))))
         @l_scaledImages))
 (JR/signature 'ImageJ2MEScaleUtil :jm_scaleArray_3 "[Ljavax/microedition/lcdui/Image;II" 'jm_scaleArray_3)
 
     
 (defn jm_scale_3 [this p_image p_width p_height]
-  (let [ l_image (volatile! p_image) l_width (volatile! p_width) l_height (volatile! p_height) l_scaledImage (volatile! nil)]
-        (vreset! l_scaledImage (JR/invoke (JR/scall 'ImageCopyUtil :jm_getInstance_0) :jm_createImageWH_4 @l_image @l_width @l_height true))
+  (let [ l_image p_image l_width p_width l_height p_height l_scaledImage (volatile! nil)]
+        (vreset! l_scaledImage (JR/invoke (JR/scall 'ImageCopyUtil :jm_getInstance_0) :jm_createImageWH_4 l_image l_width l_height true))
         @l_scaledImage))
 (JR/signature 'ImageJ2MEScaleUtil :jm_scale_3 "Ljavax/microedition/lcdui/Image;II" 'jm_scale_3)
 

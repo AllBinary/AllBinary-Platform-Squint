@@ -31,8 +31,8 @@
 
     
 (defn jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Ljava_lang_String_ [this p_transformInfoInterface p_mapping]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_mapping (volatile! p_mapping)]
-        (TransformInfoDomNode/jinit_2 this @l_transformInfoInterface @l_mapping) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface l_mapping p_mapping]
+        (TransformInfoDomNode/jinit_2 this l_transformInfoInterface l_mapping) (jinitfields this))
   this)
 
 (declare jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Ljava_lang_String_ jinit_2_oLjava_lang_String_Ljava_lang_String_)
@@ -44,8 +44,8 @@
 
     
 (defn jinit_1_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_ [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (TransformInfoDomNode/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (TransformInfoDomNode/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (declare jinit_1_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_ jinit_1_oLjava_lang_String_)
@@ -57,28 +57,28 @@
 
     
 (defn jinit_2_oLjava_lang_String_Ljava_lang_String_ [this p_name p_mappedName]
-  (let [ l_name (volatile! p_name) l_mappedName (volatile! p_mappedName)]
-        (TransformInfoDomNode/jinit_2 this @l_name @l_mappedName) (jinitfields this))
+  (let [ l_name p_name l_mappedName p_mappedName]
+        (TransformInfoDomNode/jinit_2 this l_name l_mappedName) (jinitfields this))
   this)
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (TransformInfoDomNode/jinit_2 this @l_name nil) (jinitfields this))
+  (let [ l_name p_name]
+        (TransformInfoDomNode/jinit_2 this l_name nil) (jinitfields this))
   this)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_transformInfoData (volatile! nil) l_subViewNode (volatile! nil) l_viewNameAttr (volatile! nil) l_componentNodeAttributes (volatile! nil) l_mappedNameAttr (volatile! nil)]
+  (let [ l_document p_document l_transformInfoData (volatile! nil) l_subViewNode (volatile! nil) l_viewNameAttr (volatile! nil) l_componentNodeAttributes (volatile! nil) l_mappedNameAttr (volatile! nil)]
         (vreset! l_transformInfoData (JR/scall 'TransformInfoData :jm_getInstance_0))
-        (vreset! l_subViewNode (JR/invoke @l_document :jm_createElement_1 (JR/fget @l_transformInfoData :NAME)))
-        (vreset! l_viewNameAttr (JR/invoke @l_document :jm_createAttribute_1 (JR/fget @l_transformInfoData :NAME)))
+        (vreset! l_subViewNode (JR/invoke l_document :jm_createElement_1 (JR/fget @l_transformInfoData :NAME)))
+        (vreset! l_viewNameAttr (JR/invoke l_document :jm_createAttribute_1 (JR/fget @l_transformInfoData :NAME)))
         (JR/invoke @l_viewNameAttr :jm_setValue_1 (JR/invoke (JR/invoke this :jm_getTransformInfoInterface_0) :jm_getName_0))
         (vreset! l_componentNodeAttributes (JR/invoke @l_subViewNode :jm_getAttributes_0))
         (JR/invoke @l_componentNodeAttributes :jm_setNamedItem_1 @l_viewNameAttr)
         (if (some? (JR/invoke this :jm_getMappedName_0))
             (do
-            (vreset! l_mappedNameAttr (JR/invoke @l_document :jm_createAttribute_1 (JR/fget @l_transformInfoData :MAPPED)))
+            (vreset! l_mappedNameAttr (JR/invoke l_document :jm_createAttribute_1 (JR/fget @l_transformInfoData :MAPPED)))
             (JR/invoke @l_mappedNameAttr :jm_setValue_1 (JR/invoke this :jm_getMappedName_0))
             (JR/invoke @l_componentNodeAttributes :jm_setNamedItem_1 @l_mappedNameAttr)))
         @l_subViewNode))

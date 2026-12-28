@@ -57,13 +57,13 @@
     
 (defn jm_updateUrl_0 [this]
   (let [ l_stringBuffer (volatile! nil)]
-        (JR/invoke this :jm_updateHost_0)
+        (DbConnectionInfo/jm_updateHost_0 this)
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getHost_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getName_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getUserNameKey_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (DbConnectionInfo/jm_getUserNameKey_0 this))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getUserName_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getPasswordKey_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (DbConnectionInfo/jm_getPasswordKey_0 this))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getPassword_0))
         (JR/fset this :url (JR/to-string-of @l_stringBuffer))))
 
@@ -128,50 +128,50 @@
 
     
 (defn jm_setJdbcDriver_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :jdbcDriver @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :jdbcDriver l_value)))
 (JR/signature 'DbConnectionInfo :jm_setJdbcDriver_1 "Ljava/lang/String;" 'jm_setJdbcDriver_1)
 
     
 (defn jm_setName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :name @l_value)
-        (JR/invoke this :jm_updateUrl_0)))
+  (let [ l_value p_value]
+        (JR/fset this :name l_value)
+        (DbConnectionInfo/jm_updateUrl_0 this)))
 (JR/signature 'DbConnectionInfo :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_setUserName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :userName @l_value)
-        (JR/invoke this :jm_updateUrl_0)))
+  (let [ l_value p_value]
+        (JR/fset this :userName l_value)
+        (DbConnectionInfo/jm_updateUrl_0 this)))
 (JR/signature 'DbConnectionInfo :jm_setUserName_1 "Ljava/lang/String;" 'jm_setUserName_1)
 
     
 (defn jm_setPassword_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :password @l_value)
-        (JR/invoke this :jm_updateUrl_0)))
+  (let [ l_value p_value]
+        (JR/fset this :password l_value)
+        (DbConnectionInfo/jm_updateUrl_0 this)))
 (JR/signature 'DbConnectionInfo :jm_setPassword_1 "Ljava/lang/String;" 'jm_setPassword_1)
 
     
 (defn jm_setSchema_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :schema @l_value)
-        (JR/invoke this :jm_updateUrl_0)))
+  (let [ l_value p_value]
+        (JR/fset this :schema l_value)
+        (DbConnectionInfo/jm_updateUrl_0 this)))
 (JR/signature 'DbConnectionInfo :jm_setSchema_1 "Ljava/lang/String;" 'jm_setSchema_1)
 
     
 (defn jm_setServer_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :server @l_value)
-        (JR/invoke this :jm_updateUrl_0)))
+  (let [ l_value p_value]
+        (JR/fset this :server l_value)
+        (DbConnectionInfo/jm_updateUrl_0 this)))
 (JR/signature 'DbConnectionInfo :jm_setServer_1 "Ljava/lang/String;" 'jm_setServer_1)
 
     
 (defn jm_setPort_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :port @l_value)
-        (JR/invoke this :jm_updateUrl_0)))
+  (let [ l_value p_value]
+        (JR/fset this :port l_value)
+        (DbConnectionInfo/jm_updateUrl_0 this)))
 (JR/signature 'DbConnectionInfo :jm_setPort_1 "Ljava/lang/String;" 'jm_setPort_1)
 
     

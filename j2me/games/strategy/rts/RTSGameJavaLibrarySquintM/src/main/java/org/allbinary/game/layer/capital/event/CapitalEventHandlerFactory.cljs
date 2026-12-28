@@ -47,8 +47,8 @@
     
     
 (defn jm_getInstance_1 [p_groupInterface]
-  (let [this nil l_groupInterface (volatile! p_groupInterface) l_groupId (volatile! nil)]
-        (vreset! l_groupId (JR/invoke @l_groupInterface :jm_getGroupId_0))
+  (let [this nil l_groupInterface p_groupInterface l_groupId (volatile! nil)]
+        (vreset! l_groupId (JR/invoke l_groupInterface :jm_getGroupId_0))
         (JR/aget* (CapitalEventHandlerFactory/jstatic_capitalEventHandlerArray) @l_groupId)))
 
     

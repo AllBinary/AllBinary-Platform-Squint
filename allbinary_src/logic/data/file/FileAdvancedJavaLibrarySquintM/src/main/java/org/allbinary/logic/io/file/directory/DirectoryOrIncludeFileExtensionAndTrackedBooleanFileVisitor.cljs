@@ -36,8 +36,8 @@
 
     
 (defn jinit_1 [this p_filterStringBasicArrayList]
-  (let [ l_filterStringBasicArrayList (volatile! p_filterStringBasicArrayList)]
-        (IncludeFileExtensionsBooleanFileVisitor/jinit_1 this @l_filterStringBasicArrayList) (jinitfields this)
+  (let [ l_filterStringBasicArrayList p_filterStringBasicArrayList]
+        (IncludeFileExtensionsBooleanFileVisitor/jinit_1 this l_filterStringBasicArrayList) (jinitfields this)
         (JR/fset this :includesString nil))
   this)
 
@@ -46,9 +46,9 @@
 
     
 (defn jinit_2 [this p_filterStringBasicArrayList p_includesString]
-  (let [ l_filterStringBasicArrayList (volatile! p_filterStringBasicArrayList) l_includesString (volatile! p_includesString)]
-        (IncludeFileExtensionsBooleanFileVisitor/jinit_1 this @l_filterStringBasicArrayList) (jinitfields this)
-        (JR/fset this :includesString @l_includesString))
+  (let [ l_filterStringBasicArrayList p_filterStringBasicArrayList l_includesString p_includesString]
+        (IncludeFileExtensionsBooleanFileVisitor/jinit_1 this l_filterStringBasicArrayList) (jinitfields this)
+        (JR/fset this :includesString l_includesString))
   this)
 
 (defn jnew_2 [p_filterStringBasicArrayList p_includesString ]
@@ -56,28 +56,28 @@
 
     
 (defn jm_visit_1 [this p_file]
-  (let [ l_file (volatile! p_file)](JR/method
-        (if (JR/invoke @l_file :jm_isDirectory_0)
+  (let [ l_file p_file](JR/method
+        (if (JR/invoke l_file :jm_isDirectory_0)
             (do
             (JR/jreturn true)))
-        (if (or (nil? (JR/fget this :includesString)) (>= (JR/invoke (JR/invoke @l_file :jm_getAbsolutePath_0) :jm_indexOf_1 (JR/fget this :includesString)) 0))
+        (if (or (nil? (JR/fget this :includesString)) (>= (JR/invoke (JR/invoke l_file :jm_getAbsolutePath_0) :jm_indexOf_1 (JR/fget this :includesString)) 0))
             (do
-            (JR/invoke-super 'IncludeFileExtensionsBooleanFileVisitor this :jm_visit_1 @l_file))
+            (JR/invoke-super 'IncludeFileExtensionsBooleanFileVisitor this :jm_visit_1 l_file))
             (do
             false)))))
 (JR/signature 'DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor :jm_visit_1 "Lorg/allbinary/logic/io/file/AbFile;" 'jm_visit_1)
 
     
 (defn jm_visit_2 [this p_file p_fileNameString]
-  (let [ l_file (volatile! p_file) l_fileNameString (volatile! p_fileNameString) l_filePath (volatile! nil)](JR/method
-        (vreset! l_filePath (JR/invoke @l_file :jm_getPath_0))
-        (if (JR/invoke-super 'IncludeFileExtensionsBooleanFileVisitor this :jm_visit_2 @l_file @l_fileNameString)
+  (let [ l_file p_file l_fileNameString p_fileNameString l_filePath (volatile! nil)](JR/method
+        (vreset! l_filePath (JR/invoke l_file :jm_getPath_0))
+        (if (JR/invoke-super 'IncludeFileExtensionsBooleanFileVisitor this :jm_visit_2 l_file l_fileNameString)
             (do
             (if (not (or (or (JR/invoke @l_filePath :jm_contains_1 (JR/fget (JR/fget this :trackedStrings) :APPLICATION)) (JR/invoke @l_filePath :jm_contains_1 (JR/fget (JR/fget this :trackedStrings) :APP))) (JR/invoke @l_filePath :jm_contains_1 (JR/fget (JR/fget this :trackedStrings) :HTML_TEMP))))
                 (do
                 (if (not (or (JR/invoke @l_filePath :jm_contains_1 (JR/fget (JR/fget this :trackedStrings) :TARGET_PATH_WINDOWS)) (JR/invoke @l_filePath :jm_contains_1 (JR/fget (JR/fget this :trackedStrings) :TARGET_PATH_UNIX))))
                     (do
-                    (if (JR/invoke (JR/fget this :gitProcessHelper) :jm_isTracked_1 @l_file)
+                    (if (JR/invoke (JR/fget this :gitProcessHelper) :jm_isTracked_1 l_file)
                         (do
                         (JR/jreturn true))
                         (do
@@ -91,7 +91,7 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_commonFileStrings (volatile! nil) l_list (volatile! nil) l_filePath (volatile! nil) l_result (volatile! nil)]
+  (let [this nil l_args p_args l_commonFileStrings (volatile! nil) l_list (volatile! nil) l_filePath (volatile! nil) l_result (volatile! nil)]
         (vreset! l_commonFileStrings (JR/scall 'CommonDataFileStrings :jm_getInstance_0))
         (vreset! l_list (BasicArrayListD/jnew_0))
         (JR/invoke @l_list :jm_add_1 (JR/fget @l_commonFileStrings :JAVA))

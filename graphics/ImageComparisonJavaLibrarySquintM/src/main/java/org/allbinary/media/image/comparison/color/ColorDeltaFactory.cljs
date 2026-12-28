@@ -60,11 +60,11 @@
 
     
 (defn jm_getInstance_2 [p_rgb1 p_rgb2]
-  (let [this nil l_rgb1 (volatile! p_rgb1) l_rgb2 (volatile! p_rgb2) l_colorDelta (volatile! nil)]
-        (vreset! l_colorDelta (JR/invoke (ColorDeltaFactory/jstatic_cacheInterface) :jm_get_1 (JR/scall 'ColorDelta :jm_getKey_2 @l_rgb1 @l_rgb2)))
+  (let [this nil l_rgb1 p_rgb1 l_rgb2 p_rgb2 l_colorDelta (volatile! nil)]
+        (vreset! l_colorDelta (JR/invoke (ColorDeltaFactory/jstatic_cacheInterface) :jm_get_1 (JR/scall 'ColorDelta :jm_getKey_2 l_rgb1 l_rgb2)))
         (if (nil? @l_colorDelta)
             (do
-            (vreset! l_colorDelta (ColorDelta/jnew_2 @l_rgb1 @l_rgb2))))
+            (vreset! l_colorDelta (ColorDelta/jnew_2 l_rgb1 l_rgb2))))
         @l_colorDelta))
 
 

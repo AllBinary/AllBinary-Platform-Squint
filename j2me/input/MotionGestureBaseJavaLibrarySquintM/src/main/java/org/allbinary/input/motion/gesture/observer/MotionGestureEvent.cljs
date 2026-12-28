@@ -48,10 +48,10 @@
 
     
 (defn jinit_3 [this p_source p_id p_motionGesture]
-  (let [ l_source (volatile! p_source) l_id (volatile! p_id) l_motionGesture (volatile! p_motionGesture)]
-        (AllBinaryEventObject/jinit_1 this @l_source) (jinitfields this)
-        (JR/fset this :id @l_id)
-        (JR/invoke this :jm_setMotionGesture_1 @l_motionGesture))
+  (let [ l_source p_source l_id p_id l_motionGesture p_motionGesture]
+        (AllBinaryEventObject/jinit_1 this l_source) (jinitfields this)
+        (JR/fset this :id l_id)
+        (JR/invoke this :jm_setMotionGesture_1 l_motionGesture))
   this)
 
 (defn jnew_3 [p_source p_id p_motionGesture ]
@@ -64,8 +64,8 @@
 
     
 (defn jm_setMotionGesture_1 [this p_motionGesture]
-  (let [ l_motionGesture (volatile! p_motionGesture)]
-        (JR/fset this :motionGesture @l_motionGesture)))
+  (let [ l_motionGesture p_motionGesture]
+        (JR/fset this :motionGesture l_motionGesture)))
 (JR/signature 'MotionGestureEvent :jm_setMotionGesture_1 "Lorg/allbinary/input/motion/gesture/MotionGestureInput;" 'jm_setMotionGesture_1)
 
     
@@ -75,8 +75,8 @@
 
     
 (defn jm_setPreviousPoint_1 [this p_previousPoint]
-  (let [ l_previousPoint (volatile! p_previousPoint)]
-        (JR/fset this :previousPoint @l_previousPoint)))
+  (let [ l_previousPoint p_previousPoint]
+        (JR/fset this :previousPoint l_previousPoint)))
 (JR/signature 'MotionGestureEvent :jm_setPreviousPoint_1 "Lorg/allbinary/graphics/GPoint;" 'jm_setPreviousPoint_1)
 
     
@@ -86,8 +86,8 @@
 
     
 (defn jm_setCurrentPoint_1 [this p_currentPoint]
-  (let [ l_currentPoint (volatile! p_currentPoint)]
-        (JR/fset this :currentPoint @l_currentPoint)))
+  (let [ l_currentPoint p_currentPoint]
+        (JR/fset this :currentPoint l_currentPoint)))
 (JR/signature 'MotionGestureEvent :jm_setCurrentPoint_1 "Lorg/allbinary/graphics/GPoint;" 'jm_setCurrentPoint_1)
 
     

@@ -36,11 +36,11 @@
 
     
 (defn jinit_2 [this p_genericProfileActionJPanel p_profileActionScriptConditionInterface]
-  (let [ l_genericProfileActionJPanel (volatile! p_genericProfileActionJPanel) l_profileActionScriptConditionInterface (volatile! p_profileActionScriptConditionInterface)]
+  (let [ l_genericProfileActionJPanel p_genericProfileActionJPanel l_profileActionScriptConditionInterface p_profileActionScriptConditionInterface]
     (JR/jsuper-init this 'java.awt.Panel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0)
-        (JR/fset this :genericProfileActionJPanel @l_genericProfileActionJPanel)
-        (JR/fset this :profileActionScriptConditionInterface @l_profileActionScriptConditionInterface))
+        (RemoveActionScriptItemJPanel/jm_initComponents_0 this)
+        (JR/fset this :genericProfileActionJPanel l_genericProfileActionJPanel)
+        (JR/fset this :profileActionScriptConditionInterface l_profileActionScriptConditionInterface))
   this)
 
 (defn jnew_2 [p_genericProfileActionJPanel p_profileActionScriptConditionInterface ]
@@ -52,14 +52,14 @@
         (JR/fset this :removeJButton (JR/jvm-new javax.swing.JButton))
         (JR/invoke this :jm_setLayout_1 (JR/jvm-new java.awt.GridLayout))
         (JR/invoke (JR/fget this :removeJButton) :jm_setText_1 "Remove")
-        (JR/invoke (JR/fget this :removeJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_removeJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :removeJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_removeJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :removeJButton))))
 
     
 (defn jm_removeJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_genericProfileAction (volatile! nil)](JR/method
+  (let [ l_evt p_evt l_genericProfileAction (volatile! nil)](JR/method
         (vreset! l_genericProfileAction (JR/invoke (JR/fget this :genericProfileActionJPanel) :jm_getGenericProfileAction_0))
         (if (nil? @l_genericProfileAction)
             (do

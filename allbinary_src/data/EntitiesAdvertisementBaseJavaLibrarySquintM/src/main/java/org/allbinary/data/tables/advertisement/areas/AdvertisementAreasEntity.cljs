@@ -45,9 +45,9 @@
 
     
 (defn jm_delete_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_e (volatile! nil)]
+  (let [ l_value p_value l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ID) @l_value)
+            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ID) l_value)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget (JR/fget this :commonStrings) :delete)))))
@@ -60,9 +60,9 @@
 
     
 (defn jm_get_1 [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName) l_keysAndValues (volatile! nil) l_hashMapVector (volatile! nil) l_vector (volatile! nil) l_size (volatile! nil) l_hashMap (volatile! nil) l_index (volatile! nil)]
+  (let [ l_storeName p_storeName l_keysAndValues (volatile! nil) l_hashMapVector (volatile! nil) l_vector (volatile! nil) l_size (volatile! nil) l_hashMap (volatile! nil) l_index (volatile! nil)]
         (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) @l_storeName)
+        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) l_storeName)
         (vreset! l_hashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRows_1 @l_keysAndValues))
         (vreset! l_vector (BasicArrayListD/jnew_0))
         (vreset! l_size (JR/invoke @l_hashMapVector :jm_size_0))
@@ -77,10 +77,10 @@
 
     
 (defn jm_get_2 [this p_storeName p_advertisementAreaName]
-  (let [ l_storeName (volatile! p_storeName) l_advertisementAreaName (volatile! p_advertisementAreaName) l_keysAndValues (volatile! nil) l_hashMap (volatile! nil)]
+  (let [ l_storeName p_storeName l_advertisementAreaName p_advertisementAreaName l_keysAndValues (volatile! nil) l_hashMap (volatile! nil)]
         (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) @l_storeName)
-        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME) @l_advertisementAreaName)
+        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) l_storeName)
+        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME) l_advertisementAreaName)
         (vreset! l_hashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_keysAndValues))
         (if (some? @l_hashMap)
             (do
@@ -103,13 +103,13 @@
     
 (defn jm_createTable_0 [this]
   (let [ l_returnStr (volatile! nil)]
-        (vreset! l_returnStr (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0)))
+        (vreset! l_returnStr (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (AdvertisementAreasEntity/jm_createTableStatement_0 this)))
         @l_returnStr))
 
     
 (defn jm_update_1 [this p_updatedValues]
-  (let [ l_updatedValues (volatile! p_updatedValues)]
-        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME) (JR/invoke @l_updatedValues :jm_get_1 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME)) @l_updatedValues)))
+  (let [ l_updatedValues p_updatedValues]
+        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME) (JR/invoke l_updatedValues :jm_get_1 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME)) l_updatedValues)))
 (JR/signature 'AdvertisementAreasEntity :jm_update_1 "Ljava/util/HashMap;" 'jm_update_1)
 
     
@@ -119,8 +119,8 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values)]
-        (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)))
+  (let [ l_values p_values]
+        (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)))
 (JR/signature 'AdvertisementAreasEntity :jm_insert_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_insert_1)
 
 

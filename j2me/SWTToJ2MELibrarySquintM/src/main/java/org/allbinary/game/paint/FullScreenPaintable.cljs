@@ -57,8 +57,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :Y (JR/imul 4 (JR/invoke @l_font :jm_getHeight_0)))
         (JR/fset this :beginWidth (JR/ishr (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :FULLSCREEN_TEXT)) 1))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
@@ -66,11 +66,11 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_halfWidth (volatile! nil) l_height (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
+  (let [ l_graphics p_graphics l_halfWidth (volatile! nil) l_height (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
         (vreset! l_halfWidth (JR/invoke (JR/fget this :displayInfo) :jm_getLastHalfWidth_0))
         (vreset! l_height (JR/invoke (JR/fget this :displayInfo) :jm_getLastHeight_0))
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :FULLSCREEN_TEXT) (int (JR/unchecked-subtract @l_halfWidth (JR/fget this :beginWidth))) (int (JR/unchecked-subtract @l_height (JR/fget this :Y))) (JR/fget this :anchor))))
+        (JR/invoke l_graphics :jm_drawString_4 (JR/fget this :FULLSCREEN_TEXT) (int (JR/unchecked-subtract @l_halfWidth (JR/fget this :beginWidth))) (int (JR/unchecked-subtract @l_height (JR/fget this :Y))) (JR/fget this :anchor))))
 (JR/signature 'FullScreenPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

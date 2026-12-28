@@ -62,7 +62,7 @@
 
     
 (defn jm_getFontBitmapGL_4 [this p_gl p_filename p_cellSize p_basicColor]
-  (let [ l_gl (volatile! p_gl) l_filename (volatile! p_filename) l_cellSize (volatile! p_cellSize) l_basicColor (volatile! p_basicColor) l_canvasStrings (volatile! nil) l_openGLCapabilities (volatile! nil) l_FONT_ATLAS_512 (volatile! nil) l_image (volatile! nil) l_FONT_ATLAS_1024 (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_gl p_gl l_filename p_filename l_cellSize p_cellSize l_basicColor p_basicColor l_canvasStrings (volatile! nil) l_openGLCapabilities (volatile! nil) l_FONT_ATLAS_512 (volatile! nil) l_image (volatile! nil) l_FONT_ATLAS_1024 (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/eq (JR/fget this :fontImage) (JR/sget 'OpenGLESImage "NULL_OPENGL_IMAGE"))
                 (do
@@ -117,7 +117,7 @@
 
     
 (defn jm_getFontBitmap_3 [this p_filename p_cellSize p_basicColor]
-  (let [ l_filename (volatile! p_filename) l_cellSize (volatile! p_cellSize) l_basicColor (volatile! p_basicColor) l_cellsPerRow2 (volatile! nil) l_cellsPerRow3 (volatile! nil) l_cellsPerRow4 (volatile! nil) l_cellsPerRow5 (volatile! nil) l_cellsPerRow6 (volatile! nil) l_cellsPerRow7 (volatile! nil) l_image (volatile! nil) l_graphics (volatile! nil) l_biggestHeight (volatile! nil) l_bounds (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_index (volatile! nil)]
+  (let [ l_filename p_filename l_cellSize p_cellSize l_basicColor p_basicColor l_cellsPerRow2 (volatile! nil) l_cellsPerRow3 (volatile! nil) l_cellsPerRow4 (volatile! nil) l_cellsPerRow5 (volatile! nil) l_cellsPerRow6 (volatile! nil) l_cellsPerRow7 (volatile! nil) l_image (volatile! nil) l_graphics (volatile! nil) l_biggestHeight (volatile! nil) l_bounds (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_index (volatile! nil)]
         (vreset! l_cellsPerRow2 (* (JR/fget this :CELLS_PER_ROW) 2))
         (vreset! l_cellsPerRow3 (* (JR/fget this :CELLS_PER_ROW) 3))
         (vreset! l_cellsPerRow4 (* (JR/fget this :CELLS_PER_ROW) 4))
@@ -126,9 +126,9 @@
         (vreset! l_cellsPerRow7 (* (JR/fget this :CELLS_PER_ROW) 7))
         (vreset! l_image (JR/scall 'Image :jm_createImage_2 (JR/fget this :textureSize) (JR/fget this :textureSize)))
         (vreset! l_graphics (JR/invoke @l_image :jm_getGraphics_0))
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke @l_basicColor :jm_intValue_0))
+        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke l_basicColor :jm_intValue_0))
         (vreset! l_biggestHeight 0)
-        (vreset! l_bounds (Rectangle/jnew_3 (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 0 0) @l_cellSize @l_cellSize))
+        (vreset! l_bounds (Rectangle/jnew_3 (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 0 0) l_cellSize l_cellSize))
         (vreset! l_x 0)
         (vreset! l_y 0)
         (do (vreset! l_index 0)
@@ -138,47 +138,47 @@
             (if (> (int (JR/unchecked-subtract (JR/invoke @l_bounds :jm_getMaxY_0) (JR/invoke (JR/invoke @l_bounds :jm_getPoint_0) :jm_getX_0))) @l_biggestHeight)
                 (do
                 (vreset! l_biggestHeight (int (JR/unchecked-subtract (JR/invoke @l_bounds :jm_getMaxY_0) (JR/invoke (JR/invoke @l_bounds :jm_getPoint_0) :jm_getX_0))))))
-            (vreset! l_x (* (rem @l_index (JR/fget this :CELLS_PER_ROW)) @l_cellSize))
-            (vreset! l_x (int (JR/unchecked-add @l_x (JR/ishr @l_cellSize 1))))
+            (vreset! l_x (* (rem @l_index (JR/fget this :CELLS_PER_ROW)) l_cellSize))
+            (vreset! l_x (int (JR/unchecked-add @l_x (JR/ishr l_cellSize 1))))
             (vreset! l_x (int (JR/unchecked-subtract @l_x (JR/ishr (JR/aget* (JR/fget this :_characterWidth) @l_index) 1))))
-            (vreset! l_y (int (JR/unchecked-negate (JR/c2i (JR/ishr @l_cellSize 1)))))
+            (vreset! l_y (int (JR/unchecked-negate (JR/c2i (JR/ishr l_cellSize 1)))))
             (if (>= @l_index (JR/fget this :CELLS_PER_ROW))
                 (do
-                (vreset! l_y (int (JR/unchecked-add @l_y @l_cellSize)))))
+                (vreset! l_y (int (JR/unchecked-add @l_y l_cellSize)))))
             (if (>= @l_index @l_cellsPerRow2)
                 (do
-                (vreset! l_y (int (JR/unchecked-add @l_y @l_cellSize)))))
+                (vreset! l_y (int (JR/unchecked-add @l_y l_cellSize)))))
             (if (>= @l_index @l_cellsPerRow3)
                 (do
-                (vreset! l_y (int (JR/unchecked-add @l_y @l_cellSize)))))
+                (vreset! l_y (int (JR/unchecked-add @l_y l_cellSize)))))
             (if (>= @l_index @l_cellsPerRow4)
                 (do
-                (vreset! l_y (int (JR/unchecked-add @l_y @l_cellSize)))))
+                (vreset! l_y (int (JR/unchecked-add @l_y l_cellSize)))))
             (if (>= @l_index @l_cellsPerRow5)
                 (do
-                (vreset! l_y (int (JR/unchecked-add @l_y @l_cellSize)))))
+                (vreset! l_y (int (JR/unchecked-add @l_y l_cellSize)))))
             (if (>= @l_index @l_cellsPerRow6)
                 (do
-                (vreset! l_y (int (JR/unchecked-add @l_y @l_cellSize)))))
+                (vreset! l_y (int (JR/unchecked-add @l_y l_cellSize)))))
             (if (>= @l_index @l_cellsPerRow7)
                 (do
-                (vreset! l_y (int (JR/unchecked-add @l_y @l_cellSize)))))
-            (vreset! l_y (int (JR/unchecked-add @l_y @l_cellSize)))
-            (vreset! l_y (int (JR/unchecked-subtract @l_y (JR/ishr @l_cellSize 2))))
+                (vreset! l_y (int (JR/unchecked-add @l_y l_cellSize)))))
+            (vreset! l_y (int (JR/unchecked-add @l_y l_cellSize)))
+            (vreset! l_y (int (JR/unchecked-subtract @l_y (JR/ishr l_cellSize 2))))
             (JR/invoke @l_graphics :jm_drawChar_4 (JR/aget* (JR/fget this :characterArray) 0) @l_x @l_y 0)))
         @l_image))
 (JR/signature 'TrueTypeFontUtil :jm_getFontBitmap_3 "Ljava/lang/String;ILorg/allbinary/graphics/color/BasicColor;" 'jm_getFontBitmap_3)
 
     
 (defn jm_getFontWidths_2 [this p_filename p_fontSize]
-  (let [ l_filename (volatile! p_filename) l_fontSize (volatile! p_fontSize) l_commonStrings (volatile! nil) l_shortPatternIndex (volatile! nil) l_w (volatile! nil) l_index (volatile! nil)]
+  (let [ l_filename p_filename l_fontSize p_fontSize l_commonStrings (volatile! nil) l_shortPatternIndex (volatile! nil) l_w (volatile! nil) l_index (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/fget this :size)) (do (JR/vinc l_index 1 :int false))
             (JR/aset* (JR/fget this :characterArray) 0 (JR/invoke (JR/fget this :pattern) :jm_charAt_1 @l_index))
             (if (== (JR/aget* (JR/fget this :characterArray) 0) (JR/c2i \space))
                 (do
-                (JR/aset* (JR/fget this :_characterWidth) @l_index (JR/idiv @l_fontSize 4)))
+                (JR/aset* (JR/fget this :_characterWidth) @l_index (JR/idiv l_fontSize 4)))
                 (do
                 (vreset! l_shortPatternIndex (JR/invoke (JR/fget this :shortPattern) :jm_indexOf_1 (JR/aget* (JR/fget this :characterArray) 0)))
                 (vreset! l_w (int (JR/unchecked-add (JR/d2i (/ (double (JR/aget* (JR/fget this :widthFloatArray) @l_shortPatternIndex)) 75.0)) 19)))

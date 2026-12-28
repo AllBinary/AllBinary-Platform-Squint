@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_filterStringBasicArrayList]
-  (let [ l_filterStringBasicArrayList (volatile! p_filterStringBasicArrayList)]
-        (BooleanFileVisitor/jinit_1 this @l_filterStringBasicArrayList) (jinitfields this))
+  (let [ l_filterStringBasicArrayList p_filterStringBasicArrayList]
+        (BooleanFileVisitor/jinit_1 this l_filterStringBasicArrayList) (jinitfields this))
   this)
 
 (defn jnew_1 [p_filterStringBasicArrayList ]
@@ -40,22 +40,22 @@
 
     
 (defn jm_visit_1 [this p_file]
-  (let [ l_file (volatile! p_file)](JR/method
+  (let [ l_file p_file](JR/method
         (if (== (JR/invoke (JR/invoke this :jm_getFilterStringBasicArrayList_0) :jm_size_0) 0)
             (do
             (JR/jreturn false)))
-        (JR/invoke-super 'BooleanFileVisitor this :jm_visit_1 @l_file))))
+        (JR/invoke-super 'BooleanFileVisitor this :jm_visit_1 l_file))))
 (JR/signature 'IncludeFileExtensionsBooleanFileVisitor :jm_visit_1 "Lorg/allbinary/logic/io/file/AbFile;" 'jm_visit_1)
 
     
 (defn jm_visit_2 [this p_file p_fileNameString]
-  (let [ l_file (volatile! p_file) l_fileNameString (volatile! p_fileNameString) l_fileNameAndExtension (volatile! nil) l_startIndex (volatile! nil) l_fileName (volatile! nil)](JR/method
-        (vreset! l_fileNameAndExtension (JR/invoke @l_file :jm_getPath_0))
-        (if (> (JR/slength @l_fileNameAndExtension) (JR/slength @l_fileNameString))
+  (let [ l_file p_file l_fileNameString p_fileNameString l_fileNameAndExtension (volatile! nil) l_startIndex (volatile! nil) l_fileName (volatile! nil)](JR/method
+        (vreset! l_fileNameAndExtension (JR/invoke l_file :jm_getPath_0))
+        (if (> (JR/slength @l_fileNameAndExtension) (JR/slength l_fileNameString))
             (do
-            (vreset! l_startIndex (int (JR/unchecked-subtract (JR/slength @l_fileNameAndExtension) (JR/slength @l_fileNameString))))
+            (vreset! l_startIndex (int (JR/unchecked-subtract (JR/slength @l_fileNameAndExtension) (JR/slength l_fileNameString))))
             (vreset! l_fileName (JR/invoke @l_fileNameAndExtension :jm_substring_1 @l_startIndex))
-            (if (== (JR/invoke @l_fileName :jm_compareTo_1 @l_fileNameString) 0)
+            (if (== (JR/invoke @l_fileName :jm_compareTo_1 l_fileNameString) 0)
                 (do
                 (JR/jreturn true)))))
         false)))

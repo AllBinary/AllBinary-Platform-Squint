@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this))
+  (let [ l_anyType p_anyType]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this))
   this)
 
 (defn jnew_1 [p_anyType ]
@@ -43,8 +43,8 @@
 
     
 (defn jm_setLevel_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
-        (JR/fset this :level @l_level)
+  (let [ l_level p_level]
+        (JR/fset this :level l_level)
         (JR/fset this :resourceLoadingLevel (JR/fget (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0) :LEVEL))))
 (JR/signature 'GameInitializedEvent :jm_setLevel_1 "I" 'jm_setLevel_1)
 
@@ -55,8 +55,8 @@
 
     
 (defn jm_setResourceLoadingLevel_1 [this p_resourceLoadingLevel]
-  (let [ l_resourceLoadingLevel (volatile! p_resourceLoadingLevel)]
-        (JR/fset this :resourceLoadingLevel @l_resourceLoadingLevel)
+  (let [ l_resourceLoadingLevel p_resourceLoadingLevel]
+        (JR/fset this :resourceLoadingLevel l_resourceLoadingLevel)
         (JR/fset this :level (JR/invoke (JR/fget this :resourceLoadingLevel) :jm_getLevel_0))))
 (JR/signature 'GameInitializedEvent :jm_setResourceLoadingLevel_1 "Lorg/allbinary/game/resource/ResourceLoadingLevel;" 'jm_setResourceLoadingLevel_1)
 

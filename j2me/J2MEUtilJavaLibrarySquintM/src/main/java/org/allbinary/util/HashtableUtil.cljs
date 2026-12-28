@@ -49,26 +49,26 @@
 
     
 (defn jm_putAll_2 [this p_fromHashtable p_hashtable]
-  (let [ l_fromHashtable (volatile! p_fromHashtable) l_hashtable (volatile! p_hashtable) l_enumeration (volatile! nil) l_keyCanBeNull (volatile! nil) l_valueCanBeNull (volatile! nil)]
-        (vreset! l_enumeration (JR/invoke @l_fromHashtable :jm_keys_0))
+  (let [ l_fromHashtable p_fromHashtable l_hashtable p_hashtable l_enumeration (volatile! nil) l_keyCanBeNull (volatile! nil) l_valueCanBeNull (volatile! nil)]
+        (vreset! l_enumeration (JR/invoke l_fromHashtable :jm_keys_0))
         (vreset! l_keyCanBeNull nil)
         (vreset! l_valueCanBeNull nil)
         (JR/jwhile false false (JR/invoke (JR/fget this :enumerationUtil) :jm_hasMoreElements_1 @l_enumeration)
             (vreset! l_keyCanBeNull (JR/invoke (JR/fget this :enumerationUtil) :jm_nextElement_1 @l_enumeration))
-            (vreset! l_valueCanBeNull (JR/invoke @l_hashtable :jm_get_1 @l_keyCanBeNull))
+            (vreset! l_valueCanBeNull (JR/invoke l_hashtable :jm_get_1 @l_keyCanBeNull))
             (if (nil? @l_valueCanBeNull)
                 (do
                 nil)
                 (do
-                (JR/invoke @l_hashtable :jm_put_2 @l_keyCanBeNull @l_valueCanBeNull))))))
+                (JR/invoke l_hashtable :jm_put_2 @l_keyCanBeNull @l_valueCanBeNull))))))
 (JR/signature 'HashtableUtil :jm_putAll_2 "Lorg/allbinary/util/ABHashtable;Lorg/allbinary/util/ABHashtable;" 'jm_putAll_2)
 
     
 (defn jm_getKeysAsArray_1 [this p_hashtable]
-  (let [ l_hashtable (volatile! p_hashtable) l_objectArray (volatile! nil) l_index (volatile! nil) l_enumeration (volatile! nil)]
-        (vreset! l_objectArray (JR/anew "Object" 1 (JR/invoke @l_hashtable :jm_size_0)))
+  (let [ l_hashtable p_hashtable l_objectArray (volatile! nil) l_index (volatile! nil) l_enumeration (volatile! nil)]
+        (vreset! l_objectArray (JR/anew "Object" 1 (JR/invoke l_hashtable :jm_size_0)))
         (vreset! l_index 0)
-        (vreset! l_enumeration (JR/invoke @l_hashtable :jm_keys_0))
+        (vreset! l_enumeration (JR/invoke l_hashtable :jm_keys_0))
         (JR/jwhile false false (JR/invoke (JR/fget this :enumerationUtil) :jm_hasMoreElements_1 @l_enumeration)
             (JR/aset* @l_objectArray (JR/vinc l_index 1 :int true) (JR/invoke (JR/fget this :enumerationUtil) :jm_nextElement_1 @l_enumeration)))
         @l_objectArray))
@@ -76,9 +76,9 @@
 
     
 (defn jm_getKeysAsList_1 [this p_hashtable]
-  (let [ l_hashtable (volatile! p_hashtable) l_list (volatile! nil) l_enumeration (volatile! nil)]
-        (vreset! l_list (BasicArrayListS/jnew_1 (JR/invoke @l_hashtable :jm_size_0)))
-        (vreset! l_enumeration (JR/invoke @l_hashtable :jm_keys_0))
+  (let [ l_hashtable p_hashtable l_list (volatile! nil) l_enumeration (volatile! nil)]
+        (vreset! l_list (BasicArrayListS/jnew_1 (JR/invoke l_hashtable :jm_size_0)))
+        (vreset! l_enumeration (JR/invoke l_hashtable :jm_keys_0))
         (JR/jwhile false false (JR/invoke (JR/fget this :enumerationUtil) :jm_hasMoreElements_1 @l_enumeration)
             (JR/invoke @l_list :jm_add_1 (JR/invoke (JR/fget this :enumerationUtil) :jm_nextElement_1 @l_enumeration)))
         @l_list))

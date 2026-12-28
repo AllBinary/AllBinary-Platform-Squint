@@ -50,46 +50,46 @@
 
     
 (defn jm_init_2 [this p_geographicMapInterface p_totalPaths]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_totalPaths (volatile! p_totalPaths)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_totalPaths p_totalPaths]
         nil))
 (JR/signature 'PathGenerator :jm_init_2 "Ljava/lang/Object;I" 'jm_init_2)
 
     
 (defn jm_getInstanceNoCache_3 [this p_geographicMapInterface p_pathFindingInfo p_totalPaths]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_pathFindingInfo (volatile! p_pathFindingInfo) l_totalPaths (volatile! p_totalPaths) l_geographicMapCellPositionBasicArrayList (volatile! nil)]
-        (vreset! l_geographicMapCellPositionBasicArrayList (JR/invoke this :jm_create_3 @l_geographicMapInterface @l_pathFindingInfo @l_totalPaths))
+  (let [ l_geographicMapInterface p_geographicMapInterface l_pathFindingInfo p_pathFindingInfo l_totalPaths p_totalPaths l_geographicMapCellPositionBasicArrayList (volatile! nil)]
+        (vreset! l_geographicMapCellPositionBasicArrayList (PathGenerator/jm_create_3 this l_geographicMapInterface l_pathFindingInfo l_totalPaths))
         @l_geographicMapCellPositionBasicArrayList))
 (JR/signature 'PathGenerator :jm_getInstanceNoCache_3 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingInfo;I" 'jm_getInstanceNoCache_3)
 
     
 (defn jm_createList_4 [this p_geographicMapInterface p_geographicMapCellHistory p_pathFindingInfo p_totalPaths]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_geographicMapCellHistory (volatile! p_geographicMapCellHistory) l_pathFindingInfo (volatile! p_pathFindingInfo) l_totalPaths (volatile! p_totalPaths)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_geographicMapCellHistory p_geographicMapCellHistory l_pathFindingInfo p_pathFindingInfo l_totalPaths p_totalPaths]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'PathGenerator :jm_createList_4 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellHistory;Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingInfo;I" 'jm_createList_4)
 
     
 (defn jm_create_3 [this p_geographicMapInterface p_pathFindingInfo p_totalPaths]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_pathFindingInfo (volatile! p_pathFindingInfo) l_totalPaths (volatile! p_totalPaths) l_startPathFindingNodeList (volatile! nil) l_endPathFindingNodeList (volatile! nil) l_geographicPathFinderInterface (volatile! nil) l_geographicMapCellPositionBasicArrayList (volatile! nil)]
-        (vreset! l_startPathFindingNodeList (JR/invoke @l_pathFindingInfo :jm_getStartPathFindingNodeList_0))
-        (vreset! l_endPathFindingNodeList (JR/invoke @l_pathFindingInfo :jm_getEndPathFindingNodeList_0))
-        (vreset! l_geographicPathFinderInterface (JR/invoke @l_pathFindingInfo :jm_getPathFinder_0))
-        (vreset! l_geographicMapCellPositionBasicArrayList (JR/invoke @l_geographicPathFinderInterface :jm_searchTotalPath_3 @l_startPathFindingNodeList @l_endPathFindingNodeList @l_totalPaths))
+  (let [ l_geographicMapInterface p_geographicMapInterface l_pathFindingInfo p_pathFindingInfo l_totalPaths p_totalPaths l_startPathFindingNodeList (volatile! nil) l_endPathFindingNodeList (volatile! nil) l_geographicPathFinderInterface (volatile! nil) l_geographicMapCellPositionBasicArrayList (volatile! nil)]
+        (vreset! l_startPathFindingNodeList (JR/invoke l_pathFindingInfo :jm_getStartPathFindingNodeList_0))
+        (vreset! l_endPathFindingNodeList (JR/invoke l_pathFindingInfo :jm_getEndPathFindingNodeList_0))
+        (vreset! l_geographicPathFinderInterface (JR/invoke l_pathFindingInfo :jm_getPathFinder_0))
+        (vreset! l_geographicMapCellPositionBasicArrayList (JR/invoke @l_geographicPathFinderInterface :jm_searchTotalPath_3 @l_startPathFindingNodeList @l_endPathFindingNodeList l_totalPaths))
         @l_geographicMapCellPositionBasicArrayList))
 (JR/signature 'PathGenerator :jm_create_3 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingInfo;I" 'jm_create_3)
 
     
 (defn jm_createN_4 [this p_geographicMapInterface p_pathFindingInfo p_totalPaths p_multipassState]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_pathFindingInfo (volatile! p_pathFindingInfo) l_totalPaths (volatile! p_totalPaths) l_multipassState (volatile! p_multipassState) l_startPathFindingNodeList (volatile! nil) l_endPathFindingNodeList (volatile! nil) l_geographicPathFinderInterface (volatile! nil) l_geographicMapCellPositionBasicArrayList (volatile! nil)]
-        (vreset! l_startPathFindingNodeList (JR/invoke @l_pathFindingInfo :jm_getStartPathFindingNodeList_0))
-        (vreset! l_endPathFindingNodeList (JR/invoke @l_pathFindingInfo :jm_getEndPathFindingNodeList_0))
-        (vreset! l_geographicPathFinderInterface (JR/invoke @l_pathFindingInfo :jm_getPathFinder_0))
-        (vreset! l_geographicMapCellPositionBasicArrayList (JR/invoke @l_geographicPathFinderInterface :jm_searchTotalPathN_4 @l_startPathFindingNodeList @l_endPathFindingNodeList @l_totalPaths @l_multipassState))
+  (let [ l_geographicMapInterface p_geographicMapInterface l_pathFindingInfo p_pathFindingInfo l_totalPaths p_totalPaths l_multipassState p_multipassState l_startPathFindingNodeList (volatile! nil) l_endPathFindingNodeList (volatile! nil) l_geographicPathFinderInterface (volatile! nil) l_geographicMapCellPositionBasicArrayList (volatile! nil)]
+        (vreset! l_startPathFindingNodeList (JR/invoke l_pathFindingInfo :jm_getStartPathFindingNodeList_0))
+        (vreset! l_endPathFindingNodeList (JR/invoke l_pathFindingInfo :jm_getEndPathFindingNodeList_0))
+        (vreset! l_geographicPathFinderInterface (JR/invoke l_pathFindingInfo :jm_getPathFinder_0))
+        (vreset! l_geographicMapCellPositionBasicArrayList (JR/invoke @l_geographicPathFinderInterface :jm_searchTotalPathN_4 @l_startPathFindingNodeList @l_endPathFindingNodeList l_totalPaths l_multipassState))
         @l_geographicMapCellPositionBasicArrayList))
 (JR/signature 'PathGenerator :jm_createN_4 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingInfo;ILorg/allbinary/media/graphics/geography/pathfinding/MultipassState;" 'jm_createN_4)
 
     
 (defn jm_isValid_2 [this p_pathList p_geographicMapCellHistory]
-  (let [ l_pathList (volatile! p_pathList) l_geographicMapCellHistory (volatile! p_geographicMapCellHistory)]
+  (let [ l_pathList p_pathList l_geographicMapCellHistory p_geographicMapCellHistory]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'PathGenerator :jm_isValid_2 "Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellHistory;" 'jm_isValid_2)
 

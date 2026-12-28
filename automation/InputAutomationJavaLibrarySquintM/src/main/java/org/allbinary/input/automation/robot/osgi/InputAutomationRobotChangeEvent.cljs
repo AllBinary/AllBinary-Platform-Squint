@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_inputAutomationRobotInterfaceWrapper]
-  (let [ l_inputAutomationRobotInterfaceWrapper (volatile! p_inputAutomationRobotInterfaceWrapper)]
+  (let [ l_inputAutomationRobotInterfaceWrapper p_inputAutomationRobotInterfaceWrapper]
     nil (jinitfields this)
-        (JR/invoke this :jm_setInputAutomationRobotInterfaceWrapper_1 @l_inputAutomationRobotInterfaceWrapper))
+        (JR/invoke this :jm_setInputAutomationRobotInterfaceWrapper_1 l_inputAutomationRobotInterfaceWrapper))
   this)
 
 (defn jnew_1 [p_inputAutomationRobotInterfaceWrapper ]
@@ -47,8 +47,8 @@
 
     
 (defn jm_setInputAutomationRobotInterfaceWrapper_1 [this p_inputAutomationRobotInterfaceWrapper]
-  (let [ l_inputAutomationRobotInterfaceWrapper (volatile! p_inputAutomationRobotInterfaceWrapper)]
-        (JR/fset this :inputAutomationRobotInterfaceWrapper @l_inputAutomationRobotInterfaceWrapper)))
+  (let [ l_inputAutomationRobotInterfaceWrapper p_inputAutomationRobotInterfaceWrapper]
+        (JR/fset this :inputAutomationRobotInterfaceWrapper l_inputAutomationRobotInterfaceWrapper)))
 (JR/signature 'InputAutomationRobotChangeEvent :jm_setInputAutomationRobotInterfaceWrapper_1 "Lorg/allbinary/input/automation/robot/osgi/InputAutomationRobotInterfaceWrapper;" 'jm_setInputAutomationRobotInterfaceWrapper_1)
 
 

@@ -51,11 +51,11 @@
 
     
 (defn jm_get_1 [this p_name]
-  (let [ l_name (volatile! p_name) l_keysAndValues (volatile! nil) l_hashMap (volatile! nil) l_value (volatile! nil)]
+  (let [ l_name p_name l_keysAndValues (volatile! nil) l_hashMap (volatile! nil) l_value (volatile! nil)]
         (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget this :NAME) @l_name)
+        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget this :NAME) l_name)
         (vreset! l_hashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_keysAndValues))
-        (if (not (== (JR/invoke (JR/invoke @l_hashMap :jm_get_1 (JR/fget this :NAME)) :jm_compareTo_1 @l_name) 0))
+        (if (not (== (JR/invoke (JR/invoke @l_hashMap :jm_get_1 (JR/fget this :NAME)) :jm_compareTo_1 l_name) 0))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "results do not match"))))
         (vreset! l_value (JR/invoke @l_hashMap :jm_get_1 (JR/fget this :VALUE)))
@@ -64,9 +64,9 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values) l_e (volatile! nil)]
+  (let [ l_values p_values l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)
+            (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget this :INSERT)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -75,9 +75,9 @@
 
     
 (defn jm_delete_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_e (volatile! nil)]
+  (let [ l_value p_value l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget this :NAME) @l_value)
+            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget this :NAME) l_value)
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget (JR/fget this :commonStrings) :delete)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -86,17 +86,17 @@
 
     
 (defn jm_update_2 [this p_name p_value]
-  (let [ l_name (volatile! p_name) l_value (volatile! p_value) l_map (volatile! nil)]
+  (let [ l_name p_name l_value p_value l_map (volatile! nil)]
         (vreset! l_map (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_map :jm_put_2 (JR/fget this :NAME) @l_name)
-        (JR/invoke @l_map :jm_put_2 (JR/fget this :VALUE) (JR/to-string-of @l_value))
+        (JR/invoke @l_map :jm_put_2 (JR/fget this :NAME) l_name)
+        (JR/invoke @l_map :jm_put_2 (JR/fget this :VALUE) (JR/to-string-of l_value))
         (JR/invoke this :jm_update_1 @l_map)))
 (JR/signature 'IdGeneratorEntity :jm_update_2 "Ljava/lang/String;Ljava/lang/Long;" 'jm_update_2)
 
     
 (defn jm_update_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
-        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget this :NAME) (JR/invoke @l_hashMap :jm_get_1 (JR/fget this :NAME)) @l_hashMap)))
+  (let [ l_hashMap p_hashMap]
+        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget this :NAME) (JR/invoke l_hashMap :jm_get_1 (JR/fget this :NAME)) l_hashMap)))
 (JR/signature 'IdGeneratorEntity :jm_update_1 "Ljava/util/HashMap;" 'jm_update_1)
 
     
@@ -112,8 +112,8 @@
 
     
 (defn jm_deleteWhere_2 [this p_key p_value]
-  (let [ l_key (volatile! p_key) l_value (volatile! p_value)]
-        (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 @l_key @l_value)))
+  (let [ l_key p_key l_value p_value]
+        (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 l_key l_value)))
 (JR/signature 'IdGeneratorEntity :jm_deleteWhere_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_deleteWhere_2)
 
 

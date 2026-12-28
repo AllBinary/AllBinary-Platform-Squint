@@ -45,8 +45,8 @@
 
     
 (defn jm_setStatus_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :status @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :status l_value)))
 (JR/signature 'OrderItemsTag :jm_setStatus_1 "Ljava/lang/String;" 'jm_setStatus_1)
 
     
@@ -88,7 +88,7 @@
                     (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/sget 'OrderHistoryData "STATUS") (JR/fget this :status))
                     (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/sget 'OrderHistoryData "SETSTATUS")) 0)
                         (do
-                        (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_setOrderStatus_0)))
+                        (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (OrderItemsTag/jm_setOrderStatus_0 this)))
                         (do
                         (JR/jreturn (JR/invoke-super 'TableTag this :jm_doStartTag_0))))))))
             (JR/jreturn (JR/sget 'OrderItemsTag "SKIP_BODY")))

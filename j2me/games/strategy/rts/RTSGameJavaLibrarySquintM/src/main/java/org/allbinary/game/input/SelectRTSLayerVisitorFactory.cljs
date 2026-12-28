@@ -50,7 +50,7 @@
 
     
 (defn jm_create_1 [this p_selectedRTSLayersPlayerGameInput]
-  (let [ l_selectedRTSLayersPlayerGameInput (volatile! p_selectedRTSLayersPlayerGameInput)]
+  (let [ l_selectedRTSLayersPlayerGameInput p_selectedRTSLayersPlayerGameInput]
         (SelectRTSLayerVisitor/jnew_0)))
 (JR/signature 'SelectRTSLayerVisitorFactory :jm_create_1 "Lorg/allbinary/game/input/SelectedRTSLayersPlayerGameInput;" 'jm_create_1)
 

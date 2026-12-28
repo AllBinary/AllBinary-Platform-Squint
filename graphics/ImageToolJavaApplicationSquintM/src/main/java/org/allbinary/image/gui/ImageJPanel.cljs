@@ -40,10 +40,10 @@
 
     
 (defn jinit_1 [this p_bufferedImage]
-  (let [ l_bufferedImage (volatile! p_bufferedImage)]
+  (let [ l_bufferedImage p_bufferedImage]
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0)
-        (JR/fset this :bufferedImage @l_bufferedImage)
+        (ImageJPanel/jm_initComponents_0 this)
+        (JR/fset this :bufferedImage l_bufferedImage)
         (JR/invoke this :jm_setSize_2 (JR/invoke (JR/fget this :bufferedImage) :jm_getWidth_1 nil) (JR/invoke (JR/fget this :bufferedImage) :jm_getHeight_1 nil)))
   this)
 
@@ -52,11 +52,11 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         (if (not (JR/fget this :isDrawn))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :canvasStrings) :PAINT))
-            (JR/invoke @l_graphics :jm_drawImage_6 (JR/fget this :bufferedImage) 0 0 (JR/invoke (JR/fget this :bufferedImage) :jm_getWidth_1 nil) (JR/invoke (JR/fget this :bufferedImage) :jm_getHeight_1 nil) nil)
+            (JR/invoke l_graphics :jm_drawImage_6 (JR/fget this :bufferedImage) 0 0 (JR/invoke (JR/fget this :bufferedImage) :jm_getWidth_1 nil) (JR/invoke (JR/fget this :bufferedImage) :jm_getHeight_1 nil) nil)
             (JR/fset this :isDrawn true)))))
 (JR/signature 'ImageJPanel :jm_paint_1 "Ljava/awt/Graphics;" 'jm_paint_1)
 

@@ -52,7 +52,7 @@
 
     
 (defn jm_isLockedFeature_1 [this p_lockableFeatrue]
-  (let [ l_lockableFeatrue (volatile! p_lockableFeatrue)]
+  (let [ l_lockableFeatrue p_lockableFeatrue]
         false))
 (JR/signature 'LockedUtil :jm_isLockedFeature_1 "Lorg/allbinary/logic/system/security/licensing/LockableFeature;" 'jm_isLockedFeature_1)
 

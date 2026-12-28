@@ -38,12 +38,12 @@
 
     
 (defn jinit_1 [this p_a_Name]
-  (let [ l_a_Name (volatile! p_a_Name)]
+  (let [ l_a_Name p_a_Name]
     nil (jinitfields this)
-        (JR/fset this :name @l_a_Name)
+        (JR/fset this :name l_a_Name)
         (JR/fset this :extension (str (JR/s ".") (JR/s (JR/fget this :name))))
         (JR/fset this :type (JR/fget (JR/scall 'MediaTypeData :jm_getInstance_0) :NOT_RESIZABLE_MEDIA))
-        (JR/invoke (MediaData/jstatic_hashMap) :jm_put_2 @l_a_Name this))
+        (JR/invoke (MediaData/jstatic_hashMap) :jm_put_2 l_a_Name this))
   this)
 
 (defn jnew_1 [p_a_Name ]
@@ -66,8 +66,8 @@
 
     
 (defn jm_isConvertableTo_1 [this p_mediaData]
-  (let [ l_mediaData (volatile! p_mediaData)](JR/method
-        (if (and (JR/eq this (JR/fget (JR/scall 'MediaDataFactory :jm_getInstance_0) :GIF)) (JR/eq @l_mediaData (JR/fget (JR/scall 'MediaDataFactory :jm_getInstance_0) :JPG)))
+  (let [ l_mediaData p_mediaData](JR/method
+        (if (and (JR/eq this (JR/fget (JR/scall 'MediaDataFactory :jm_getInstance_0) :GIF)) (JR/eq l_mediaData (JR/fget (JR/scall 'MediaDataFactory :jm_getInstance_0) :JPG)))
             (do
             (JR/jreturn true)))
         false)))
@@ -80,8 +80,8 @@
 
     
 (defn jm_get_1 [p_a_Name]
-  (let [this nil l_a_Name (volatile! p_a_Name) l_mediaData (volatile! nil)]
-        (vreset! l_mediaData (JR/invoke (MediaData/jstatic_hashMap) :jm_get_1 @l_a_Name))
+  (let [this nil l_a_Name p_a_Name l_mediaData (volatile! nil)]
+        (vreset! l_mediaData (JR/invoke (MediaData/jstatic_hashMap) :jm_get_1 l_a_Name))
         (if (some? @l_mediaData)
             (do
             @l_mediaData)

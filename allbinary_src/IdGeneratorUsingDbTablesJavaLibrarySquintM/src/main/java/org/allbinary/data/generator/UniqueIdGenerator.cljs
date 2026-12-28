@@ -31,9 +31,11 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
   (JR/fdefault this :idGeneratorEntity nil)
   (JR/fdefault this :name nil)
+    (JR/fset this :lockObject (JR/jvm-new java.lang.Object))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
   this)
 
@@ -49,11 +51,11 @@
 
     
 (defn jm_initialize_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_vector (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_value p_value l_vector (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_vector (BasicArrayListD/jnew_0))
             (JR/invoke @l_vector :jm_add_1 (JR/fget this :name))
-            (JR/invoke @l_vector :jm_add_1 (JR/to-string-of (JR/s @l_value)))
+            (JR/invoke @l_vector :jm_add_1 (JR/to-string-of (JR/s l_value)))
             (JR/invoke (JR/fget this :idGeneratorEntity) :jm_insert_1 @l_vector))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -65,25 +67,27 @@
 
     
 (defn jm_setFile_2 [this p_filePathName p_name]
-  (JR/locking this (let [ l_filePathName (volatile! p_filePathName) l_name (volatile! p_name)]
-        (JR/fset this :name @l_name))))
+  (let [ l_filePathName p_filePathName l_name p_name]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/fset this :name l_name))))
 (JR/signature 'UniqueIdGenerator :jm_setFile_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_setFile_2)
 
     
 (defn jm_getNext_0 [this]
-  (JR/locking this (let [ l_idLong (volatile! nil) l_newValue (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
-        (try (do
-            (vreset! l_idLong (JR/invoke (JR/fget this :idGeneratorEntity) :jm_get_1 (JR/fget this :name)))
-            (vreset! l_newValue (JR/s (JR/unchecked-add (JR/invoke @l_idLong :jm_longValue_0) 1)))
-            (JR/invoke (JR/fget this :idGeneratorEntity) :jm_update_2 (JR/fget this :name) @l_newValue)
-            (JR/jreturn (JR/to-string-of @l_idLong)))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :IDLOGGING))
-                (do
-                (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this "getNext" @l_e)))
-            (JR/jreturn "Error")) :else (throw jt)))))))))
+  (let [ l_idLong (volatile! nil) l_newValue (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (try (do
+                (vreset! l_idLong (JR/invoke (JR/fget this :idGeneratorEntity) :jm_get_1 (JR/fget this :name)))
+                (vreset! l_newValue (JR/s (JR/unchecked-add (JR/invoke @l_idLong :jm_longValue_0) 1)))
+                (JR/invoke (JR/fget this :idGeneratorEntity) :jm_update_2 (JR/fget this :name) @l_newValue)
+                (JR/jreturn (JR/to-string-of @l_idLong)))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :IDLOGGING))
+                    (do
+                    (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
+                    (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this "getNext" @l_e)))
+                (JR/jreturn "Error")) :else (throw jt)))))))))
 
 
 

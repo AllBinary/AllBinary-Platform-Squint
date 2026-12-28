@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_collidableDestroyableDamageableLayer]
-  (let [ l_collidableDestroyableDamageableLayer (volatile! p_collidableDestroyableDamageableLayer)]
-        (SpecialGameInputProcessor/jinit_1 this @l_collidableDestroyableDamageableLayer) (jinitfields this))
+  (let [ l_collidableDestroyableDamageableLayer p_collidableDestroyableDamageableLayer]
+        (SpecialGameInputProcessor/jinit_1 this l_collidableDestroyableDamageableLayer) (jinitfields this))
   this)
 
 (defn jnew_1 [p_collidableDestroyableDamageableLayer ]
@@ -40,8 +40,8 @@
 
     
 (defn jm_processAnalog_3 [this p_allbinaryLayerManager p_gameKeyEvent p_yAnalogValue]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_gameKeyEvent (volatile! p_gameKeyEvent) l_yAnalogValue (volatile! p_yAnalogValue)]
-        (JR/invoke (JR/fget this :collidableDestroyableDamageableLayer) :jm_rightTrigger_3 @l_allbinaryLayerManager @l_gameKeyEvent @l_yAnalogValue)))
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_gameKeyEvent p_gameKeyEvent l_yAnalogValue p_yAnalogValue]
+        (JR/invoke (JR/fget this :collidableDestroyableDamageableLayer) :jm_rightTrigger_3 l_allbinaryLayerManager l_gameKeyEvent l_yAnalogValue)))
 (JR/signature 'SpecialAnalogRightTriggerGameInputProcessor :jm_processAnalog_3 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;I" 'jm_processAnalog_3)
 
 

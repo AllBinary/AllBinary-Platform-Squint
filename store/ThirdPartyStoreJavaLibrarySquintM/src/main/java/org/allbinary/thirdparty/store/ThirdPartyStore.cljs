@@ -33,9 +33,9 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/fset this :name @l_name))
+        (JR/fset this :name l_name))
   this)
 
 (defn jnew_1 [p_name ]
@@ -43,7 +43,7 @@
 
     
 (defn jm_authorize_1 [this p_clientInformationInterface]
-  (let [ l_clientInformationInterface (volatile! p_clientInformationInterface)]
+  (let [ l_clientInformationInterface p_clientInformationInterface]
         nil))
 (JR/signature 'ThirdPartyStore :jm_authorize_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_authorize_1)
 
@@ -54,8 +54,8 @@
 
     
 (defn jm_setAuthorized_1 [this p_authorized]
-  (let [ l_authorized (volatile! p_authorized)]
-        (JR/fset this :authorized @l_authorized)))
+  (let [ l_authorized p_authorized]
+        (JR/fset this :authorized l_authorized)))
 (JR/signature 'ThirdPartyStore :jm_setAuthorized_1 "Z" 'jm_setAuthorized_1)
 
     

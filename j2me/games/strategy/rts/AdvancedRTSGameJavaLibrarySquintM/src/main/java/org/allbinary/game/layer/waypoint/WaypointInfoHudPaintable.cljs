@@ -45,9 +45,9 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (JR/invoke-super 'SelectionHudPaintable this :jm_updateMeasurement_1 @l_graphics)
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (JR/invoke-super 'SelectionHudPaintable this :jm_updateMeasurement_1 l_graphics)
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :textLine2Y (JR/add (JR/fget this :y) (JR/invoke @l_font :jm_getHeight_0)))))
 (JR/signature 'WaypointInfoHudPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
@@ -61,8 +61,8 @@
 
     
 (defn jm_setRtsLayer_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/fset this :rtsLayerP @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/fset this :rtsLayerP l_rtsLayer)))
 (JR/signature 'WaypointInfoHudPaintable :jm_setRtsLayer_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_setRtsLayer_1)
 
     
@@ -72,10 +72,10 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke-super 'SelectionHudPaintable this :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/fget this :keyvalueDrawString) :jm_paint_2 @l_graphics (JR/fget this :textLine2Y))
-        (JR/invoke (JR/invoke this :jm_getAnimationInterface_0) :jm_paintXY_3 @l_graphics (JR/fget this :imageX) (JR/fget this :y))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke-super 'SelectionHudPaintable this :jm_paint_1 l_graphics)
+        (JR/invoke (JR/fget this :keyvalueDrawString) :jm_paint_2 l_graphics (JR/fget this :textLine2Y))
+        (JR/invoke (JR/invoke this :jm_getAnimationInterface_0) :jm_paintXY_3 l_graphics (JR/fget this :imageX) (JR/fget this :y))))
 (JR/signature 'WaypointInfoHudPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

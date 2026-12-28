@@ -55,40 +55,40 @@
 
     
 (defn jm_setCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
-        (JR/fset this :command @l_command)))
+  (let [ l_command p_command]
+        (JR/fset this :command l_command)))
 (JR/signature 'FileAuthenticationTag :jm_setCommand_1 "Ljava/lang/String;" 'jm_setCommand_1)
 
     
 (defn jm_setUserName_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName)]
-        (JR/fset this :userName @l_userName)))
+  (let [ l_userName p_userName]
+        (JR/fset this :userName l_userName)))
 (JR/signature 'FileAuthenticationTag :jm_setUserName_1 "Ljava/lang/String;" 'jm_setUserName_1)
 
     
 (defn jm_setPassword_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :password @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :password l_value)))
 (JR/signature 'FileAuthenticationTag :jm_setPassword_1 "Ljava/lang/String;" 'jm_setPassword_1)
 
     
 (defn jm_setNewPassword_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :newPassword @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :newPassword l_value)))
 (JR/signature 'FileAuthenticationTag :jm_setNewPassword_1 "Ljava/lang/String;" 'jm_setNewPassword_1)
 
     
 (defn jm_setRoles_1 [this p_values]
-  (let [ l_values (volatile! p_values)]
-        (JR/fset this :roles @l_values)))
+  (let [ l_values p_values]
+        (JR/fset this :roles l_values)))
 (JR/signature 'FileAuthenticationTag :jm_setRoles_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setRoles_1)
 
     
 (defn jm_makeSessionValid_2 [this p_storedRole p_userName]
-  (let [ l_storedRole (volatile! p_storedRole) l_userName (volatile! p_userName)]
+  (let [ l_storedRole p_storedRole l_userName p_userName]
         (JR/invoke (JR/fget this :weblisketSession) :jm_setAuthenticated_0)
-        (JR/invoke (JR/fget this :weblisketSession) :jm_setRole_1 @l_storedRole)
-        (JR/invoke (JR/fget this :weblisketSession) :jm_setUserName_1 @l_userName)
+        (JR/invoke (JR/fget this :weblisketSession) :jm_setRole_1 l_storedRole)
+        (JR/invoke (JR/fget this :weblisketSession) :jm_setUserName_1 l_userName)
         (JR/invoke (JR/fget this :request) :jm_removeAttribute_1 (JR/sget 'WeblisketSessionData "REMOVABLEUSERNAME"))
         (JR/invoke (JR/fget this :request) :jm_removeAttribute_1 (JR/sget 'WeblisketSessionData "REMOVABLEPASSWORD"))))
 (JR/signature 'FileAuthenticationTag :jm_makeSessionValid_2 "Lorg/allbinary/business/user/role/BasicUserRole;Ljava/lang/String;" 'jm_makeSessionValid_2)
@@ -180,7 +180,7 @@
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :AUTHENTICATION))
                     (do
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Role Is Not In Session" this "isSessionOld()")))))
-            (JR/jreturn (JR/invoke (JR/invoke this :jm_isRarelyUsedSession_0) :jm_booleanValue_0)))
+            (JR/jreturn (JR/invoke (FileAuthenticationTag/jm_isRarelyUsedSession_0 this) :jm_booleanValue_0)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAGERROR))
@@ -218,7 +218,7 @@
 (defn jm_isRoleValid_0 [this]
   (let [ l_e (volatile! nil)](JR/method
         (try (do
-            (JR/invoke this :jm_makeSessionValid_2 (JR/fget (JR/scall 'BasicUserRoleFactory :jm_getInstance_0) :INSTALLER) (JR/fget this :userName))
+            (FileAuthenticationTag/jm_makeSessionValid_2 this (JR/fget (JR/scall 'BasicUserRoleFactory :jm_getInstance_0) :INSTALLER) (JR/fget this :userName))
             (JR/jreturn (JR/invoke true :jm_booleanValue_0)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -318,7 +318,7 @@
         (try (do
             (if (JR/invoke (JR/scall 'BooleanUtil :jm_getInstance_0) :jm_getFromString_1 (JR/fget this :timeout))
                 (do
-                (JR/invoke this :jm_invalidateSession_0)
+                (FileAuthenticationTag/jm_invalidateSession_0 this)
                 (JR/jreturn (JR/invoke true :jm_booleanValue_0))))
             (do
                 (JR/invoke (JR/fget this :weblisketSession) :jm_setTimeout_1 (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :TRUE_STRING))
@@ -337,7 +337,7 @@
             (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
             (JR/fset this :request (JR/invoke (JR/fget this :pageContext) :jm_getRequest_0))
             (JR/fset this :weblisketSession (BasicWeblisketSession/jnew_1 (JR/fget this :pageContext)))
-            (JR/invoke this :jm_getFormData_0)
+            (FileAuthenticationTag/jm_getFormData_0 this)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Started" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
@@ -348,7 +348,7 @@
                     (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                         (do
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Change Password" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                    (if (not (JR/invoke this :jm_changePassword_0))
+                    (if (not (FileAuthenticationTag/jm_changePassword_0 this))
                         (do
                         (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 "Password Change Attempt Failed.<p>")
                         (JR/jreturn (JR/sget 'FileAuthenticationTag "EVAL_BODY_INCLUDE")))
@@ -360,11 +360,11 @@
                     (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                         (do
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "INVALIDATESESSION" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                    (JR/jreturn (JR/invoke this :jm_invalidateSession_0)))
+                    (JR/jreturn (FileAuthenticationTag/jm_invalidateSession_0 this)))
                     (do
-                    (if (JR/invoke this :jm_isSessionOld_0)
+                    (if (FileAuthenticationTag/jm_isSessionOld_0 this)
                         (do
-                        (if (JR/invoke this :jm_processInvalidation_0)
+                        (if (FileAuthenticationTag/jm_processInvalidation_0 this)
                             (do
                             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                                 (do
@@ -384,7 +384,7 @@
                                 (JR/jreturn javax.servlet.jsp.tagext.TagSupport/SKIP_BODY))
                                 (do
                                 (JR/jreturn javax.servlet.jsp.tagext.TagSupport/EVAL_BODY_INCLUDE)))))))
-                    (if (and (and (and (or (nil? (JR/fget this :userName)) (== (JR/invoke (JR/fget this :userName) :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0)) (or (nil? (JR/fget this :password)) (== (JR/invoke (JR/fget this :password) :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0))) (some? (JR/fget this :roles))) (JR/invoke this :jm_isAuthenticationSessionValid_0))
+                    (if (and (and (and (or (nil? (JR/fget this :userName)) (== (JR/invoke (JR/fget this :userName) :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0)) (or (nil? (JR/fget this :password)) (== (JR/invoke (JR/fget this :password) :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0))) (some? (JR/fget this :roles))) (FileAuthenticationTag/jm_isAuthenticationSessionValid_0 this))
                         (do
                         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                             (do
@@ -394,17 +394,17 @@
                             (JR/jreturn javax.servlet.jsp.tagext.TagSupport/EVAL_BODY_INCLUDE))
                             (do
                             (JR/jreturn javax.servlet.jsp.tagext.TagSupport/SKIP_BODY)))))
-                    (if (and (and (some? (JR/fget this :userName)) (some? (JR/fget this :password))) (JR/invoke this :jm_processIfNewLogin_0))
+                    (if (and (and (some? (JR/fget this :userName)) (some? (JR/fget this :password))) (FileAuthenticationTag/jm_processIfNewLogin_0 this))
                         (do
                         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                             (do
                             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Processing new login." this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                        (if (JR/invoke this :jm_isRoleValid_0)
+                        (if (FileAuthenticationTag/jm_isRoleValid_0 this)
                             (do
                             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                                 (do
                                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Role is valid - Processing new login" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                            (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_validRole_0))
+                            (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (FileAuthenticationTag/jm_validRole_0 this))
                             (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'GLOBALS2 "PROCESSBODYIFAUTHENTICATED")) 0)
                                 (do
                                 (JR/jreturn (JR/sget 'FileAuthenticationTag "EVAL_BODY_INCLUDE")))
@@ -414,7 +414,7 @@
                             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                                 (do
                                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Role is not valid - Processing new login" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                            (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_invalidRole_0))
+                            (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (FileAuthenticationTag/jm_invalidRole_0 this))
                             (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'GLOBALS2 "PROCESSBODYIFAUTHENTICATED")) 0)
                                 (do
                                 (JR/jreturn (JR/sget 'FileAuthenticationTag "SKIP_BODY")))

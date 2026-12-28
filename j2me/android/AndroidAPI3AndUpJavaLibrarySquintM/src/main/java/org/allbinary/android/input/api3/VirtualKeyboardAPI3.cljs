@@ -43,9 +43,9 @@
 
     
 (defn jinit_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity) l_virtualKeyboardEventHandler (volatile! nil)]
+  (let [ l_activity p_activity l_virtualKeyboardEventHandler (volatile! nil)]
         (VirtualKeyboard/jinit_0 this) (jinitfields this)
-        (JR/fset this :activity @l_activity)
+        (JR/fset this :activity l_activity)
         (JR/fset this :showVirtualKeyboardRunnable (ShowVirtualKeyboardRunnable/jnew_1 (JR/fget this :activity)))
         (JR/fset this :hideVirtualKeyboardRunnable (HideVirtualKeyboardRunnable/jnew_1 (JR/fget this :activity)))
         (vreset! l_virtualKeyboardEventHandler (JR/scall 'VirtualKeyboardEventHandler :jm_getInstance_0))
@@ -58,25 +58,25 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'VirtualKeyboardAPI3 :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onVirtualKeyboardEvent_1 [this p_virtualKeyboardEvent]
-  (let [ l_virtualKeyboardEvent (volatile! p_virtualKeyboardEvent) l_isShow (volatile! nil)]
-        (vreset! l_isShow (JR/invoke @l_virtualKeyboardEvent :jm_getSource_0))
+  (let [ l_virtualKeyboardEvent p_virtualKeyboardEvent l_isShow (volatile! nil)]
+        (vreset! l_isShow (JR/invoke l_virtualKeyboardEvent :jm_getSource_0))
         (if (JR/invoke @l_isShow :jm_booleanValue_0)
             (do
-            (JR/invoke this :jm_showVirtualKeyboard_0))
+            (VirtualKeyboardAPI3/jm_showVirtualKeyboard_0 this))
             (do
-            (JR/invoke this :jm_hideVirtualKeyboard_0)))))
+            (VirtualKeyboardAPI3/jm_hideVirtualKeyboard_0 this)))))
 (JR/signature 'VirtualKeyboardAPI3 :jm_onVirtualKeyboardEvent_1 "Lorg/allbinary/input/event/VirtualKeyboardEvent;" 'jm_onVirtualKeyboardEvent_1)
 
     
 (defn jm_forceHide_0 [this]
   (let []
-        (JR/invoke this :jm_hideVirtualKeyboard_0)))
+        (VirtualKeyboardAPI3/jm_hideVirtualKeyboard_0 this)))
 
     
 (defn jm_hide_0 [this]

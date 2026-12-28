@@ -48,15 +48,15 @@
 
     
 (defn jinit_1 [this p_fileName]
-  (let [ l_fileName (volatile! p_fileName) l_bytes (volatile! nil) l_idFile (volatile! nil) l_length (volatile! nil) l_data (volatile! nil) l_endIndex (volatile! nil) l_document (volatile! nil) l_nodeList (volatile! nil)]
+  (let [ l_fileName p_fileName l_bytes (volatile! nil) l_idFile (volatile! nil) l_length (volatile! nil) l_data (volatile! nil) l_endIndex (volatile! nil) l_document (volatile! nil) l_nodeList (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :fileName @l_fileName)
+        (JR/fset this :fileName l_fileName)
         (JR/fset this :profilesDefaultListModelHelper (DefaultListModelHelper/jnew_0))
         (JR/fset this :hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (if (JR/invoke (JR/jvm-new java.io.File @l_fileName) :jm_isFile_0)
+        (if (JR/invoke (JR/jvm-new java.io.File l_fileName) :jm_isFile_0)
             (do
             (vreset! l_bytes (JR/anew "BYTE" 1 100000))
-            (vreset! l_idFile (JR/jvm-new java.io.FileInputStream @l_fileName))
+            (vreset! l_idFile (JR/jvm-new java.io.FileInputStream l_fileName))
             (vreset! l_length (JR/invoke @l_idFile :jm_read_1 @l_bytes))
             (vreset! l_data (JR/new-string @l_bytes))
             (vreset! l_endIndex (JR/invoke @l_data :jm_lastIndexOf_1 \>))
@@ -65,12 +65,12 @@
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Number Of Profiles Specified: ") (JR/s (JR/invoke @l_nodeList :jm_getLength_0))) this "Contructor")
             (if (some? @l_nodeList)
                 (do
-                (JR/invoke this :jm_initProfiles_1 (JR/invoke @l_nodeList :jm_item_1 0)))
+                (GenericProfiles/jm_initProfiles_1 this (JR/invoke @l_nodeList :jm_item_1 0)))
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s (JR/sget 'GenericProfileActionData "NAME")) (JR/s " Name Node Node Children"))))))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s "Loaded: ") (JR/s (JR/invoke (JR/fget this :hashMap) :jm_size_0)))) (JR/s " Configuration Profile Actions")) this "Contructor"))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "No Generic Profile: ") (JR/s @l_fileName)) this "Contructor")))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "No Generic Profile: ") (JR/s l_fileName)) this "Contructor")))
         (JR/invoke (JR/invoke this :jm_getDefaultListModelHelper_0) :jm_initDefaultModelList_0))
   this)
 
@@ -79,8 +79,8 @@
 
     
 (defn jm_initProfiles_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_nodeList (volatile! nil) l_profileNameNode (volatile! nil) l_genericProfile (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_nodeList (JR/invoke @l_node :jm_getChildNodes_0))
+  (let [ l_node p_node l_nodeList (volatile! nil) l_profileNameNode (volatile! nil) l_genericProfile (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_nodeList (JR/invoke l_node :jm_getChildNodes_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/invoke @l_nodeList :jm_getLength_0)) (do (JR/vinc l_index 1 :int false))
             (vreset! l_profileNameNode (JR/invoke @l_nodeList :jm_item_1 @l_index))
@@ -98,44 +98,44 @@
 
     
 (defn jm_get_1 [this p_name]
-  (let [ l_name (volatile! p_name) l_genericProfile (volatile! nil) l_commonStrings (volatile! nil)]
-        (vreset! l_genericProfile (JR/invoke (JR/fget this :hashMap) :jm_get_1 @l_name))
+  (let [ l_name p_name l_genericProfile (volatile! nil) l_commonStrings (volatile! nil)]
+        (vreset! l_genericProfile (JR/invoke (JR/fget this :hashMap) :jm_get_1 l_name))
         (if (nil? @l_genericProfile)
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s "No Generic Profile Named: ") (JR/s @l_name))) (JR/s " availability was: "))) (JR/s (JR/fget this :hashMap))) this (JR/fget @l_commonStrings :GET))))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s "No Generic Profile Named: ") (JR/s l_name))) (JR/s " availability was: "))) (JR/s (JR/fget this :hashMap))) this (JR/fget @l_commonStrings :GET))))
         @l_genericProfile))
 (JR/signature 'GenericProfiles :jm_get_1 "Ljava/lang/String;" 'jm_get_1)
 
     
 (defn jm_add_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/invoke (JR/fget this :hashMap) :jm_put_2 @l_name (GenericProfile/jnew_1 @l_name))
-        (JR/invoke (JR/invoke this :jm_getDefaultListModelHelper_0) :jm_add_1 @l_name)
+  (let [ l_name p_name]
+        (JR/invoke (JR/fget this :hashMap) :jm_put_2 l_name (GenericProfile/jnew_1 l_name))
+        (JR/invoke (JR/invoke this :jm_getDefaultListModelHelper_0) :jm_add_1 l_name)
         (JR/invoke (JR/invoke this :jm_getDefaultListModelHelper_0) :jm_initDefaultModelList_0)
         (JR/invoke this :jm_save_0)))
 (JR/signature 'GenericProfiles :jm_add_1 "Ljava/lang/String;" 'jm_add_1)
 
     
 (defn jm_remove_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/invoke (JR/fget this :hashMap) :jm_remove_1 @l_name)
-        (JR/invoke (JR/invoke this :jm_getDefaultListModelHelper_0) :jm_remove_1 @l_name)
+  (let [ l_name p_name]
+        (JR/invoke (JR/fget this :hashMap) :jm_remove_1 l_name)
+        (JR/invoke (JR/invoke this :jm_getDefaultListModelHelper_0) :jm_remove_1 l_name)
         (JR/invoke (JR/invoke this :jm_getDefaultListModelHelper_0) :jm_initDefaultModelList_0)
         (JR/invoke this :jm_save_0)))
 (JR/signature 'GenericProfiles :jm_remove_1 "Ljava/lang/String;" 'jm_remove_1)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_set (volatile! nil) l_nameArray (volatile! nil) l_size (volatile! nil) l_genericProfile (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'GenericProfilesData "NAME")))
+  (let [ l_document p_document l_node (volatile! nil) l_set (volatile! nil) l_nameArray (volatile! nil) l_size (volatile! nil) l_genericProfile (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'GenericProfilesData "NAME")))
         (vreset! l_set (JR/invoke (JR/fget this :hashMap) :jm_keySet_0))
         (vreset! l_nameArray (JR/invoke @l_set :jm_toArray_0))
         (vreset! l_size (JR/alen @l_nameArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_genericProfile (JR/invoke (JR/fget this :hashMap) :jm_get_1 (JR/aget* @l_nameArray @l_index)))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_genericProfile :jm_toXmlNode_1 @l_document))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_genericProfile :jm_toXmlNode_1 l_document))))
         @l_node))
 (JR/signature 'GenericProfiles :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

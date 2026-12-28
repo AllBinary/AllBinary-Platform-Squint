@@ -41,9 +41,9 @@
 
     
 (defn jm_compare_2 [this p_anyType p_object2]
-  (let [ l_anyType (volatile! p_anyType) l_object2 (volatile! p_object2) l_string (volatile! nil) l_string2 (volatile! nil)]
-        (vreset! l_string @l_anyType)
-        (vreset! l_string2 @l_object2)
+  (let [ l_anyType p_anyType l_object2 p_object2 l_string (volatile! nil) l_string2 (volatile! nil)]
+        (vreset! l_string l_anyType)
+        (vreset! l_string2 l_object2)
         (JR/invoke @l_string :jm_compareTo_1 @l_string2)))
 (JR/signature 'ThemeComparator :jm_compare_2 "Ljava/lang/Object;Ljava/lang/Object;" 'jm_compare_2)
 

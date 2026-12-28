@@ -48,9 +48,9 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (JR/invoke-super 'WaypointInfoHudPaintable this :jm_updateMeasurement_1 @l_graphics)
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (JR/invoke-super 'WaypointInfoHudPaintable this :jm_updateMeasurement_1 l_graphics)
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :fontHeight (JR/imul 2 (JR/invoke @l_font :jm_getHeight_0)))))
 (JR/signature 'GeologicalResourceInfoHudPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
@@ -69,9 +69,9 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke-super 'WaypointInfoHudPaintable this :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/fget this :keyvalueDrawString) :jm_paint_2 @l_graphics (JR/add (JR/fget this :y) (JR/fget this :fontHeight)))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke-super 'WaypointInfoHudPaintable this :jm_paint_1 l_graphics)
+        (JR/invoke (JR/fget this :keyvalueDrawString) :jm_paint_2 l_graphics (JR/add (JR/fget this :y) (JR/fget this :fontHeight)))))
 (JR/signature 'GeologicalResourceInfoHudPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

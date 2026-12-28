@@ -54,8 +54,8 @@
 
     
 (defn jm_getInstance_1_oLjava_lang_String_ [this p_itemName]
-  (let [ l_itemName (volatile! p_itemName) l_graphicsItemInterfaceFactoryInterface (volatile! nil)]
-        (vreset! l_graphicsItemInterfaceFactoryInterface (JR/invoke (JR/fget this :graphicItems) :jm_get_1 @l_itemName))
+  (let [ l_itemName p_itemName l_graphicsItemInterfaceFactoryInterface (volatile! nil)]
+        (vreset! l_graphicsItemInterfaceFactoryInterface (JR/invoke (JR/fget this :graphicItems) :jm_get_1 l_itemName))
         (if (nil? @l_graphicsItemInterfaceFactoryInterface)
             (do
             (vreset! l_graphicsItemInterfaceFactoryInterface (JR/fget this :DEFAULT))))
@@ -68,15 +68,15 @@
 
     
 (defn jm_getInstance_1_oLorg_allbinary_util_BasicArrayList_ [this p_graphicItemNodeList]
-  (let [ l_graphicItemNodeList (volatile! p_graphicItemNodeList) l_numberOfItems (volatile! nil) l_graphicItemHashMap (volatile! nil) l_graphicItem (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_numberOfItems (JR/invoke @l_graphicItemNodeList :jm_size_0))
+  (let [ l_graphicItemNodeList p_graphicItemNodeList l_numberOfItems (volatile! nil) l_graphicItemHashMap (volatile! nil) l_graphicItem (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_numberOfItems (JR/invoke l_graphicItemNodeList :jm_size_0))
         (vreset! l_graphicItemHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (if (JR/scall 'LOGGING :jm_contains_1 (JR/sget 'LOGGING "MENUEVENT"))
             (do
             nil))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_numberOfItems) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_graphicItem (JR/scall 'GraphicItemBuilder :jm_getInstance_1 (JR/invoke @l_graphicItemNodeList :jm_get_1 @l_index)))
+            (vreset! l_graphicItem (JR/scall 'GraphicItemBuilder :jm_getInstance_1 (JR/invoke l_graphicItemNodeList :jm_get_1 @l_index)))
             (JR/invoke @l_graphicItemHashMap :jm_put_2 (JR/invoke @l_graphicItem :jm_getTreeNode_0) @l_graphicItem)))
         @l_graphicItemHashMap))
 (JR/signature 'GraphicItemFactory :jm_getInstance_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_getInstance_1_oLorg_allbinary_util_BasicArrayList_)

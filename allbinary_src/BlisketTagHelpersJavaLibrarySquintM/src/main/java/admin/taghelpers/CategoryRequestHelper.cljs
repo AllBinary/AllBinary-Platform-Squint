@@ -44,12 +44,12 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_e (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_e (volatile! nil)]
     (ModifyTable/jinit_0 this) (jinitfields this)
         (try (do
-            (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0))
-            (JR/fset this :pageContext @l_pageContext)
-            (JR/fset this :hashMap @l_hashMap)
+            (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0))
+            (JR/fset this :pageContext l_pageContext)
+            (JR/fset this :hashMap l_hashMap)
             (JR/invoke this :jm_getXmlData_0))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -87,7 +87,7 @@
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPER))
                     (do
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/scall 'XmlDocumentHelper :jm_toString_1 @l_document) this "getXmlData()")))
-                (JR/invoke this :jm_setCategoryLoader_1 @l_requestNode)
+                (CategoryRequestHelper/jm_setCategoryLoader_1 this @l_requestNode)
                 (vreset! l_parentCategoryNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget @l_categoryData :PARENT) (JR/invoke @l_requestNode :jm_getChildNodes_0)))
                 (vreset! l_categoryNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget @l_categoryData :NAME) (JR/invoke @l_parentCategoryNode :jm_getChildNodes_0)))
                 (JR/fset this :categoryInterface (JR/invoke (StoreCategoryFactory/jnew_1 (JR/fget this :transformInfoInterface)) :jm_getRootInstanceFromNode_1 @l_categoryNode))
@@ -117,8 +117,8 @@
 
     
 (defn jm_setCategoryLoader_1 [this p_requestNode]
-  (let [ l_requestNode (volatile! p_requestNode) l_storeNameNode (volatile! nil) l_storeName (volatile! nil) l_storeFrontInterface (volatile! nil) l_storeCategoryFactory (volatile! nil)]
-        (vreset! l_storeNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/invoke @l_requestNode :jm_getChildNodes_0)))
+  (let [ l_requestNode p_requestNode l_storeNameNode (volatile! nil) l_storeName (volatile! nil) l_storeFrontInterface (volatile! nil) l_storeCategoryFactory (volatile! nil)]
+        (vreset! l_storeNameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/invoke l_requestNode :jm_getChildNodes_0)))
         (if (some? @l_storeNameNode)
             (do
             (vreset! l_storeName (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_storeNameNode))

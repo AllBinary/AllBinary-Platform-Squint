@@ -59,9 +59,9 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values) l_e (volatile! nil)]
+  (let [ l_values p_values l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)
+            (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget this :INSERT)))))
@@ -79,11 +79,11 @@
 
     
 (defn jm_getStoreManagers_1 [this p_storeFrontInterface]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface) l_keysAndValues (volatile! nil) l_usersVector (volatile! nil) l_usersHashMapVector (volatile! nil) l_size (volatile! nil) l_userHashMap (volatile! nil) l_i (volatile! nil)]
+  (let [ l_storeFrontInterface p_storeFrontInterface l_keysAndValues (volatile! nil) l_usersVector (volatile! nil) l_usersHashMapVector (volatile! nil) l_size (volatile! nil) l_userHashMap (volatile! nil) l_i (volatile! nil)]
         (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (vreset! l_usersVector (BasicArrayListD/jnew_0))
         (JR/invoke @l_keysAndValues :jm_put_2 (JR/to-string-of (JR/sget 'UserRoleData "NAME")) (JR/to-string-of (JR/fget (JR/scall 'UserRoleFactory :jm_getInstance_0) :STOREMANAGER)))
-        (JR/invoke @l_keysAndValues :jm_put_2 (JR/sget 'UserData "PERMISSIONS") (JR/invoke @l_storeFrontInterface :jm_getName_0))
+        (JR/invoke @l_keysAndValues :jm_put_2 (JR/sget 'UserData "PERMISSIONS") (JR/invoke l_storeFrontInterface :jm_getName_0))
         (vreset! l_usersHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRows_1 @l_keysAndValues))
         (vreset! l_size (JR/invoke @l_usersHashMapVector :jm_size_0))
         (do (vreset! l_i 0)
@@ -102,10 +102,10 @@
 
     
 (defn jm_getUsersWithRole_1 [this p_userRole]
-  (let [ l_userRole (volatile! p_userRole) l_keysAndValues (volatile! nil) l_usersVector (volatile! nil) l_usersHashMapVector (volatile! nil) l_size (volatile! nil) l_userHashMap (volatile! nil) l_index (volatile! nil)]
+  (let [ l_userRole p_userRole l_keysAndValues (volatile! nil) l_usersVector (volatile! nil) l_usersHashMapVector (volatile! nil) l_size (volatile! nil) l_userHashMap (volatile! nil) l_index (volatile! nil)]
         (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (vreset! l_usersVector (BasicArrayListD/jnew_0))
-        (JR/invoke @l_keysAndValues :jm_put_2 (JR/to-string-of (JR/sget 'UserRoleData "NAME")) (JR/to-string-of @l_userRole))
+        (JR/invoke @l_keysAndValues :jm_put_2 (JR/to-string-of (JR/sget 'UserRoleData "NAME")) (JR/to-string-of l_userRole))
         (vreset! l_usersHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRows_1 @l_keysAndValues))
         (vreset! l_size (JR/invoke @l_usersHashMapVector :jm_size_0))
         (do (vreset! l_index 0)
@@ -119,10 +119,10 @@
 
     
 (defn jm_getUsers_1 [this p_storeFrontInterface]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface) l_keysAndValues (volatile! nil) l_usersVector (volatile! nil) l_usersHashMapVector (volatile! nil) l_size (volatile! nil) l_userHashMap (volatile! nil) l_index (volatile! nil)]
+  (let [ l_storeFrontInterface p_storeFrontInterface l_keysAndValues (volatile! nil) l_usersVector (volatile! nil) l_usersHashMapVector (volatile! nil) l_size (volatile! nil) l_userHashMap (volatile! nil) l_index (volatile! nil)]
         (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (vreset! l_usersVector (BasicArrayListD/jnew_0))
-        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/invoke @l_storeFrontInterface :jm_getName_0))
+        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/invoke l_storeFrontInterface :jm_getName_0))
         (vreset! l_usersHashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRows_1 @l_keysAndValues))
         (vreset! l_size (JR/invoke @l_usersHashMapVector :jm_size_0))
         (do (vreset! l_index 0)
@@ -136,9 +136,9 @@
 
     
 (defn jm_getUser_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName) l_row (volatile! nil) l_userHashMap (volatile! nil)]
+  (let [ l_userName p_userName l_row (volatile! nil) l_userHashMap (volatile! nil)]
         (vreset! l_row (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_row :jm_put_2 (JR/sget 'UserData "USERNAME") @l_userName)
+        (JR/invoke @l_row :jm_put_2 (JR/sget 'UserData "USERNAME") l_userName)
         (vreset! l_userHashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_row))
         (if (some? @l_userHashMap)
             (do
@@ -149,9 +149,9 @@
 
     
 (defn jm_deleteWhere_2 [this p_key p_value]
-  (let [ l_key (volatile! p_key) l_value (volatile! p_value) l_e (volatile! nil)]
+  (let [ l_key p_key l_value p_value l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 @l_key @l_value)
+            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 l_key l_value)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this "deleteWhere"))))
@@ -164,18 +164,18 @@
 
     
 (defn jm_login_2 [this p_userName p_password]
-  (let [ l_userName (volatile! p_userName) l_password (volatile! p_password) l_isUserNameAndPasswordCorrect (volatile! nil) l_result (volatile! nil) l_encryption (volatile! nil) l_stringBuffer (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_userName p_userName l_password p_password l_isUserNameAndPasswordCorrect (volatile! nil) l_result (volatile! nil) l_encryption (volatile! nil) l_stringBuffer (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_isUserNameAndPasswordCorrect 0)
-            (vreset! l_result (JR/invoke-super 'AbSqlBean this :jm_getField_3 (JR/sget 'UserData "USERNAME") @l_userName (JR/sget 'UserData "PASSWORD")))
-            (vreset! l_encryption (JR/invoke-super 'AbSqlBean this :jm_getField_3 (JR/sget 'UserData "USERNAME") @l_userName (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ENCRYPTION)))
+            (vreset! l_result (JR/invoke-super 'AbSqlBean this :jm_getField_3 (JR/sget 'UserData "USERNAME") l_userName (JR/sget 'UserData "PASSWORD")))
+            (vreset! l_encryption (JR/invoke-super 'AbSqlBean this :jm_getField_3 (JR/sget 'UserData "USERNAME") l_userName (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ENCRYPTION)))
             (if (and (some? @l_encryption) (not (== (JR/invoke @l_encryption :jm_compareTo_1 (JR/fget (JR/fget this :stringUtil) :EMPTY_STRING)) 0)))
                 (do
-                (vreset! l_isUserNameAndPasswordCorrect (JR/invoke @l_result :jm_compareTo_1 (JR/invoke (SuperCrypt/jnew_1 (JR/invoke (long @l_encryption) :jm_intValue_0)) :jm_encrypt_1 @l_password))))
+                (vreset! l_isUserNameAndPasswordCorrect (JR/invoke @l_result :jm_compareTo_1 (JR/invoke (SuperCrypt/jnew_1 (JR/invoke (long @l_encryption) :jm_intValue_0)) :jm_encrypt_1 l_password))))
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                     (do
-                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s "Command Success but login failed for user: ") (JR/s @l_userName))) (JR/s " because user did not exist")) this "login")))
+                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s "Command Success but login failed for user: ") (JR/s l_userName))) (JR/s " because user did not exist")) this "login")))
                 (JR/jreturn (JR/sget 'GLOBALS2 "LOGINFAILED"))))
             (if (== @l_isUserNameAndPasswordCorrect 0)
                 (do
@@ -183,9 +183,9 @@
                     (do
                     (vreset! l_stringBuffer (StringMaker/jnew_0))
                     (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :COMMAND_SUCCESS_FOR_USER))
-                    (JR/invoke @l_stringBuffer :jm_append_1 @l_userName)
+                    (JR/invoke @l_stringBuffer :jm_append_1 l_userName)
                     (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :PASSWORD_LABEL))
-                    (JR/invoke @l_stringBuffer :jm_append_1 @l_password)
+                    (JR/invoke @l_stringBuffer :jm_append_1 l_password)
                     (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :EQUALS))
                     (JR/invoke @l_stringBuffer :jm_append_1 @l_result)
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "login")))
@@ -195,9 +195,9 @@
                     (do
                     (vreset! l_stringBuffer (StringMaker/jnew_0))
                     (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :COMMAND_SUCCESS_BUT_LOGIN_FAILED))
-                    (JR/invoke @l_stringBuffer :jm_append_1 @l_userName)
+                    (JR/invoke @l_stringBuffer :jm_append_1 l_userName)
                     (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :INVALID_PASSWORD_LABEL))
-                    (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (SuperCrypt/jnew_1 (JR/invoke (long @l_encryption) :jm_intValue_0)) :jm_encrypt_1 @l_password))
+                    (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (SuperCrypt/jnew_1 (JR/invoke (long @l_encryption) :jm_intValue_0)) :jm_encrypt_1 l_password))
                     (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :NOT_EQUAL))
                     (JR/invoke @l_stringBuffer :jm_append_1 @l_result)
                     (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :END_QUOTES))
@@ -213,8 +213,8 @@
 
     
 (defn jm_update_2 [this p_userName p_updatedValues]
-  (let [ l_userName (volatile! p_userName) l_updatedValues (volatile! p_updatedValues)]
-        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/sget 'UserData "USERNAME") @l_userName @l_updatedValues)))
+  (let [ l_userName p_userName l_updatedValues p_updatedValues]
+        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/sget 'UserData "USERNAME") l_userName l_updatedValues)))
 (JR/signature 'UserEntity :jm_update_2 "Ljava/lang/String;Ljava/util/HashMap;" 'jm_update_2)
 
     
@@ -233,7 +233,7 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (UserEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_dropTable_0 [this]

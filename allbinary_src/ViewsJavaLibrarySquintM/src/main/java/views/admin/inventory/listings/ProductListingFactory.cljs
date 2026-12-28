@@ -41,10 +41,10 @@
 
     
 (defn jm_getInstance_1 [p_searchRequest]
-  (let [this nil l_searchRequest (volatile! p_searchRequest) l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_searchRequest p_searchRequest l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (try (do
-            (JR/jreturn (ProductListing/jnew_1 @l_searchRequest)))
+            (JR/jreturn (ProductListing/jnew_1 l_searchRequest)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :FACTORYERROR))

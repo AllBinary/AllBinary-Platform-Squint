@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
+  (let [ l_basicColor p_basicColor]
     nil (jinitfields this)
-        (JR/fset this :basicColor @l_basicColor))
+        (JR/fset this :basicColor l_basicColor))
   this)
 
 (defn jnew_1 [p_basicColor ]
@@ -42,13 +42,13 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (LineAnimation/jnew_1 (JR/fget this :basicColor))))
 (JR/signature 'LineAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'LineAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

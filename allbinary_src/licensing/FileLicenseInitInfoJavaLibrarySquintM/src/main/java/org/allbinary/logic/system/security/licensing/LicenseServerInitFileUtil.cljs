@@ -52,7 +52,7 @@
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Using Existing License File" this (JR/fget (JR/fget this :commonStrings) :INIT)))
                 (do
-                (JR/invoke this :jm_write_0))))
+                (LicenseServerInitFileUtil/jm_write_0 this))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :INIT) @l_e)) :else (throw jt)))))))

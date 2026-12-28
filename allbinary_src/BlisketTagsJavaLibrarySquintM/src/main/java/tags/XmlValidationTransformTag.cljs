@@ -61,7 +61,7 @@
   (let [ l_e (volatile! nil)](JR/method
         (try (do
             (JR/invoke this :jm_setHelper_0)
-            (if (JR/invoke this :jm_isValid_0)
+            (if (XmlValidationTransformTag/jm_isValid_0 this)
                 (do
                 (JR/invoke-super 'TransformTag this :jm_doStartTag_0)
                 (JR/jreturn (JR/fget this :EVAL_BODY_INCLUDE)))

@@ -51,16 +51,16 @@
 
     
 (defn jm_process_6 [this p_imageProcessorInput p_cutCanvasFromLeftReduction p_cutCanvasFromTopReduction p_cutCanvasFromRightReduction p_cutCanvasFromBottomReduction p_visitor]
-  (let [ l_imageProcessorInput (volatile! p_imageProcessorInput) l_cutCanvasFromLeftReduction (volatile! p_cutCanvasFromLeftReduction) l_cutCanvasFromTopReduction (volatile! p_cutCanvasFromTopReduction) l_cutCanvasFromRightReduction (volatile! p_cutCanvasFromRightReduction) l_cutCanvasFromBottomReduction (volatile! p_cutCanvasFromBottomReduction) l_visitor (volatile! p_visitor) l_bufferedImageArray (volatile! nil) l_subBufferedImageArray (volatile! nil) l_size (volatile! nil) l_bufferedImage (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_bufferedImageArray (JR/invoke @l_imageProcessorInput :jm_getBufferedImageArray_0))
+  (let [ l_imageProcessorInput p_imageProcessorInput l_cutCanvasFromLeftReduction p_cutCanvasFromLeftReduction l_cutCanvasFromTopReduction p_cutCanvasFromTopReduction l_cutCanvasFromRightReduction p_cutCanvasFromRightReduction l_cutCanvasFromBottomReduction p_cutCanvasFromBottomReduction l_visitor p_visitor l_bufferedImageArray (volatile! nil) l_subBufferedImageArray (volatile! nil) l_size (volatile! nil) l_bufferedImage (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_bufferedImageArray (JR/invoke l_imageProcessorInput :jm_getBufferedImageArray_0))
         (vreset! l_subBufferedImageArray (JR/anew "Object" 1 (JR/alen @l_bufferedImageArray)))
         (vreset! l_size (JR/alen @l_bufferedImageArray))
         (vreset! l_bufferedImage nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_bufferedImage (JR/aget* @l_bufferedImageArray @l_index))
-            (JR/aset* @l_subBufferedImageArray @l_index (JR/invoke @l_bufferedImage :jm_getSubimage_4 @l_cutCanvasFromLeftReduction @l_cutCanvasFromTopReduction (- (- (JR/invoke @l_bufferedImage :jm_getWidth_0) @l_cutCanvasFromLeftReduction) @l_cutCanvasFromRightReduction) (- (- (JR/invoke @l_bufferedImage :jm_getHeight_0) @l_cutCanvasFromTopReduction) @l_cutCanvasFromBottomReduction)))
-            (JR/invoke @l_visitor :jm_visit_3 (JR/aget* @l_subBufferedImageArray @l_index) (JR/fget (JR/fget this :stringUtil) :EMPTY_STRING) @l_index)))))
+            (JR/aset* @l_subBufferedImageArray @l_index (JR/invoke @l_bufferedImage :jm_getSubimage_4 l_cutCanvasFromLeftReduction l_cutCanvasFromTopReduction (- (- (JR/invoke @l_bufferedImage :jm_getWidth_0) l_cutCanvasFromLeftReduction) l_cutCanvasFromRightReduction) (- (- (JR/invoke @l_bufferedImage :jm_getHeight_0) l_cutCanvasFromTopReduction) l_cutCanvasFromBottomReduction)))
+            (JR/invoke l_visitor :jm_visit_3 (JR/aget* @l_subBufferedImageArray @l_index) (JR/fget (JR/fget this :stringUtil) :EMPTY_STRING) @l_index)))))
 (JR/signature 'CanvasTrimUtil :jm_process_6 "Lorg/allbinary/media/image/ImageProcessorInput;IIIILorg/allbinary/media/image/ImageProcessedVisitor;" 'jm_process_6)
 
 

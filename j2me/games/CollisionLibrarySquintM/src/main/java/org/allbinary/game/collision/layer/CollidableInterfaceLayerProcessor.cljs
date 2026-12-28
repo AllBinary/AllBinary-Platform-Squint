@@ -40,17 +40,17 @@
 
     
 (defn jm_processAt_3 [this p_allBinaryLayerManager p_layerInterface p_index]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_layerInterface (volatile! p_layerInterface) l_index (volatile! p_index) l_collidableInterfaceCompositeInterface (volatile! nil)]
-        (vreset! l_collidableInterfaceCompositeInterface @l_layerInterface)
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_layerInterface p_layerInterface l_index p_index l_collidableInterfaceCompositeInterface (volatile! nil)]
+        (vreset! l_collidableInterfaceCompositeInterface l_layerInterface)
         (if (JR/invoke (JR/invoke @l_collidableInterfaceCompositeInterface :jm_getCollidableInferface_0) :jm_isCollidable_1 @l_collidableInterfaceCompositeInterface)
             (do
-            (JR/invoke (JR/scall 'AllBinaryCollisionManager :jm_getInstance_0) :jm_process_3 (JR/invoke this :jm_getLayerManager_0) @l_collidableInterfaceCompositeInterface @l_index)))))
+            (JR/invoke (JR/scall 'AllBinaryCollisionManager :jm_getInstance_0) :jm_process_3 (JR/invoke this :jm_getLayerManager_0) @l_collidableInterfaceCompositeInterface l_index)))))
 (JR/signature 'CollidableInterfaceLayerProcessor :jm_processAt_3 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/layer/AllBinaryLayer;I" 'jm_processAt_3)
 
     
 (defn jm_isProcessorLayer_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
-        (if (JR/invoke @l_layerInterface :jm_implmentsCollidableInterface_0)
+  (let [ l_layerInterface p_layerInterface]
+        (if (JR/invoke l_layerInterface :jm_implmentsCollidableInterface_0)
             (do
             true)
             (do

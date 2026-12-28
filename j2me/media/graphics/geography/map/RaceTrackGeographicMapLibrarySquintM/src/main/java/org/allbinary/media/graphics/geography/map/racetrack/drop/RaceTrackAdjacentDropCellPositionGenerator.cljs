@@ -60,13 +60,13 @@
 
     
 (defn jm_getFirstNonRoadAdjacentCellPosition_2 [this p_column p_row]
-  (let [ l_column (volatile! p_column) l_row (volatile! p_row) l_nonRoadGeographicMapCellPosition (volatile! nil) l_geographicMapCellPositionFactory (volatile! nil) l_baseRaceTrackGeographicMap (volatile! nil) l_raceTrackGeographicMapCellTypeFactory (volatile! nil) l_geographicMapCellPosition (volatile! nil) l_raceTrackGeographicMapCellType (volatile! nil) l_index (volatile! nil)]
+  (let [ l_column p_column l_row p_row l_nonRoadGeographicMapCellPosition (volatile! nil) l_geographicMapCellPositionFactory (volatile! nil) l_baseRaceTrackGeographicMap (volatile! nil) l_raceTrackGeographicMapCellTypeFactory (volatile! nil) l_geographicMapCellPosition (volatile! nil) l_raceTrackGeographicMapCellType (volatile! nil) l_index (volatile! nil)]
         (vreset! l_nonRoadGeographicMapCellPosition (JR/sget 'SimpleGeographicMapCellPositionFactory "NULL_GEOGRAPHIC_MAP_CELL_POSITION"))
         (vreset! l_geographicMapCellPositionFactory (JR/invoke (JR/fget this :raceTrackGeographicMap) :jm_getGeographicMapCellPositionFactory_0))
-        (JR/aset* (JR/fget this :surroundingCellPositions) 0 (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 @l_column (int (JR/unchecked-subtract @l_row 1))))
-        (JR/aset* (JR/fget this :surroundingCellPositions) 1 (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 @l_column (int (JR/unchecked-add @l_row 1))))
-        (JR/aset* (JR/fget this :surroundingCellPositions) 2 (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 (int (JR/unchecked-subtract @l_column 1)) @l_row))
-        (JR/aset* (JR/fget this :surroundingCellPositions) 3 (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 (int (JR/unchecked-add @l_column 1)) @l_row))
+        (JR/aset* (JR/fget this :surroundingCellPositions) 0 (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 l_column (int (JR/unchecked-subtract l_row 1))))
+        (JR/aset* (JR/fget this :surroundingCellPositions) 1 (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 l_column (int (JR/unchecked-add l_row 1))))
+        (JR/aset* (JR/fget this :surroundingCellPositions) 2 (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 (int (JR/unchecked-subtract l_column 1)) l_row))
+        (JR/aset* (JR/fget this :surroundingCellPositions) 3 (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 (int (JR/unchecked-add l_column 1)) l_row))
         (vreset! l_baseRaceTrackGeographicMap (JR/fget this :raceTrackGeographicMap))
         (vreset! l_raceTrackGeographicMapCellTypeFactory (JR/invoke @l_baseRaceTrackGeographicMap :jm_getGeographicMapCellTypeFactory_0))
         (vreset! l_geographicMapCellPosition nil)
@@ -84,16 +84,16 @@
 
     
 (defn jm_update_2 [this p_allBinaryGameLayerManager p_geographicMapInterface]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager) l_geographicMapInterface (volatile! p_geographicMapInterface)]
-        (JR/invoke (JR/fget this :hashtable) :jm_put_2 (JR/sget 'AllBinaryGameLayerManager "ID") @l_allBinaryGameLayerManager)
-        (JR/invoke-super 'RaceTrackDropCellPositionGenerator this :jm_update_2 @l_allBinaryGameLayerManager @l_geographicMapInterface)))
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager l_geographicMapInterface p_geographicMapInterface]
+        (JR/invoke (JR/fget this :hashtable) :jm_put_2 (JR/sget 'AllBinaryGameLayerManager "ID") l_allBinaryGameLayerManager)
+        (JR/invoke-super 'RaceTrackDropCellPositionGenerator this :jm_update_2 l_allBinaryGameLayerManager l_geographicMapInterface)))
 (JR/signature 'RaceTrackAdjacentDropCellPositionGenerator :jm_update_2 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_update_2)
 
     
 (defn jm_drop_2 [this p_allBinaryLayerManager p_index]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_index (volatile! p_index) l_geographicMapCellPosition (volatile! nil) l_randomGeographicMapCellPosition (volatile! nil) l_dropCellPositionHistory (volatile! nil) l_direction (volatile! nil) l_objectCanBeNull (volatile! nil) l_point (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_z (volatile! nil) l_layerInterface (volatile! nil) l_baseRaceTrackGeographicMap (volatile! nil) l_list (volatile! nil) l_geographicMapCellType (volatile! nil) l_index2 (volatile! nil)](JR/method
-        (vreset! l_geographicMapCellPosition (JR/invoke (JR/fget this :list) :jm_get_1 @l_index))
-        (vreset! l_randomGeographicMapCellPosition (JR/invoke this :jm_getFirstNonRoadAdjacentCellPosition_2 (JR/invoke @l_geographicMapCellPosition :jm_getColumn_0) (JR/invoke @l_geographicMapCellPosition :jm_getRow_0)))
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_index p_index l_geographicMapCellPosition (volatile! nil) l_randomGeographicMapCellPosition (volatile! nil) l_dropCellPositionHistory (volatile! nil) l_direction (volatile! nil) l_objectCanBeNull (volatile! nil) l_point (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_z (volatile! nil) l_layerInterface (volatile! nil) l_baseRaceTrackGeographicMap (volatile! nil) l_list (volatile! nil) l_geographicMapCellType (volatile! nil) l_index2 (volatile! nil)](JR/method
+        (vreset! l_geographicMapCellPosition (JR/invoke (JR/fget this :list) :jm_get_1 l_index))
+        (vreset! l_randomGeographicMapCellPosition (RaceTrackAdjacentDropCellPositionGenerator/jm_getFirstNonRoadAdjacentCellPosition_2 this (JR/invoke @l_geographicMapCellPosition :jm_getColumn_0) (JR/invoke @l_geographicMapCellPosition :jm_getRow_0)))
         (if (nil? @l_randomGeographicMapCellPosition)
             (do
             (JR/jreturn)))
@@ -126,7 +126,7 @@
                     (do
                     (JR/jreturn)))))
             (JR/invoke @l_dropCellPositionHistory :jm_addAll_2 @l_list @l_layerInterface)
-            (JR/invoke @l_allBinaryLayerManager :jm_append_1 @l_layerInterface))))))
+            (JR/invoke l_allBinaryLayerManager :jm_append_1 @l_layerInterface))))))
 (JR/signature 'RaceTrackAdjacentDropCellPositionGenerator :jm_drop_2 "Lorg/allbinary/layer/AllBinaryLayerManager;I" 'jm_drop_2)
 
 

@@ -40,9 +40,9 @@
 
     
 (defn jm_process_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_layerManager (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_layerManager (volatile! nil)]
         (vreset! l_layerManager (JR/invoke this :jm_getLayerManager_0))
-        (JR/invoke this :jm_processAt_3 @l_allBinaryLayerManager (JR/invoke @l_layerManager :jm_getLayerAt_1 0) 0)))
+        (JR/invoke this :jm_processAt_3 l_allBinaryLayerManager (JR/invoke @l_layerManager :jm_getLayerAt_1 0) 0)))
 (JR/signature 'SingleLayerLayerProcessor :jm_process_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_process_1)
 
 

@@ -38,15 +38,15 @@
 
     
 (defn jm_init_1 [p_inputProcessorArray]
-  (let [this nil l_inputProcessorArray (volatile! p_inputProcessorArray) l_noInputProcessor (volatile! nil) l_total (volatile! nil) l_inputProcessorCanBeNull (volatile! nil) l_index (volatile! nil)]
+  (let [this nil l_inputProcessorArray p_inputProcessorArray l_noInputProcessor (volatile! nil) l_total (volatile! nil) l_inputProcessorCanBeNull (volatile! nil) l_index (volatile! nil)]
         (vreset! l_noInputProcessor (JR/scall 'GameInputProcessor :jm_getInstance_0))
         (vreset! l_total (JR/fget (JR/scall 'InputFactory :jm_getInstance_0) :MAX))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_total) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_inputProcessorCanBeNull (JR/aget* @l_inputProcessorArray @l_index))
+            (vreset! l_inputProcessorCanBeNull (JR/aget* l_inputProcessorArray @l_index))
             (if (nil? @l_inputProcessorCanBeNull)
                 (do
-                (JR/aset* @l_inputProcessorArray @l_index @l_noInputProcessor)))))))
+                (JR/aset* l_inputProcessorArray @l_index @l_noInputProcessor)))))))
 
 
 

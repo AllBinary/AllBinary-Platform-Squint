@@ -57,7 +57,7 @@
 
     
 (defn jm_setDestroyed_1 [this p_destroyed]
-  (let [ l_destroyed (volatile! p_destroyed)]
+  (let [ l_destroyed p_destroyed]
         nil))
 (JR/signature 'DestroyableBaseBehavior :jm_setDestroyed_1 "Z" 'jm_setDestroyed_1)
 

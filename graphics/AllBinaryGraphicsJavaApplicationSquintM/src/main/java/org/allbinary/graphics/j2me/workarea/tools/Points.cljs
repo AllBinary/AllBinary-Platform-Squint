@@ -52,8 +52,8 @@
 
     
 (defn jm_addPoints_1 [this p_vector]
-  (let [ l_vector (volatile! p_vector)]
-        (JR/invoke (JR/fget this :pointVector) :jm_addAll2_1 @l_vector)))
+  (let [ l_vector p_vector]
+        (JR/invoke (JR/fget this :pointVector) :jm_addAll2_1 l_vector)))
 (JR/signature 'Points :jm_addPoints_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_addPoints_1)
 
     

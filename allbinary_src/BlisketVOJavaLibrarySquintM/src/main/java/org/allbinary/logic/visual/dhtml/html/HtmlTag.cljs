@@ -42,8 +42,8 @@
 
     
 (defn jm_addAttribute_2 [this p_key p_value]
-  (let [ l_key (volatile! p_key) l_value (volatile! p_value)]
-        (JR/invoke (JR/fget this :otherAttributes) :jm_put_2 @l_key @l_value)))
+  (let [ l_key p_key l_value p_value]
+        (JR/invoke (JR/fget this :otherAttributes) :jm_put_2 l_key l_value)))
 (JR/signature 'HtmlTag :jm_addAttribute_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_addAttribute_2)
 
 

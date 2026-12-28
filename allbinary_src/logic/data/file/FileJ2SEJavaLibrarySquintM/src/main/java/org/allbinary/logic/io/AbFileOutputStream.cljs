@@ -31,28 +31,28 @@
 
     
 (defn jm_createFromAbFile_1 [p_file]
-  (let [this nil l_file (volatile! p_file)]
-        (AbFileOutputStream/jnew_2 (JR/invoke @l_file :jm_getPath_0) false)))
+  (let [this nil l_file p_file]
+        (AbFileOutputStream/jnew_2 (JR/invoke l_file :jm_getPath_0) false)))
 
     
 (defn jm_createFromAbFileAppend_2 [p_file p_append]
-  (let [this nil l_file (volatile! p_file) l_append (volatile! p_append)]
-        (AbFileOutputStream/jnew_2 (JR/invoke @l_file :jm_getPath_0) @l_append)))
+  (let [this nil l_file p_file l_append p_append]
+        (AbFileOutputStream/jnew_2 (JR/invoke l_file :jm_getPath_0) l_append)))
 
     
 (defn jm_createFromFilePath_1 [p_name]
-  (let [this nil l_name (volatile! p_name)]
-        (AbFileOutputStream/jnew_2 @l_name false)))
+  (let [this nil l_name p_name]
+        (AbFileOutputStream/jnew_2 l_name false)))
 
     
 (defn jm_createFromFilePathAppend_2 [p_name p_append]
-  (let [this nil l_name (volatile! p_name) l_append (volatile! p_append)]
-        (AbFileOutputStream/jnew_2 @l_name @l_append)))
+  (let [this nil l_name p_name l_append p_append]
+        (AbFileOutputStream/jnew_2 l_name l_append)))
 
     
 (defn jinit_2 [this p_name p_append]
-  (let [ l_name (volatile! p_name) l_append (volatile! p_append)]
-        (JR/jsuper-init this 'java.io.FileOutputStream [@l_name @l_append]) (jinitfields this))
+  (let [ l_name p_name l_append p_append]
+        (JR/jsuper-init this 'java.io.FileOutputStream [l_name l_append]) (jinitfields this))
   this)
 
 (defn jnew_2 [p_name p_append ]

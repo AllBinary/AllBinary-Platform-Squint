@@ -46,12 +46,12 @@
 
     
 (defn jinit_4 [this p_before p_width p_height p_after]
-  (let [ l_before (volatile! p_before) l_width (volatile! p_width) l_height (volatile! p_height) l_after (volatile! p_after)]
+  (let [ l_before p_before l_width p_width l_height p_height l_after p_after]
     (HtmlTag/jinit_0 this) (jinitfields this)
-        (JR/fset this :before (JR/new-string @l_before))
-        (JR/fset this :after (JR/new-string @l_after))
-        (JR/fset this :height (JR/new-string @l_height))
-        (JR/fset this :width (JR/new-string @l_width))
+        (JR/fset this :before (JR/new-string l_before))
+        (JR/fset this :after (JR/new-string l_after))
+        (JR/fset this :height (JR/new-string l_height))
+        (JR/fset this :width (JR/new-string l_width))
         (JR/invoke this :jm_addAttribute_2 (JR/fget this :HEIGHT) (JR/fget this :height))
         (JR/invoke this :jm_addAttribute_2 (JR/fget this :WIDTH) (JR/fget this :width)))
   this)
@@ -61,8 +61,8 @@
 
     
 (defn jm_addText_1 [this p_body]
-  (let [ l_body (volatile! p_body)]
-        (JR/fset this :body @l_body)))
+  (let [ l_body p_body]
+        (JR/fset this :body l_body)))
 (JR/signature 'HtmlCell :jm_addText_1 "Ljava/lang/String;" 'jm_addText_1)
 
     

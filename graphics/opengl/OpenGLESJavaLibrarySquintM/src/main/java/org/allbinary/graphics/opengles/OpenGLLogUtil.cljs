@@ -41,8 +41,8 @@
 
     
 (defn jm_logError_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl) l_error (volatile! nil) l_stringBuffer (volatile! nil) l_maxTextureSize (volatile! nil)]
-        (vreset! l_error (JR/invoke @l_gl :jm_glGetError_0))
+  (let [ l_gl p_gl l_error (volatile! nil) l_stringBuffer (volatile! nil) l_maxTextureSize (volatile! nil)]
+        (vreset! l_error (JR/invoke l_gl :jm_glGetError_0))
         (if (not (== @l_error (JR/sget 'GL10 "GL_NO_ERROR")))
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
@@ -52,7 +52,7 @@
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :MAX_TEXTURE))
                 (vreset! l_maxTextureSize (JR/anew "INT" 1 1))
-                (JR/invoke @l_gl :jm_glGetIntegerv_3 (JR/sget 'GL10 "GL_MAX_TEXTURE_SIZE") @l_maxTextureSize 0)
+                (JR/invoke l_gl :jm_glGetIntegerv_3 (JR/sget 'GL10 "GL_MAX_TEXTURE_SIZE") @l_maxTextureSize 0)
                 (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/aget* @l_maxTextureSize 0))))
             (if (== @l_error 1280)
                 (do
@@ -63,8 +63,8 @@
 
     
 (defn jm_logError_2 [this p_gl p_image]
-  (let [ l_gl (volatile! p_gl) l_image (volatile! p_image) l_error (volatile! nil) l_stringBuffer (volatile! nil) l_maxTextureSize (volatile! nil)]
-        (vreset! l_error (JR/invoke @l_gl :jm_glGetError_0))
+  (let [ l_gl p_gl l_image p_image l_error (volatile! nil) l_stringBuffer (volatile! nil) l_maxTextureSize (volatile! nil)]
+        (vreset! l_error (JR/invoke l_gl :jm_glGetError_0))
         (if (not (== @l_error (JR/sget 'GL10 "GL_NO_ERROR")))
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
@@ -74,10 +74,10 @@
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :MAX_TEXTURE))
                 (vreset! l_maxTextureSize (JR/anew "INT" 1 1))
-                (JR/invoke @l_gl :jm_glGetIntegerv_3 (JR/sget 'GL10 "GL_MAX_TEXTURE_SIZE") @l_maxTextureSize 0)
+                (JR/invoke l_gl :jm_glGetIntegerv_3 (JR/sget 'GL10 "GL_MAX_TEXTURE_SIZE") @l_maxTextureSize 0)
                 (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/aget* @l_maxTextureSize 0))))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :IMAGE))
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_image))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_image))
             (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of @l_stringBuffer) this (JR/fget this :LOG_ERROR))))))
 (JR/signature 'OpenGLLogUtil :jm_logError_2 "Ljavax/microedition/khronos/opengles/GL10;Ljavax/microedition/lcdui/Image;" 'jm_logError_2)
 

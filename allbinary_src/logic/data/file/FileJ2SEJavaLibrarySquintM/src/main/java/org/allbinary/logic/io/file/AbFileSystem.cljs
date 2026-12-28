@@ -52,21 +52,21 @@
 
     
 (defn jm_isDirectoryOrFile_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_file (volatile! nil)]
-        (vreset! l_file (JR/jvm-new java.io.File @l_path))
+  (let [ l_path p_path l_file (volatile! nil)]
+        (vreset! l_file (JR/jvm-new java.io.File l_path))
         (or (JR/invoke @l_file :jm_isDirectory_0) (JR/invoke @l_file :jm_isFile_0))))
 (JR/signature 'AbFileSystem :jm_isDirectoryOrFile_1 "Ljava/lang/String;" 'jm_isDirectoryOrFile_1)
 
     
 (defn jm_isDirectory_1 [this p_path]
-  (let [ l_path (volatile! p_path)]
-        (JR/invoke (JR/jvm-new java.io.File @l_path) :jm_isDirectory_0)))
+  (let [ l_path p_path]
+        (JR/invoke (JR/jvm-new java.io.File l_path) :jm_isDirectory_0)))
 (JR/signature 'AbFileSystem :jm_isDirectory_1 "Ljava/lang/String;" 'jm_isDirectory_1)
 
     
 (defn jm_getFilesAsStringArrayForPath_1 [this p_currentDirPath]
-  (let [ l_currentDirPath (volatile! p_currentDirPath) l_file (volatile! nil)]
-        (vreset! l_file (JR/jvm-new java.io.File @l_currentDirPath))
+  (let [ l_currentDirPath p_currentDirPath l_file (volatile! nil)]
+        (vreset! l_file (JR/jvm-new java.io.File l_currentDirPath))
         (if (JR/invoke @l_file :jm_exists_0)
             (do
             (JR/invoke @l_file :jm_list_0))
@@ -76,22 +76,22 @@
 
     
 (defn jm_readAsString_1 [this p_fileName]
-  (let [ l_fileName (volatile! p_fileName) l_bytes (volatile! nil)]
+  (let [ l_fileName p_fileName l_bytes (volatile! nil)]
         (vreset! l_bytes (JR/anew "BYTE" 1 1000000))
-        (JR/invoke this :jm_readAsString_2 @l_fileName @l_bytes)))
+        (JR/invoke this :jm_readAsString_2 l_fileName @l_bytes)))
 (JR/signature 'AbFileSystem :jm_readAsString_1 "Ljava/lang/String;" 'jm_readAsString_1)
 
     
 (defn jm_readAsString_2 [this p_fileName p_bytes]
-  (let [ l_fileName (volatile! p_fileName) l_bytes (volatile! p_bytes) l_closeable (volatile! nil) l_idFile (volatile! nil) l_size (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_fileName p_fileName l_bytes p_bytes l_closeable (volatile! nil) l_idFile (volatile! nil) l_size (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_closeable (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
         (try (do
-            (vreset! l_idFile (JR/jvm-new java.io.FileInputStream @l_fileName))
+            (vreset! l_idFile (JR/jvm-new java.io.FileInputStream l_fileName))
             (vreset! l_closeable @l_idFile)
-            (vreset! l_size (JR/invoke @l_idFile :jm_read_1 @l_bytes))
+            (vreset! l_size (JR/invoke @l_idFile :jm_read_1 l_bytes))
             (if (> @l_size 0)
                 (do
-                (JR/jreturn (JR/new-string @l_bytes 0 @l_size)))))
+                (JR/jreturn (JR/new-string l_bytes 0 @l_size)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "readAsString" @l_e)) :else (throw jt))))
@@ -102,11 +102,11 @@
 
     
 (defn jm_close_1 [this p_closeable]
-  (let [ l_closeable (volatile! p_closeable) l_inputStream (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_closeable p_closeable l_inputStream (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (if (some? @l_closeable)
+            (if (some? l_closeable)
                 (do
-                (vreset! l_inputStream @l_closeable)
+                (vreset! l_inputStream l_closeable)
                 (JR/invoke @l_inputStream :jm_close_0)))
             (JR/jreturn true))
             (catch :default jt (let [je (JR/caught jt)] (cond

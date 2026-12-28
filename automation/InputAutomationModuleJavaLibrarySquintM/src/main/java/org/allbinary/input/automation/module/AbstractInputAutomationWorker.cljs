@@ -27,6 +27,7 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
   (JR/fdefault this :commonStrings nil)
   (JR/fdefault this :index 0)
@@ -36,13 +37,14 @@
   (JR/fdefault this :imageComparisonWorker nil)
   (JR/fdefault this :motionRectanglesWorker nil)
   (JR/fdefault this :captureThread nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
   this)
 
     
 (defn jinit_1 [this p_inputAutomationActionInterface]
-  (let [ l_inputAutomationActionInterface (volatile! p_inputAutomationActionInterface)]
+  (let [ l_inputAutomationActionInterface p_inputAutomationActionInterface]
     nil (jinitfields this)
         nil)
   this)
@@ -52,44 +54,49 @@
 
     
 (defn jm_setThread_1 [this p_thread]
-  (let [ l_thread (volatile! p_thread)]
+  (let [ l_thread p_thread]
         nil))
 (JR/signature 'AbstractInputAutomationWorker :jm_setThread_1 "Ljava/lang/Thread;" 'jm_setThread_1)
 
     
 (defn jm_isRunning_0 [this]
-  (JR/locking this (let []
-        (JR/fget this :running))))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn (JR/fget this :running))))))
 
     
 (defn jm_setRunning_1 [this p_running]
-  (JR/locking this (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running))))
+  (let [ l_running p_running]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/fset this :running l_running))))
 (JR/signature 'AbstractInputAutomationWorker :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_isAnyDataWorkerRunning_0 [this]
-  (JR/locking this (let [](JR/method
-        (if (and (some? (JR/fget this :captureThread)) (or (or (or (JR/invoke (JR/fget this :captureThread) :jm_isAlive_0) (JR/invoke (JR/invoke this :jm_getCaptureWorker_0) :jm_isRunning_0)) (JR/invoke (JR/invoke this :jm_getMotionRectanglesWorker_0) :jm_isRunning_0)) (JR/invoke (JR/invoke this :jm_getImageComparisonWorker_0) :jm_isRunning_0)))
-            (do
-            (JR/jreturn true)))
-        false))))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (if (and (some? (JR/fget this :captureThread)) (or (or (or (JR/invoke (JR/fget this :captureThread) :jm_isAlive_0) (JR/invoke (JR/invoke this :jm_getCaptureWorker_0) :jm_isRunning_0)) (JR/invoke (JR/invoke this :jm_getMotionRectanglesWorker_0) :jm_isRunning_0)) (JR/invoke (JR/invoke this :jm_getImageComparisonWorker_0) :jm_isRunning_0)))
+                (do
+                (JR/jreturn true)))
+            (JR/jreturn false)))))
 
     
 (defn jm_startDataWorkers_0 [this]
-  (JR/locking this (let []
-        (if (not (JR/invoke this :jm_isAnyDataWorkerRunning_0))
-            (do
-            (JR/fset this :captureThread (JR/jvm-new java.lang.Thread (JR/invoke this :jm_getCaptureWorker_0)))
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Starting CaptureWorkers - Need more images - Thread State: ") (JR/s (JR/to-string-of (JR/invoke (JR/fget this :captureThread) :jm_getState_0)))) this "startCaptureWorkers")
-            (JR/invoke (JR/fget this :captureThread) :jm_start_0))))))
+  (let []
+        (JR/locking (JR/fget this :lockObject)
+            (if (not (JR/invoke this :jm_isAnyDataWorkerRunning_0))
+                (do
+                (JR/fset this :captureThread (JR/jvm-new java.lang.Thread (JR/invoke this :jm_getCaptureWorker_0)))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Starting CaptureWorkers - Need more images - Thread State: ") (JR/s (JR/to-string-of (JR/invoke (JR/fget this :captureThread) :jm_getState_0)))) this "startCaptureWorkers")
+                (JR/invoke (JR/fget this :captureThread) :jm_start_0))))))
 
     
 (defn jm_waitForDataWorkers_0 [this]
-  (JR/locking this (let []
-        (JR/jwhile false false (JR/invoke this :jm_isAnyDataWorkerRunning_0)
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Waiting" this (JR/fget (JR/fget this :commonStrings) :RUN))
-            (java.lang.Thread/sleep 250)))))
+  (let []
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jwhile false false (JR/invoke this :jm_isAnyDataWorkerRunning_0)
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Waiting" this (JR/fget (JR/fget this :commonStrings) :RUN))
+                (java.lang.Thread/sleep 250)))))
 
     
 (defn jm_stopDataWorkers_0 [this]
@@ -127,8 +134,8 @@
 
     
 (defn jm_setInputAutomationActionInterface_1 [this p_inputAutomationActionInterface]
-  (let [ l_inputAutomationActionInterface (volatile! p_inputAutomationActionInterface)]
-        (JR/fset this :inputAutomationActionInterface @l_inputAutomationActionInterface)))
+  (let [ l_inputAutomationActionInterface p_inputAutomationActionInterface]
+        (JR/fset this :inputAutomationActionInterface l_inputAutomationActionInterface)))
 (JR/signature 'AbstractInputAutomationWorker :jm_setInputAutomationActionInterface_1 "Lorg/allbinary/input/automation/module/InputAutomationActionInterface;" 'jm_setInputAutomationActionInterface_1)
 
     
@@ -138,8 +145,8 @@
 
     
 (defn jm_setCaptureWorker_1 [this p_captureWorkerInterface]
-  (let [ l_captureWorkerInterface (volatile! p_captureWorkerInterface)]
-        (JR/fset this :captureWorkerInterface @l_captureWorkerInterface)))
+  (let [ l_captureWorkerInterface p_captureWorkerInterface]
+        (JR/fset this :captureWorkerInterface l_captureWorkerInterface)))
 (JR/signature 'AbstractInputAutomationWorker :jm_setCaptureWorker_1 "Lorg/allbinary/input/media/image/capture/CaptureWorkerInterface;" 'jm_setCaptureWorker_1)
 
     
@@ -149,8 +156,8 @@
 
     
 (defn jm_setImageComparisonWorker_1 [this p_imageComparisonWorker]
-  (let [ l_imageComparisonWorker (volatile! p_imageComparisonWorker)]
-        (JR/fset this :imageComparisonWorker @l_imageComparisonWorker)))
+  (let [ l_imageComparisonWorker p_imageComparisonWorker]
+        (JR/fset this :imageComparisonWorker l_imageComparisonWorker)))
 (JR/signature 'AbstractInputAutomationWorker :jm_setImageComparisonWorker_1 "Lorg/allbinary/media/image/comparison/ImageComparisonWorker;" 'jm_setImageComparisonWorker_1)
 
     
@@ -160,8 +167,8 @@
 
     
 (defn jm_setMotionRectanglesWorker_1 [this p_motionRectanglesWorker]
-  (let [ l_motionRectanglesWorker (volatile! p_motionRectanglesWorker)]
-        (JR/fset this :motionRectanglesWorker @l_motionRectanglesWorker)))
+  (let [ l_motionRectanglesWorker p_motionRectanglesWorker]
+        (JR/fset this :motionRectanglesWorker l_motionRectanglesWorker)))
 (JR/signature 'AbstractInputAutomationWorker :jm_setMotionRectanglesWorker_1 "Lorg/allbinary/media/image/comparison/motion/MotionRectanglesWorker;" 'jm_setMotionRectanglesWorker_1)
 
 

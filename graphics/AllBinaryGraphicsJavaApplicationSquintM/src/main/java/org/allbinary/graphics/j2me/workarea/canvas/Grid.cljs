@@ -50,12 +50,12 @@
 
     
 (defn jinit_1 [this p_grid]
-  (let [ l_grid (volatile! p_grid)]
+  (let [ l_grid p_grid]
     nil (jinitfields this)
-        (JR/fset this :grid (JR/fget @l_grid :grid))
-        (JR/invoke this :jm_showGrid_1 (JR/fget @l_grid :isGridOn))
-        (JR/fset this :isGridPossible (JR/fget @l_grid :isGridPossible))
-        (JR/invoke this :jm_setZoom_1 (JR/invoke @l_grid :jm_getZoom_0)))
+        (JR/fset this :grid (JR/fget l_grid :grid))
+        (JR/invoke this :jm_showGrid_1 (JR/fget l_grid :isGridOn))
+        (JR/fset this :isGridPossible (JR/fget l_grid :isGridPossible))
+        (JR/invoke this :jm_setZoom_1 (JR/invoke l_grid :jm_getZoom_0)))
   this)
 
 (defn jnew_1 [p_grid ]
@@ -83,8 +83,8 @@
 
     
 (defn jm_showGrid_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :isGridOn @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :isGridOn l_value)))
 (JR/signature 'Grid :jm_showGrid_1 "Z" 'jm_showGrid_1)
 
     

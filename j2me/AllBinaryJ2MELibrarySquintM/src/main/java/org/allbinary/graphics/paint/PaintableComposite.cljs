@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_paintableArray]
-  (let [ l_paintableArray (volatile! p_paintableArray)]
+  (let [ l_paintableArray p_paintableArray]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :paintableArray @l_paintableArray))
+        (JR/fset this :paintableArray l_paintableArray))
   this)
 
 (defn jnew_1 [p_paintableArray ]
@@ -42,18 +42,18 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_index (volatile! nil)]
         (do (vreset! l_index (int (JR/unchecked-subtract (JR/alen (JR/fget this :paintableArray)) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (JR/invoke (JR/aget* (JR/fget this :paintableArray) @l_index) :jm_paint_1 @l_graphics)))))
+            (JR/invoke (JR/aget* (JR/fget this :paintableArray) @l_index) :jm_paint_1 l_graphics)))))
 (JR/signature 'PaintableComposite :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_index (volatile! nil)]
         (do (vreset! l_index (int (JR/unchecked-subtract (JR/alen (JR/fget this :paintableArray)) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (JR/invoke (JR/aget* (JR/fget this :paintableArray) @l_index) :jm_paintThreed_1 @l_graphics)))))
+            (JR/invoke (JR/aget* (JR/fget this :paintableArray) @l_index) :jm_paintThreed_1 l_graphics)))))
 (JR/signature 'PaintableComposite :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
 

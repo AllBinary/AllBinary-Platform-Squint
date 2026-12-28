@@ -35,8 +35,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (DownloadableInventoryItemView/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (DownloadableInventoryItemView/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -89,7 +89,7 @@
                 (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
                 (vreset! l_size (JR/invoke @l_fileItem :jm_getSize_0))
                 (JR/scall 'HttpFileUploadUtil :jm_log_1 @l_fileItem)
-                (if (JR/eq (JR/invoke this :jm_isValid_2 @l_fileName @l_size) false)
+                (if (JR/eq (UpdateFileValidationView/jm_isValid_2 this @l_fileName @l_size) false)
                     (do
                     (JR/jreturn false))
                     (do
@@ -104,7 +104,7 @@
                 (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
                 (vreset! l_size (JR/invoke @l_fileItem :jm_getSize_0))
                 (JR/scall 'HttpFileUploadUtil :jm_log_1 @l_fileItem)
-                (if (JR/eq (JR/invoke this :jm_isValid_2 @l_fileName @l_size) false)
+                (if (JR/eq (UpdateFileValidationView/jm_isValid_2 this @l_fileName @l_size) false)
                     (do
                     nil)
                     (do
@@ -118,7 +118,7 @@
                 (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
                 (vreset! l_size (JR/invoke @l_fileItem :jm_getSize_0))
                 (JR/scall 'HttpFileUploadUtil :jm_log_1 @l_fileItem)
-                (if (JR/eq (JR/invoke this :jm_isValid_2 @l_fileName @l_size) false)
+                (if (JR/eq (UpdateFileValidationView/jm_isValid_2 this @l_fileName @l_size) false)
                     (do
                     nil)
                     (do
@@ -163,7 +163,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'UpdateFileValidationView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
@@ -206,7 +206,7 @@
                 (vreset! l_fileItem @l_downloadableFileObject)
                 (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
                 (vreset! l_size (JR/invoke @l_fileItem :jm_getSize_0))
-                (JR/invoke this :jm_validationInfo_3 @l_stringBuffer @l_fileName @l_size))
+                (UpdateFileValidationView/jm_validationInfo_3 this @l_stringBuffer @l_fileName @l_size))
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 "Download File Missing")
                 (JR/invoke @l_stringBuffer :jm_append_1 "<br/>")))
@@ -216,7 +216,7 @@
                 (vreset! l_fileItem @l_licenseFileObject)
                 (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
                 (vreset! l_size (JR/invoke @l_fileItem :jm_getSize_0))
-                (JR/invoke this :jm_validationInfo_3 @l_stringBuffer @l_fileName @l_size))
+                (UpdateFileValidationView/jm_validationInfo_3 this @l_stringBuffer @l_fileName @l_size))
                 (do
                 nil))
             (vreset! l_extraFilesObject (JR/invoke (JR/invoke this :jm_getRequestHashMap_0) :jm_get_1 (JR/sget 'DownloadItemData "EXTRA_FILES")))
@@ -225,7 +225,7 @@
                 (vreset! l_fileItem @l_extraFilesObject)
                 (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
                 (vreset! l_size (JR/invoke @l_fileItem :jm_getSize_0))
-                (JR/invoke this :jm_validationInfo_3 @l_stringBuffer @l_fileName @l_size))
+                (UpdateFileValidationView/jm_validationInfo_3 this @l_stringBuffer @l_fileName @l_size))
                 (do
                 nil))
             (if (some? (JR/fget this :downloadableItem))
@@ -249,19 +249,19 @@
 
     
 (defn jm_isValid_2 [this p_fileName p_size]
-  (let [ l_fileName (volatile! p_fileName) l_size (volatile! p_size) l_fileData (volatile! nil) l_stringBuffer (volatile! nil)](JR/method
+  (let [ l_fileName p_fileName l_size p_size l_fileData (volatile! nil) l_stringBuffer (volatile! nil)](JR/method
         (vreset! l_fileData (JR/scall 'FileData :jm_getInstance_0))
-        (if (> @l_size (JR/fget @l_fileData :MINDOWNLOADABLEFILESIZE))
+        (if (> l_size (JR/fget @l_fileData :MINDOWNLOADABLEFILESIZE))
             (do
-            (if (< @l_size (JR/fget @l_fileData :MAXDOWNLOADABLEFILESIZE))
+            (if (< l_size (JR/fget @l_fileData :MAXDOWNLOADABLEFILESIZE))
                 (do
-                (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 @l_fileName (JR/fget @l_fileData :MINLEN) (JR/fget @l_fileData :MAXLEN)))
+                (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 l_fileName (JR/fget @l_fileData :MINLEN) (JR/fget @l_fileData :MAXLEN)))
                     (do
                     (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
                         (do
                         (vreset! l_stringBuffer (StringMaker/jnew_0))
                         (JR/invoke @l_stringBuffer :jm_append_1 "File name is not valid: ")
-                        (JR/invoke @l_stringBuffer :jm_append_1 @l_fileName)
+                        (JR/invoke @l_stringBuffer :jm_append_1 l_fileName)
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :IS_VALID))))
                     (JR/jreturn false))
                     (do
@@ -271,7 +271,7 @@
                     (do
                     (vreset! l_stringBuffer (StringMaker/jnew_0))
                     (JR/invoke @l_stringBuffer :jm_append_1 "File Size To Large: ")
-                    (JR/invoke @l_stringBuffer :jm_appendlong_1 @l_size)
+                    (JR/invoke @l_stringBuffer :jm_appendlong_1 l_size)
                     (JR/invoke @l_stringBuffer :jm_append_1 ">")
                     (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXDOWNLOADABLEFILESIZE))
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :IS_VALID))))
@@ -281,7 +281,7 @@
                 (do
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "File Size To Small: ")
-                (JR/invoke @l_stringBuffer :jm_appendlong_1 @l_size)
+                (JR/invoke @l_stringBuffer :jm_appendlong_1 l_size)
                 (JR/invoke @l_stringBuffer :jm_append_1 ">")
                 (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINDOWNLOADABLEFILESIZE))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :IS_VALID))))
@@ -291,29 +291,29 @@
 
     
 (defn jm_validationInfo_3 [this p_stringBuffer p_fileName p_size]
-  (let [ l_stringBuffer (volatile! p_stringBuffer) l_fileName (volatile! p_fileName) l_size (volatile! p_size) l_fileData (volatile! nil)]
+  (let [ l_stringBuffer p_stringBuffer l_fileName p_fileName l_size p_size l_fileData (volatile! nil)]
         (vreset! l_fileData (JR/scall 'FileData :jm_getInstance_0))
-        (if (> @l_size (JR/fget @l_fileData :MINDOWNLOADABLEFILESIZE))
+        (if (> l_size (JR/fget @l_fileData :MINDOWNLOADABLEFILESIZE))
             (do
-            (if (< @l_size (JR/fget @l_fileData :MAXDOWNLOADABLEFILESIZE))
+            (if (< l_size (JR/fget @l_fileData :MAXDOWNLOADABLEFILESIZE))
                 (do
-                (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 @l_fileName (JR/fget @l_fileData :MINLEN) (JR/fget @l_fileData :MAXLEN)))
+                (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 l_fileName (JR/fget @l_fileData :MINLEN) (JR/fget @l_fileData :MAXLEN)))
                     (do
-                    (JR/invoke @l_stringBuffer :jm_append_1 "File Name must be more than ")
-                    (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINLEN))
-                    (JR/invoke @l_stringBuffer :jm_append_1 " and less than ")
-                    (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXLEN))
-                    (JR/invoke @l_stringBuffer :jm_append_1 " characters in length: ")
-                    (JR/invoke @l_stringBuffer :jm_append_1 @l_fileName)
-                    (JR/invoke @l_stringBuffer :jm_append_1 "<br/>"))
+                    (JR/invoke l_stringBuffer :jm_append_1 "File Name must be more than ")
+                    (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINLEN))
+                    (JR/invoke l_stringBuffer :jm_append_1 " and less than ")
+                    (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXLEN))
+                    (JR/invoke l_stringBuffer :jm_append_1 " characters in length: ")
+                    (JR/invoke l_stringBuffer :jm_append_1 l_fileName)
+                    (JR/invoke l_stringBuffer :jm_append_1 "<br/>"))
                     (do
                     nil)))
                 (do
-                (JR/invoke @l_stringBuffer :jm_append_1 "File Is Not The Right Size. ")
-                (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINDOWNLOADABLEFILESIZE))
-                (JR/invoke @l_stringBuffer :jm_append_1 "< >")
-                (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXDOWNLOADABLEFILESIZE))
-                (JR/invoke @l_stringBuffer :jm_append_1 "<br/>")))))))
+                (JR/invoke l_stringBuffer :jm_append_1 "File Is Not The Right Size. ")
+                (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINDOWNLOADABLEFILESIZE))
+                (JR/invoke l_stringBuffer :jm_append_1 "< >")
+                (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXDOWNLOADABLEFILESIZE))
+                (JR/invoke l_stringBuffer :jm_append_1 "<br/>")))))))
 (JR/signature 'UpdateFileValidationView :jm_validationInfo_3 "Lorg/allbinary/logic/string/StringMaker;Ljava/lang/String;J" 'jm_validationInfo_3)
 
     

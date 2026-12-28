@@ -56,11 +56,11 @@
 
     
 (defn jm_getInstance_2 [this p_abeClientInformation p_storeFrontInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_storeFrontInterface (volatile! p_storeFrontInterface) l_stringBuffer (volatile! nil) l_abPath (volatile! nil) l_transformInfoObjectConfigData (volatile! nil) l_data (volatile! nil) l_document (volatile! nil) l_taxNameNodeList (volatile! nil) l_node (volatile! nil) l_nodeList (volatile! nil) l_classNameNode (volatile! nil) l_className (volatile! nil) l_index (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_storeFrontInterface p_storeFrontInterface l_stringBuffer (volatile! nil) l_abPath (volatile! nil) l_transformInfoObjectConfigData (volatile! nil) l_data (volatile! nil) l_document (volatile! nil) l_taxNameNodeList (volatile! nil) l_node (volatile! nil) l_nodeList (volatile! nil) l_classNameNode (volatile! nil) l_className (volatile! nil) l_index (volatile! nil)](JR/method
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'URLGLOBALS :jm_getMainPath_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'FREEBLISKET_PATH_GLOBALS :jm_getInstance_0) :XSLPATH))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_storeFrontInterface :jm_getName_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_storeFrontInterface :jm_getName_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
         (JR/invoke @l_stringBuffer :jm_append_1 "generic")
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
@@ -81,7 +81,7 @@
                 (if (some? @l_classNameNode)
                     (do
                     (vreset! l_className (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_classNameNode))
-                    (JR/jreturn (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_2 @l_abeClientInformation @l_className)))
+                    (JR/jreturn (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_2 l_abeClientInformation @l_className)))
                     (do
                     (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAX))
                         (do

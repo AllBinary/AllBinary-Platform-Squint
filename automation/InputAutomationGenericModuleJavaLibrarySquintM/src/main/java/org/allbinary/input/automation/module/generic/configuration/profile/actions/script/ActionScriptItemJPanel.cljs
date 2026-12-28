@@ -38,7 +38,7 @@
 (defn jinit_0 [this]
   (let []
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0))
+        (ActionScriptItemJPanel/jm_initComponents_0 this))
   this)
 
 (defn jnew_0 []
@@ -51,8 +51,8 @@
 
     
 (defn jm_setNewActionScriptInputJPanel_1 [this p_newActionScriptInputJPanel]
-  (let [ l_newActionScriptInputJPanel (volatile! p_newActionScriptInputJPanel)]
-        (JR/fset this :newActionScriptInputJPanel @l_newActionScriptInputJPanel)))
+  (let [ l_newActionScriptInputJPanel p_newActionScriptInputJPanel]
+        (JR/fset this :newActionScriptInputJPanel l_newActionScriptInputJPanel)))
 (JR/signature 'ActionScriptItemJPanel :jm_setNewActionScriptInputJPanel_1 "Ljavax/swing/JPanel;" 'jm_setNewActionScriptInputJPanel_1)
 
     
@@ -62,8 +62,8 @@
 
     
 (defn jm_setRemoveJPanel_1 [this p_removeJPanel]
-  (let [ l_removeJPanel (volatile! p_removeJPanel)]
-        (JR/fset this :removeJPanel @l_removeJPanel)))
+  (let [ l_removeJPanel p_removeJPanel]
+        (JR/fset this :removeJPanel l_removeJPanel)))
 (JR/signature 'ActionScriptItemJPanel :jm_setRemoveJPanel_1 "Ljavax/swing/JPanel;" 'jm_setRemoveJPanel_1)
 
     
@@ -73,8 +73,8 @@
 
     
 (defn jm_setScriptItemJPanel_1 [this p_scriptItemJPanel]
-  (let [ l_scriptItemJPanel (volatile! p_scriptItemJPanel)]
-        (JR/fset this :scriptItemJPanel @l_scriptItemJPanel)))
+  (let [ l_scriptItemJPanel p_scriptItemJPanel]
+        (JR/fset this :scriptItemJPanel l_scriptItemJPanel)))
 (JR/signature 'ActionScriptItemJPanel :jm_setScriptItemJPanel_1 "Ljavax/swing/JPanel;" 'jm_setScriptItemJPanel_1)
 
     
@@ -84,8 +84,8 @@
 
     
 (defn jm_setNewActionScriptConditionJPanel_1 [this p_newActionScriptConditionJPanel]
-  (let [ l_newActionScriptConditionJPanel (volatile! p_newActionScriptConditionJPanel)]
-        (JR/fset this :newActionScriptConditionJPanel @l_newActionScriptConditionJPanel)))
+  (let [ l_newActionScriptConditionJPanel p_newActionScriptConditionJPanel]
+        (JR/fset this :newActionScriptConditionJPanel l_newActionScriptConditionJPanel)))
 (JR/signature 'ActionScriptItemJPanel :jm_setNewActionScriptConditionJPanel_1 "Ljavax/swing/JPanel;" 'jm_setNewActionScriptConditionJPanel_1)
 
     
@@ -95,8 +95,8 @@
 
     
 (defn jm_setChildActionScriptConditionJPanel_1 [this p_childActionScriptConditionJPanel]
-  (let [ l_childActionScriptConditionJPanel (volatile! p_childActionScriptConditionJPanel)]
-        (JR/fset this :childActionScriptConditionJPanel @l_childActionScriptConditionJPanel)))
+  (let [ l_childActionScriptConditionJPanel p_childActionScriptConditionJPanel]
+        (JR/fset this :childActionScriptConditionJPanel l_childActionScriptConditionJPanel)))
 (JR/signature 'ActionScriptItemJPanel :jm_setChildActionScriptConditionJPanel_1 "Ljavax/swing/JPanel;" 'jm_setChildActionScriptConditionJPanel_1)
 
     

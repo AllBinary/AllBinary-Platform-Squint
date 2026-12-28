@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_emailServerConfigurationInterface]
-  (let [ l_emailServerConfigurationInterface (volatile! p_emailServerConfigurationInterface)]
+  (let [ l_emailServerConfigurationInterface p_emailServerConfigurationInterface]
     nil (jinitfields this)
-        (JR/fset this :emailServerConfigurationInterface @l_emailServerConfigurationInterface))
+        (JR/fset this :emailServerConfigurationInterface l_emailServerConfigurationInterface))
   this)
 
 (defn jnew_1 [p_emailServerConfigurationInterface ]

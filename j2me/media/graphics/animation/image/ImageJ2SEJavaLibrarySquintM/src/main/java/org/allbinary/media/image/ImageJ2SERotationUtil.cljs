@@ -56,61 +56,61 @@
 
     
 (defn jm_getRotatedImage_2 [this p_bufferedImage p_totalAngle]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_totalAngle (volatile! p_totalAngle)]
-        (JR/invoke this :jm_getRotatedImageRadians_2 @l_bufferedImage (/ (double (* (JR/fget this :TWO_PIE) (double (JR/c2i @l_totalAngle)))) 360.0))))
+  (let [ l_bufferedImage p_bufferedImage l_totalAngle p_totalAngle]
+        (JR/invoke this :jm_getRotatedImageRadians_2 l_bufferedImage (/ (double (* (JR/fget this :TWO_PIE) (double (JR/c2i l_totalAngle)))) 360.0))))
 (JR/signature 'ImageJ2SERotationUtil :jm_getRotatedImage_2 "Ljava/awt/Image;I" 'jm_getRotatedImage_2)
 
     
 (defn jm_getRotatedImageRadians_2 [this p_bufferedImage p_radians]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_radians (volatile! p_radians) l_newBufferedImage (volatile! nil)]
-        (vreset! l_newBufferedImage (JR/invoke (JR/fget this :imageUtil) :jm_create_2 (JR/invoke @l_bufferedImage :jm_getWidth_1 nil) (JR/invoke @l_bufferedImage :jm_getHeight_1 nil)))
-        (JR/invoke this :jm_drawRotatedImageRadians_4 @l_bufferedImage @l_newBufferedImage (JR/invoke @l_newBufferedImage :jm_createGraphics_0) @l_radians)))
+  (let [ l_bufferedImage p_bufferedImage l_radians p_radians l_newBufferedImage (volatile! nil)]
+        (vreset! l_newBufferedImage (JR/invoke (JR/fget this :imageUtil) :jm_create_2 (JR/invoke l_bufferedImage :jm_getWidth_1 nil) (JR/invoke l_bufferedImage :jm_getHeight_1 nil)))
+        (ImageJ2SERotationUtil/jm_drawRotatedImageRadians_4 this l_bufferedImage @l_newBufferedImage (JR/invoke @l_newBufferedImage :jm_createGraphics_0) l_radians)))
 (JR/signature 'ImageJ2SERotationUtil :jm_getRotatedImageRadians_2 "Ljava/awt/Image;D" 'jm_getRotatedImageRadians_2)
 
     
 (defn jm_drawRotatedImageRadians_4 [this p_bufferedImage p_newBufferedImage p_g p_radians]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_newBufferedImage (volatile! p_newBufferedImage) l_g (volatile! p_g) l_radians (volatile! p_radians)]
-        (JR/invoke @l_g :jm_rotate_3 @l_radians (JR/div (JR/invoke @l_newBufferedImage :jm_getWidth_1 nil) 2) (JR/div (JR/invoke @l_newBufferedImage :jm_getHeight_1 nil) 2))
-        (JR/invoke @l_g :jm_drawImage_6 @l_bufferedImage 0 0 (JR/invoke @l_bufferedImage :jm_getWidth_1 nil) (JR/invoke @l_bufferedImage :jm_getHeight_1 nil) nil)
-        (JR/invoke @l_g :jm_dispose_0)
-        @l_newBufferedImage))
+  (let [ l_bufferedImage p_bufferedImage l_newBufferedImage p_newBufferedImage l_g p_g l_radians p_radians]
+        (JR/invoke l_g :jm_rotate_3 l_radians (JR/div (JR/invoke l_newBufferedImage :jm_getWidth_1 nil) 2) (JR/div (JR/invoke l_newBufferedImage :jm_getHeight_1 nil) 2))
+        (JR/invoke l_g :jm_drawImage_6 l_bufferedImage 0 0 (JR/invoke l_bufferedImage :jm_getWidth_1 nil) (JR/invoke l_bufferedImage :jm_getHeight_1 nil) nil)
+        (JR/invoke l_g :jm_dispose_0)
+        l_newBufferedImage))
 (JR/signature 'ImageJ2SERotationUtil :jm_drawRotatedImageRadians_4 "Ljava/awt/Image;Ljava/awt/image/BufferedImage;Ljava/awt/Graphics2D;D" 'jm_drawRotatedImageRadians_4)
 
     
 (defn jm_rotateImage_3 [this p_bufferedImage p_newBufferedImage p_totalAngle]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_newBufferedImage (volatile! p_newBufferedImage) l_totalAngle (volatile! p_totalAngle) l_g (volatile! nil)]
-        (vreset! l_g (JR/invoke @l_newBufferedImage :jm_createGraphics_0))
+  (let [ l_bufferedImage p_bufferedImage l_newBufferedImage p_newBufferedImage l_totalAngle p_totalAngle l_g (volatile! nil)]
+        (vreset! l_g (JR/invoke l_newBufferedImage :jm_createGraphics_0))
         (JR/invoke @l_g :jm_setBackground_1 (JR/fget (JR/fget this :imageJ2SEUtil) :TRANSPARENT_COLOR))
-        (JR/invoke @l_g :jm_clearRect_4 0 0 (JR/invoke @l_newBufferedImage :jm_getWidth_0) (JR/invoke @l_newBufferedImage :jm_getHeight_0))
-        (JR/invoke this :jm_drawRotatedImageRadians_4 @l_bufferedImage @l_newBufferedImage @l_g (/ (double (* (JR/fget this :TWO_PIE) (double (JR/c2i @l_totalAngle)))) 360.0))))
+        (JR/invoke @l_g :jm_clearRect_4 0 0 (JR/invoke l_newBufferedImage :jm_getWidth_0) (JR/invoke l_newBufferedImage :jm_getHeight_0))
+        (ImageJ2SERotationUtil/jm_drawRotatedImageRadians_4 this l_bufferedImage l_newBufferedImage @l_g (/ (double (* (JR/fget this :TWO_PIE) (double (JR/c2i l_totalAngle)))) 360.0))))
 (JR/signature 'ImageJ2SERotationUtil :jm_rotateImage_3 "Ljava/awt/Image;Ljava/awt/image/BufferedImage;I" 'jm_rotateImage_3)
 
     
 (defn jm_createRotatedImage_3 [this p_bufferedImage p_newBufferedImage p_totalAngle]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_newBufferedImage (volatile! p_newBufferedImage) l_totalAngle (volatile! p_totalAngle) l_g (volatile! nil)]
-        (vreset! l_g (JR/invoke @l_newBufferedImage :jm_createGraphics_0))
-        (JR/invoke this :jm_drawRotatedImageRadians_4 @l_bufferedImage @l_newBufferedImage @l_g (/ (double (* (JR/fget this :TWO_PIE) (double (JR/c2i @l_totalAngle)))) 360.0))))
+  (let [ l_bufferedImage p_bufferedImage l_newBufferedImage p_newBufferedImage l_totalAngle p_totalAngle l_g (volatile! nil)]
+        (vreset! l_g (JR/invoke l_newBufferedImage :jm_createGraphics_0))
+        (ImageJ2SERotationUtil/jm_drawRotatedImageRadians_4 this l_bufferedImage l_newBufferedImage @l_g (/ (double (* (JR/fget this :TWO_PIE) (double (JR/c2i l_totalAngle)))) 360.0))))
 (JR/signature 'ImageJ2SERotationUtil :jm_createRotatedImage_3 "Ljava/awt/Image;Ljava/awt/image/BufferedImage;I" 'jm_createRotatedImage_3)
 
     
 (defn jm_getRotatedImages_3 [this p_bufferedImage p_numberOfFrames p_totalAngle]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_numberOfFrames (volatile! p_numberOfFrames) l_totalAngle (volatile! p_totalAngle) l_bufferedImageArray (volatile! nil) l_arc (volatile! nil) l_size (volatile! nil) l_radians (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_bufferedImageArray (JR/anew "Object" 1 @l_numberOfFrames))
-        (vreset! l_arc (/ (double (* (JR/fget this :TWO_PIE) (double (JR/c2i @l_totalAngle)))) 360.0))
+  (let [ l_bufferedImage p_bufferedImage l_numberOfFrames p_numberOfFrames l_totalAngle p_totalAngle l_bufferedImageArray (volatile! nil) l_arc (volatile! nil) l_size (volatile! nil) l_radians (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_bufferedImageArray (JR/anew "Object" 1 l_numberOfFrames))
+        (vreset! l_arc (/ (double (* (JR/fget this :TWO_PIE) (double (JR/c2i l_totalAngle)))) 360.0))
         (vreset! l_size (JR/alen @l_bufferedImageArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_radians (* (/ (double @l_arc) (double (JR/c2i @l_size))) (double (JR/c2i @l_index))))
-            (JR/aset* @l_bufferedImageArray @l_index (JR/invoke this :jm_getRotatedImageRadians_2 @l_bufferedImage @l_radians))))
+            (JR/aset* @l_bufferedImageArray @l_index (JR/invoke this :jm_getRotatedImageRadians_2 l_bufferedImage @l_radians))))
         @l_bufferedImageArray))
 (JR/signature 'ImageJ2SERotationUtil :jm_getRotatedImages_3 "Ljava/awt/Image;II" 'jm_getRotatedImages_3)
 
     
 (defn jm_createSpriteImage_1 [this p_bufferedImageArray]
-  (let [ l_bufferedImageArray (volatile! p_bufferedImageArray) l_columns (volatile! nil) l_rows (volatile! nil) l_size (volatile! nil) l_firstBufferedImage (volatile! nil) l_bufferedImage (volatile! nil) l_g (volatile! nil) l_columnIndex (volatile! nil) l_rowIndex (volatile! nil) l_nextBufferedImage (volatile! nil) l_index (volatile! nil)]
+  (let [ l_bufferedImageArray p_bufferedImageArray l_columns (volatile! nil) l_rows (volatile! nil) l_size (volatile! nil) l_firstBufferedImage (volatile! nil) l_bufferedImage (volatile! nil) l_g (volatile! nil) l_columnIndex (volatile! nil) l_rowIndex (volatile! nil) l_nextBufferedImage (volatile! nil) l_index (volatile! nil)]
         (vreset! l_columns 9)
         (vreset! l_rows 0)
-        (vreset! l_size (JR/alen @l_bufferedImageArray))
+        (vreset! l_size (JR/alen l_bufferedImageArray))
         (if (< @l_size @l_columns)
             (do
             (vreset! l_columns @l_size)))
@@ -118,7 +118,7 @@
         (if (not (== (rem @l_size @l_columns) 0))
             (do
             (JR/vinc l_rows 1 :int false)))
-        (vreset! l_firstBufferedImage (JR/aget* @l_bufferedImageArray 0))
+        (vreset! l_firstBufferedImage (JR/aget* l_bufferedImageArray 0))
         (vreset! l_bufferedImage (JR/invoke (JR/fget this :imageUtil) :jm_create_2 (* (JR/invoke @l_firstBufferedImage :jm_getWidth_1 nil) @l_columns) (* (JR/invoke @l_firstBufferedImage :jm_getHeight_1 nil) @l_rows)))
         (vreset! l_g (JR/invoke @l_bufferedImage :jm_createGraphics_0))
         (vreset! l_columnIndex 0)
@@ -130,7 +130,7 @@
                 (do
                 (JR/vinc l_rowIndex 1 :int false)
                 (vreset! l_columnIndex 0)))
-            (vreset! l_nextBufferedImage (JR/aget* @l_bufferedImageArray @l_index))
+            (vreset! l_nextBufferedImage (JR/aget* l_bufferedImageArray @l_index))
             (JR/invoke @l_g :jm_drawImage_6 @l_nextBufferedImage (* (JR/invoke @l_nextBufferedImage :jm_getWidth_1 nil) @l_columnIndex) (* (JR/invoke @l_nextBufferedImage :jm_getHeight_1 nil) @l_rowIndex) (JR/invoke @l_nextBufferedImage :jm_getWidth_1 nil) (JR/invoke @l_nextBufferedImage :jm_getHeight_1 nil) nil)
             (JR/vinc l_columnIndex 1 :int false)))
         (JR/invoke @l_g :jm_dispose_0)

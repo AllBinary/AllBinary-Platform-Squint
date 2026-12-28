@@ -38,13 +38,13 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (Table/jinit_0 this) (jinitfields this)
-        (JR/fset this :hashMap @l_hashMap)
-        (JR/fset this :pageContext @l_pageContext)
-        (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0))
+        (JR/fset this :hashMap l_hashMap)
+        (JR/fset this :pageContext l_pageContext)
+        (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0))
         (JR/fset this :path (str (JR/s (JR/scall 'URLGLOBALS :jm_getMainPath_0)) (JR/s (JR/fget (JR/scall 'FREEBLISKET_PATH_GLOBALS :jm_getInstance_0) :XSLPATH))))
-        (JR/fset this :portion (Portion/jnew_1 @l_hashMap)))
+        (JR/fset this :portion (Portion/jnew_1 l_hashMap)))
   this)
 
 (defn jnew_2 [p_hashMap p_pageContext ]

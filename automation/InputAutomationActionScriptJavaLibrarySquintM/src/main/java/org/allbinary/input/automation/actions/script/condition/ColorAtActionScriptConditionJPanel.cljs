@@ -58,12 +58,12 @@
 
     
 (defn jinit_1 [this p_colorAtActionScriptConditionInterface]
-  (let [ l_colorAtActionScriptConditionInterface (volatile! p_colorAtActionScriptConditionInterface)]
+  (let [ l_colorAtActionScriptConditionInterface p_colorAtActionScriptConditionInterface]
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_initComponents_0)
-        (JR/fset this :colorAtActionScriptConditionInterface @l_colorAtActionScriptConditionInterface)
-        (JR/invoke this :jm_set_0))
+        (ColorAtActionScriptConditionJPanel/jm_initComponents_0 this)
+        (JR/fset this :colorAtActionScriptConditionInterface l_colorAtActionScriptConditionInterface)
+        (ColorAtActionScriptConditionJPanel/jm_set_0 this))
   this)
 
 (defn jnew_1 [p_colorAtActionScriptConditionInterface ]
@@ -110,8 +110,8 @@
 
     
 (defn jm_setColorAtXJTextField_1 [this p_colorAtXJTextField]
-  (let [ l_colorAtXJTextField (volatile! p_colorAtXJTextField)]
-        (JR/fset this :colorAtXJTextField @l_colorAtXJTextField)))
+  (let [ l_colorAtXJTextField p_colorAtXJTextField]
+        (JR/fset this :colorAtXJTextField l_colorAtXJTextField)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setColorAtXJTextField_1 "Ljavax/swing/JTextField;" 'jm_setColorAtXJTextField_1)
 
     
@@ -121,8 +121,8 @@
 
     
 (defn jm_setColorAtYJTextField_1 [this p_colorAtYJTextField]
-  (let [ l_colorAtYJTextField (volatile! p_colorAtYJTextField)]
-        (JR/fset this :colorAtYJTextField @l_colorAtYJTextField)))
+  (let [ l_colorAtYJTextField p_colorAtYJTextField]
+        (JR/fset this :colorAtYJTextField l_colorAtYJTextField)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setColorAtYJTextField_1 "Ljavax/swing/JTextField;" 'jm_setColorAtYJTextField_1)
 
     
@@ -132,8 +132,8 @@
 
     
 (defn jm_setMaxBlueJTextField_1 [this p_maxBlueJTextField]
-  (let [ l_maxBlueJTextField (volatile! p_maxBlueJTextField)]
-        (JR/fset this :maxBlueJTextField @l_maxBlueJTextField)))
+  (let [ l_maxBlueJTextField p_maxBlueJTextField]
+        (JR/fset this :maxBlueJTextField l_maxBlueJTextField)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setMaxBlueJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMaxBlueJTextField_1)
 
     
@@ -143,8 +143,8 @@
 
     
 (defn jm_setMaxGreenJTextField_1 [this p_maxGreenJTextField]
-  (let [ l_maxGreenJTextField (volatile! p_maxGreenJTextField)]
-        (JR/fset this :maxGreenJTextField @l_maxGreenJTextField)))
+  (let [ l_maxGreenJTextField p_maxGreenJTextField]
+        (JR/fset this :maxGreenJTextField l_maxGreenJTextField)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setMaxGreenJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMaxGreenJTextField_1)
 
     
@@ -154,8 +154,8 @@
 
     
 (defn jm_setMaxRedJTextField_1 [this p_maxRedJTextField]
-  (let [ l_maxRedJTextField (volatile! p_maxRedJTextField)]
-        (JR/fset this :maxRedJTextField @l_maxRedJTextField)))
+  (let [ l_maxRedJTextField p_maxRedJTextField]
+        (JR/fset this :maxRedJTextField l_maxRedJTextField)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setMaxRedJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMaxRedJTextField_1)
 
     
@@ -165,8 +165,8 @@
 
     
 (defn jm_setMinBlueJTextField_1 [this p_minBlueJTextField]
-  (let [ l_minBlueJTextField (volatile! p_minBlueJTextField)]
-        (JR/fset this :minBlueJTextField @l_minBlueJTextField)))
+  (let [ l_minBlueJTextField p_minBlueJTextField]
+        (JR/fset this :minBlueJTextField l_minBlueJTextField)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setMinBlueJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMinBlueJTextField_1)
 
     
@@ -176,8 +176,8 @@
 
     
 (defn jm_setMinGreenJTextField_1 [this p_minGreenJTextField]
-  (let [ l_minGreenJTextField (volatile! p_minGreenJTextField)]
-        (JR/fset this :minGreenJTextField @l_minGreenJTextField)))
+  (let [ l_minGreenJTextField p_minGreenJTextField]
+        (JR/fset this :minGreenJTextField l_minGreenJTextField)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setMinGreenJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMinGreenJTextField_1)
 
     
@@ -187,8 +187,8 @@
 
     
 (defn jm_setMinRedJTextField_1 [this p_minRedJTextField]
-  (let [ l_minRedJTextField (volatile! p_minRedJTextField)]
-        (JR/fset this :minRedJTextField @l_minRedJTextField)))
+  (let [ l_minRedJTextField p_minRedJTextField]
+        (JR/fset this :minRedJTextField l_minRedJTextField)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setMinRedJTextField_1 "Ljavax/swing/JTextField;" 'jm_setMinRedJTextField_1)
 
     
@@ -198,8 +198,8 @@
 
     
 (defn jm_setYJLabel_1 [this p_yJLabel]
-  (let [ l_yJLabel (volatile! p_yJLabel)]
-        (JR/fset this :yJLabel @l_yJLabel)))
+  (let [ l_yJLabel p_yJLabel]
+        (JR/fset this :yJLabel l_yJLabel)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setYJLabel_1 "Ljavax/swing/JLabel;" 'jm_setYJLabel_1)
 
     
@@ -209,8 +209,8 @@
 
     
 (defn jm_setColorAtActionJDialog_1 [this p_colorAtActionJDialog]
-  (let [ l_colorAtActionJDialog (volatile! p_colorAtActionJDialog)]
-        (JR/fset this :colorAtActionJDialog @l_colorAtActionJDialog)))
+  (let [ l_colorAtActionJDialog p_colorAtActionJDialog]
+        (JR/fset this :colorAtActionJDialog l_colorAtActionJDialog)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_setColorAtActionJDialog_1 "Ljavax/swing/JDialog;" 'jm_setColorAtActionJDialog_1)
 
     
@@ -250,18 +250,18 @@
         (JR/invoke (JR/fget this :greenJLabel) :jm_setText_1 "Green:")
         (JR/invoke (JR/fget this :blueJLabel) :jm_setText_1 "Blue:")
         (JR/invoke (JR/fget this :okJButton) :jm_setText_1 "OK")
-        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_okJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_okJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (vreset! l_colorAtActionJDialogLayout (JR/jvm-new javax.swing.GroupLayout (JR/invoke (JR/fget this :colorAtActionJDialog) :jm_getContentPane_0)))
         (JR/invoke (JR/invoke (JR/fget this :colorAtActionJDialog) :jm_getContentPane_0) :jm_setLayout_1 @l_colorAtActionJDialogLayout)
         (JR/invoke @l_colorAtActionJDialogLayout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addContainerGap_0) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/TRAILING) :jm_addComponent_1 (JR/fget this :okJButton)) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_2 javax.swing.GroupLayout$Alignment/LEADING false) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addComponent_1 (JR/fget this :blueJLabel)) :jm_addComponent_1 (JR/fget this :greenJLabel)) :jm_addComponent_1 (JR/fget this :redJLabel)) :jm_addComponent_1 (JR/fget this :colorRangeJLabel))) :jm_addGap_3 29 29 29)) :jm_addGroup_2 javax.swing.GroupLayout$Alignment/TRAILING (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addComponent_1 (JR/fget this :locationJLabel)) :jm_addPreferredGap_3 javax.swing.LayoutStyle$ComponentPlacement/RELATED javax.swing.GroupLayout/DEFAULT_SIZE java.lang.Short/MAX_VALUE) :jm_addComponent_1 (JR/fget this :xJLabel)) :jm_addGap_3 18 18 18))) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addComponent_4 (JR/fget this :minBlueJTextField) javax.swing.GroupLayout/DEFAULT_SIZE 40 java.lang.Short/MAX_VALUE) :jm_addComponent_4 (JR/fget this :minGreenJTextField) javax.swing.GroupLayout/DEFAULT_SIZE 40 java.lang.Short/MAX_VALUE) :jm_addComponent_5 (JR/fget this :minJLabel) javax.swing.GroupLayout$Alignment/TRAILING javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/DEFAULT_SIZE java.lang.Short/MAX_VALUE) :jm_addComponent_4 (JR/fget this :minRedJTextField) javax.swing.GroupLayout/DEFAULT_SIZE 40 java.lang.Short/MAX_VALUE) :jm_addComponent_4 (JR/fget this :colorAtXJTextField) javax.swing.GroupLayout/DEFAULT_SIZE 40 java.lang.Short/MAX_VALUE)) :jm_addGap_3 16 16 16))) :jm_addGap_3 6 6 6) :jm_addComponent_1 (JR/fget this :yJLabel)) :jm_addGap_3 24 24 24) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/TRAILING) :jm_addComponent_5 (JR/fget this :maxJLabel) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/DEFAULT_SIZE java.lang.Short/MAX_VALUE) :jm_addGroup_2 javax.swing.GroupLayout$Alignment/LEADING (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addGap_3 1 1 1) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_2 javax.swing.GroupLayout$Alignment/LEADING false) :jm_addComponent_2 (JR/fget this :maxBlueJTextField) javax.swing.GroupLayout$Alignment/TRAILING) :jm_addComponent_5 (JR/fget this :maxRedJTextField) javax.swing.GroupLayout$Alignment/TRAILING javax.swing.GroupLayout/DEFAULT_SIZE 43 java.lang.Short/MAX_VALUE) :jm_addComponent_5 (JR/fget this :maxGreenJTextField) javax.swing.GroupLayout$Alignment/TRAILING javax.swing.GroupLayout/PREFERRED_SIZE 43 javax.swing.GroupLayout/PREFERRED_SIZE))) :jm_addComponent_5 (JR/fget this :colorAtYJTextField) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE 44 java.lang.Short/MAX_VALUE)) :jm_addGap_3 22 22 22)) :jm_addGroup_2 javax.swing.GroupLayout$Alignment/TRAILING (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addComponent_1 (JR/fget this :titleJLabel)) :jm_addGap_3 33 33 33)))))
         (JR/invoke @l_colorAtActionJDialogLayout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addContainerGap_0) :jm_addComponent_1 (JR/fget this :titleJLabel)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addGap_3 15 15 15) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_1 (JR/fget this :xJLabel)) :jm_addComponent_1 (JR/fget this :locationJLabel)) :jm_addComponent_4 (JR/fget this :colorAtXJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE) :jm_addComponent_1 (JR/fget this :yJLabel))) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_1 (JR/fget this :minJLabel)) :jm_addComponent_1 (JR/fget this :colorRangeJLabel))) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_4 (JR/fget this :minRedJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE) :jm_addComponent_1 (JR/fget this :redJLabel))) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_1 (JR/fget this :greenJLabel)) :jm_addComponent_4 (JR/fget this :minGreenJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/BASELINE) :jm_addComponent_1 (JR/fget this :blueJLabel)) :jm_addComponent_4 (JR/fget this :minBlueJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE)) :jm_addPreferredGap_3 javax.swing.LayoutStyle$ComponentPlacement/RELATED 17 java.lang.Short/MAX_VALUE) :jm_addComponent_1 (JR/fget this :okJButton))) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_colorAtActionJDialogLayout :jm_createSequentialGroup_0) :jm_addGap_3 14 14 14) :jm_addComponent_4 (JR/fget this :colorAtYJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addComponent_1 (JR/fget this :maxJLabel)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addComponent_4 (JR/fget this :maxRedJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addComponent_4 (JR/fget this :maxGreenJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addComponent_4 (JR/fget this :maxBlueJTextField) javax.swing.GroupLayout/PREFERRED_SIZE javax.swing.GroupLayout/DEFAULT_SIZE javax.swing.GroupLayout/PREFERRED_SIZE))) :jm_addContainerGap_0)))
         (JR/invoke this :jm_setPreferredSize_1 (JR/jvm-new java.awt.Dimension 100 0))
         (JR/invoke (JR/fget this :colorAtActionJButton) :jm_setText_1 "Edit")
-        (JR/invoke (JR/fget this :colorAtActionJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_colorAtActionJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :colorAtActionJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_colorAtActionJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel1) :jm_setText_1 "Color At:")
         (vreset! l_layout (JR/jvm-new javax.swing.GroupLayout this))
         (JR/invoke this :jm_setLayout_1 @l_layout)
@@ -270,14 +270,14 @@
 
     
 (defn jm_okJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_update_0)
+  (let [ l_evt p_evt]
+        (ColorAtActionScriptConditionJPanel/jm_update_0 this)
         (JR/invoke (JR/invoke this :jm_getColorAtActionJDialog_0) :jm_setVisible_1 false)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_okJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_okJButtonActionPerformed_1)
 
     
 (defn jm_colorAtActionJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/invoke this :jm_getColorAtActionJDialog_0) :jm_setVisible_1 true)))
 (JR/signature 'ColorAtActionScriptConditionJPanel :jm_colorAtActionJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_colorAtActionJButtonActionPerformed_1)
 

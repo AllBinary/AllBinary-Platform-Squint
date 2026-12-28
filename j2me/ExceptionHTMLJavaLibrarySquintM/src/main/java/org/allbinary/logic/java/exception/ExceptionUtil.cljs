@@ -57,8 +57,10 @@
 
     
 (defn jm_getStackTrace_1 [this p_e]
-  (let [ l_e (volatile! p_e)]
-        (JR/invoke @l_e :jm_printStackTrace_0)
+  (let [ l_e p_e]
+        (if (some? l_e)
+            (do
+            (JR/invoke l_e :jm_printStackTrace_0)))
         (JR/fget this :NONE)))
 (JR/signature 'ExceptionUtil :jm_getStackTrace_1 "Ljava/lang/Throwable;" 'jm_getStackTrace_1)
 

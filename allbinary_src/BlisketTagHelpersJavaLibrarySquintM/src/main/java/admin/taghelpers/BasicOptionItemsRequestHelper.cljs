@@ -44,9 +44,9 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (ModifyTable/jinit_0 this) (jinitfields this)
-        (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0))
+        (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0))
         (JR/invoke this :jm_getFormData_0))
   this)
 
@@ -163,7 +163,7 @@
   (let [ l_success (volatile! nil) l_values (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_success "Update Pricing Successful")
-            (vreset! l_values (JR/invoke this :jm_getHashMap_0))
+            (vreset! l_values (BasicOptionItemsRequestHelper/jm_getHashMap_0 this))
             (JR/invoke (JR/invoke (JR/scall 'BasicOptionItemsEntityFactory :jm_getInstance_0) :jm_getBasicOptionItemsEntityInstance_0) :jm_update_1 @l_values)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGS))
                 (do

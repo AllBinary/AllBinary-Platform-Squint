@@ -35,16 +35,16 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node) l_transformInfoData (volatile! nil) l_attributes (volatile! nil) l_attrNode (volatile! nil) l_name (volatile! nil) l_nodeList (volatile! nil) l_stringBuffer (volatile! nil) l_objectFileNameNode (volatile! nil) l_objectFileName (volatile! nil) l_objectConfigFileNameNode (volatile! nil) l_objectConfigFileName (volatile! nil) l_templateFileNameNode (volatile! nil) l_templateFileName (volatile! nil) l_dataFileNameNode (volatile! nil) l_dataFileName (volatile! nil) l_templateAttrNode (volatile! nil)]
+  (let [ l_node p_node l_transformInfoData (volatile! nil) l_attributes (volatile! nil) l_attrNode (volatile! nil) l_name (volatile! nil) l_nodeList (volatile! nil) l_stringBuffer (volatile! nil) l_objectFileNameNode (volatile! nil) l_objectFileName (volatile! nil) l_objectConfigFileNameNode (volatile! nil) l_objectConfigFileName (volatile! nil) l_templateFileNameNode (volatile! nil) l_templateFileName (volatile! nil) l_dataFileNameNode (volatile! nil) l_dataFileName (volatile! nil) l_templateAttrNode (volatile! nil)]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Constructing TransformInfo From TransformInfoDomNode: ") (JR/s (JR/invoke @l_node :jm_getNodeName_0))) this "TransformInfoDomNode(Node node)")))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Constructing TransformInfo From TransformInfoDomNode: ") (JR/s (JR/invoke l_node :jm_getNodeName_0))) this "TransformInfoDomNode(Node node)")))
         (vreset! l_transformInfoData (JR/scall 'TransformInfoData :jm_getInstance_0))
-        (vreset! l_attributes (JR/invoke @l_node :jm_getAttributes_0))
+        (vreset! l_attributes (JR/invoke l_node :jm_getAttributes_0))
         (vreset! l_attrNode (JR/invoke @l_attributes :jm_getNamedItem_1 (JR/fget @l_transformInfoData :NAME)))
         (vreset! l_name (JR/invoke @l_attrNode :jm_getValue_0))
-        (vreset! l_nodeList (JR/invoke @l_node :jm_getChildNodes_0))
+        (vreset! l_nodeList (JR/invoke l_node :jm_getChildNodes_0))
         (if (> (JR/invoke @l_nodeList :jm_getLength_0) 1)
             (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
@@ -93,18 +93,18 @@
 
     
 (defn jinit_1_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_ [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
+  (let [ l_transformInfoInterface p_transformInfoInterface]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
-        (JR/fset this :mappedName (JR/invoke @l_transformInfoInterface :jm_getName_0)))
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
+        (JR/fset this :mappedName (JR/invoke l_transformInfoInterface :jm_getName_0)))
   this)
 
     
 (defn jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Ljava_lang_String_ [this p_transformInfoInterface p_mappedName]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_mappedName (volatile! p_mappedName)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_mappedName p_mappedName]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
-        (JR/fset this :mappedName @l_mappedName))
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
+        (JR/fset this :mappedName l_mappedName))
   this)
 
 (declare jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Ljava_lang_String_ jinit_2_oLjava_lang_String_Ljava_lang_String_)
@@ -116,10 +116,10 @@
 
     
 (defn jinit_2_oLjava_lang_String_Ljava_lang_String_ [this p_name p_mappedName]
-  (let [ l_name (volatile! p_name) l_mappedName (volatile! p_mappedName)]
+  (let [ l_name p_name l_mappedName p_mappedName]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface (TransformInfo/jnew_1 @l_name))
-        (JR/fset this :mappedName @l_mappedName))
+        (JR/fset this :transformInfoInterface (TransformInfo/jnew_1 l_name))
+        (JR/fset this :mappedName l_mappedName))
   this)
 
     

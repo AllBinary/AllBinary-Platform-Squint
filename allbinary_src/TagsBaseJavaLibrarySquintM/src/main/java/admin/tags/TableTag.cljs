@@ -51,8 +51,8 @@
 
     
 (defn jm_setIsSelected_1 [this p_enabled]
-  (let [ l_enabled (volatile! p_enabled)]
-        (JR/fset this :enabled @l_enabled)))
+  (let [ l_enabled p_enabled]
+        (JR/fset this :enabled l_enabled)))
 (JR/signature 'TableTag :jm_setIsSelected_1 "Ljava/lang/String;" 'jm_setIsSelected_1)
 
     
@@ -67,8 +67,8 @@
 
     
 (defn jm_setTagHelperFactory_1 [this p_tagHelperFactoryInterface]
-  (let [ l_tagHelperFactoryInterface (volatile! p_tagHelperFactoryInterface)]
-        (JR/fset this :tagHelperFactoryInterface @l_tagHelperFactoryInterface)))
+  (let [ l_tagHelperFactoryInterface p_tagHelperFactoryInterface]
+        (JR/fset this :tagHelperFactoryInterface l_tagHelperFactoryInterface)))
 (JR/signature 'TableTag :jm_setTagHelperFactory_1 "Ladmin/taghelpers/TagHelperFactoryInterface;" 'jm_setTagHelperFactory_1)
 
     
@@ -78,8 +78,8 @@
 
     
 (defn jm_setTagRequestHelperFactory_1 [this p_tagHelperFactoryInterface]
-  (let [ l_tagHelperFactoryInterface (volatile! p_tagHelperFactoryInterface)]
-        (JR/fset this :tagRequestHelperFactoryInterface @l_tagHelperFactoryInterface)))
+  (let [ l_tagHelperFactoryInterface p_tagHelperFactoryInterface]
+        (JR/fset this :tagRequestHelperFactoryInterface l_tagHelperFactoryInterface)))
 (JR/signature 'TableTag :jm_setTagRequestHelperFactory_1 "Ladmin/taghelpers/TagHelperFactoryInterface;" 'jm_setTagRequestHelperFactory_1)
 
     
@@ -89,8 +89,8 @@
 
     
 (defn jm_setCurrent_1 [this p_current]
-  (let [ l_current (volatile! p_current)]
-        (JR/fset this :current @l_current)))
+  (let [ l_current p_current]
+        (JR/fset this :current l_current)))
 (JR/signature 'TableTag :jm_setCurrent_1 "Ljava/lang/Integer;" 'jm_setCurrent_1)
 
     
@@ -100,8 +100,8 @@
 
     
 (defn jm_setTotal_1 [this p_total]
-  (let [ l_total (volatile! p_total)]
-        (JR/fset this :total @l_total)))
+  (let [ l_total p_total]
+        (JR/fset this :total l_total)))
 (JR/signature 'TableTag :jm_setTotal_1 "Ljava/lang/Integer;" 'jm_setTotal_1)
 
     

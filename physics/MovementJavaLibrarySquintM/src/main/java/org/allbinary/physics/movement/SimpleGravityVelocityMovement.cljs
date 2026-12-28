@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_speedBasicDecimal]
-  (let [ l_speedBasicDecimal (volatile! p_speedBasicDecimal)]
-        (BasicConstantVelocityMovement/jinit_2 this @l_speedBasicDecimal (VelocityProperties/jnew_2 (JR/i32 (JR/invoke @l_speedBasicDecimal :jm_getUnscaled_0)) (JR/i32 (JR/invoke @l_speedBasicDecimal :jm_getUnscaled_0)))) (jinitfields this))
+  (let [ l_speedBasicDecimal p_speedBasicDecimal]
+        (BasicConstantVelocityMovement/jinit_2 this l_speedBasicDecimal (VelocityProperties/jnew_2 (JR/i32 (JR/invoke l_speedBasicDecimal :jm_getUnscaled_0)) (JR/i32 (JR/invoke l_speedBasicDecimal :jm_getUnscaled_0)))) (jinitfields this))
   this)
 
 (defn jnew_1 [p_speedBasicDecimal ]
@@ -42,9 +42,9 @@
 
     
 (defn jm_process_1 [this p_layer]
-  (let [ l_layer (volatile! p_layer)]
+  (let [ l_layer p_layer]
         (JR/invoke (JR/fget this :gravityUtil) :jm_process_2 (JR/invoke this :jm_getVelocityProperties_0) (JR/fget (JR/fget this :gravityUtil) :GAME_GRAVITY_VELOCITY))
-        (JR/invoke-super 'BasicConstantVelocityMovement this :jm_process_1 @l_layer)))
+        (JR/invoke-super 'BasicConstantVelocityMovement this :jm_process_1 l_layer)))
 (JR/signature 'SimpleGravityVelocityMovement :jm_process_1 "Lorg/allbinary/game/layer/AllBinaryGameLayer;" 'jm_process_1)
 
 

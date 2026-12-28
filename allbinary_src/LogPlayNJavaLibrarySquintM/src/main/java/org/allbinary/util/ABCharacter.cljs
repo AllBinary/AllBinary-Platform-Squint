@@ -38,8 +38,8 @@
 
     
 (defn jm_toString_1 [p_ch]
-  (let [this nil l_ch (volatile! p_ch)]
-        (JR/cs @l_ch)))
+  (let [this nil l_ch p_ch]
+        (JR/cs l_ch)))
 
 
 

@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_itemInterface p_vector]
-  (let [ l_itemInterface (volatile! p_itemInterface) l_vector (volatile! p_vector)]
+  (let [ l_itemInterface p_itemInterface l_vector p_vector]
     nil (jinitfields this)
-        (JR/fset this :itemInterface @l_itemInterface)
-        (JR/fset this :vector @l_vector))
+        (JR/fset this :itemInterface l_itemInterface)
+        (JR/fset this :vector l_vector))
   this)
 
 (defn jnew_2 [p_itemInterface p_vector ]
@@ -44,12 +44,12 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil) l_keySet (volatile! nil) l_node (volatile! nil) l_basicItemView (volatile! nil) l_stringUtil (volatile! nil) l_nameArray (volatile! nil) l_size (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_index (volatile! nil) l_shippingAddressNode (volatile! nil)]
+  (let [ l_document p_document l_hashMap (volatile! nil) l_keySet (volatile! nil) l_node (volatile! nil) l_basicItemView (volatile! nil) l_stringUtil (volatile! nil) l_nameArray (volatile! nil) l_size (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_index (volatile! nil) l_shippingAddressNode (volatile! nil)]
         (vreset! l_hashMap (JR/invoke (JR/fget this :itemInterface) :jm_toHashMap_0))
         (vreset! l_keySet (JR/invoke @l_hashMap :jm_keySet_0))
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'ItemData "ITEM")))
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'ItemData "ITEM")))
         (vreset! l_basicItemView (BasicItemView/jnew_2 (JR/fget this :itemInterface) (JR/fget this :vector)))
-        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_basicItemView :jm_toXmlNode_1 @l_document))
+        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_basicItemView :jm_toXmlNode_1 l_document))
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (vreset! l_nameArray (JR/invoke @l_keySet :jm_toArray_0))
         (vreset! l_size (JR/alen @l_nameArray))
@@ -58,9 +58,9 @@
             (vreset! l_name (JR/aget* @l_nameArray @l_index))
             (vreset! l_value (JR/invoke @l_hashMap :jm_get_1 @l_name))
             (vreset! l_value (JR/invoke @l_stringUtil :jm_getNonNull_1 @l_value))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document @l_name @l_value))))
-        (vreset! l_shippingAddressNode (JR/invoke @l_document :jm_createElement_1 (JR/sget 'StreetAddressData "NAME")))
-        (JR/invoke @l_shippingAddressNode :jm_appendChild_1 (JR/invoke (JR/invoke (JR/fget this :itemInterface) :jm_getShippingAddress_0) :jm_toXmlNode_1 @l_document))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document @l_name @l_value))))
+        (vreset! l_shippingAddressNode (JR/invoke l_document :jm_createElement_1 (JR/sget 'StreetAddressData "NAME")))
+        (JR/invoke @l_shippingAddressNode :jm_appendChild_1 (JR/invoke (JR/invoke (JR/fget this :itemInterface) :jm_getShippingAddress_0) :jm_toXmlNode_1 l_document))
         @l_node))
 (JR/signature 'ItemView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

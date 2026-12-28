@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_basicTerrainInfo]
-  (let [ l_basicTerrainInfo (volatile! p_basicTerrainInfo)]
-        (AllBinaryEventObject/jinit_1 this @l_basicTerrainInfo) (jinitfields this)
+  (let [ l_basicTerrainInfo p_basicTerrainInfo]
+        (AllBinaryEventObject/jinit_1 this l_basicTerrainInfo) (jinitfields this)
         (JR/invoke this :jm_setBasicTerrainInfo_1 (JR/fget this :basicTerrainInfo)))
   this)
 
@@ -57,14 +57,14 @@
 
     
 (defn jm_setBasicTerrainInfo_1 [this p_basicTerrainInfo]
-  (let [ l_basicTerrainInfo (volatile! p_basicTerrainInfo)]
-        (JR/fset this :basicTerrainInfo @l_basicTerrainInfo)))
+  (let [ l_basicTerrainInfo p_basicTerrainInfo]
+        (JR/fset this :basicTerrainInfo l_basicTerrainInfo)))
 (JR/signature 'TerrainEvent :jm_setBasicTerrainInfo_1 "Lorg/allbinary/game/terrain/BasicTerrainInfo;" 'jm_setBasicTerrainInfo_1)
 
     
 (defn jm_setBasicTerrainInfoForCircularStaticPool_1 [this p_basicTerrainInfo]
-  (let [ l_basicTerrainInfo (volatile! p_basicTerrainInfo)]
-        (JR/fset this :basicTerrainInfo @l_basicTerrainInfo)))
+  (let [ l_basicTerrainInfo p_basicTerrainInfo]
+        (JR/fset this :basicTerrainInfo l_basicTerrainInfo)))
 (JR/signature 'TerrainEvent :jm_setBasicTerrainInfoForCircularStaticPool_1 "Lorg/allbinary/game/terrain/BasicTerrainInfo;" 'jm_setBasicTerrainInfoForCircularStaticPool_1)
 
 

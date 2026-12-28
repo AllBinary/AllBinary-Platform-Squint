@@ -44,9 +44,9 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Document_ [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
     (Validation/jinit_0 this) (jinitfields this)
-        (JR/fset this :cssStyleElementVector (JR/invoke (JR/scall 'StylesValidationFactory :jm_getInstance_0) :jm_getInstance_1 @l_document)))
+        (JR/fset this :cssStyleElementVector (JR/invoke (JR/scall 'StylesValidationFactory :jm_getInstance_0) :jm_getInstance_1 l_document)))
   this)
 
 (declare jinit_1_oLorg_w3c_dom_Document_ jinit_1_oLjava_util_HashMap_)
@@ -58,9 +58,9 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     (Validation/jinit_0 this) (jinitfields this)
-        (JR/fset this :cssStyleElementVector (JR/scall 'StylesValidationFactory :jm_getInstance_1 @l_hashMap)))
+        (JR/fset this :cssStyleElementVector (JR/scall 'StylesValidationFactory :jm_getInstance_1 l_hashMap)))
   this)
 
     
@@ -109,21 +109,21 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'CssStyleValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_styleNode (volatile! nil) l_size (volatile! nil) l_styleDomNodeInterface (volatile! nil) l_i (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'StylesData :jm_getInstance_0) :NAME)))
-        (vreset! l_styleNode (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'StyleData :jm_getInstance_0) :NAME)))
+  (let [ l_document p_document l_node (volatile! nil) l_styleNode (volatile! nil) l_size (volatile! nil) l_styleDomNodeInterface (volatile! nil) l_i (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'StylesData :jm_getInstance_0) :NAME)))
+        (vreset! l_styleNode (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'StyleData :jm_getInstance_0) :NAME)))
         (JR/invoke @l_node :jm_appendChild_1 @l_styleNode)
         (vreset! l_size (JR/invoke (JR/fget this :cssStyleElementVector) :jm_size_0))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i @l_size) (do (JR/vinc l_i 1 :int false))
             (vreset! l_styleDomNodeInterface (JR/invoke (JR/fget this :cssStyleElementVector) :jm_get_1 @l_i))
-            (JR/invoke @l_styleNode :jm_appendChild_1 (JR/invoke @l_styleDomNodeInterface :jm_toXmlNode_1 @l_document))))
+            (JR/invoke @l_styleNode :jm_appendChild_1 (JR/invoke @l_styleDomNodeInterface :jm_toXmlNode_1 l_document))))
         @l_node))
 (JR/signature 'CssStyleValidation :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

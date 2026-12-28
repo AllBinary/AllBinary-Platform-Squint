@@ -51,7 +51,7 @@
 
     
 (defn jm_onSurfaceCreated_2 [this p_gl p_eglConfig]
-  (let [ l_gl (volatile! p_gl) l_eglConfig (volatile! p_eglConfig)]
+  (let [ l_gl p_gl l_eglConfig p_eglConfig]
         nil))
 (JR/signature 'ShaderUpdater :jm_onSurfaceCreated_2 "Ljavax/microedition/khronos/opengles/GL10;Ljavax/microedition/khronos/egl/EGLConfig;" 'jm_onSurfaceCreated_2)
 

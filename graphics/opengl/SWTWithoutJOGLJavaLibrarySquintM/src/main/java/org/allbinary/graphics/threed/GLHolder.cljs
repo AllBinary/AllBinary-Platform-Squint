@@ -43,19 +43,19 @@
 
     
 (defn jm_runOnSurfaceCreated_1 [this p_renderer]
-  (let [ l_renderer (volatile! p_renderer)]
+  (let [ l_renderer p_renderer]
         nil))
 (JR/signature 'GLHolder :jm_runOnSurfaceCreated_1 "Ljava/lang/Object;" 'jm_runOnSurfaceCreated_1)
 
     
 (defn jm_runOnSurfaceChanged_3 [this p_renderer p_width p_height]
-  (let [ l_renderer (volatile! p_renderer) l_width (volatile! p_width) l_height (volatile! p_height)]
+  (let [ l_renderer p_renderer l_width p_width l_height p_height]
         nil))
 (JR/signature 'GLHolder :jm_runOnSurfaceChanged_3 "Ljava/lang/Object;II" 'jm_runOnSurfaceChanged_3)
 
     
 (defn jm_run_1 [this p_renderer]
-  (let [ l_renderer (volatile! p_renderer)]
+  (let [ l_renderer p_renderer]
         nil))
 (JR/signature 'GLHolder :jm_run_1 "Ljava/lang/Object;" 'jm_run_1)
 

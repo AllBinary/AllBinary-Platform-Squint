@@ -36,14 +36,14 @@
 
     
 (defn jinit_1 [this p_storeFrontInterface]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface) l_orderHistoryEntityInterface (volatile! nil) l_orderHistoryInterfaceVector (volatile! nil) l_numberOfOrders (volatile! nil) l_orderHistoryInterface (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_storeFrontInterface p_storeFrontInterface l_orderHistoryEntityInterface (volatile! nil) l_orderHistoryInterfaceVector (volatile! nil) l_numberOfOrders (volatile! nil) l_orderHistoryInterface (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
     nil (jinitfields this)
         (JR/fset this :subTotalMoney (Money/jnew_0))
         (JR/fset this :shippingCostMoney (Money/jnew_0))
         (JR/fset this :taxesMoney (Money/jnew_0))
         (JR/fset this :totalMoney (Money/jnew_0))
         (vreset! l_orderHistoryEntityInterface (JR/scall 'OrderHistoryEntityFactory :jm_getInstance_0))
-        (vreset! l_orderHistoryInterfaceVector (JR/invoke @l_orderHistoryEntityInterface :jm_getStoreOrders_1 @l_storeFrontInterface))
+        (vreset! l_orderHistoryInterfaceVector (JR/invoke @l_orderHistoryEntityInterface :jm_getStoreOrders_1 l_storeFrontInterface))
         (vreset! l_numberOfOrders 0)
         (vreset! l_orderHistoryInterface nil)
         (vreset! l_size (JR/invoke @l_orderHistoryInterfaceVector :jm_size_0))

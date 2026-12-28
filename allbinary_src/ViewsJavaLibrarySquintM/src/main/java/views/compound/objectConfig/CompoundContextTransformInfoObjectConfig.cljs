@@ -33,8 +33,8 @@
 
     
 (defn jinit_2 [this p_abeClientInformation p_transformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (GenericStoreTransformInfoObjectConfig/jinit_2 this @l_abeClientInformation @l_transformInfoInterface) (jinitfields this))
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface]
+        (GenericStoreTransformInfoObjectConfig/jinit_2 this l_abeClientInformation l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_2 [p_abeClientInformation p_transformInfoInterface ]
@@ -42,8 +42,8 @@
 
     
 (defn jinit_3 [this p_abeClientInformation p_transformInfoInterface p_document]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface) l_document (volatile! p_document)]
-        (GenericStoreTransformInfoObjectConfig/jinit_3 this @l_abeClientInformation @l_transformInfoInterface @l_document) (jinitfields this)
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface l_document p_document]
+        (GenericStoreTransformInfoObjectConfig/jinit_3 this l_abeClientInformation l_transformInfoInterface l_document) (jinitfields this)
         (JR/invoke this :jm_setDocument_1 (JR/invoke this :jm_generate_1 (JR/invoke this :jm_toXmlDoc_0))))
   this)
 
@@ -52,8 +52,8 @@
 
     
 (defn jinit_4 [this p_abeClientInformation p_transformInfoInterface p_name p_type]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface) l_name (volatile! p_name) l_type (volatile! p_type)]
-        (GenericStoreTransformInfoObjectConfig/jinit_4 this @l_abeClientInformation @l_transformInfoInterface @l_name @l_type) (jinitfields this)
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface l_name p_name l_type p_type]
+        (GenericStoreTransformInfoObjectConfig/jinit_4 this l_abeClientInformation l_transformInfoInterface l_name l_type) (jinitfields this)
         (JR/invoke this :jm_setDocument_1 (JR/invoke this :jm_generate_1 (JR/invoke this :jm_toXmlDoc_0))))
   this)
 

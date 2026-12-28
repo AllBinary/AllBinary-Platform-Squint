@@ -36,26 +36,26 @@
 
     
 (defn jinit_1 [this p_hashtable]
-  (let [ l_hashtable (volatile! p_hashtable) l_abeClientInformationData (volatile! nil) l_keyValue (volatile! nil) l_vector (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_stringUtil (volatile! nil) l_licenseTypeString (volatile! nil)]
+  (let [ l_hashtable p_hashtable l_abeClientInformationData (volatile! nil) l_keyValue (volatile! nil) l_vector (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_stringUtil (volatile! nil) l_licenseTypeString (volatile! nil)]
     nil (jinitfields this)
         (JR/fset this :hashtable (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0))
         (vreset! l_abeClientInformationData (JR/scall 'AbeClientInformationData :jm_getInstance_0))
-        (vreset! l_keyValue (JR/invoke @l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :KEY)))
+        (vreset! l_keyValue (JR/invoke l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :KEY)))
         (if (some? @l_keyValue)
             (do
             (if (string? @l_keyValue)
                 (do
                 (JR/invoke (JR/fget this :hashtable) :jm_put_2 (JR/fget @l_abeClientInformationData :KEY) @l_keyValue)))))
-        (JR/fset this :id (JR/invoke @l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :LICENSEID)))
-        (vreset! l_vector (JR/invoke @l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :LICENSESERVERS)))
+        (JR/fset this :id (JR/invoke l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :LICENSEID)))
+        (vreset! l_vector (JR/invoke l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :LICENSESERVERS)))
         (JR/fset this :servers (BasicArrayListD/jnew_0))
         (vreset! l_size (JR/invoke @l_vector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/invoke (JR/fget this :servers) :jm_add_1 (JR/invoke @l_vector :jm_get_1 @l_index))))
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
-        (JR/invoke this :jm_setSpecial_1 (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke @l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :SPECIAL))))
-        (vreset! l_licenseTypeString (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke @l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :LICENSE_TYPE))))
+        (AbeClientLicense/jm_setSpecial_1 this (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :SPECIAL))))
+        (vreset! l_licenseTypeString (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke l_hashtable :jm_get_1 (JR/fget @l_abeClientInformationData :LICENSE_TYPE))))
         (JR/fset this :licenseType (JR/invoke (JR/scall 'LicenseTypeFactory :jm_getInstance_0) :jm_getInstance_1 @l_licenseTypeString)))
   this)
 
@@ -64,9 +64,9 @@
 
     
 (defn jm_hasRequiredKeys_1 [p_resultHashtable]
-  (let [this nil l_resultHashtable (volatile! p_resultHashtable) l_abeClientInformationData (volatile! nil)]
+  (let [this nil l_resultHashtable p_resultHashtable l_abeClientInformationData (volatile! nil)]
         (vreset! l_abeClientInformationData (JR/scall 'AbeClientInformationData :jm_getInstance_0))
-        (if (and (and (and (JR/invoke @l_resultHashtable :jm_containsKey_1 (JR/fget @l_abeClientInformationData :LICENSEID)) (JR/invoke @l_resultHashtable :jm_containsKey_1 (JR/fget @l_abeClientInformationData :LICENSESERVERS))) (JR/invoke @l_resultHashtable :jm_containsKey_1 (JR/fget @l_abeClientInformationData :KEY))) (JR/invoke @l_resultHashtable :jm_containsKey_1 (JR/fget @l_abeClientInformationData :LICENSE_TYPE)))
+        (if (and (and (and (JR/invoke l_resultHashtable :jm_containsKey_1 (JR/fget @l_abeClientInformationData :LICENSEID)) (JR/invoke l_resultHashtable :jm_containsKey_1 (JR/fget @l_abeClientInformationData :LICENSESERVERS))) (JR/invoke l_resultHashtable :jm_containsKey_1 (JR/fget @l_abeClientInformationData :KEY))) (JR/invoke l_resultHashtable :jm_containsKey_1 (JR/fget @l_abeClientInformationData :LICENSE_TYPE)))
             (do
             true)
             (do
@@ -79,8 +79,8 @@
 
     
 (defn jm_getKey_1 [this p_keyName]
-  (let [ l_keyName (volatile! p_keyName)]
-        (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_keyName)))
+  (let [ l_keyName p_keyName]
+        (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_keyName)))
 (JR/signature 'AbeClientLicense :jm_getKey_1 "Ljava/lang/String;" 'jm_getKey_1)
 
     
@@ -128,8 +128,8 @@
 
     
 (defn jm_setSpecial_1 [this p_special]
-  (let [ l_special (volatile! p_special)]
-        (JR/fset this :special @l_special)))
+  (let [ l_special p_special]
+        (JR/fset this :special l_special)))
 (JR/signature 'AbeClientLicense :jm_setSpecial_1 "Ljava/lang/String;" 'jm_setSpecial_1)
 
     

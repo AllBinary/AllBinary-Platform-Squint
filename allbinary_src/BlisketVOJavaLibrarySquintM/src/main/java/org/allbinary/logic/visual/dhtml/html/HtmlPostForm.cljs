@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_action]
-  (let [ l_action (volatile! p_action)]
-        (HtmlForm/jinit_1 this @l_action) (jinitfields this)
+  (let [ l_action p_action]
+        (HtmlForm/jinit_1 this l_action) (jinitfields this)
         (JR/invoke this :jm_setPost_0))
   this)
 

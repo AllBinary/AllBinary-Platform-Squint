@@ -52,18 +52,18 @@
 
     
 (defn jm_getServicesObjectVector_2 [this p_bundleContext p_serviceReferences]
-  (let [ l_bundleContext (volatile! p_bundleContext) l_serviceReferences (volatile! p_serviceReferences) l_vector (volatile! nil) l_size (volatile! nil) l_serviceReference (volatile! nil) l_osgiServiceInterface (volatile! nil) l_index (volatile! nil)]
+  (let [ l_bundleContext p_bundleContext l_serviceReferences p_serviceReferences l_vector (volatile! nil) l_size (volatile! nil) l_serviceReference (volatile! nil) l_osgiServiceInterface (volatile! nil) l_index (volatile! nil)]
         (vreset! l_vector (BasicArrayListD/jnew_0))
-        (if (some? @l_serviceReferences)
+        (if (some? l_serviceReferences)
             (do
-            (vreset! l_size (JR/alen @l_serviceReferences))
+            (vreset! l_size (JR/alen l_serviceReferences))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Service References: ") (JR/s @l_size)) this "getServicesObjectVector")
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-                (vreset! l_serviceReference (JR/aget* @l_serviceReferences @l_index))
+                (vreset! l_serviceReference (JR/aget* l_serviceReferences @l_index))
                 (if (some? @l_serviceReference)
                     (do
-                    (vreset! l_osgiServiceInterface (JR/invoke @l_bundleContext :jm_getService_1 @l_serviceReference))
+                    (vreset! l_osgiServiceInterface (JR/invoke l_bundleContext :jm_getService_1 @l_serviceReference))
                     (if (nil? @l_osgiServiceInterface)
                         (do
                         (JR/jthrow (JR/jvm-new java.lang.Exception "No Service For Reference"))))

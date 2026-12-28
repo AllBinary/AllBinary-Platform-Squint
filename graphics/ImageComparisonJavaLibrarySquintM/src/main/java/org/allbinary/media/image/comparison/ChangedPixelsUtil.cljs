@@ -61,18 +61,18 @@
 
     
 (defn jm_generateBufferedImageChacheables_1 [p_imageComparisonInfo]
-  (let [this nil l_imageComparisonInfo (volatile! p_imageComparisonInfo) l_bufferedImageCacheables (volatile! nil) l_originalBufferedImage (volatile! nil) l_bufferedImageInfo (volatile! nil) l_poolInterface (volatile! nil) l_bufferedImageCacheable (volatile! nil) l_index (volatile! nil) l_vector (volatile! nil) l_size (volatile! nil) l_pixelDelta (volatile! nil)]
+  (let [this nil l_imageComparisonInfo p_imageComparisonInfo l_bufferedImageCacheables (volatile! nil) l_originalBufferedImage (volatile! nil) l_bufferedImageInfo (volatile! nil) l_poolInterface (volatile! nil) l_bufferedImageCacheable (volatile! nil) l_index (volatile! nil) l_vector (volatile! nil) l_size (volatile! nil) l_pixelDelta (volatile! nil)]
         (vreset! l_bufferedImageCacheables nil)
-        (vreset! l_originalBufferedImage (JR/aget* (JR/invoke @l_imageComparisonInfo :jm_getBufferedImages_0) 0))
+        (vreset! l_originalBufferedImage (JR/aget* (JR/invoke l_imageComparisonInfo :jm_getBufferedImages_0) 0))
         (vreset! l_bufferedImageCacheables (JR/anew "Object" 1 2))
-        (vreset! l_bufferedImageInfo (JR/scall 'BufferedImageInfoFactory :jm_getInstance_3 (JR/fget @l_imageComparisonInfo :imageWidth) (JR/fget @l_imageComparisonInfo :imageHeight) (JR/invoke @l_originalBufferedImage :jm_getType_0)))
+        (vreset! l_bufferedImageInfo (JR/scall 'BufferedImageInfoFactory :jm_getInstance_3 (JR/fget l_imageComparisonInfo :imageWidth) (JR/fget l_imageComparisonInfo :imageHeight) (JR/invoke @l_originalBufferedImage :jm_getType_0)))
         (vreset! l_poolInterface (JR/scall 'BufferedImagePoolSingleton :jm_getInstance_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/alen @l_bufferedImageCacheables)) (do (JR/vinc l_index 1 :int false))
             (vreset! l_bufferedImageCacheable (JR/invoke @l_poolInterface :jm_remove_1 @l_bufferedImageInfo))
             (JR/aset* @l_bufferedImageCacheables @l_index @l_bufferedImageCacheable)
             (JR/invoke (JR/invoke (JR/aget* @l_bufferedImageCacheables @l_index) :jm_getBufferedImage_0) :jm_setRGB_7 (ChangedPixelsUtil/jstatic_START_X) (ChangedPixelsUtil/jstatic_START_Y) (JR/invoke @l_bufferedImageInfo :jm_getWidth_0) (JR/invoke @l_bufferedImageInfo :jm_getHeight_0) (ChangedPixelsUtil/jstatic_CLEAR_INT_ARRAY) (ChangedPixelsUtil/jstatic_OFFSET) (ChangedPixelsUtil/jstatic_SCAN_SIZE))))
-        (vreset! l_vector (JR/invoke @l_imageComparisonInfo :jm_getNonMatchingPixelVector_0))
+        (vreset! l_vector (JR/invoke l_imageComparisonInfo :jm_getNonMatchingPixelVector_0))
         (vreset! l_size (JR/invoke @l_vector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))

@@ -40,7 +40,7 @@
 
     
 (defn jm_getInstance_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'TagHelperFactory :jm_getInstance_2 "Ljava/util/HashMap;Ljavax/servlet/jsp/PageContext;" 'jm_getInstance_2)
 

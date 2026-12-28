@@ -41,8 +41,8 @@
 
     
 (defn jinit_3 [this p_poolName p_numThreads p_priority]
-  (let [ l_poolName (volatile! p_poolName) l_numThreads (volatile! p_numThreads) l_priority (volatile! p_priority)]
-        (ThreadPool/jinit_3 this @l_poolName @l_numThreads (JR/sget 'ThreadPool "NORMAL_PRIORITY")) (jinitfields this))
+  (let [ l_poolName p_poolName l_numThreads p_numThreads l_priority p_priority]
+        (ThreadPool/jinit_3 this l_poolName l_numThreads (JR/sget 'ThreadPool "NORMAL_PRIORITY")) (jinitfields this))
   this)
 
 (defn jnew_3 [p_poolName p_numThreads p_priority ]
@@ -50,25 +50,25 @@
 
     
 (defn jm_runTaskWithPriority_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
-        (JR/invoke-super 'ThreadPool this :jm_runTaskWithPriority_1 @l_task)))
+  (let [ l_task p_task]
+        (JR/invoke-super 'ThreadPool this :jm_runTaskWithPriority_1 l_task)))
 (JR/signature 'PathFindingThreadPool :jm_runTaskWithPriority_1 "Lorg/allbinary/thread/PriorityRunnable;" 'jm_runTaskWithPriority_1)
 
     
 (defn jm_runTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
-        (JR/invoke-super 'ThreadPool this :jm_runTask_1 @l_task)))
+  (let [ l_task p_task]
+        (JR/invoke-super 'ThreadPool this :jm_runTask_1 l_task)))
 (JR/signature 'PathFindingThreadPool :jm_runTask_1 "Ljava/lang/Runnable;" 'jm_runTask_1)
 
     
 (defn jm_startTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
+  (let [ l_task p_task]
         nil))
 (JR/signature 'PathFindingThreadPool :jm_startTask_1 "Ljava/lang/Runnable;" 'jm_startTask_1)
 
     
 (defn jm_completedTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
+  (let [ l_task p_task]
         nil))
 (JR/signature 'PathFindingThreadPool :jm_completedTask_1 "Ljava/lang/Runnable;" 'jm_completedTask_1)
 

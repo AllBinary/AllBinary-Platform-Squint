@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this))
+  (let [ l_anyType p_anyType]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this))
   this)
 
 (defn jnew_1 [p_anyType ]
@@ -53,8 +53,8 @@
 
     
 (defn jm_setValue_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :value @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :value l_value)))
 (JR/signature 'CapitalEvent :jm_setValue_1 "I" 'jm_setValue_1)
 
 

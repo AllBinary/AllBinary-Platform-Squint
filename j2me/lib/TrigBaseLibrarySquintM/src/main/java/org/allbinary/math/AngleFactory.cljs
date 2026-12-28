@@ -89,24 +89,24 @@
 
     
 (defn jm_getAt_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_adjustedIndex (volatile! nil)]
-        (vreset! l_adjustedIndex (JR/invoke (JR/fget this :frameUtil) :jm_adjustAngleToFrameAngle_1 @l_index))
+  (let [ l_index p_index l_adjustedIndex (volatile! nil)]
+        (vreset! l_adjustedIndex (JR/invoke (JR/fget this :frameUtil) :jm_adjustAngleToFrameAngle_1 l_index))
         (JR/aget* (JR/fget this :angleArray) @l_adjustedIndex)))
 (JR/signature 'AngleFactory :jm_getAt_1 "I" 'jm_getAt_1)
 
     
 (defn jm_getClosestDirection_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)](JR/method
-        (if (or (and (>= @l_angle 315) (< @l_angle 360)) (and (>= @l_angle 0) (< @l_angle 45)))
+  (let [ l_angle p_angle](JR/method
+        (if (or (and (>= l_angle 315) (< l_angle 360)) (and (>= l_angle 0) (< l_angle 45)))
             (do
             (JR/jreturn (JR/fget this :UP)))
-            (if (and (>= @l_angle 45) (< @l_angle 135))
+            (if (and (>= l_angle 45) (< l_angle 135))
             (do
             (JR/jreturn (JR/fget this :RIGHT)))
-            (if (and (>= @l_angle 135) (< @l_angle 225))
+            (if (and (>= l_angle 135) (< l_angle 225))
             (do
             (JR/jreturn (JR/fget this :DOWN)))
-            (if (and (>= @l_angle 225) (< @l_angle 315))
+            (if (and (>= l_angle 225) (< l_angle 315))
             (do
             (JR/jreturn (JR/fget this :LEFT)))))))
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException)))))
@@ -119,7 +119,7 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_stringMaker (volatile! nil) l_angleFactory (volatile! nil) l_index (volatile! nil)]
+  (let [this nil l_args p_args l_stringMaker (volatile! nil) l_angleFactory (volatile! nil) l_index (volatile! nil)]
         (vreset! l_stringMaker (StringMaker/jnew_0))
         (vreset! l_angleFactory (AngleFactory/jm_getInstance_0))
         (do (vreset! l_index 0)

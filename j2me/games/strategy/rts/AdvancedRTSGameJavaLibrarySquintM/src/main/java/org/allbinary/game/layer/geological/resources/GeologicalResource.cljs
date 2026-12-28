@@ -33,9 +33,9 @@
 
     
 (defn jinit_1 [this p_initTotal]
-  (let [ l_initTotal (volatile! p_initTotal)]
+  (let [ l_initTotal p_initTotal]
     nil (jinitfields this)
-        (JR/fset this :initTotal @l_initTotal)
+        (JR/fset this :initTotal l_initTotal)
         (JR/invoke this :jm_init_0))
   this)
 
@@ -49,23 +49,23 @@
 
     
 (defn jm_add_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_max (volatile! nil)]
+  (let [ l_value p_value l_max (volatile! nil)]
         (vreset! l_max java.lang.Integer/MAX_VALUE)
-        (if (> (int (JR/unchecked-add (JR/invoke this :jm_getTotal_0) @l_value)) @l_max)
+        (if (> (int (JR/unchecked-add (JR/invoke this :jm_getTotal_0) l_value)) @l_max)
             (do
             (JR/invoke this :jm_setTotal_1 @l_max))
             (do
-            (JR/invoke this :jm_setTotal_1 (int (JR/unchecked-add (JR/invoke this :jm_getTotal_0) @l_value)))))))
+            (JR/invoke this :jm_setTotal_1 (int (JR/unchecked-add (JR/invoke this :jm_getTotal_0) l_value)))))))
 (JR/signature 'GeologicalResource :jm_add_1 "I" 'jm_add_1)
 
     
 (defn jm_remove_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (if (< (int (JR/unchecked-subtract (JR/invoke this :jm_getTotal_0) @l_value)) 0)
+  (let [ l_value p_value]
+        (if (< (int (JR/unchecked-subtract (JR/invoke this :jm_getTotal_0) l_value)) 0)
             (do
             (JR/invoke this :jm_setTotal_1 0))
             (do
-            (JR/invoke this :jm_setTotal_1 (int (JR/unchecked-subtract (JR/invoke this :jm_getTotal_0) @l_value)))))))
+            (JR/invoke this :jm_setTotal_1 (int (JR/unchecked-subtract (JR/invoke this :jm_getTotal_0) l_value)))))))
 (JR/signature 'GeologicalResource :jm_remove_1 "I" 'jm_remove_1)
 
     
@@ -75,8 +75,8 @@
 
     
 (defn jm_setTotal_1 [this p_total]
-  (let [ l_total (volatile! p_total)]
-        (JR/fset this :total @l_total)))
+  (let [ l_total p_total]
+        (JR/fset this :total l_total)))
 (JR/signature 'GeologicalResource :jm_setTotal_1 "I" 'jm_setTotal_1)
 
 

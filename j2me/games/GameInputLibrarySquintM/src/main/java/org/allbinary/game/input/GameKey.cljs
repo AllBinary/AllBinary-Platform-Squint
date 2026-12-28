@@ -35,8 +35,8 @@
 
     
 (defn jinit_2 [this p_key p_name]
-  (let [ l_key (volatile! p_key) l_name (volatile! p_name)]
-        (Input/jinit_2 this @l_key @l_name) (jinitfields this))
+  (let [ l_key p_key l_name p_name]
+        (Input/jinit_2 this l_key l_name) (jinitfields this))
   this)
 
 (defn jnew_2 [p_key p_name ]

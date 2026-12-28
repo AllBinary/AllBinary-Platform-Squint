@@ -35,8 +35,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (WorkFlowView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (WorkFlowView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :workFlowInterface (JR/invoke (JR/scall 'NewWorkFlowFactory :jm_getInstance_0) :jm_getInstance_3 (JR/fget this :abeClientInformation) (JR/invoke this :jm_getPropertiesHashMap_0) (JR/invoke this :jm_getPageContext_0))))
   this)
 
@@ -81,7 +81,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'AddValidationView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

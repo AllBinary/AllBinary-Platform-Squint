@@ -33,9 +33,9 @@
 
     
 (defn jinit_3 [this p_direction p_ownerLayerInterface p_gameInput]
-  (let [ l_direction (volatile! p_direction) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (BasicAI/jinit_2 this @l_ownerLayerInterface @l_gameInput) (jinitfields this)
-        (JR/fset this :direction @l_direction))
+  (let [ l_direction p_direction l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (BasicAI/jinit_2 this l_ownerLayerInterface l_gameInput) (jinitfields this)
+        (JR/fset this :direction l_direction))
   this)
 
 (defn jnew_3 [p_direction p_ownerLayerInterface p_gameInput ]
@@ -43,7 +43,7 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager]
         (if (JR/fget this :isEven)
             (do
             (JR/invoke-super 'BasicAI this :jm_processKeyAI_1 (JR/aget* (JR/fget this :direction) 0))

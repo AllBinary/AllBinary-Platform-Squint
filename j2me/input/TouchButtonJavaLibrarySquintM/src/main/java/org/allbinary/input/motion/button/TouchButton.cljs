@@ -47,20 +47,20 @@
 
     
 (defn jm_createButton_6 [p_touchButtonInput p_touchButtonResource p_rawRectangle p_cellPosition p_xBorder p_yBorder]
-  (let [this nil l_touchButtonInput (volatile! p_touchButtonInput) l_touchButtonResource (volatile! p_touchButtonResource) l_rawRectangle (volatile! p_rawRectangle) l_cellPosition (volatile! p_cellPosition) l_xBorder (volatile! p_xBorder) l_yBorder (volatile! p_yBorder)]
-        (TouchButton/jnew_7 @l_touchButtonInput (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget @l_touchButtonResource :RESOURCE)) :jm_getInstance_1 0) (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget @l_touchButtonResource :HINT)) :jm_getInstance_1 0) @l_rawRectangle @l_cellPosition @l_xBorder @l_yBorder)))
+  (let [this nil l_touchButtonInput p_touchButtonInput l_touchButtonResource p_touchButtonResource l_rawRectangle p_rawRectangle l_cellPosition p_cellPosition l_xBorder p_xBorder l_yBorder p_yBorder]
+        (TouchButton/jnew_7 l_touchButtonInput (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget l_touchButtonResource :RESOURCE)) :jm_getInstance_1 0) (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget l_touchButtonResource :HINT)) :jm_getInstance_1 0) l_rawRectangle l_cellPosition l_xBorder l_yBorder)))
 
     
 (defn jinit_7 [this p_touchButtonInput p_animationInterface p_hintAnimationInterface p_rawRectangle p_cellPosition p_xBorder p_yBorder]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput) l_animationInterface (volatile! p_animationInterface) l_hintAnimationInterface (volatile! p_hintAnimationInterface) l_rawRectangle (volatile! p_rawRectangle) l_cellPosition (volatile! p_cellPosition) l_xBorder (volatile! p_xBorder) l_yBorder (volatile! p_yBorder)]
+  (let [ l_touchButtonInput p_touchButtonInput l_animationInterface p_animationInterface l_hintAnimationInterface p_hintAnimationInterface l_rawRectangle p_rawRectangle l_cellPosition p_cellPosition l_xBorder p_xBorder l_yBorder p_yBorder]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :touchButtonInput @l_touchButtonInput)
-        (JR/fset this :animationInterface @l_animationInterface)
-        (JR/fset this :hintAnimationInterface @l_hintAnimationInterface)
-        (JR/fset this :rawRectangle @l_rawRectangle)
-        (JR/fset this :cellPositionP @l_cellPosition)
-        (JR/fset this :xBorder @l_xBorder)
-        (JR/fset this :yBorder @l_yBorder)
+        (JR/fset this :touchButtonInput l_touchButtonInput)
+        (JR/fset this :animationInterface l_animationInterface)
+        (JR/fset this :hintAnimationInterface l_hintAnimationInterface)
+        (JR/fset this :rawRectangle l_rawRectangle)
+        (JR/fset this :cellPositionP l_cellPosition)
+        (JR/fset this :xBorder l_xBorder)
+        (JR/fset this :yBorder l_yBorder)
         (JR/invoke this :jm_updateRectangle_0)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Created: ") :jm_append_1 (JR/to-string-of this))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))
   this)
@@ -70,14 +70,14 @@
 
     
 (defn jm_paintHint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :hintAnimationInterface) :jm_paintXY_3 @l_graphics (JR/fget this :animationX) (JR/fget this :hintAnimationY))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :hintAnimationInterface) :jm_paintXY_3 l_graphics (JR/fget this :animationX) (JR/fget this :hintAnimationY))))
 (JR/signature 'TouchButton :jm_paintHint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintHint_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics (JR/fget this :animationX) (JR/fget this :animationY))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 l_graphics (JR/fget this :animationX) (JR/fget this :animationY))))
 (JR/signature 'TouchButton :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     

@@ -36,9 +36,9 @@
 
     
 (defn jinit_2 [this p_propertiesHashMap p_pageContext]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_inventoryTag (volatile! nil) l_itemView (volatile! nil)]
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_inventoryTag (volatile! nil) l_itemView (volatile! nil)]
     (ModifyTable/jinit_0 this) (jinitfields this)
-        (vreset! l_inventoryTag (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/sget 'AbTagData "PARENT")))
+        (vreset! l_inventoryTag (JR/invoke l_propertiesHashMap :jm_get_1 (JR/sget 'AbTagData "PARENT")))
         (vreset! l_itemView (JR/invoke (JR/scall 'InventoryItemViewParentTagHelper :jm_getInstance_0) :jm_getInventoryItemView_1 @l_inventoryTag))
         (JR/fset this :itemInterface (JR/invoke @l_itemView :jm_getItemInterface_0)))
   this)

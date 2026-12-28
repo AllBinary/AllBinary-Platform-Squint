@@ -31,8 +31,8 @@
 
     
 (defn jinit_2 [this p_abeClientInformation p_transformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (BasicTransformer/jinit_2 this @l_abeClientInformation @l_transformInfoInterface) (jinitfields this)
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface]
+        (BasicTransformer/jinit_2 this l_abeClientInformation l_transformInfoInterface) (jinitfields this)
         (JR/invoke this :jm_setURIResolver_1 (ContextUriResolver/jnew_1 (JR/invoke this :jm_getURIResolver_0))))
   this)
 

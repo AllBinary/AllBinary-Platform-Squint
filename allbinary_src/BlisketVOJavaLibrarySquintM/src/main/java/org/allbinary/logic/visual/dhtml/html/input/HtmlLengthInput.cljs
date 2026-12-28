@@ -37,8 +37,8 @@
 
     
 (defn jinit_5 [this p_before p_type p_name p_value p_after]
-  (let [ l_before (volatile! p_before) l_type (volatile! p_type) l_name (volatile! p_name) l_value (volatile! p_value) l_after (volatile! p_after)]
-        (HtmlValueInput/jinit_5 this @l_before @l_type @l_name @l_value @l_after) (jinitfields this))
+  (let [ l_before p_before l_type p_type l_name p_name l_value p_value l_after p_after]
+        (HtmlValueInput/jinit_5 this l_before l_type l_name l_value l_after) (jinitfields this))
   this)
 
 (defn jnew_5 [p_before p_type p_name p_value p_after ]
@@ -46,15 +46,15 @@
 
     
 (defn jm_setMaxLength_1 [this p_length]
-  (let [ l_length (volatile! p_length)]
-        (JR/fset this :length (JR/new-string (JR/to-string-of @l_length)))
+  (let [ l_length p_length]
+        (JR/fset this :length (JR/new-string (JR/to-string-of l_length)))
         (JR/invoke this :jm_addAttribute_2 (JR/fget this :MAXLENGTH) (JR/alen this))))
 (JR/signature 'HtmlLengthInput :jm_setMaxLength_1 "Ljava/lang/Integer;" 'jm_setMaxLength_1)
 
     
 (defn jm_setSize_1 [this p_size]
-  (let [ l_size (volatile! p_size)]
-        (JR/fset this :size (JR/new-string (JR/to-string-of @l_size)))
+  (let [ l_size p_size]
+        (JR/fset this :size (JR/new-string (JR/to-string-of l_size)))
         (JR/invoke this :jm_addAttribute_2 (JR/fget this :MAXLENGTH) (JR/fget this :size))))
 (JR/signature 'HtmlLengthInput :jm_setSize_1 "Ljava/lang/Integer;" 'jm_setSize_1)
 

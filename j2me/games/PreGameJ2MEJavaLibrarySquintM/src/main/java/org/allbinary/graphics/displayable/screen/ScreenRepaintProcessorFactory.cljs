@@ -50,10 +50,10 @@
 
     
 (defn jm_create_1 [this p_displayable]
-  (let [ l_displayable (volatile! p_displayable)]
+  (let [ l_displayable p_displayable]
         (if (not (JR/scall 'J2MEUtil :jm_isJ2ME_0))
             (do
-            (ScreenRepaintProcessor/jnew_1 @l_displayable))
+            (ScreenRepaintProcessor/jnew_1 l_displayable))
             (do
             (JR/scall 'Processor :jm_getInstance_0)))))
 (JR/signature 'ScreenRepaintProcessorFactory :jm_create_1 "Ljavax/microedition/lcdui/Displayable;" 'jm_create_1)

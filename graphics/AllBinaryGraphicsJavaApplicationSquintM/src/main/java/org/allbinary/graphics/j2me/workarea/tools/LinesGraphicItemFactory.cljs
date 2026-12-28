@@ -38,7 +38,7 @@
 
     
 (defn jm_getInstance_1 [this p_canvasJPanel]
-  (let [ l_canvasJPanel (volatile! p_canvasJPanel)]
+  (let [ l_canvasJPanel p_canvasJPanel]
         (LinesGraphicItem/jnew_0)))
 (JR/signature 'LinesGraphicItemFactory :jm_getInstance_1 "Lorg/allbinary/graphics/j2me/workarea/canvas/CanvasJPanel;" 'jm_getInstance_1)
 

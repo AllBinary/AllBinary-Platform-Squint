@@ -66,7 +66,7 @@
         (try (do
             (if (JR/invoke (JR/scall 'FileFactory :jm_getInstance_0) :jm_isFile_1 (JR/fget this :FILE))
                 (do
-                (JR/invoke this :jm_read_0))
+                (OpenGLConfiguration/jm_read_0 this))
                 (do
                 (JR/invoke this :jm_write_0))))
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -198,13 +198,13 @@
 
     
 (defn jm_update_2 [this p_gameFeature p_colorLocked]
-  (let [ l_gameFeature (volatile! p_gameFeature) l_colorLocked (volatile! p_colorLocked) l_features (volatile! nil) l_openGLFeatureFactory (volatile! nil) l_modified (volatile! nil)]
+  (let [ l_gameFeature p_gameFeature l_colorLocked p_colorLocked l_features (volatile! nil) l_openGLFeatureFactory (volatile! nil) l_modified (volatile! nil)]
         (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
         (vreset! l_openGLFeatureFactory (JR/scall 'OpenGLFeatureFactory :jm_getInstance_0))
         (vreset! l_modified false)
-        (if (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL))
+        (if (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL))
             (do
-            (if (JR/invoke @l_features :jm_isFeature_1 @l_gameFeature)
+            (if (JR/invoke @l_features :jm_isFeature_1 l_gameFeature)
                 (do
                 (if (not (JR/invoke this :jm_isOpenGL_0))
                     (do
@@ -215,46 +215,46 @@
                     (do
                     (JR/invoke this :jm_setOpenGL_1 false)
                     (vreset! l_modified true)))))))
-        (if (or (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_AS_GAME_THREAD)))
+        (if (or (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_AS_GAME_THREAD)))
             (do
-            (if (JR/invoke @l_features :jm_isFeature_1 @l_gameFeature)
+            (if (JR/invoke @l_features :jm_isFeature_1 l_gameFeature)
                 (do
-                (if (not (JR/eq @l_gameFeature (JR/invoke this :jm_getType_0)))
+                (if (not (JR/eq l_gameFeature (JR/invoke this :jm_getType_0)))
                     (do
-                    (JR/invoke this :jm_setType_1 @l_gameFeature)
+                    (JR/invoke this :jm_setType_1 l_gameFeature)
                     (vreset! l_modified true)))))))
-        (if (or (or (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_4444)) (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_565))) (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_8888)))
+        (if (or (or (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_4444)) (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_565))) (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_8888)))
             (do
-            (if (JR/invoke @l_features :jm_isFeature_1 @l_gameFeature)
+            (if (JR/invoke @l_features :jm_isFeature_1 l_gameFeature)
                 (do
-                (if (not (JR/eq (JR/invoke this :jm_getImageColor_0) @l_gameFeature))
+                (if (not (JR/eq (JR/invoke this :jm_getImageColor_0) l_gameFeature))
                     (do
-                    (JR/invoke this :jm_setImageColor_1 @l_gameFeature)
-                    (if @l_colorLocked
+                    (JR/invoke this :jm_setImageColor_1 l_gameFeature)
+                    (if l_colorLocked
                         (do
-                        (if (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_4444))
+                        (if (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_4444))
                             (do
                             (JR/invoke this :jm_setColor_1 (JR/fget @l_openGLFeatureFactory :OPENGL_COLOR_DEPTH_4444)))
-                            (if (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_565))
+                            (if (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_565))
                             (do
                             (JR/invoke this :jm_setColor_1 (JR/fget @l_openGLFeatureFactory :OPENGL_COLOR_DEPTH_565)))
-                            (if (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_8888))
+                            (if (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :IMAGE_COLOR_DEPTH_8888))
                             (do
                             (JR/invoke this :jm_setColor_1 (JR/fget @l_openGLFeatureFactory :OPENGL_COLOR_DEPTH_8888))))))))
                     (vreset! l_modified true)))))))
-        (if (or (or (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_COLOR_DEPTH_4444)) (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_COLOR_DEPTH_565))) (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_COLOR_DEPTH_8888)))
+        (if (or (or (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_COLOR_DEPTH_4444)) (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_COLOR_DEPTH_565))) (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_COLOR_DEPTH_8888)))
             (do
-            (if (JR/invoke @l_features :jm_isFeature_1 @l_gameFeature)
+            (if (JR/invoke @l_features :jm_isFeature_1 l_gameFeature)
                 (do
-                (if (not (JR/eq (JR/invoke this :jm_getColor_0) @l_gameFeature))
+                (if (not (JR/eq (JR/invoke this :jm_getColor_0) l_gameFeature))
                     (do
-                    (JR/invoke this :jm_setColor_1 @l_gameFeature)
+                    (JR/invoke this :jm_setColor_1 l_gameFeature)
                     (vreset! l_modified true)))))))
-        (if (or (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_AUTO_SELECT)) (JR/eq @l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_MINIMUM)))
+        (if (or (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_AUTO_SELECT)) (JR/eq l_gameFeature (JR/fget @l_openGLFeatureFactory :OPENGL_MINIMUM)))
             (do
-            (if (JR/invoke @l_features :jm_isFeature_1 @l_gameFeature)
+            (if (JR/invoke @l_features :jm_isFeature_1 l_gameFeature)
                 (do
-                (JR/invoke this :jm_setVersionSelector_1 @l_gameFeature)))
+                (JR/invoke this :jm_setVersionSelector_1 l_gameFeature)))
             (vreset! l_modified true)))
         (if @l_modified
             (do
@@ -263,8 +263,8 @@
 
     
 (defn jm_setOpenGL_1 [this p_opengl]
-  (let [ l_opengl (volatile! p_opengl)]
-        (JR/fset this :opengl @l_opengl)))
+  (let [ l_opengl p_opengl]
+        (JR/fset this :opengl l_opengl)))
 (JR/signature 'OpenGLConfiguration :jm_setOpenGL_1 "Z" 'jm_setOpenGL_1)
 
     
@@ -274,8 +274,8 @@
 
     
 (defn jm_setImageColor_1 [this p_imageColor]
-  (let [ l_imageColor (volatile! p_imageColor)]
-        (JR/fset this :imageColor @l_imageColor)))
+  (let [ l_imageColor p_imageColor]
+        (JR/fset this :imageColor l_imageColor)))
 (JR/signature 'OpenGLConfiguration :jm_setImageColor_1 "Lorg/allbinary/graphics/opengles/OpenGLFeature;" 'jm_setImageColor_1)
 
     
@@ -285,8 +285,8 @@
 
     
 (defn jm_setColor_1 [this p_color]
-  (let [ l_color (volatile! p_color)]
-        (JR/fset this :color @l_color)))
+  (let [ l_color p_color]
+        (JR/fset this :color l_color)))
 (JR/signature 'OpenGLConfiguration :jm_setColor_1 "Lorg/allbinary/graphics/opengles/OpenGLFeature;" 'jm_setColor_1)
 
     
@@ -296,8 +296,8 @@
 
     
 (defn jm_setVersionSelector_1 [this p_versionSelector]
-  (let [ l_versionSelector (volatile! p_versionSelector)]
-        (JR/fset this :versionSelector @l_versionSelector)))
+  (let [ l_versionSelector p_versionSelector]
+        (JR/fset this :versionSelector l_versionSelector)))
 (JR/signature 'OpenGLConfiguration :jm_setVersionSelector_1 "Lorg/allbinary/graphics/opengles/OpenGLFeature;" 'jm_setVersionSelector_1)
 
     
@@ -307,8 +307,8 @@
 
     
 (defn jm_setType_1 [this p_type]
-  (let [ l_type (volatile! p_type)]
-        (JR/fset this :type @l_type)))
+  (let [ l_type p_type]
+        (JR/fset this :type l_type)))
 (JR/signature 'OpenGLConfiguration :jm_setType_1 "Lorg/allbinary/graphics/opengles/OpenGLFeature;" 'jm_setType_1)
 
     

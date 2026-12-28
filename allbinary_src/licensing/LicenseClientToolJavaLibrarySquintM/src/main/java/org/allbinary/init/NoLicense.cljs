@@ -41,8 +41,8 @@
 
     
 (defn jm_init_2 [p_classLoader p_pathString]
-  (let [this nil l_classLoader (volatile! p_classLoader) l_pathString (volatile! p_pathString)]
-        (JR/scall 'Globals :jm_init_2 @l_classLoader @l_pathString)))
+  (let [this nil l_classLoader p_classLoader l_pathString p_pathString]
+        (JR/scall 'Globals :jm_init_2 l_classLoader l_pathString)))
 
 
 

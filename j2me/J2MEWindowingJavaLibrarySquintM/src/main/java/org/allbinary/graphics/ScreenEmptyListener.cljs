@@ -38,7 +38,7 @@
 
     
 (defn jm_onFullScreen_1 [this p_isFullScreen]
-  (let [ l_isFullScreen (volatile! p_isFullScreen)]
+  (let [ l_isFullScreen p_isFullScreen]
         nil))
 (JR/signature 'ScreenEmptyListener :jm_onFullScreen_1 "Z" 'jm_onFullScreen_1)
 

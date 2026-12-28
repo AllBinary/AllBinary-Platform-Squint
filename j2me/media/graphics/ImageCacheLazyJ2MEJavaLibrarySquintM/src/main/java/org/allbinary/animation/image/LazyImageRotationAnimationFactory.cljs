@@ -35,10 +35,10 @@
 
     
 (defn jinit_3 [this p_layoutIndex p_associatedLazyAnimationId p_animationInterfaceFactoryInterface]
-  (let [ l_layoutIndex (volatile! p_layoutIndex) l_associatedLazyAnimationId (volatile! p_associatedLazyAnimationId) l_animationInterfaceFactoryInterface (volatile! p_animationInterfaceFactoryInterface)]
+  (let [ l_layoutIndex p_layoutIndex l_associatedLazyAnimationId p_associatedLazyAnimationId l_animationInterfaceFactoryInterface p_animationInterfaceFactoryInterface]
     nil (jinitfields this)
-        (JR/fset this :layoutIndex @l_layoutIndex)
-        (JR/fset this :animationInterfaceFactoryInterface @l_animationInterfaceFactoryInterface)
+        (JR/fset this :layoutIndex l_layoutIndex)
+        (JR/fset this :animationInterfaceFactoryInterface l_animationInterfaceFactoryInterface)
         (JR/fset (JR/scall 'ImageCacheFactory :jm_getInstance_0) :hasAnyLazyAnimationFactories true)
         (if (JR/eq (JR/fget (JR/fget this :animationInterfaceFactoryInterface) :animationBehaviorFactory) (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0))
             (do
@@ -50,19 +50,19 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (if (JR/invoke (JR/invoke (JR/fget this :animationInterfaceFactoryInterface) :jm_getImage_0) :jm_isReady_0)
             (do
             (JR/invoke (JR/fget this :animationInterfaceFactoryInterface) :jm_setInitialScale_1 (JR/fget this :scaleProperties))
-            (JR/invoke (JR/fget this :animationInterfaceFactoryInterface) :jm_getInstance_1 @l_instanceId))
+            (JR/invoke (JR/fget this :animationInterfaceFactoryInterface) :jm_getInstance_1 l_instanceId))
             (do
-            (LazyImageRotationAnimation/jnew_5 (JR/fget this :layoutIndex) @l_instanceId (JR/fget this :scaleProperties) (JR/fget this :animationInterfaceFactoryInterface) (JR/invoke (JR/fget (JR/fget this :animationInterfaceFactoryInterface) :animationBehaviorFactory) :jm_getOrCreateInstance_0))))))
+            (LazyImageRotationAnimation/jnew_5 (JR/fget this :layoutIndex) l_instanceId (JR/fget this :scaleProperties) (JR/fget this :animationInterfaceFactoryInterface) (JR/invoke (JR/fget (JR/fget this :animationInterfaceFactoryInterface) :animationBehaviorFactory) :jm_getOrCreateInstance_0))))))
 (JR/signature 'LazyImageRotationAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
-        (JR/fset this :scaleProperties @l_scaleProperties)))
+  (let [ l_scaleProperties p_scaleProperties]
+        (JR/fset this :scaleProperties l_scaleProperties)))
 (JR/signature 'LazyImageRotationAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 
 

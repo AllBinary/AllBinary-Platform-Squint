@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
+  (let [ l_transformInfoInterface p_transformInfoInterface]
     nil (jinitfields this)
-        (JR/fset this :categoryPropertiesInterface (RootStoreThemeCategoryProperties/jnew_1 @l_transformInfoInterface)))
+        (JR/fset this :categoryPropertiesInterface (RootStoreThemeCategoryProperties/jnew_1 l_transformInfoInterface)))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -44,9 +44,9 @@
 
     
 (defn jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_allbinary_logic_io_path_AbPath_ [this p_transformInfoInterface p_abPath]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_abPath (volatile! p_abPath)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_abPath p_abPath]
     nil (jinitfields this)
-        (JR/fset this :categoryPropertiesInterface (RootStoreThemeCategoryProperties/jnew_2 @l_transformInfoInterface @l_abPath)))
+        (JR/fset this :categoryPropertiesInterface (RootStoreThemeCategoryProperties/jnew_2 l_transformInfoInterface l_abPath)))
   this)
 
 (declare jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_allbinary_logic_io_path_AbPath_ jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_w3c_dom_Node_ jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Ljava_util_HashMap_)
@@ -58,16 +58,16 @@
 
     
 (defn jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_w3c_dom_Node_ [this p_transformInfoInterface p_node]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_node (volatile! p_node)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_node p_node]
     nil (jinitfields this)
-        (JR/fset this :categoryPropertiesInterface (RootStoreThemeCategoryProperties/jnew_2 @l_transformInfoInterface @l_node)))
+        (JR/fset this :categoryPropertiesInterface (RootStoreThemeCategoryProperties/jnew_2 l_transformInfoInterface l_node)))
   this)
 
     
 (defn jinit_2_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Ljava_util_HashMap_ [this p_transformInfoInterface p_categoryPropertiesHashMap]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_categoryPropertiesHashMap (volatile! p_categoryPropertiesHashMap)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_categoryPropertiesHashMap p_categoryPropertiesHashMap]
     nil (jinitfields this)
-        (JR/fset this :categoryPropertiesInterface (RootStoreThemeCategoryProperties/jnew_2 @l_transformInfoInterface @l_categoryPropertiesHashMap)))
+        (JR/fset this :categoryPropertiesInterface (RootStoreThemeCategoryProperties/jnew_2 l_transformInfoInterface l_categoryPropertiesHashMap)))
   this)
 
     

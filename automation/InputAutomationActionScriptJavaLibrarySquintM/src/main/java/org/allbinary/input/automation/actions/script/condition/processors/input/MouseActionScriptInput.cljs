@@ -40,11 +40,11 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_childNode (volatile! nil) l_mouseXNode (volatile! nil) l_mouseXString (volatile! nil) l_mouseXInteger (volatile! nil) l_mouseYNode (volatile! nil) l_mouseYString (volatile! nil) l_mouseYInteger (volatile! nil) l_newPoint (volatile! nil) l_buttons (volatile! nil) l_index (volatile! nil)]
-        (BasicProfileActionScriptInput/jinit_2 this (MouseActionScriptInput/jstatic_NAME) @l_node) (jinitfields this)
+  (let [ l_node p_node l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_childNode (volatile! nil) l_mouseXNode (volatile! nil) l_mouseXString (volatile! nil) l_mouseXInteger (volatile! nil) l_mouseYNode (volatile! nil) l_mouseYString (volatile! nil) l_mouseYInteger (volatile! nil) l_newPoint (volatile! nil) l_buttons (volatile! nil) l_index (volatile! nil)]
+        (BasicProfileActionScriptInput/jinit_2 this (MouseActionScriptInput/jstatic_NAME) l_node) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
         (JR/fset this :point (JR/jvm-new java.awt.Point))
-        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'MouseActionScriptInputData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'MouseActionScriptInputData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
         (if (some? @l_actionNode)
             (do
             (vreset! l_nodeList (JR/invoke @l_actionNode :jm_getChildNodes_0))
@@ -90,8 +90,8 @@
 
     
 (defn jm_setPoint_1 [this p_point]
-  (let [ l_point (volatile! p_point)]
-        (JR/fset this :point @l_point)))
+  (let [ l_point p_point]
+        (JR/fset this :point l_point)))
 (JR/signature 'MouseActionScriptInput :jm_setPoint_1 "Ljava/awt/Point;" 'jm_setPoint_1)
 
     
@@ -106,8 +106,8 @@
 
     
 (defn jm_setButtonClicks_1 [this p_buttons]
-  (let [ l_buttons (volatile! p_buttons)]
-        (JR/fset this :buttons @l_buttons)))
+  (let [ l_buttons p_buttons]
+        (JR/fset this :buttons l_buttons)))
 (JR/signature 'MouseActionScriptInput :jm_setButtonClicks_1 "I" 'jm_setButtonClicks_1)
 
     
@@ -125,20 +125,20 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_mouseNode (volatile! nil) l_hashMap (volatile! nil)]
-        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptInput this :jm_toXmlNode_1 @l_document))
-        (vreset! l_mouseNode (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/sget 'MouseActionScriptInputData "NAME") (JR/invoke this :jm_toHashMap_0)))
+  (let [ l_document p_document l_node (volatile! nil) l_mouseNode (volatile! nil) l_hashMap (volatile! nil)]
+        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptInput this :jm_toXmlNode_1 l_document))
+        (vreset! l_mouseNode (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/sget 'MouseActionScriptInputData "NAME") (JR/invoke this :jm_toHashMap_0)))
         (JR/invoke @l_node :jm_appendChild_1 @l_mouseNode)
         (vreset! l_hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (JR/invoke @l_hashMap :jm_put_2 (JR/sget 'MouseActionScriptInputData "MOVE_X") (JR/s (JR/fget (JR/invoke this :jm_getPoint_0) :x)))
         (JR/invoke @l_hashMap :jm_put_2 (JR/sget 'MouseActionScriptInputData "MOVE_Y") (JR/s (JR/fget (JR/invoke this :jm_getPoint_0) :y)))
-        (JR/invoke @l_mouseNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/sget 'MouseActionScriptInputData "MOVE") @l_hashMap))
+        (JR/invoke @l_mouseNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/sget 'MouseActionScriptInputData "MOVE") @l_hashMap))
         @l_node))
 (JR/signature 'MouseActionScriptInput :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     
 (defn jm_process_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
+  (let [ l_frame p_frame]
         (JR/scall 'MouseInputAutomationProcessor :jm_process_1 this)))
 (JR/signature 'MouseActionScriptInput :jm_process_1 "Ljava/lang/Long;" 'jm_process_1)
 

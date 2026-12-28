@@ -53,7 +53,7 @@
 
     
 (defn jm_getStackTrace_1 [this p_e]
-  (let [ l_e (volatile! p_e)]
+  (let [ l_e p_e]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'ExceptionUtil :jm_getStackTrace_1 "Ljava/lang/Throwable;" 'jm_getStackTrace_1)
 

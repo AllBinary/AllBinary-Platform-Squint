@@ -36,34 +36,34 @@
 
     
 (defn jm_createAbFileWithChild_2 [p_file p_childPathName]
-  (let [this nil l_file (volatile! p_file) l_childPathName (volatile! p_childPathName)]
-        (AbFile/jnew_1 (JR/jvm-new java.io.File (JR/invoke @l_file :jm_getFile_0) @l_childPathName))))
+  (let [this nil l_file p_file l_childPathName p_childPathName]
+        (AbFile/jnew_1 (JR/jvm-new java.io.File (JR/invoke l_file :jm_getFile_0) l_childPathName))))
 
     
 (defn jm_createAbFile_1 [p_filePath]
-  (let [this nil l_filePath (volatile! p_filePath)]
-        (AbFile/jnew_1 (JR/jvm-new java.io.File (JR/invoke (AbPath/jnew_2 @l_filePath (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) :jm_toFileSystemString_0)))))
+  (let [this nil l_filePath p_filePath]
+        (AbFile/jnew_1 (JR/jvm-new java.io.File (JR/invoke (AbPath/jnew_2 l_filePath (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) :jm_toFileSystemString_0)))))
 
     
 (defn jm_createAbFilePathAndName_2 [p_filePath p_fileName]
-  (let [this nil l_filePath (volatile! p_filePath) l_fileName (volatile! p_fileName)]
-        (AbFile/jnew_1 (JR/jvm-new java.io.File (JR/invoke (AbPath/jnew_2 @l_filePath (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) :jm_toFileSystemString_0) @l_fileName))))
+  (let [this nil l_filePath p_filePath l_fileName p_fileName]
+        (AbFile/jnew_1 (JR/jvm-new java.io.File (JR/invoke (AbPath/jnew_2 l_filePath (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) :jm_toFileSystemString_0) l_fileName))))
 
     
 (defn jm_createAbFileFromAbPath_1 [p_abPath]
-  (let [this nil l_abPath (volatile! p_abPath)]
-        (AbFile/jnew_1 (JR/jvm-new java.io.File (JR/invoke @l_abPath :jm_toFileSystemString_0)))))
+  (let [this nil l_abPath p_abPath]
+        (AbFile/jnew_1 (JR/jvm-new java.io.File (JR/invoke l_abPath :jm_toFileSystemString_0)))))
 
     
 (defn jm_createAbFileFromRawPath_1 [p_filePath]
-  (let [this nil l_filePath (volatile! p_filePath)]
-        (AbFile/jnew_1 (JR/jvm-new java.io.File @l_filePath))))
+  (let [this nil l_filePath p_filePath]
+        (AbFile/jnew_1 (JR/jvm-new java.io.File l_filePath))))
 
     
 (defn jinit_1 [this p_file]
-  (let [ l_file (volatile! p_file)]
+  (let [ l_file p_file]
     nil (jinitfields this)
-        (JR/fset this :file @l_file))
+        (JR/fset this :file l_file))
   this)
 
 (defn jnew_1 [p_file ]
@@ -186,8 +186,8 @@
 
     
 (defn jm_listWithFilter_1 [this p_filter]
-  (let [ l_filter (volatile! p_filter)]
-        (JR/invoke (JR/fget this :file) :jm_list_1 @l_filter)))
+  (let [ l_filter p_filter]
+        (JR/invoke (JR/fget this :file) :jm_list_1 l_filter)))
 (JR/signature 'AbFile :jm_listWithFilter_1 "Ljava/io/FilenameFilter;" 'jm_listWithFilter_1)
 
     
@@ -197,14 +197,14 @@
 
     
 (defn jm_listFilesFileNameFilter_1 [this p_filter]
-  (let [ l_filter (volatile! p_filter)]
-        (JR/invoke (JR/fget this :file) :jm_listFiles_1 @l_filter)))
+  (let [ l_filter p_filter]
+        (JR/invoke (JR/fget this :file) :jm_listFiles_1 l_filter)))
 (JR/signature 'AbFile :jm_listFilesFileNameFilter_1 "Ljava/io/FilenameFilter;" 'jm_listFilesFileNameFilter_1)
 
     
 (defn jm_listFilesFileFilter_1 [this p_filter]
-  (let [ l_filter (volatile! p_filter)]
-        (JR/invoke (JR/fget this :file) :jm_listFiles_1 @l_filter)))
+  (let [ l_filter p_filter]
+        (JR/invoke (JR/fget this :file) :jm_listFiles_1 l_filter)))
 (JR/signature 'AbFile :jm_listFilesFileFilter_1 "Ljava/io/FileFilter;" 'jm_listFilesFileFilter_1)
 
     
@@ -219,14 +219,14 @@
 
     
 (defn jm_renameTo_1 [this p_dest]
-  (let [ l_dest (volatile! p_dest)]
-        (JR/invoke (JR/fget this :file) :jm_renameTo_1 (JR/invoke @l_dest :jm_getFile_0))))
+  (let [ l_dest p_dest]
+        (JR/invoke (JR/fget this :file) :jm_renameTo_1 (JR/invoke l_dest :jm_getFile_0))))
 (JR/signature 'AbFile :jm_renameTo_1 "Lorg/allbinary/logic/io/file/AbFile;" 'jm_renameTo_1)
 
     
 (defn jm_setLastModified_1 [this p_time]
-  (let [ l_time (volatile! p_time)]
-        (JR/invoke (JR/fget this :file) :jm_setLastModified_1 @l_time)))
+  (let [ l_time p_time]
+        (JR/invoke (JR/fget this :file) :jm_setLastModified_1 l_time)))
 (JR/signature 'AbFile :jm_setLastModified_1 "J" 'jm_setLastModified_1)
 
     
@@ -236,38 +236,38 @@
 
     
 (defn jm_setWritable_2 [this p_writable p_ownerOnly]
-  (let [ l_writable (volatile! p_writable) l_ownerOnly (volatile! p_ownerOnly)]
-        (JR/invoke (JR/fget this :file) :jm_setExecutable_2 @l_writable @l_ownerOnly)))
+  (let [ l_writable p_writable l_ownerOnly p_ownerOnly]
+        (JR/invoke (JR/fget this :file) :jm_setExecutable_2 l_writable l_ownerOnly)))
 (JR/signature 'AbFile :jm_setWritable_2 "ZZ" 'jm_setWritable_2)
 
     
 (defn jm_setWritable_1 [this p_writable]
-  (let [ l_writable (volatile! p_writable)]
-        (JR/invoke (JR/fget this :file) :jm_setWritable_1 @l_writable)))
+  (let [ l_writable p_writable]
+        (JR/invoke (JR/fget this :file) :jm_setWritable_1 l_writable)))
 (JR/signature 'AbFile :jm_setWritable_1 "Z" 'jm_setWritable_1)
 
     
 (defn jm_setReadable_2 [this p_readable p_ownerOnly]
-  (let [ l_readable (volatile! p_readable) l_ownerOnly (volatile! p_ownerOnly)]
-        (JR/invoke (JR/fget this :file) :jm_setReadable_2 @l_readable @l_ownerOnly)))
+  (let [ l_readable p_readable l_ownerOnly p_ownerOnly]
+        (JR/invoke (JR/fget this :file) :jm_setReadable_2 l_readable l_ownerOnly)))
 (JR/signature 'AbFile :jm_setReadable_2 "ZZ" 'jm_setReadable_2)
 
     
 (defn jm_setReadable_1 [this p_readable]
-  (let [ l_readable (volatile! p_readable)]
-        (JR/invoke (JR/fget this :file) :jm_setReadable_1 @l_readable)))
+  (let [ l_readable p_readable]
+        (JR/invoke (JR/fget this :file) :jm_setReadable_1 l_readable)))
 (JR/signature 'AbFile :jm_setReadable_1 "Z" 'jm_setReadable_1)
 
     
 (defn jm_setExecutable_2 [this p_executable p_ownerOnly]
-  (let [ l_executable (volatile! p_executable) l_ownerOnly (volatile! p_ownerOnly)]
-        (JR/invoke (JR/fget this :file) :jm_setExecutable_2 @l_executable @l_ownerOnly)))
+  (let [ l_executable p_executable l_ownerOnly p_ownerOnly]
+        (JR/invoke (JR/fget this :file) :jm_setExecutable_2 l_executable l_ownerOnly)))
 (JR/signature 'AbFile :jm_setExecutable_2 "ZZ" 'jm_setExecutable_2)
 
     
 (defn jm_setExecutable_1 [this p_executable]
-  (let [ l_executable (volatile! p_executable)]
-        (JR/invoke (JR/fget this :file) :jm_setExecutable_1 @l_executable)))
+  (let [ l_executable p_executable]
+        (JR/invoke (JR/fget this :file) :jm_setExecutable_1 l_executable)))
 (JR/signature 'AbFile :jm_setExecutable_1 "Z" 'jm_setExecutable_1)
 
     
@@ -292,14 +292,14 @@
 
     
 (defn jm_compareTo_1 [this p_pathname]
-  (let [ l_pathname (volatile! p_pathname)]
-        (JR/invoke (JR/fget this :file) :jm_compareTo_1 @l_pathname)))
+  (let [ l_pathname p_pathname]
+        (JR/invoke (JR/fget this :file) :jm_compareTo_1 l_pathname)))
 (JR/signature 'AbFile :jm_compareTo_1 "Ljava/io/File;" 'jm_compareTo_1)
 
     
 (defn jm_equals_1 [this p_obj]
-  (let [ l_obj (volatile! p_obj)]
-        (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_equalsNotstring_2 (JR/fget this :file) @l_obj)))
+  (let [ l_obj p_obj]
+        (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_equalsNotstring_2 (JR/fget this :file) l_obj)))
 (JR/signature 'AbFile :jm_equals_1 "Ljava/lang/Object;" 'jm_equals_1)
 
     

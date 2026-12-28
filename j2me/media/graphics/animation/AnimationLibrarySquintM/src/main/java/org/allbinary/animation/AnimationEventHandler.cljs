@@ -17,14 +17,18 @@
 
 (JR/register 'AnimationEventHandler 'BasicEventHandler '[])
 
+(def jsv_CLASS_LOCK_OBJECT (atom nil))
 (def jsv_eventHandler (atom nil))
 (def jclinit-state (atom 0))
 (declare jclinit)
+(defn jstatic_CLASS_LOCK_OBJECT [] (JR/ensure-init jclinit-state jclinit) @jsv_CLASS_LOCK_OBJECT)
+(defn jstatic_set_CLASS_LOCK_OBJECT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CLASS_LOCK_OBJECT v))
 (defn jstatic_eventHandler [] (JR/ensure-init jclinit-state jclinit) @jsv_eventHandler)
 (defn jstatic_set_eventHandler [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_eventHandler v))
 
 (defn jclinit_p1 []
   (let [this nil]
+    (reset! jsv_CLASS_LOCK_OBJECT (SynchObject/jnew_0))
     (reset! jsv_eventHandler (AnimationEventHandler/jnew_0))
     nil))
 
@@ -45,8 +49,9 @@
 
     
 (defn jm_getInstance_0 []
-  (JR/locking (JR/the-ns 'AnimationEventHandler) (let [this nil]
-        (AnimationEventHandler/jstatic_eventHandler))))
+  (let [this nil](JR/method
+        (JR/locking (AnimationEventHandler/jstatic_CLASS_LOCK_OBJECT)
+            (JR/jreturn (AnimationEventHandler/jstatic_eventHandler))))))
 
 
 

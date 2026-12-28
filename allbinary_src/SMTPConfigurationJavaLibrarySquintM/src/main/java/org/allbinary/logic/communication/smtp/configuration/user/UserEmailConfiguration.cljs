@@ -49,12 +49,12 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
-        (JR/invoke this :jm_setUserEmailEventsConfigurationInterface_1 (UserEmailEventsConfiguration/jnew_1 @l_hashMap)))
+        (JR/invoke this :jm_setUserEmailEventsConfigurationInterface_1 (UserEmailEventsConfiguration/jnew_1 l_hashMap)))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -67,8 +67,8 @@
 
     
 (defn jm_setUserEmailEventsConfigurationInterface_1 [this p_userEmailEventsConfigurationInterface]
-  (let [ l_userEmailEventsConfigurationInterface (volatile! p_userEmailEventsConfigurationInterface)]
-        (JR/fset this :userEmailEventsConfigurationInterface @l_userEmailEventsConfigurationInterface)))
+  (let [ l_userEmailEventsConfigurationInterface p_userEmailEventsConfigurationInterface]
+        (JR/fset this :userEmailEventsConfigurationInterface l_userEmailEventsConfigurationInterface)))
 (JR/signature 'UserEmailConfiguration :jm_setUserEmailEventsConfigurationInterface_1 "Lorg/allbinary/logic/communication/smtp/configuration/user/event/UserEmailEventsConfigurationInterface;" 'jm_setUserEmailEventsConfigurationInterface_1)
 
 

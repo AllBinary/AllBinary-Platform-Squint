@@ -35,10 +35,10 @@
 
     
 (defn jinit_3 [this p_speedBasicDecimal p_oscillateMin p_oscillateMax]
-  (let [ l_speedBasicDecimal (volatile! p_speedBasicDecimal) l_oscillateMin (volatile! p_oscillateMin) l_oscillateMax (volatile! p_oscillateMax)]
-        (BasicConstantVelocityMovement/jinit_2 this @l_speedBasicDecimal (VelocityProperties/jnew_2 (JR/i32 (JR/invoke @l_speedBasicDecimal :jm_getUnscaled_0)) (JR/i32 (JR/invoke @l_speedBasicDecimal :jm_getUnscaled_0)))) (jinitfields this)
-        (JR/fset this :oscillateMin @l_oscillateMin)
-        (JR/fset this :oscillateMax @l_oscillateMax))
+  (let [ l_speedBasicDecimal p_speedBasicDecimal l_oscillateMin p_oscillateMin l_oscillateMax p_oscillateMax]
+        (BasicConstantVelocityMovement/jinit_2 this l_speedBasicDecimal (VelocityProperties/jnew_2 (JR/i32 (JR/invoke l_speedBasicDecimal :jm_getUnscaled_0)) (JR/i32 (JR/invoke l_speedBasicDecimal :jm_getUnscaled_0)))) (jinitfields this)
+        (JR/fset this :oscillateMin l_oscillateMin)
+        (JR/fset this :oscillateMax l_oscillateMax))
   this)
 
 (defn jnew_3 [p_speedBasicDecimal p_oscillateMin p_oscillateMax ]
@@ -46,8 +46,8 @@
 
     
 (defn jm_process_1 [this p_layer]
-  (let [ l_layer (volatile! p_layer)]
-        (JR/invoke-super 'BasicConstantVelocityMovement this :jm_process_1 @l_layer)
+  (let [ l_layer p_layer]
+        (JR/invoke-super 'BasicConstantVelocityMovement this :jm_process_1 l_layer)
         (if (< (JR/fget this :oscillate) (JR/fget this :oscillateMin))
             (do
             (JR/fset this :oscillatePositive true)

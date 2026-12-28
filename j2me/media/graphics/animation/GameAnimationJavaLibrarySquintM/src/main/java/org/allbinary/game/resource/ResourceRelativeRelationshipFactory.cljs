@@ -43,14 +43,14 @@
 
     
 (defn jm_init_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
+  (let [ l_level p_level]
         (JR/invoke this :jm_setInitialized_1 true)))
 (JR/signature 'ResourceRelativeRelationshipFactory :jm_init_1 "I" 'jm_init_1)
 
     
 (defn jm_getResourceRelativeRelationshipList_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource) l_listCanBeNull (volatile! nil)](JR/method
-        (vreset! l_listCanBeNull (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_resource))
+  (let [ l_resource p_resource l_listCanBeNull (volatile! nil)](JR/method
+        (vreset! l_listCanBeNull (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_resource))
         (if (nil? @l_listCanBeNull)
             (do
             (JR/jreturn (JR/invoke (JR/fget this :basicArrayListUtil) :jm_getImmutableInstance_0))))
@@ -59,18 +59,18 @@
 
     
 (defn jm_addResourceRelativeRelationship_2 [this p_resource p_hardPoint]
-  (let [ l_resource (volatile! p_resource) l_hardPoint (volatile! p_hardPoint) l_list (volatile! nil)]
-        (vreset! l_list (JR/invoke this :jm_getResourceRelativeRelationshipList_1 @l_resource))
+  (let [ l_resource p_resource l_hardPoint p_hardPoint l_list (volatile! nil)]
+        (vreset! l_list (JR/invoke this :jm_getResourceRelativeRelationshipList_1 l_resource))
         (if (JR/eq @l_list (JR/invoke (JR/fget this :basicArrayListUtil) :jm_getImmutableInstance_0))
             (do
             (vreset! l_list (BasicArrayListD/jnew_0))))
-        (JR/invoke @l_list :jm_add_1 @l_hardPoint)
-        (JR/invoke (JR/fget this :hashtable) :jm_put_2 @l_resource @l_list)))
+        (JR/invoke @l_list :jm_add_1 l_hardPoint)
+        (JR/invoke (JR/fget this :hashtable) :jm_put_2 l_resource @l_list)))
 (JR/signature 'ResourceRelativeRelationshipFactory :jm_addResourceRelativeRelationship_2 "Ljava/lang/String;Lorg/allbinary/graphics/RelativeRelationship;" 'jm_addResourceRelativeRelationship_2)
 
     
 (defn jm_isLoadingLevel_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
+  (let [ l_level p_level]
         false))
 (JR/signature 'ResourceRelativeRelationshipFactory :jm_isLoadingLevel_1 "I" 'jm_isLoadingLevel_1)
 
@@ -81,8 +81,8 @@
 
     
 (defn jm_setInitialized_1 [this p_initialized]
-  (let [ l_initialized (volatile! p_initialized)]
-        (JR/fset this :initialized @l_initialized)))
+  (let [ l_initialized p_initialized]
+        (JR/fset this :initialized l_initialized)))
 (JR/signature 'ResourceRelativeRelationshipFactory :jm_setInitialized_1 "Z" 'jm_setInitialized_1)
 
     

@@ -37,15 +37,15 @@
 
     
 (defn jinit_1 [this p_motionRectangles]
-  (let [ l_motionRectangles (volatile! p_motionRectangles) l_vector (volatile! nil) l_size (volatile! nil) l_motionRectangle (volatile! nil) l_index (volatile! nil)]
-        (MotionRectangles/jinit_2 this (ConsolidateMotionRectangles/jstatic_NAME) (JR/invoke @l_motionRectangles :jm_getImageComparisonResult_0)) (jinitfields this)
-        (vreset! l_vector (JR/invoke @l_motionRectangles :jm_getVector_0))
+  (let [ l_motionRectangles p_motionRectangles l_vector (volatile! nil) l_size (volatile! nil) l_motionRectangle (volatile! nil) l_index (volatile! nil)]
+        (MotionRectangles/jinit_2 this (ConsolidateMotionRectangles/jstatic_NAME) (JR/invoke l_motionRectangles :jm_getImageComparisonResult_0)) (jinitfields this)
+        (vreset! l_vector (JR/invoke l_motionRectangles :jm_getVector_0))
         (vreset! l_size (JR/invoke @l_vector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_motionRectangle (JR/invoke @l_vector :jm_get_1 @l_index))
             (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_motionRectangle :jm_clone_0))))
-        (JR/invoke this :jm_consolidateMotionRectangles_0))
+        (ConsolidateMotionRectangles/jm_consolidateMotionRectangles_0 this))
   this)
 
 (defn jnew_1 [p_motionRectangles ]
@@ -73,16 +73,16 @@
                 (if (and (and (and (<= (JR/fget @l_rectangle :x) (JR/fget @l_rectangle2 :x)) (<= (JR/fget @l_rectangle :y) (JR/fget @l_rectangle2 :y))) (>= @l_x2 @l_rightX)) (>= @l_y2 @l_bottomY))
                     (do
                     (JR/invoke @l_removeVector :jm_add_1 @l_motionRectangle2)))))))
-        (JR/invoke this :jm_remove_1 @l_removeVector)))
+        (ConsolidateMotionRectangles/jm_remove_1 this @l_removeVector)))
 
     
 (defn jm_remove_1 [this p_removeVector]
-  (let [ l_removeVector (volatile! p_removeVector) l_vector (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_removeVector p_removeVector l_vector (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (vreset! l_vector (JR/invoke this :jm_getVector_0))
-        (vreset! l_size (JR/invoke @l_removeVector :jm_size_0))
+        (vreset! l_size (JR/invoke l_removeVector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke @l_vector :jm_remove_1 (JR/invoke @l_removeVector :jm_get_1 @l_index))))))
+            (JR/invoke @l_vector :jm_remove_1 (JR/invoke l_removeVector :jm_get_1 @l_index))))))
 (JR/signature 'ConsolidateMotionRectangles :jm_remove_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_remove_1)
 
 

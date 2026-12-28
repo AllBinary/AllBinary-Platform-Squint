@@ -49,8 +49,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :defaultStringWidth (JR/scall 'MyFontProcessor :jm_defaultStringWidth_2 @l_font 2))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
 (JR/signature 'GamePerformanceInitUpdatePaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
@@ -67,9 +67,9 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_charArray (volatile! nil) l_charArray2 (volatile! nil) l_size2 (volatile! nil) l_size3 (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/fget this :RED))
+  (let [ l_graphics p_graphics l_charArray (volatile! nil) l_charArray2 (volatile! nil) l_size2 (volatile! nil) l_size3 (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
+        (JR/invoke l_graphics :jm_setColor_1 (JR/fget this :RED))
         (vreset! l_charArray nil)
         (vreset! l_charArray2 nil)
         (vreset! l_size2 0)
@@ -81,8 +81,8 @@
             (vreset! l_charArray2 (JR/aget* (JR/fget this :baseRefreshHelperCharArray) (int (JR/unchecked-add @l_index 1))))
             (vreset! l_size2 (JR/alen @l_charArray))
             (vreset! l_size3 (JR/alen @l_charArray2))
-            (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray 0 @l_size2 0 (JR/aget* (JR/fget this :yArray) @l_index) 0)
-            (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray2 0 @l_size3 (JR/imul @l_size2 (JR/fget this :defaultStringWidth)) (JR/aget* (JR/fget this :yArray) (int (JR/unchecked-add @l_index 1))) 0)))))
+            (JR/invoke l_graphics :jm_drawChars_6 @l_charArray 0 @l_size2 0 (JR/aget* (JR/fget this :yArray) @l_index) 0)
+            (JR/invoke l_graphics :jm_drawChars_6 @l_charArray2 0 @l_size3 (JR/imul @l_size2 (JR/fget this :defaultStringWidth)) (JR/aget* (JR/fget this :yArray) (int (JR/unchecked-add @l_index 1))) 0)))))
 (JR/signature 'GamePerformanceInitUpdatePaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

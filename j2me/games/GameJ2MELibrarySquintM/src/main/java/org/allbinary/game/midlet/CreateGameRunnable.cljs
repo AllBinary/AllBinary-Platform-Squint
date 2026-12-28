@@ -38,10 +38,10 @@
 
     
 (defn jinit_2 [this p_demoGameMidlet p_hashtable]
-  (let [ l_demoGameMidlet (volatile! p_demoGameMidlet) l_hashtable (volatile! p_hashtable)]
+  (let [ l_demoGameMidlet p_demoGameMidlet l_hashtable p_hashtable]
     nil (jinitfields this)
-        (JR/fset this :demoGameMidlet @l_demoGameMidlet)
-        (JR/fset this :hashtable @l_hashtable)
+        (JR/fset this :demoGameMidlet l_demoGameMidlet)
+        (JR/fset this :hashtable l_hashtable)
         (JR/fset this :startGameMidletEvent (DemoGameMidletEvent/jnew_2 this (JR/fget (JR/scall 'DemoGameMidletStateFactory :jm_getInstance_0) :START_GAME))))
   this)
 

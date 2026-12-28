@@ -52,21 +52,21 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node) l_nameNode (volatile! nil) l_streetNode (volatile! nil) l_cityNode (volatile! nil) l_stateNode (volatile! nil) l_codeNode (volatile! nil) l_countryNode (volatile! nil)]
+  (let [ l_node p_node l_nameNode (volatile! nil) l_streetNode (volatile! nil) l_cityNode (volatile! nil) l_stateNode (volatile! nil) l_codeNode (volatile! nil) l_countryNode (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_nameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_nameNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
         (JR/fset this :name (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_nameNode))
-        (vreset! l_streetNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "STREET") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_streetNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "STREET") (JR/invoke l_node :jm_getChildNodes_0)))
         (JR/fset this :street (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_streetNode))
-        (vreset! l_cityNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "CITY") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_cityNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "CITY") (JR/invoke l_node :jm_getChildNodes_0)))
         (JR/fset this :city (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_cityNode))
-        (vreset! l_stateNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "STATE") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_stateNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "STATE") (JR/invoke l_node :jm_getChildNodes_0)))
         (JR/fset this :state (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_stateNode))
-        (vreset! l_codeNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "CODE") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_codeNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "CODE") (JR/invoke l_node :jm_getChildNodes_0)))
         (JR/fset this :code (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_codeNode))
-        (vreset! l_countryNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "COUNTRY") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_countryNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'StreetAddressData "COUNTRY") (JR/invoke l_node :jm_getChildNodes_0)))
         (JR/fset this :country (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_countryNode))
-        (JR/invoke this :jm_log_0))
+        (StreetAddress/jm_log_0 this))
   this)
 
 (declare jinit_1_oLorg_w3c_dom_Node_ jinit_1_oLorg_allbinary_business_user_address_StreetAddress_ jinit_1_oLjavax_servlet_http_HttpServletRequest_ jinit_1_oLjava_util_HashMap_)
@@ -78,44 +78,44 @@
 
     
 (defn jinit_1_oLorg_allbinary_business_user_address_StreetAddress_ [this p_streetAddress]
-  (let [ l_streetAddress (volatile! p_streetAddress)]
+  (let [ l_streetAddress p_streetAddress]
     nil (jinitfields this)
-        (JR/fset this :id (JR/invoke @l_streetAddress :jm_getId_0))
-        (JR/fset this :name (JR/invoke @l_streetAddress :jm_getName_0))
-        (JR/fset this :street (JR/invoke @l_streetAddress :jm_getStreet_0))
-        (JR/fset this :city (JR/invoke @l_streetAddress :jm_getCity_0))
-        (JR/fset this :state (JR/invoke @l_streetAddress :jm_getState_0))
-        (JR/fset this :code (JR/invoke @l_streetAddress :jm_getCode_0))
-        (JR/fset this :country (JR/invoke @l_streetAddress :jm_getCountry_0))
-        (JR/fset this :isDefault (JR/invoke @l_streetAddress :jm_isDefault_0))
-        (JR/invoke this :jm_log_0))
+        (JR/fset this :id (JR/invoke l_streetAddress :jm_getId_0))
+        (JR/fset this :name (JR/invoke l_streetAddress :jm_getName_0))
+        (JR/fset this :street (JR/invoke l_streetAddress :jm_getStreet_0))
+        (JR/fset this :city (JR/invoke l_streetAddress :jm_getCity_0))
+        (JR/fset this :state (JR/invoke l_streetAddress :jm_getState_0))
+        (JR/fset this :code (JR/invoke l_streetAddress :jm_getCode_0))
+        (JR/fset this :country (JR/invoke l_streetAddress :jm_getCountry_0))
+        (JR/fset this :isDefault (JR/invoke l_streetAddress :jm_isDefault_0))
+        (StreetAddress/jm_log_0 this))
   this)
 
     
 (defn jinit_1_oLjavax_servlet_http_HttpServletRequest_ [this p_request]
-  (let [ l_request (volatile! p_request)]
+  (let [ l_request p_request]
     nil (jinitfields this)
-        (JR/invoke this :jm_setId_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "ID")))
-        (JR/invoke this :jm_setName_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "NAME")))
-        (JR/invoke this :jm_setStreet_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "STREET")))
-        (JR/invoke this :jm_setCity_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "CITY")))
-        (JR/invoke this :jm_setState_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "STATE")))
-        (JR/invoke this :jm_setCode_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "CODE")))
-        (JR/invoke this :jm_setCountry_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "COUNTRY")))
-        (JR/invoke this :jm_log_0))
+        (JR/invoke this :jm_setId_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "ID")))
+        (JR/invoke this :jm_setName_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "NAME")))
+        (JR/invoke this :jm_setStreet_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "STREET")))
+        (JR/invoke this :jm_setCity_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "CITY")))
+        (JR/invoke this :jm_setState_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "STATE")))
+        (JR/invoke this :jm_setCode_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "CODE")))
+        (JR/invoke this :jm_setCountry_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'StreetAddressData "COUNTRY")))
+        (StreetAddress/jm_log_0 this))
   this)
 
     
 (defn jinit_6 [this p_name p_street p_city p_state p_code p_country]
-  (let [ l_name (volatile! p_name) l_street (volatile! p_street) l_city (volatile! p_city) l_state (volatile! p_state) l_code (volatile! p_code) l_country (volatile! p_country)]
+  (let [ l_name p_name l_street p_street l_city p_city l_state p_state l_code p_code l_country p_country]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :street @l_street)
-        (JR/fset this :city @l_city)
-        (JR/fset this :state @l_state)
-        (JR/fset this :code @l_code)
-        (JR/fset this :country @l_country)
-        (JR/invoke this :jm_log_0))
+        (JR/fset this :name l_name)
+        (JR/fset this :street l_street)
+        (JR/fset this :city l_city)
+        (JR/fset this :state l_state)
+        (JR/fset this :code l_code)
+        (JR/fset this :country l_country)
+        (StreetAddress/jm_log_0 this))
   this)
 
 (defn jnew_6 [p_name p_street p_city p_state p_code p_country ]
@@ -123,22 +123,22 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_address]
-  (let [ l_address (volatile! p_address) l_def (volatile! nil)]
+  (let [ l_address p_address l_def (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :id (JR/invoke @l_address :jm_get_1 (JR/sget 'StreetAddressData "ID")))
-        (JR/fset this :name (JR/invoke @l_address :jm_get_1 (JR/sget 'StreetAddressData "NAME")))
-        (JR/fset this :street (JR/invoke @l_address :jm_get_1 (JR/sget 'StreetAddressData "STREET")))
-        (JR/fset this :city (JR/invoke @l_address :jm_get_1 (JR/sget 'StreetAddressData "CITY")))
-        (JR/fset this :state (JR/invoke @l_address :jm_get_1 (JR/sget 'StreetAddressData "STATE")))
-        (JR/fset this :code (JR/invoke @l_address :jm_get_1 (JR/sget 'StreetAddressData "CODE")))
-        (JR/fset this :country (JR/invoke @l_address :jm_get_1 (JR/sget 'StreetAddressData "COUNTRY")))
-        (vreset! l_def (JR/invoke @l_address :jm_get_1 (JR/sget 'StreetAddressData "DEFAULT")))
+        (JR/fset this :id (JR/invoke l_address :jm_get_1 (JR/sget 'StreetAddressData "ID")))
+        (JR/fset this :name (JR/invoke l_address :jm_get_1 (JR/sget 'StreetAddressData "NAME")))
+        (JR/fset this :street (JR/invoke l_address :jm_get_1 (JR/sget 'StreetAddressData "STREET")))
+        (JR/fset this :city (JR/invoke l_address :jm_get_1 (JR/sget 'StreetAddressData "CITY")))
+        (JR/fset this :state (JR/invoke l_address :jm_get_1 (JR/sget 'StreetAddressData "STATE")))
+        (JR/fset this :code (JR/invoke l_address :jm_get_1 (JR/sget 'StreetAddressData "CODE")))
+        (JR/fset this :country (JR/invoke l_address :jm_get_1 (JR/sget 'StreetAddressData "COUNTRY")))
+        (vreset! l_def (JR/invoke l_address :jm_get_1 (JR/sget 'StreetAddressData "DEFAULT")))
         (if (and (some? @l_def) (== (JR/invoke @l_def :jm_compareTo_1 (JR/sget 'StreetAddressData "DEFAULT")) 0))
             (do
             (JR/fset this :isDefault true))
             (do
             (JR/fset this :isDefault false)))
-        (JR/invoke this :jm_log_0))
+        (StreetAddress/jm_log_0 this))
   this)
 
     
@@ -150,44 +150,44 @@
 
     
 (defn jm_setId_1 [this p_id]
-  (let [ l_id (volatile! p_id)]
-        (JR/fset this :id @l_id)))
+  (let [ l_id p_id]
+        (JR/fset this :id l_id)))
 (JR/signature 'StreetAddress :jm_setId_1 "Ljava/lang/String;" 'jm_setId_1)
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'StreetAddress :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_setStreet_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :street @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :street l_value)))
 (JR/signature 'StreetAddress :jm_setStreet_1 "Ljava/lang/String;" 'jm_setStreet_1)
 
     
 (defn jm_setCity_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :city @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :city l_value)))
 (JR/signature 'StreetAddress :jm_setCity_1 "Ljava/lang/String;" 'jm_setCity_1)
 
     
 (defn jm_setState_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :state @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :state l_value)))
 (JR/signature 'StreetAddress :jm_setState_1 "Ljava/lang/String;" 'jm_setState_1)
 
     
 (defn jm_setCode_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :code @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :code l_value)))
 (JR/signature 'StreetAddress :jm_setCode_1 "Ljava/lang/String;" 'jm_setCode_1)
 
     
 (defn jm_setCountry_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :country @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :country l_value)))
 (JR/signature 'StreetAddress :jm_setCountry_1 "Ljava/lang/String;" 'jm_setCountry_1)
 
     
@@ -287,10 +287,10 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_node (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'StreetAddressData "FORM")))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke this :jm_toXmlNode_1 @l_document))
+            (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'StreetAddressData "FORM")))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke this :jm_toXmlNode_1 l_document))
             (JR/jreturn @l_node))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -316,18 +316,18 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_stringUtil (volatile! nil) l_hashMap (volatile! nil) l_keySet (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_node (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_i (volatile! nil)]
+  (let [ l_document p_document l_stringUtil (volatile! nil) l_hashMap (volatile! nil) l_keySet (volatile! nil) l_keyArray (volatile! nil) l_size (volatile! nil) l_node (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_i (volatile! nil)]
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (vreset! l_hashMap (JR/invoke this :jm_toHashMap_0))
         (vreset! l_keySet (JR/invoke @l_hashMap :jm_keySet_0))
         (vreset! l_keyArray (JR/invoke @l_keySet :jm_toArray_0))
         (vreset! l_size (JR/alen @l_keyArray))
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'StreetAddressData "ADDRESS")))
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'StreetAddressData "ADDRESS")))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i @l_size) (do (JR/vinc l_i 1 :int false))
             (vreset! l_name (JR/aget* @l_keyArray @l_i))
             (vreset! l_value (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke @l_hashMap :jm_get_1 @l_name)))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document @l_name @l_value))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document @l_name @l_value))))
         @l_node))
 (JR/signature 'StreetAddress :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

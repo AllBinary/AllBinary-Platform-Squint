@@ -52,11 +52,11 @@
 
     
 (defn jm_getInstance_2 [this p_transformInfoInterface p_objectConfigFileAbPath]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_objectConfigFileAbPath (volatile! p_objectConfigFileAbPath) l_transformInfoObjectConfigData (volatile! nil) l_data (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_transformInfoInterface p_transformInfoInterface l_objectConfigFileAbPath p_objectConfigFileAbPath l_transformInfoObjectConfigData (volatile! nil) l_data (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_transformInfoObjectConfigData (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0))
-            (vreset! l_data (JR/invoke (CryptFileReader/jnew_2 (JR/fget @l_transformInfoObjectConfigData :UNCRYPTED_EXTENSION) (JR/fget (JR/invoke @l_transformInfoObjectConfigData :jm_getInstance_0) :ENCRYPTED_EXTENSION)) :jm_get_1 @l_objectConfigFileAbPath))
-            (JR/jreturn (TransformInfoObjectConfig/jnew_2 @l_transformInfoInterface (JR/scall 'DomDocumentHelper :jm_create_1 @l_data))))
+            (vreset! l_data (JR/invoke (CryptFileReader/jnew_2 (JR/fget @l_transformInfoObjectConfigData :UNCRYPTED_EXTENSION) (JR/fget (JR/invoke @l_transformInfoObjectConfigData :jm_getInstance_0) :ENCRYPTED_EXTENSION)) :jm_get_1 l_objectConfigFileAbPath))
+            (JR/jreturn (TransformInfoObjectConfig/jnew_2 l_transformInfoInterface (JR/scall 'DomDocumentHelper :jm_create_1 @l_data))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

@@ -55,45 +55,45 @@
 
     
 (defn jm_getExtensionWithAbFilePath_1 [this p_abFilePath]
-  (let [ l_abFilePath (volatile! p_abFilePath)]
-        (JR/invoke (JR/fget this :abPathData) :jm_getExtension_1 (JR/to-string-of @l_abFilePath))))
+  (let [ l_abFilePath p_abFilePath]
+        (JR/invoke (JR/fget this :abPathData) :jm_getExtension_1 (JR/to-string-of l_abFilePath))))
 (JR/signature 'PathUtil :jm_getExtensionWithAbFilePath_1 "Lorg/allbinary/logic/io/path/AbFilePath;" 'jm_getExtensionWithAbFilePath_1)
 
     
 (defn jm_getExtensionWithAbPath_1 [this p_abPath]
-  (let [ l_abPath (volatile! p_abPath)]
-        (JR/invoke (JR/fget this :abPathData) :jm_getExtension_1 (JR/to-string-of @l_abPath))))
+  (let [ l_abPath p_abPath]
+        (JR/invoke (JR/fget this :abPathData) :jm_getExtension_1 (JR/to-string-of l_abPath))))
 (JR/signature 'PathUtil :jm_getExtensionWithAbPath_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_getExtensionWithAbPath_1)
 
     
 (defn jm_getWithoutExtensionWithAbFilePath_1 [this p_abFilePath]
-  (let [ l_abFilePath (volatile! p_abFilePath)]
-        (JR/invoke this :jm_getWithoutExtension_1 (JR/to-string-of @l_abFilePath))))
+  (let [ l_abFilePath p_abFilePath]
+        (JR/invoke this :jm_getWithoutExtension_1 (JR/to-string-of l_abFilePath))))
 (JR/signature 'PathUtil :jm_getWithoutExtensionWithAbFilePath_1 "Lorg/allbinary/logic/io/path/AbFilePath;" 'jm_getWithoutExtensionWithAbFilePath_1)
 
     
 (defn jm_getWithoutExtensionWithAbPath_1 [this p_abPath]
-  (let [ l_abPath (volatile! p_abPath)]
-        (JR/invoke this :jm_getWithoutExtension_1 (JR/to-string-of @l_abPath))))
+  (let [ l_abPath p_abPath]
+        (JR/invoke this :jm_getWithoutExtension_1 (JR/to-string-of l_abPath))))
 (JR/signature 'PathUtil :jm_getWithoutExtensionWithAbPath_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_getWithoutExtensionWithAbPath_1)
 
     
 (defn jm_getWithoutExtension_1 [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath) l_indexOfFileExtensionDelmiter (volatile! nil) l_pathWithoutExtension (volatile! nil)]
-        (vreset! l_indexOfFileExtensionDelmiter (JR/invoke (JR/fget this :abPathData) :jm_getExtensionIndex_1 @l_filePath))
-        (vreset! l_pathWithoutExtension @l_filePath)
+  (let [ l_filePath p_filePath l_indexOfFileExtensionDelmiter (volatile! nil) l_pathWithoutExtension (volatile! nil)]
+        (vreset! l_indexOfFileExtensionDelmiter (JR/invoke (JR/fget this :abPathData) :jm_getExtensionIndex_1 l_filePath))
+        (vreset! l_pathWithoutExtension l_filePath)
         (if (>= @l_indexOfFileExtensionDelmiter 0)
             (do
-            (vreset! l_pathWithoutExtension (JR/invoke @l_filePath :jm_substring_2 0 @l_indexOfFileExtensionDelmiter))))
+            (vreset! l_pathWithoutExtension (JR/invoke l_filePath :jm_substring_2 0 @l_indexOfFileExtensionDelmiter))))
         @l_pathWithoutExtension))
 (JR/signature 'PathUtil :jm_getWithoutExtension_1 "Ljava/lang/String;" 'jm_getWithoutExtension_1)
 
     
 (defn jm_isValid_1 [this p_path]
-  (let [ l_path (volatile! p_path)](JR/method
-        (if (JR/invoke this :jm_isValidStart_1 @l_path)
+  (let [ l_path p_path](JR/method
+        (if (PathUtil/jm_isValidStart_1 this l_path)
             (do
-            (if (JR/invoke this :jm_isValidEnd_1 @l_path)
+            (if (PathUtil/jm_isValidEnd_1 this l_path)
                 (do
                 (JR/jreturn true)))))
         false)))
@@ -101,8 +101,8 @@
 
     
 (defn jm_isValidStart_1 [this p_path]
-  (let [ l_path (volatile! p_path)]
-        (if (or (== (JR/c2i (JR/char-at @l_path 0)) (JR/c2i (JR/fget (JR/fget this :abPathData) :SEPARATORCHAR))) (== (JR/c2i (JR/char-at @l_path 0)) (JR/c2i \.)))
+  (let [ l_path p_path]
+        (if (or (== (JR/c2i (JR/char-at l_path 0)) (JR/c2i (JR/fget (JR/fget this :abPathData) :SEPARATORCHAR))) (== (JR/c2i (JR/char-at l_path 0)) (JR/c2i \.)))
             (do
             true)
             (do
@@ -111,12 +111,12 @@
 
     
 (defn jm_isValidEnd_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_stringValidationUtil (volatile! nil)](JR/method
+  (let [ l_path p_path l_stringValidationUtil (volatile! nil)](JR/method
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
-        (if (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_path)
+        (if (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 l_path)
             (do
             (JR/jreturn false)))
-        (if (== (JR/c2i (JR/char-at @l_path (int (JR/unchecked-subtract (JR/slength @l_path) 1)))) (JR/c2i (JR/fget (JR/fget this :abPathData) :SEPARATORCHAR)))
+        (if (== (JR/c2i (JR/char-at l_path (int (JR/unchecked-subtract (JR/slength l_path) 1)))) (JR/c2i (JR/fget (JR/fget this :abPathData) :SEPARATORCHAR)))
             (do
             true)
             (do
@@ -126,7 +126,7 @@
     
 (defn jm_adjustStart_1 [this p_path]
   (let [ l_path (volatile! p_path)]
-        (if (not (JR/invoke this :jm_isValidStart_1 @l_path))
+        (if (not (PathUtil/jm_isValidStart_1 this @l_path))
             (do
             (vreset! l_path (str (JR/s (JR/fget (JR/fget this :abPathData) :SEPARATOR)) (JR/s @l_path)))))
         @l_path))
@@ -135,7 +135,7 @@
     
 (defn jm_adjustEnd_1 [this p_path]
   (let [ l_path (volatile! p_path)]
-        (if (not (JR/invoke this :jm_isValidEnd_1 @l_path))
+        (if (not (PathUtil/jm_isValidEnd_1 this @l_path))
             (do
             (vreset! l_path (str (JR/s @l_path) (JR/s (JR/fget (JR/fget this :abPathData) :SEPARATOR))))))
         @l_path))
@@ -156,19 +156,19 @@
 
     
 (defn jm_removeNameFromPath_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_endIndex (volatile! nil) l_pathWithoutName (volatile! nil)](JR/method
-        (vreset! l_endIndex (JR/invoke @l_path :jm_lastIndexOf_1 (JR/fget (JR/fget this :abPathData) :SEPARATOR)))
+  (let [ l_path p_path l_endIndex (volatile! nil) l_pathWithoutName (volatile! nil)](JR/method
+        (vreset! l_endIndex (JR/invoke l_path :jm_lastIndexOf_1 (JR/fget (JR/fget this :abPathData) :SEPARATOR)))
         (if (< @l_endIndex 0)
             (do
-            (vreset! l_endIndex (JR/invoke @l_path :jm_lastIndexOf_1 (JR/fget (JR/fget this :filePathData) :SEPARATORCHAR)))))
+            (vreset! l_endIndex (JR/invoke l_path :jm_lastIndexOf_1 (JR/fget (JR/fget this :filePathData) :SEPARATORCHAR)))))
         (if (< @l_endIndex 0)
             (do
             (JR/jreturn (JR/scall 'AbPath :jm_createAbPath_0))))
-        (if (== (JR/slength @l_path) (int (JR/unchecked-add @l_endIndex 1)))
+        (if (== (JR/slength l_path) (int (JR/unchecked-add @l_endIndex 1)))
             (do
-            (JR/invoke this :jm_removeNameFromPath_1 (JR/invoke @l_path :jm_substring_2 0 (int (JR/unchecked-subtract @l_endIndex 1)))))
+            (JR/invoke this :jm_removeNameFromPath_1 (JR/invoke l_path :jm_substring_2 0 (int (JR/unchecked-subtract @l_endIndex 1)))))
             (do
-            (vreset! l_pathWithoutName (JR/invoke @l_path :jm_substring_2 0 @l_endIndex))
+            (vreset! l_pathWithoutName (JR/invoke l_path :jm_substring_2 0 @l_endIndex))
             (AbPath/jnew_2 @l_pathWithoutName (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))))
 (JR/signature 'PathUtil :jm_removeNameFromPath_1 "Ljava/lang/String;" 'jm_removeNameFromPath_1)
 

@@ -47,13 +47,13 @@
 
     
 (defn jm_getInstance_2 [this p_basicColor p_forThreedCanvas]
-  (let [ l_basicColor (volatile! p_basicColor) l_forThreedCanvas (volatile! p_forThreedCanvas) l_operatingSystem (volatile! nil)]
+  (let [ l_basicColor p_basicColor l_forThreedCanvas p_forThreedCanvas l_operatingSystem (volatile! nil)]
         (vreset! l_operatingSystem (JR/invoke (JR/scall 'OperatingSystemFactory :jm_getInstance_0) :jm_getOperatingSystemInstance_0))
         (if (JR/invoke @l_operatingSystem :jm_isOverScan_0)
             (do
-            (OverScanColorFillPaintable/jnew_1 @l_basicColor))
+            (OverScanColorFillPaintable/jnew_1 l_basicColor))
             (do
-            (ColorFillPaintable/jnew_1 @l_basicColor)))))
+            (ColorFillPaintable/jnew_1 l_basicColor)))))
 (JR/signature 'ColorFillPaintableFactory :jm_getInstance_2 "Lorg/allbinary/graphics/color/BasicColor;Z" 'jm_getInstance_2)
 
 

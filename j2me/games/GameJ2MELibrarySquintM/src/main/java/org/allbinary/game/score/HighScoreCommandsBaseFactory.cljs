@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_HIGH_SCORE_COMMANDS]
-  (let [ l_HIGH_SCORE_COMMANDS (volatile! p_HIGH_SCORE_COMMANDS)]
+  (let [ l_HIGH_SCORE_COMMANDS p_HIGH_SCORE_COMMANDS]
     nil (jinitfields this)
-        (JR/fset this :HIGH_SCORE_COMMANDS @l_HIGH_SCORE_COMMANDS))
+        (JR/fset this :HIGH_SCORE_COMMANDS l_HIGH_SCORE_COMMANDS))
   this)
 
 (defn jnew_1 [p_HIGH_SCORE_COMMANDS ]
@@ -44,10 +44,10 @@
 
     
 (defn jm_isHighScoreCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command) l_index (volatile! nil)](JR/method
+  (let [ l_command p_command l_index (volatile! nil)](JR/method
         (do (vreset! l_index (int (JR/unchecked-subtract (JR/alen (JR/fget this :HIGH_SCORE_COMMANDS)) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (if (JR/eq @l_command (JR/aget* (JR/fget this :HIGH_SCORE_COMMANDS) @l_index))
+            (if (JR/eq l_command (JR/aget* (JR/fget this :HIGH_SCORE_COMMANDS) @l_index))
                 (do
                 (JR/jreturn true)))))
         false)))
@@ -55,10 +55,10 @@
 
     
 (defn jm_getIndex_1 [this p_command]
-  (let [ l_command (volatile! p_command) l_index (volatile! nil)](JR/method
+  (let [ l_command p_command l_index (volatile! nil)](JR/method
         (do (vreset! l_index (int (JR/unchecked-subtract (JR/alen (JR/fget this :HIGH_SCORE_COMMANDS)) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (if (JR/eq @l_command (JR/aget* (JR/fget this :HIGH_SCORE_COMMANDS) @l_index))
+            (if (JR/eq l_command (JR/aget* (JR/fget this :HIGH_SCORE_COMMANDS) @l_index))
                 (do
                 (JR/jreturn @l_index)))))
         (JR/jthrow (JR/jvm-new java.lang.Exception "No Such Command")))))

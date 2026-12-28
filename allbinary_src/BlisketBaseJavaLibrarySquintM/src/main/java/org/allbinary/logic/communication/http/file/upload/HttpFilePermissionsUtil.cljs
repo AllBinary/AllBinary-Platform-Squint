@@ -47,8 +47,8 @@
 
     
 (defn jm_create_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_file (volatile! nil)]
-        (vreset! l_file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 @l_path))
+  (let [ l_path p_path l_file (volatile! nil)]
+        (vreset! l_file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 l_path))
         (if (not (JR/invoke @l_file :jm_isFile_0))
             (do
             (JR/invoke @l_file :jm_createNewFile_0)))))

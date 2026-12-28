@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_file]
-  (let [ l_file (volatile! p_file)]
+  (let [ l_file p_file]
     nil (jinitfields this)
-        (JR/fset this :file @l_file))
+        (JR/fset this :file l_file))
   this)
 
 (defn jnew_1 [p_file ]

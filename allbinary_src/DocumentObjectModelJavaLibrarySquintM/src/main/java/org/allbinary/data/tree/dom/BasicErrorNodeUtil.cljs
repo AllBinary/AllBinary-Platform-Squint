@@ -41,10 +41,10 @@
 
     
 (defn jm_get_2 [p_document p_errorText]
-  (let [this nil l_document (volatile! p_document) l_errorText (volatile! p_errorText) l_node (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_document p_document l_errorText p_errorText l_node (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'ErrorData :jm_getInstance_0) :NAME)))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/scall 'ErrorData :jm_getInstance_0) :TEXT) @l_errorText))
+            (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'ErrorData :jm_getInstance_0) :NAME)))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/scall 'ErrorData :jm_getInstance_0) :TEXT) l_errorText))
             (JR/jreturn @l_node))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

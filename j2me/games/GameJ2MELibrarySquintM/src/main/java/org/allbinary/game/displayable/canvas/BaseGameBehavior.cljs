@@ -53,70 +53,70 @@
 
     
 (defn jm_pause_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas) l_features (volatile! nil) l_currentDisplayableFactory (volatile! nil)]
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas l_features (volatile! nil) l_currentDisplayableFactory (volatile! nil)]
         (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
         (if (JR/invoke @l_features :jm_isDefault_1 (JR/fget (JR/scall 'OpenGLFeatureFactory :jm_getInstance_0) :OPENGL_AS_GAME_THREAD))
             (do
             (vreset! l_currentDisplayableFactory (JR/scall 'CurrentDisplayableFactory :jm_getInstance_0))
-            (JR/invoke @l_currentDisplayableFactory :jm_setRunnable_1 (JR/fget @l_allBinaryGameCanvas :gamePauseRunnable))))))
+            (JR/invoke @l_currentDisplayableFactory :jm_setRunnable_1 (JR/fget l_allBinaryGameCanvas :gamePauseRunnable))))))
 (JR/signature 'BaseGameBehavior :jm_pause_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_pause_1)
 
     
 (defn jm_unPause_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas) l_currentDisplayableFactory (volatile! nil)]
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas l_currentDisplayableFactory (volatile! nil)]
         (if (JR/invoke (JR/scall 'Features :jm_getInstance_0) :jm_isDefault_1 (JR/fget (JR/scall 'OpenGLFeatureFactory :jm_getInstance_0) :OPENGL_AS_GAME_THREAD))
             (do
             (vreset! l_currentDisplayableFactory (JR/scall 'CurrentDisplayableFactory :jm_getInstance_0))
-            (JR/invoke @l_currentDisplayableFactory :jm_setRunnable_1 (JR/fget @l_allBinaryGameCanvas :gameRunnable))
-            (JR/invoke @l_currentDisplayableFactory :jm_setDisplayable_1 @l_allBinaryGameCanvas)))))
+            (JR/invoke @l_currentDisplayableFactory :jm_setRunnable_1 (JR/fget l_allBinaryGameCanvas :gameRunnable))
+            (JR/invoke @l_currentDisplayableFactory :jm_setDisplayable_1 l_allBinaryGameCanvas)))))
 (JR/signature 'BaseGameBehavior :jm_unPause_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_unPause_1)
 
     
 (defn jm_updateTouch_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
-        (JR/invoke @l_allBinaryGameCanvas :jm_updateTouch2_0)))
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
+        (JR/invoke l_allBinaryGameCanvas :jm_updateTouch2_0)))
 (JR/signature 'BaseGameBehavior :jm_updateTouch_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_updateTouch_1)
 
     
 (defn jm_updateScreenButtonPaintable_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
-        (JR/invoke @l_allBinaryGameCanvas :jm_updateScreenButtonPaintable2_0)))
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
+        (JR/invoke l_allBinaryGameCanvas :jm_updateScreenButtonPaintable2_0)))
 (JR/signature 'BaseGameBehavior :jm_updateScreenButtonPaintable_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_updateScreenButtonPaintable_1)
 
     
 (defn jm_setGameState_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
-        (JR/invoke @l_allBinaryGameCanvas :jm_updateGameState_0)))
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
+        (JR/invoke l_allBinaryGameCanvas :jm_updateGameState_0)))
 (JR/signature 'BaseGameBehavior :jm_setGameState_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_setGameState_1)
 
     
 (defn jm_removeAllGameKeyInputListeners_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
-        (JR/invoke @l_allBinaryGameCanvas :jm_removeAllGameKeyInputListeners2_0)))
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
+        (JR/invoke l_allBinaryGameCanvas :jm_removeAllGameKeyInputListeners2_0)))
 (JR/signature 'BaseGameBehavior :jm_removeAllGameKeyInputListeners_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_removeAllGameKeyInputListeners_1)
 
     
 (defn jm_updateEndGameProcessor_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
-        (JR/invoke @l_allBinaryGameCanvas :jm_updateEndGameProcessor2_0)))
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
+        (JR/invoke l_allBinaryGameCanvas :jm_updateEndGameProcessor2_0)))
 (JR/signature 'BaseGameBehavior :jm_updateEndGameProcessor_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_updateEndGameProcessor_1)
 
     
 (defn jm_buildGame_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
-        (JR/invoke @l_allBinaryGameCanvas :jm_buildGame2_0)))
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
+        (JR/invoke l_allBinaryGameCanvas :jm_buildGame2_0)))
 (JR/signature 'BaseGameBehavior :jm_buildGame_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_buildGame_1)
 
     
 (defn jm_run_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
-        (JR/invoke @l_allBinaryGameCanvas :jm_run2_0)))
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
+        (JR/invoke l_allBinaryGameCanvas :jm_run2_0)))
 (JR/signature 'BaseGameBehavior :jm_run_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_run_1)
 
     
 (defn jm_setHighScore_6 [this p_abeClientInformation p_allBinaryGameCanvas p_name p_score p_autoSubmit p_isLast]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas) l_name (volatile! p_name) l_score (volatile! p_score) l_autoSubmit (volatile! p_autoSubmit) l_isLast (volatile! p_isLast)]
-        (JR/invoke @l_allBinaryGameCanvas :jm_setHighScore2_5 @l_abeClientInformation @l_name @l_score @l_autoSubmit @l_isLast)))
+  (let [ l_abeClientInformation p_abeClientInformation l_allBinaryGameCanvas p_allBinaryGameCanvas l_name p_name l_score p_score l_autoSubmit p_autoSubmit l_isLast p_isLast]
+        (JR/invoke l_allBinaryGameCanvas :jm_setHighScore2_5 l_abeClientInformation l_name l_score l_autoSubmit l_isLast)))
 (JR/signature 'BaseGameBehavior :jm_setHighScore_6 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;Ljava/lang/String;JZZ" 'jm_setHighScore_6)
 
 

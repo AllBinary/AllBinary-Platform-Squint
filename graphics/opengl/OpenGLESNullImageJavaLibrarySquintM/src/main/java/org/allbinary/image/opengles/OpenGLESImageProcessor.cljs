@@ -47,25 +47,25 @@
 
     
 (defn jm_translate_3 [this p_gl p_translateX p_translateY]
-  (let [ l_gl (volatile! p_gl) l_translateX (volatile! p_translateX) l_translateY (volatile! p_translateY)]
+  (let [ l_gl p_gl l_translateX p_translateX l_translateY p_translateY]
         nil))
 (JR/signature 'OpenGLESImageProcessor :jm_translate_3 "Ljavax/microedition/khronos/opengles/GL10;FF" 'jm_translate_3)
 
     
 (defn jm_rotate_2 [this p_gl p_angle]
-  (let [ l_gl (volatile! p_gl) l_angle (volatile! p_angle)]
+  (let [ l_gl p_gl l_angle p_angle]
         nil))
 (JR/signature 'OpenGLESImageProcessor :jm_rotate_2 "Ljavax/microedition/khronos/opengles/GL10;F" 'jm_rotate_2)
 
     
 (defn jm_scale_3 [this p_gl p_scaleX p_scaleY]
-  (let [ l_gl (volatile! p_gl) l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY)]
+  (let [ l_gl p_gl l_scaleX p_scaleX l_scaleY p_scaleY]
         nil))
 (JR/signature 'OpenGLESImageProcessor :jm_scale_3 "Ljavax/microedition/khronos/opengles/GL10;FF" 'jm_scale_3)
 
     
 (defn jm_colorMask_5 [this p_gl p_red p_green p_blue p_alpha]
-  (let [ l_gl (volatile! p_gl) l_red (volatile! p_red) l_green (volatile! p_green) l_blue (volatile! p_blue) l_alpha (volatile! p_alpha)]
+  (let [ l_gl p_gl l_red p_red l_green p_green l_blue p_blue l_alpha p_alpha]
         nil))
 (JR/signature 'OpenGLESImageProcessor :jm_colorMask_5 "Ljavax/microedition/khronos/opengles/GL10;FFFF" 'jm_colorMask_5)
 

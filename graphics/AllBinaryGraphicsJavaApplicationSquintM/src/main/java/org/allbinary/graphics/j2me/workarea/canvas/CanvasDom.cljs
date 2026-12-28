@@ -81,20 +81,20 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_canvasNode]
-  (let [ l_canvasNode (volatile! p_canvasNode) l_name (volatile! nil) l_angleNode (volatile! nil) l_angleTextNode (volatile! nil) l_angle (volatile! nil) l_sizeNode (volatile! nil) l_xNode (volatile! nil) l_xTextNode (volatile! nil) l_x (volatile! nil) l_yNode (volatile! nil) l_yTextNode (volatile! nil) l_y (volatile! nil) l_zoomNode (volatile! nil) l_zoomTextNode (volatile! nil) l_gridNode (volatile! nil) l_gridSizeNode (volatile! nil) l_gridXNode (volatile! nil) l_gridXTextNode (volatile! nil) l_gridX (volatile! nil) l_gridYNode (volatile! nil) l_gridYTextNode (volatile! nil) l_gridY (volatile! nil) l_enableNode (volatile! nil) l_enableTextNode (volatile! nil) l_possibleNode (volatile! nil) l_possibleTextNode (volatile! nil) l_graphicItemNodeList (volatile! nil)]
+  (let [ l_canvasNode p_canvasNode l_name (volatile! nil) l_angleNode (volatile! nil) l_angleTextNode (volatile! nil) l_angle (volatile! nil) l_sizeNode (volatile! nil) l_xNode (volatile! nil) l_xTextNode (volatile! nil) l_x (volatile! nil) l_yNode (volatile! nil) l_yTextNode (volatile! nil) l_y (volatile! nil) l_zoomNode (volatile! nil) l_zoomTextNode (volatile! nil) l_gridNode (volatile! nil) l_gridSizeNode (volatile! nil) l_gridXNode (volatile! nil) l_gridXTextNode (volatile! nil) l_gridX (volatile! nil) l_gridYNode (volatile! nil) l_gridYTextNode (volatile! nil) l_gridY (volatile! nil) l_enableNode (volatile! nil) l_enableTextNode (volatile! nil) l_possibleNode (volatile! nil) l_possibleTextNode (volatile! nil) l_graphicItemNodeList (volatile! nil)]
     nil (jinitfields this)
         (JR/fset this :grid (Grid/jnew_0))
         (JR/fset (JR/fget this :grid) :grid (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 0 0))
         (JR/fset this :dimension (IntegerDimension/jnew_2 0 0))
-        (vreset! l_name (JR/invoke @l_canvasNode :jm_getNodeName_0))
+        (vreset! l_name (JR/invoke l_canvasNode :jm_getNodeName_0))
         (if (== (JR/invoke @l_name :jm_compareTo_1 (CanvasDom/jstatic_FRAME)) 0)
             (do
             (JR/fset this :graphicItemHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (vreset! l_angleNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_ROTATE) (JR/invoke @l_canvasNode :jm_getChildNodes_0)))
+            (vreset! l_angleNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_ROTATE) (JR/invoke l_canvasNode :jm_getChildNodes_0)))
             (vreset! l_angleTextNode (JR/invoke @l_angleNode :jm_getFirstChild_0))
             (vreset! l_angle (JR/invoke (double (JR/invoke @l_angleTextNode :jm_getNodeValue_0)) :jm_doubleValue_0))
             (JR/invoke this :jm_setAngle_1 @l_angle)
-            (vreset! l_sizeNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_SIZE) (JR/invoke @l_canvasNode :jm_getChildNodes_0)))
+            (vreset! l_sizeNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_SIZE) (JR/invoke l_canvasNode :jm_getChildNodes_0)))
             (vreset! l_xNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_X) (JR/invoke @l_sizeNode :jm_getChildNodes_0)))
             (vreset! l_xTextNode (JR/invoke @l_xNode :jm_getFirstChild_0))
             (vreset! l_x (JR/invoke (long (JR/invoke @l_xTextNode :jm_getNodeValue_0)) :jm_intValue_0))
@@ -102,10 +102,10 @@
             (vreset! l_yTextNode (JR/invoke @l_yNode :jm_getFirstChild_0))
             (vreset! l_y (JR/invoke (long (JR/invoke @l_yTextNode :jm_getNodeValue_0)) :jm_intValue_0))
             (JR/invoke this :jm_setWorkArea_2 @l_x @l_y)
-            (vreset! l_zoomNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_ZOOM) (JR/invoke @l_canvasNode :jm_getChildNodes_0)))
+            (vreset! l_zoomNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_ZOOM) (JR/invoke l_canvasNode :jm_getChildNodes_0)))
             (vreset! l_zoomTextNode (JR/invoke @l_zoomNode :jm_getFirstChild_0))
             (JR/invoke (JR/fget this :grid) :jm_setZoom_1 (JR/invoke (long (JR/invoke @l_zoomTextNode :jm_getNodeValue_0)) :jm_intValue_0))
-            (vreset! l_gridNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_GRID) (JR/invoke @l_canvasNode :jm_getChildNodes_0)))
+            (vreset! l_gridNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_GRID) (JR/invoke l_canvasNode :jm_getChildNodes_0)))
             (vreset! l_gridSizeNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_SIZE) (JR/invoke @l_gridNode :jm_getChildNodes_0)))
             (vreset! l_gridXNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_X) (JR/invoke @l_gridSizeNode :jm_getChildNodes_0)))
             (vreset! l_gridXTextNode (JR/invoke @l_gridXNode :jm_getFirstChild_0))
@@ -120,7 +120,7 @@
             (vreset! l_possibleNode (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_searchNodeList_2 (CanvasDom/jstatic_POSSIBLE) (JR/invoke @l_gridNode :jm_getChildNodes_0)))
             (vreset! l_possibleTextNode (JR/invoke @l_possibleNode :jm_getFirstChild_0))
             (JR/fset (JR/fget this :grid) :isGridPossible (JR/invoke (JR/invoke @l_possibleTextNode :jm_getNodeValue_0) :jm_booleanValue_0))
-            (vreset! l_graphicItemNodeList (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_getChildrenWithoutTextNodes_2 (CanvasDom/jstatic_GRAPHICITEMS) (JR/invoke @l_canvasNode :jm_getChildNodes_0)))
+            (vreset! l_graphicItemNodeList (JR/invoke (JR/scall 'DomHelper :jm_getInstance_0) :jm_getChildrenWithoutTextNodes_2 (CanvasDom/jstatic_GRAPHICITEMS) (JR/invoke l_canvasNode :jm_getChildNodes_0)))
             (if (some? @l_graphicItemNodeList)
                 (do
                 (JR/fset this :graphicItemHashMap (JR/invoke (JR/scall 'GraphicItemFactory :jm_getInstance_0) :jm_getInstance_1 @l_graphicItemNodeList)))))
@@ -137,13 +137,13 @@
 
     
 (defn jinit_1_oLorg_allbinary_graphics_j2me_workarea_canvas_CanvasJPanel_ [this p_canvasJPanel]
-  (let [ l_canvasJPanel (volatile! p_canvasJPanel)]
+  (let [ l_canvasJPanel p_canvasJPanel]
     nil (jinitfields this)
-        (JR/fset this :angle (JR/invoke @l_canvasJPanel :jm_getAngle_0))
-        (JR/fset this :graphicItemHashMap (JR/invoke @l_canvasJPanel :jm_getGraphicItemHashMap_0))
-        (JR/fset this :dimension (JR/invoke @l_canvasJPanel :jm_getCanvasDimension_0))
-        (JR/fset this :grid (Grid/jnew_1 (JR/invoke @l_canvasJPanel :jm_getGrid_0)))
-        (JR/fset this :angle (JR/invoke @l_canvasJPanel :jm_getAngle_0)))
+        (JR/fset this :angle (JR/invoke l_canvasJPanel :jm_getAngle_0))
+        (JR/fset this :graphicItemHashMap (JR/invoke l_canvasJPanel :jm_getGraphicItemHashMap_0))
+        (JR/fset this :dimension (JR/invoke l_canvasJPanel :jm_getCanvasDimension_0))
+        (JR/fset this :grid (Grid/jnew_1 (JR/invoke l_canvasJPanel :jm_getGrid_0)))
+        (JR/fset this :angle (JR/invoke l_canvasJPanel :jm_getAngle_0)))
   this)
 
     
@@ -158,32 +158,32 @@
 
     
 (defn jm_setAngle_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/fset this :angle @l_angle)))
+  (let [ l_angle p_angle]
+        (JR/fset this :angle l_angle)))
 (JR/signature 'CanvasDom :jm_setAngle_1 "D" 'jm_setAngle_1)
 
     
 (defn jm_setWorkArea_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke this :jm_setDimension_1 (IntegerDimension/jnew_2 @l_x @l_y))))
+  (let [ l_x p_x l_y p_y]
+        (JR/invoke this :jm_setDimension_1 (IntegerDimension/jnew_2 l_x l_y))))
 (JR/signature 'CanvasDom :jm_setWorkArea_2 "II" 'jm_setWorkArea_2)
 
     
 (defn jm_setGrid_2 [this p_gridX p_gridY]
-  (let [ l_gridX (volatile! p_gridX) l_gridY (volatile! p_gridY)]
-        (JR/fset (JR/fget this :grid) :grid (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 @l_gridX @l_gridY))))
+  (let [ l_gridX p_gridX l_gridY p_gridY]
+        (JR/fset (JR/fget this :grid) :grid (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 l_gridX l_gridY))))
 (JR/signature 'CanvasDom :jm_setGrid_2 "II" 'jm_setGrid_2)
 
     
 (defn jm_getPointNode_2 [this p_point p_pointName]
-  (let [ l_point (volatile! p_point) l_pointName (volatile! p_pointName) l_document (volatile! nil) l_pointNode (volatile! nil) l_xNode (volatile! nil) l_xTextNode (volatile! nil) l_yNode (volatile! nil) l_yTextNode (volatile! nil)]
+  (let [ l_point p_point l_pointName p_pointName l_document (volatile! nil) l_pointNode (volatile! nil) l_xNode (volatile! nil) l_xTextNode (volatile! nil) l_yNode (volatile! nil) l_yTextNode (volatile! nil)]
         (vreset! l_document (JR/scall 'WorkAreaJPanel :jm_getDocument_0))
-        (vreset! l_pointNode (JR/invoke @l_document :jm_createElement_1 @l_pointName))
+        (vreset! l_pointNode (JR/invoke @l_document :jm_createElement_1 l_pointName))
         (vreset! l_xNode (JR/invoke @l_document :jm_createElement_1 (CanvasDom/jstatic_X)))
-        (vreset! l_xTextNode (JR/invoke @l_document :jm_createTextNode_1 (JR/s (JR/invoke @l_point :jm_getX_0))))
+        (vreset! l_xTextNode (JR/invoke @l_document :jm_createTextNode_1 (JR/s (JR/invoke l_point :jm_getX_0))))
         (JR/invoke @l_xNode :jm_appendChild_1 @l_xTextNode)
         (vreset! l_yNode (JR/invoke @l_document :jm_createElement_1 (CanvasDom/jstatic_Y)))
-        (vreset! l_yTextNode (JR/invoke @l_document :jm_createTextNode_1 (JR/s (JR/invoke @l_point :jm_getY_0))))
+        (vreset! l_yTextNode (JR/invoke @l_document :jm_createTextNode_1 (JR/s (JR/invoke l_point :jm_getY_0))))
         (JR/invoke @l_yNode :jm_appendChild_1 @l_yTextNode)
         (JR/invoke @l_pointNode :jm_appendChild_1 @l_xNode)
         (JR/invoke @l_pointNode :jm_appendChild_1 @l_yNode)
@@ -198,12 +198,12 @@
         (vreset! l_angleNode (JR/invoke @l_document :jm_createElement_1 (CanvasDom/jstatic_ROTATE)))
         (vreset! l_angleTextNode (JR/invoke @l_document :jm_createTextNode_1 (JR/to-string-of (double (JR/invoke this :jm_getAngle_0)))))
         (JR/invoke @l_angleNode :jm_appendChild_1 @l_angleTextNode)
-        (vreset! l_sizeNode (JR/invoke this :jm_getPointNode_2 (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 (JR/invoke (JR/invoke this :jm_getDimension_0) :jm_getWidth_0) (JR/invoke (JR/invoke this :jm_getDimension_0) :jm_getHeight_0)) (CanvasDom/jstatic_SIZE)))
+        (vreset! l_sizeNode (CanvasDom/jm_getPointNode_2 this (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 (JR/invoke (JR/invoke this :jm_getDimension_0) :jm_getWidth_0) (JR/invoke (JR/invoke this :jm_getDimension_0) :jm_getHeight_0)) (CanvasDom/jstatic_SIZE)))
         (vreset! l_zoomNode (JR/invoke @l_document :jm_createElement_1 (CanvasDom/jstatic_ZOOM)))
         (vreset! l_zoomTextNode (JR/invoke @l_document :jm_createTextNode_1 (JR/to-string-of (long (JR/invoke (JR/invoke this :jm_getGrid_0) :jm_getZoom_0)))))
         (JR/invoke @l_zoomNode :jm_appendChild_1 @l_zoomTextNode)
         (vreset! l_gridNode (JR/invoke @l_document :jm_createElement_1 (CanvasDom/jstatic_GRID)))
-        (vreset! l_gridSizeNode (JR/invoke this :jm_getPointNode_2 (JR/fget (JR/invoke this :jm_getGrid_0) :grid) (CanvasDom/jstatic_SIZE)))
+        (vreset! l_gridSizeNode (CanvasDom/jm_getPointNode_2 this (JR/fget (JR/invoke this :jm_getGrid_0) :grid) (CanvasDom/jstatic_SIZE)))
         (JR/invoke @l_gridNode :jm_appendChild_1 @l_gridSizeNode)
         (vreset! l_enableNode (JR/invoke @l_document :jm_createElement_1 (CanvasDom/jstatic_ENABLED)))
         (vreset! l_enableTextNode (JR/invoke @l_document :jm_createTextNode_1 (JR/to-string-of (JR/invoke (JR/invoke this :jm_getGrid_0) :jm_isGridOn_0))))
@@ -250,8 +250,8 @@
 
     
 (defn jm_setDimension_1 [this p_dimension]
-  (let [ l_dimension (volatile! p_dimension)]
-        (JR/fset this :dimension @l_dimension)))
+  (let [ l_dimension p_dimension]
+        (JR/fset this :dimension l_dimension)))
 (JR/signature 'CanvasDom :jm_setDimension_1 "Lorg/allbinary/graphics/j2me/workarea/canvas/IntegerDimension;" 'jm_setDimension_1)
 
     

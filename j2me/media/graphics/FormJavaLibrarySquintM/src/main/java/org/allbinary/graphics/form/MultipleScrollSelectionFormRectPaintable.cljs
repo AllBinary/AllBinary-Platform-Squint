@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_multipleScrollSelectionForm]
-  (let [ l_multipleScrollSelectionForm (volatile! p_multipleScrollSelectionForm)]
+  (let [ l_multipleScrollSelectionForm p_multipleScrollSelectionForm]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :multipleScrollSelectionForm @l_multipleScrollSelectionForm))
+        (JR/fset this :multipleScrollSelectionForm l_multipleScrollSelectionForm))
   this)
 
 (defn jnew_1 [p_multipleScrollSelectionForm ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :multipleScrollSelectionForm) :jm_fillRect_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :multipleScrollSelectionForm) :jm_fillRect_1 l_graphics)))
 (JR/signature 'MultipleScrollSelectionFormRectPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

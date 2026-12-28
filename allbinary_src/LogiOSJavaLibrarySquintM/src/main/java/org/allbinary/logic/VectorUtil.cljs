@@ -47,16 +47,16 @@
 
     
 (defn jm_getSize_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType) l_vector (volatile! nil)]
-        (vreset! l_vector @l_anyType)
+  (let [ l_anyType p_anyType l_vector (volatile! nil)]
+        (vreset! l_vector l_anyType)
         (JR/invoke @l_vector :jm_size_0)))
 (JR/signature 'VectorUtil :jm_getSize_1 "Ljava/lang/Object;" 'jm_getSize_1)
 
     
 (defn jm_elementAt_2 [this p_anyType p_index]
-  (let [ l_anyType (volatile! p_anyType) l_index (volatile! p_index) l_vector (volatile! nil)]
-        (vreset! l_vector @l_anyType)
-        (JR/invoke @l_vector :jm_elementAt_1 @l_index)))
+  (let [ l_anyType p_anyType l_index p_index l_vector (volatile! nil)]
+        (vreset! l_vector l_anyType)
+        (JR/invoke @l_vector :jm_elementAt_1 l_index)))
 (JR/signature 'VectorUtil :jm_elementAt_2 "Ljava/lang/Object;I" 'jm_elementAt_2)
 
 

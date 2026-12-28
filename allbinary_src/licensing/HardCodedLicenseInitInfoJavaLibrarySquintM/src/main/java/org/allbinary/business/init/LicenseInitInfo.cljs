@@ -50,8 +50,8 @@
 
     
 (defn jm_getServer_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :serverList) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :serverList) :jm_get_1 l_index)))
 (JR/signature 'LicenseInitInfo :jm_getServer_1 "I" 'jm_getServer_1)
 
     
@@ -61,8 +61,8 @@
 
     
 (defn jm_setLicenseId_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :id @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :id l_value)))
 (JR/signature 'LicenseInitInfo :jm_setLicenseId_1 "Ljava/lang/String;" 'jm_setLicenseId_1)
 
     
@@ -72,14 +72,14 @@
 
     
 (defn jm_setServer_2 [this p_value p_index]
-  (let [ l_value (volatile! p_value) l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :serverList) :jm_addAt_2 @l_index @l_value)))
+  (let [ l_value p_value l_index p_index]
+        (JR/invoke (JR/fget this :serverList) :jm_addAt_2 l_index l_value)))
 (JR/signature 'LicenseInitInfo :jm_setServer_2 "Ljava/lang/String;I" 'jm_setServer_2)
 
     
 (defn jm_addServer_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke (JR/fget this :serverList) :jm_add_1 @l_value)))
+  (let [ l_value p_value]
+        (JR/invoke (JR/fget this :serverList) :jm_add_1 l_value)))
 (JR/signature 'LicenseInitInfo :jm_addServer_1 "Ljava/lang/String;" 'jm_addServer_1)
 
     
@@ -89,10 +89,10 @@
 
     
 (defn jm_setServerList_1 [this p_servers]
-  (let [ l_servers (volatile! p_servers)]
+  (let [ l_servers p_servers]
         (if (JR/eq (JR/scall 'DebugFactory :jm_getInstance_0) (JR/scall 'NoDebug :jm_getInstance_0))
             (do
-            (JR/fset this :serverList @l_servers)))))
+            (JR/fset this :serverList l_servers)))))
 (JR/signature 'LicenseInitInfo :jm_setServerList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setServerList_1)
 
 

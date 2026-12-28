@@ -34,10 +34,10 @@
 
     
 (defn jinit_2 [this p_magnitudeBasicDecimal p_direction]
-  (let [ l_magnitudeBasicDecimal (volatile! p_magnitudeBasicDecimal) l_direction (volatile! p_direction)]
+  (let [ l_magnitudeBasicDecimal p_magnitudeBasicDecimal l_direction p_direction]
     nil (jinitfields this)
-        (JR/fset this :magnitudeBasicDecimal @l_magnitudeBasicDecimal)
-        (JR/fset this :direction @l_direction))
+        (JR/fset this :magnitudeBasicDecimal l_magnitudeBasicDecimal)
+        (JR/fset this :direction l_direction))
   this)
 
 (defn jnew_2 [p_magnitudeBasicDecimal p_direction ]

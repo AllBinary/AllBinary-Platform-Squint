@@ -31,7 +31,7 @@
 
     
 (defn jinit_2 [this p_algorithm p_key]
-  (let [ l_algorithm (volatile! p_algorithm) l_key (volatile! p_key)]
+  (let [ l_algorithm p_algorithm l_key p_key]
     nil (jinitfields this)
         nil)
   this)
@@ -41,19 +41,19 @@
 
     
 (defn jm_encrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array)]
+  (let [ l_array p_array]
         nil))
 (JR/signature 'AbCrypt :jm_encrypt_1 "[B" 'jm_encrypt_1)
 
     
 (defn jm_decrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array)]
+  (let [ l_array p_array]
         nil))
 (JR/signature 'AbCrypt :jm_decrypt_1 "[B" 'jm_decrypt_1)
 
     
 (defn jm_mutilate_1 [this p_array]
-  (let [ l_array (volatile! p_array)]
+  (let [ l_array p_array]
         nil))
 (JR/signature 'AbCrypt :jm_mutilate_1 "[B" 'jm_mutilate_1)
 

@@ -34,14 +34,14 @@
 
     
 (defn jinit_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput) l_objectArray (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
-        (BasicAI/jinit_2 this @l_ownerLayerInterface @l_gameInput) (jinitfields this)
-        (JR/fset this :keys (JR/anew "Object" 1 (JR/invoke @l_hashtable :jm_size_0)))
-        (vreset! l_objectArray (JR/invoke (JR/scall 'HashtableUtil :jm_getInstance_0) :jm_getKeysAsArray_1 @l_hashtable))
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput l_objectArray (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+        (BasicAI/jinit_2 this l_ownerLayerInterface l_gameInput) (jinitfields this)
+        (JR/fset this :keys (JR/anew "Object" 1 (JR/invoke l_hashtable :jm_size_0)))
+        (vreset! l_objectArray (JR/invoke (JR/scall 'HashtableUtil :jm_getInstance_0) :jm_getKeysAsArray_1 l_hashtable))
         (vreset! l_size (JR/alen @l_objectArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/aset* (JR/fget this :keys) @l_index (JR/invoke @l_hashtable :jm_get_1 (JR/aget* @l_objectArray @l_index))))))
+            (JR/aset* (JR/fget this :keys) @l_index (JR/invoke l_hashtable :jm_get_1 (JR/aget* @l_objectArray @l_index))))))
   this)
 
 (defn jnew_3 [p_hashtable p_ownerLayerInterface p_gameInput ]
@@ -49,7 +49,7 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_index (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_index (volatile! nil)]
         (if (JR/fget this :on)
             (do
             (do (vreset! l_index 0)
@@ -62,24 +62,24 @@
   (let []
         (if (JR/invoke this :jm_isOn_0)
             (do
-            (JR/invoke this :jm_setOn_1 false))
+            (KeyPressesAI/jm_setOn_1 this false))
             (do
-            (JR/invoke this :jm_setOn_1 true)))))
+            (KeyPressesAI/jm_setOn_1 this true)))))
 
     
 (defn jm_disable_0 [this]
   (let []
-        (JR/invoke this :jm_setOn_1 false)))
+        (KeyPressesAI/jm_setOn_1 this false)))
 
     
 (defn jm_enable_0 [this]
   (let []
-        (JR/invoke this :jm_setOn_1 true)))
+        (KeyPressesAI/jm_setOn_1 this true)))
 
     
 (defn jm_setOn_1 [this p_on]
-  (let [ l_on (volatile! p_on)]
-        (JR/fset this :on @l_on)))
+  (let [ l_on p_on]
+        (JR/fset this :on l_on)))
 (JR/signature 'KeyPressesAI :jm_setOn_1 "Z" 'jm_setOn_1)
 
     

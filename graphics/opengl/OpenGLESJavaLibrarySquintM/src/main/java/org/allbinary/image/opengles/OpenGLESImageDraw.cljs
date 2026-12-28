@@ -47,13 +47,13 @@
 
     
 (defn jm_drawRegion_9 [this p_gl p_viewHeight p_x_src p_y_src p_width p_height p_x p_y p_z]
-  (let [ l_gl (volatile! p_gl) l_viewHeight (volatile! p_viewHeight) l_x_src (volatile! p_x_src) l_y_src (volatile! p_y_src) l_width (volatile! p_width) l_height (volatile! p_height) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
+  (let [ l_gl p_gl l_viewHeight p_viewHeight l_x_src p_x_src l_y_src p_y_src l_width p_width l_height p_height l_x p_x l_y p_y l_z p_z]
         nil))
 (JR/signature 'OpenGLESImageDraw :jm_drawRegion_9 "Ljavax/microedition/khronos/opengles/GL10;IFFFFIII" 'jm_drawRegion_9)
 
     
 (defn jm_draw_4 [this p_gl p_x p_y p_z]
-  (let [ l_gl (volatile! p_gl) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
+  (let [ l_gl p_gl l_x p_x l_y p_y l_z p_z]
         nil))
 (JR/signature 'OpenGLESImageDraw :jm_draw_4 "Ljavax/microedition/khronos/opengles/GL10;III" 'jm_draw_4)
 

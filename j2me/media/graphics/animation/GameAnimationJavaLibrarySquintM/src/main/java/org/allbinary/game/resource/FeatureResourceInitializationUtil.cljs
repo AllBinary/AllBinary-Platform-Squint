@@ -49,12 +49,12 @@
 
     
 (defn jm_init_1 [this p_level]
-  (let [ l_level (volatile! p_level) l_commonStrings (volatile! nil) l_featuredResourceFactory (volatile! nil)]
+  (let [ l_level p_level l_commonStrings (volatile! nil) l_featuredResourceFactory (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :START) this (JR/fget @l_commonStrings :INIT))
         (vreset! l_featuredResourceFactory (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0))
-        (JR/invoke @l_featuredResourceFactory :jm_init_1 @l_level)
-        (JR/invoke (JR/scall 'FeaturedResourceRelativeRelationshipFactory :jm_getInstance_0) :jm_init_1 @l_level)))
+        (JR/invoke @l_featuredResourceFactory :jm_init_1 l_level)
+        (JR/invoke (JR/scall 'FeaturedResourceRelativeRelationshipFactory :jm_getInstance_0) :jm_init_1 l_level)))
 (JR/signature 'FeatureResourceInitializationUtil :jm_init_1 "I" 'jm_init_1)
 
 

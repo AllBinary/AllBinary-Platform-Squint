@@ -32,7 +32,9 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :path nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :path (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
   this)
 
@@ -55,11 +57,12 @@
 
     
 (defn jm_setWebappPath_1 [this p_path]
-  (JR/locking this (let [ l_path (volatile! p_path)]
-        (JR/fset this :path @l_path)
-        (if (not (or (JR/invoke (JR/fget this :path) :jm_endsWith_1 "\\") (JR/invoke (JR/fget this :path) :jm_endsWith_1 "/")))
-            (do
-            (JR/fset this :path (str (JR/s (JR/fget this :path)) (JR/s "\\"))))))))
+  (let [ l_path p_path]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/fset this :path l_path)
+            (if (not (or (JR/invoke (JR/fget this :path) :jm_endsWith_1 "\\") (JR/invoke (JR/fget this :path) :jm_endsWith_1 "/")))
+                (do
+                (JR/fset this :path (str (JR/s (JR/fget this :path)) (JR/s "\\"))))))))
 (JR/signature 'AppUrlGlobals :jm_setWebappPath_1 "Ljava/lang/String;" 'jm_setWebappPath_1)
 
     

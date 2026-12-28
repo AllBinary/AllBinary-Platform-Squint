@@ -35,8 +35,8 @@
 
     
 (defn jm_addImage_1 [this p_image]
-  (let [ l_image (volatile! p_image)]
-        @l_image))
+  (let [ l_image p_image]
+        l_image))
 (JR/signature 'OpenGLUtil :jm_addImage_1 "Ljavax/microedition/lcdui/Image;" 'jm_addImage_1)
 
     
@@ -46,7 +46,7 @@
 
     
 (defn jm_addRunnable_1 [this p_runnable]
-  (let [ l_runnable (volatile! p_runnable)]
+  (let [ l_runnable p_runnable]
         nil))
 (JR/signature 'OpenGLUtil :jm_addRunnable_1 "Ljava/lang/Runnable;" 'jm_addRunnable_1)
 

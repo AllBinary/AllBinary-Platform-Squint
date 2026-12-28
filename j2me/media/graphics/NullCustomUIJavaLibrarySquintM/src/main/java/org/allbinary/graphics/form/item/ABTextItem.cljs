@@ -19,8 +19,8 @@
 
     
 (defn jinit_5 [this p_label p_layout p_altText p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_label (volatile! p_label) l_layout (volatile! p_layout) l_altText (volatile! p_altText) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (CustomCustomItem/jinit_3 this @l_label @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this))
+  (let [ l_label p_label l_layout p_layout l_altText p_altText l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (CustomCustomItem/jinit_3 this l_label l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this))
   this)
 
 (defn jnew_5 [p_label p_layout p_altText p_backgroundBasicColor p_foregroundBasicColor ]
@@ -28,13 +28,13 @@
 
     
 (defn jm_keyPressed_1 [this p_keyCode]
-  (let [ l_keyCode (volatile! p_keyCode)]
+  (let [ l_keyCode p_keyCode]
         nil))
 (JR/signature 'ABTextItem :jm_keyPressed_1 "I" 'jm_keyPressed_1)
 
     
 (defn jm_paintUnselected_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
         nil))
 (JR/signature 'ABTextItem :jm_paintUnselected_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintUnselected_3)
 
@@ -60,8 +60,8 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke-super 'CustomCustomItem this :jm_paintXY_3 @l_graphics @l_x @l_y)))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke-super 'CustomCustomItem this :jm_paintXY_3 l_graphics l_x l_y)))
 (JR/signature 'ABTextItem :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

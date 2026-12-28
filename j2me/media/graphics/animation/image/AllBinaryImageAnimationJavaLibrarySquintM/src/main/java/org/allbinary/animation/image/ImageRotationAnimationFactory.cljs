@@ -32,11 +32,11 @@
 
     
 (defn jinit_7 [this p_image p_width p_height p_dx p_dy p_angleIncrement p_animationBehaviorFactory]
-  (let [ l_image (volatile! p_image) l_width (volatile! p_width) l_height (volatile! p_height) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_angleIncrement (volatile! p_angleIncrement) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (BaseImageAnimationFactory/jinit_7 this @l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) @l_width @l_height 0 0 @l_animationBehaviorFactory) (jinitfields this)
-        (JR/fset this :angleIncrement @l_angleIncrement)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx @l_dx)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy @l_dy))
+  (let [ l_image p_image l_width p_width l_height p_height l_dx p_dx l_dy p_dy l_angleIncrement p_angleIncrement l_animationBehaviorFactory p_animationBehaviorFactory]
+        (BaseImageAnimationFactory/jinit_7 this l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) l_width l_height 0 0 l_animationBehaviorFactory) (jinitfields this)
+        (JR/fset this :angleIncrement l_angleIncrement)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx l_dx)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy l_dy))
   this)
 
 (defn jnew_7 [p_image p_width p_height p_dx p_dy p_angleIncrement p_animationBehaviorFactory ]
@@ -44,7 +44,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (if (or (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) 0)) (not (== (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) 0)))
             (do
             (JR/invoke (JR/fget this :animationFactoryImageScaleUtil) :jm_processAdjust_1 this)

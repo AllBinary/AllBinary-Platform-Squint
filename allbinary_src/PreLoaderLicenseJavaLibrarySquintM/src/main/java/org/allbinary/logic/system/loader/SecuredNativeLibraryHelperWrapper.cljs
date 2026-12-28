@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_securedNativeLibraryInterface]
-  (let [ l_securedNativeLibraryInterface (volatile! p_securedNativeLibraryInterface)]
-        (NativeLibraryHelperWrapper/jinit_1 this (JR/invoke @l_securedNativeLibraryInterface :jm_getLibraryName_0)) (jinitfields this)
-        (JR/fset this :securedNativeLibraryInterface @l_securedNativeLibraryInterface))
+  (let [ l_securedNativeLibraryInterface p_securedNativeLibraryInterface]
+        (NativeLibraryHelperWrapper/jinit_1 this (JR/invoke l_securedNativeLibraryInterface :jm_getLibraryName_0)) (jinitfields this)
+        (JR/fset this :securedNativeLibraryInterface l_securedNativeLibraryInterface))
   this)
 
 (defn jnew_1 [p_securedNativeLibraryInterface ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_unlock_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
-        (JR/invoke (JR/fget this :securedNativeLibraryInterface) :jm_unlock_1 (JR/invoke (JR/scall 'AbKeys :jm_getInstance_0) :jm_getKey_2 @l_abeClientInformation (JR/invoke (JR/fget this :securedNativeLibraryInterface) :jm_getName_0)))))
+  (let [ l_abeClientInformation p_abeClientInformation]
+        (JR/invoke (JR/fget this :securedNativeLibraryInterface) :jm_unlock_1 (JR/invoke (JR/scall 'AbKeys :jm_getInstance_0) :jm_getKey_2 l_abeClientInformation (JR/invoke (JR/fget this :securedNativeLibraryInterface) :jm_getName_0)))))
 (JR/signature 'SecuredNativeLibraryHelperWrapper :jm_unlock_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_unlock_1)
 
 

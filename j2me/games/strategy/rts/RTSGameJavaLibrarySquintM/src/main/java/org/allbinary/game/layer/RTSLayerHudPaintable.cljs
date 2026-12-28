@@ -57,9 +57,9 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (JR/invoke-super 'SelectionHudPaintable this :jm_updateMeasurement_1 @l_graphics)
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (JR/invoke-super 'SelectionHudPaintable this :jm_updateMeasurement_1 l_graphics)
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :fontHeight (JR/invoke @l_font :jm_getHeight_0))
         (JR/fset this :costY1 (JR/add (JR/fget this :y) (JR/imul (int (JR/unchecked-add (JR/alen (JR/fget this :weaponProperties)) 1)) (JR/fget this :fontHeight))))
         (if (not (JR/scall 'AndroidUtil :jm_isAndroid_0))
@@ -72,25 +72,25 @@
     
 (defn jm_updateSelectionInfo_0 [this]
   (let [ l_partInterface (volatile! nil)]
-        (JR/invoke this :jm_setName_1 (JR/invoke (JR/invoke this :jm_getRtsLayer_0) :jm_getName_0))
-        (vreset! l_partInterface (JR/aget* (JR/invoke (JR/invoke this :jm_getRtsLayer_0) :jm_getPartInterfaceArray_0) 0))
+        (JR/invoke this :jm_setName_1 (JR/invoke (RTSLayerHudPaintable/jm_getRtsLayer_0 this) :jm_getName_0))
+        (vreset! l_partInterface (JR/aget* (JR/invoke (RTSLayerHudPaintable/jm_getRtsLayer_0 this) :jm_getPartInterfaceArray_0) 0))
         (JR/fset this :weaponProperties (JR/invoke (JR/invoke @l_partInterface :jm_getWeaponProperties_0) :jm_toStringArray_0))
         (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_size (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke-super 'SelectionHudPaintable this :jm_paint_1 @l_graphics)
+  (let [ l_graphics p_graphics l_size (volatile! nil) l_index (volatile! nil)]
+        (JR/invoke-super 'SelectionHudPaintable this :jm_paint_1 l_graphics)
         (vreset! l_size (JR/alen (JR/fget this :weaponProperties)))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke @l_graphics :jm_drawString_4 (JR/aget* (JR/fget this :weaponProperties) @l_index) (JR/fget this :textX) (JR/add (JR/fget this :y) (JR/imul (int (JR/unchecked-add @l_index 1)) (JR/fget this :fontHeight))) 0)))))
+            (JR/invoke l_graphics :jm_drawString_4 (JR/aget* (JR/fget this :weaponProperties) @l_index) (JR/fget this :textX) (JR/add (JR/fget this :y) (JR/imul (int (JR/unchecked-add @l_index 1)) (JR/fget this :fontHeight))) 0)))))
 (JR/signature 'RTSLayerHudPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_setRtsLayer_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/fset this :rtsLayer @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/fset this :rtsLayer l_rtsLayer)))
 (JR/signature 'RTSLayerHudPaintable :jm_setRtsLayer_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_setRtsLayer_1)
 
     

@@ -42,13 +42,13 @@
 
     
 (defn jm_onInputMappingEvent_1 [this p_inputMappingEvent]
-  (let [ l_inputMappingEvent (volatile! p_inputMappingEvent)]
+  (let [ l_inputMappingEvent p_inputMappingEvent]
         nil))
 (JR/signature 'NullInputMappingEventListener :jm_onInputMappingEvent_1 "Lorg/allbinary/game/input/mapping/event/InputMappingEvent;" 'jm_onInputMappingEvent_1)
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         nil))
 (JR/signature 'NullInputMappingEventListener :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 

@@ -57,7 +57,7 @@
 
     
 (defn jm_isServiceRunning_1 [this p_name]
-  (let [ l_name (volatile! p_name) l_activityManager (volatile! nil) l_runningServicesList (volatile! nil) l_runningServiceInfo (volatile! nil) l_serviceComponent (volatile! nil) l_serviceName (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)](JR/method
+  (let [ l_name p_name l_activityManager (volatile! nil) l_runningServicesList (volatile! nil) l_runningServiceInfo (volatile! nil) l_serviceComponent (volatile! nil) l_serviceName (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)](JR/method
         (vreset! l_activityManager (JR/invoke (JR/invoke (JR/fget this :resourceUtil) :jm_getContext_0) :jm_getSystemService_1 (JR/sget 'Context "ACTIVITY_SERVICE")))
         (vreset! l_runningServicesList (JR/invoke @l_activityManager :jm_getRunningServices_1 (JR/fget this :SERVICE_LIMIT_MAX)))
         (vreset! l_runningServiceInfo nil)
@@ -69,10 +69,10 @@
             (vreset! l_runningServiceInfo (JR/invoke @l_runningServicesList :jm_get_1 @l_index))
             (vreset! l_serviceComponent (JR/fget @l_runningServiceInfo :service))
             (vreset! l_serviceName (JR/to-string-of @l_serviceComponent))
-            (if (>= (JR/invoke @l_serviceName :jm_indexOf_1 @l_name) 0)
+            (if (>= (JR/invoke @l_serviceName :jm_indexOf_1 l_name) 0)
                 (do
                 (JR/jreturn true)))))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :SERVICE_NOT_FOUND_RUNNING)) (JR/s @l_name)) this (JR/fget this :IS_SERVICE_RUNNING))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :SERVICE_NOT_FOUND_RUNNING)) (JR/s l_name)) this (JR/fget this :IS_SERVICE_RUNNING))
         false)))
 (JR/signature 'AndroidServicesUtil :jm_isServiceRunning_1 "Ljava/lang/String;" 'jm_isServiceRunning_1)
 

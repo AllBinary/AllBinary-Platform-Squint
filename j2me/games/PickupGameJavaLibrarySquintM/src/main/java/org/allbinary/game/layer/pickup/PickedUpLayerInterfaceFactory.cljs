@@ -34,11 +34,11 @@
 
     
 (defn jinit_3 [this p_pickeUpLayerType p_iconLayer p_animationInterface]
-  (let [ l_pickeUpLayerType (volatile! p_pickeUpLayerType) l_iconLayer (volatile! p_iconLayer) l_animationInterface (volatile! p_animationInterface)]
+  (let [ l_pickeUpLayerType p_pickeUpLayerType l_iconLayer p_iconLayer l_animationInterface p_animationInterface]
     (PickedUpLayerInterfaceFactoryBase/jinit_0 this) (jinitfields this)
-        (JR/fset this :pickedUpLayerType @l_pickeUpLayerType)
-        (JR/fset this :animationInterface @l_animationInterface)
-        (JR/fset this :iconLayer @l_iconLayer))
+        (JR/fset this :pickedUpLayerType l_pickeUpLayerType)
+        (JR/fset this :animationInterface l_animationInterface)
+        (JR/fset this :iconLayer l_iconLayer))
   this)
 
 (defn jnew_3 [p_pickeUpLayerType p_iconLayer p_animationInterface ]

@@ -52,7 +52,7 @@
 
     
 (defn jm_getInstance_1 [this p_os]
-  (let [ l_os (volatile! p_os) l_e (volatile! nil)](JR/method
+  (let [ l_os p_os l_e (volatile! nil)](JR/method
         (try (do
             (JR/jreturn (JR/fget this :SINGLETON)))
             (catch :default jt (let [je (JR/caught jt)] (cond

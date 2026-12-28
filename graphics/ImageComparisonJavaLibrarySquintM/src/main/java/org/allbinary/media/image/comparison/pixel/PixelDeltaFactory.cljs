@@ -60,9 +60,9 @@
 
     
 (defn jm_getInstance_4 [p_x p_y p_rgb1 p_rgb2]
-  (let [this nil l_x (volatile! p_x) l_y (volatile! p_y) l_rgb1 (volatile! p_rgb1) l_rgb2 (volatile! p_rgb2) l_point (volatile! nil) l_colorDelta (volatile! nil) l_pixelDelta (volatile! nil)]
-        (vreset! l_point (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 @l_x @l_y))
-        (vreset! l_colorDelta (JR/scall 'ColorDeltaFactory :jm_getInstance_2 @l_rgb1 @l_rgb2))
+  (let [this nil l_x p_x l_y p_y l_rgb1 p_rgb1 l_rgb2 p_rgb2 l_point (volatile! nil) l_colorDelta (volatile! nil) l_pixelDelta (volatile! nil)]
+        (vreset! l_point (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 l_x l_y))
+        (vreset! l_colorDelta (JR/scall 'ColorDeltaFactory :jm_getInstance_2 l_rgb1 l_rgb2))
         (vreset! l_pixelDelta (JR/invoke (PixelDeltaFactory/jstatic_cacheInterface) :jm_get_1 (JR/scall 'PixelDelta :jm_getKey_2 @l_point @l_colorDelta)))
         (if (nil? @l_pixelDelta)
             (do

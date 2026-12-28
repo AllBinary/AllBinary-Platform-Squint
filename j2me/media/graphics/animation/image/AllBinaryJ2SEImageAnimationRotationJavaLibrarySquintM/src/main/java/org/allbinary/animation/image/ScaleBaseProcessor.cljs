@@ -47,7 +47,7 @@
 
     
 (defn jm_update_8 [this p_originalImage p_originalImageArray p_imageToShowArray p_index p_scaleX p_scaleY p_maxScaleX p_maxScaleY]
-  (let [ l_originalImage (volatile! p_originalImage) l_originalImageArray (volatile! p_originalImageArray) l_imageToShowArray (volatile! p_imageToShowArray) l_index (volatile! p_index) l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY) l_maxScaleX (volatile! p_maxScaleX) l_maxScaleY (volatile! p_maxScaleY)]
+  (let [ l_originalImage p_originalImage l_originalImageArray p_originalImageArray l_imageToShowArray p_imageToShowArray l_index p_index l_scaleX p_scaleX l_scaleY p_scaleY l_maxScaleX p_maxScaleX l_maxScaleY p_maxScaleY]
         nil))
 (JR/signature 'ScaleBaseProcessor :jm_update_8 "Ljavax/microedition/lcdui/Image;[Ljavax/microedition/lcdui/Image;[Ljavax/microedition/lcdui/Image;IFFFF" 'jm_update_8)
 

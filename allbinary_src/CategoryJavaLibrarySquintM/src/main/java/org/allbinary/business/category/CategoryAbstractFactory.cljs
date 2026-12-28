@@ -50,24 +50,24 @@
 
     
 (defn jm_getRootInstance_1 [this p_categoryAbPath]
-  (let [ l_categoryAbPath (volatile! p_categoryAbPath)]
+  (let [ l_categoryAbPath p_categoryAbPath]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'CategoryAbstractFactory :jm_getRootInstance_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_getRootInstance_1)
 
     
 (defn jm_getRootInstanceFromNode_1 [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'CategoryAbstractFactory :jm_getRootInstanceFromNode_1 "Lorg/w3c/dom/Node;" 'jm_getRootInstanceFromNode_1)
 
     
 (defn jm_getInstance_1_oLjava_lang_String_ [this p_categoryName]
-  (let [ l_categoryName (volatile! p_categoryName) l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_categoryName p_categoryName l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "getInstance(String)")))
-            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 @l_categoryName))
+            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 l_categoryName))
             (JR/jreturn (Category/jnew_1 @l_categoryPropertiesFactoryInterface)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -83,13 +83,13 @@
 
     
 (defn jm_getInstance_3_oLorg_allbinary_business_category_CategoryInterface_Lorg_allbinary_business_category_CategoryInterface_Ljava_lang_String_ [this p_rootCategoryInterface p_parentCategoryInterface p_categoryName]
-  (let [ l_rootCategoryInterface (volatile! p_rootCategoryInterface) l_parentCategoryInterface (volatile! p_parentCategoryInterface) l_categoryName (volatile! p_categoryName) l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_rootCategoryInterface p_rootCategoryInterface l_parentCategoryInterface p_parentCategoryInterface l_categoryName p_categoryName l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "getInstance(CategoryInterface, CategoryInterface, String)")))
-            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 @l_categoryName))
-            (JR/jreturn (Category/jnew_3 @l_rootCategoryInterface @l_parentCategoryInterface @l_categoryPropertiesFactoryInterface)))
+            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 l_categoryName))
+            (JR/jreturn (Category/jnew_3 l_rootCategoryInterface l_parentCategoryInterface @l_categoryPropertiesFactoryInterface)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :ENTITYFACTORYERROR))
@@ -104,12 +104,12 @@
 
     
 (defn jm_getInstance_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node) l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_node p_node l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "getInstance(Node)")))
-            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 @l_node))
+            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 l_node))
             (JR/jreturn (Category/jnew_1 @l_categoryPropertiesFactoryInterface)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -121,13 +121,13 @@
 
     
 (defn jm_getInstance_3_oLorg_allbinary_business_category_CategoryInterface_Lorg_allbinary_business_category_CategoryInterface_Lorg_w3c_dom_Node_ [this p_rootCategoryInterface p_parentCategoryInterface p_node]
-  (let [ l_rootCategoryInterface (volatile! p_rootCategoryInterface) l_parentCategoryInterface (volatile! p_parentCategoryInterface) l_node (volatile! p_node) l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_rootCategoryInterface p_rootCategoryInterface l_parentCategoryInterface p_parentCategoryInterface l_node p_node l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "getInstance(CategoryInterface, CategoryInterface, Node)")))
-            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 @l_node))
-            (JR/jreturn (Category/jnew_3 @l_rootCategoryInterface @l_parentCategoryInterface @l_categoryPropertiesFactoryInterface)))
+            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 l_node))
+            (JR/jreturn (Category/jnew_3 l_rootCategoryInterface l_parentCategoryInterface @l_categoryPropertiesFactoryInterface)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :ENTITYFACTORYERROR))
@@ -138,13 +138,13 @@
 
     
 (defn jm_getInstance_3_oLorg_allbinary_business_category_CategoryInterface_Lorg_allbinary_business_category_CategoryInterface_Ljava_util_HashMap_ [this p_rootCategoryInterface p_parentCategoryInterface p_categoryPropertiesHashMap]
-  (let [ l_rootCategoryInterface (volatile! p_rootCategoryInterface) l_parentCategoryInterface (volatile! p_parentCategoryInterface) l_categoryPropertiesHashMap (volatile! p_categoryPropertiesHashMap) l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_rootCategoryInterface p_rootCategoryInterface l_parentCategoryInterface p_parentCategoryInterface l_categoryPropertiesHashMap p_categoryPropertiesHashMap l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "getInstance(CategoryInterface, CategoryInterface, HashMap)")))
-            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 @l_categoryPropertiesHashMap))
-            (JR/jreturn (Category/jnew_3 @l_rootCategoryInterface @l_parentCategoryInterface @l_categoryPropertiesFactoryInterface)))
+            (vreset! l_categoryPropertiesFactoryInterface (CategoryPropertiesFactory/jnew_1 l_categoryPropertiesHashMap))
+            (JR/jreturn (Category/jnew_3 l_rootCategoryInterface l_parentCategoryInterface @l_categoryPropertiesFactoryInterface)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORYERROR))

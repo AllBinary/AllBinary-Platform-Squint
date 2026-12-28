@@ -38,19 +38,19 @@
 
     
 (defn jm_debugMetrics_4 [this p_currentFont p_convertedTextSize p_displayMetrics p_stringBuffer]
-  (let [ l_currentFont (volatile! p_currentFont) l_convertedTextSize (volatile! p_convertedTextSize) l_displayMetrics (volatile! p_displayMetrics) l_stringBuffer (volatile! p_stringBuffer)]
+  (let [ l_currentFont p_currentFont l_convertedTextSize p_convertedTextSize l_displayMetrics p_displayMetrics l_stringBuffer p_stringBuffer]
         nil))
 (JR/signature 'FontDebugBase :jm_debugMetrics_4 "Ljavax/microedition/lcdui/Font;FLjava/lang/Object;Lorg/allbinary/logic/string/StringMaker;" 'jm_debugMetrics_4)
 
     
 (defn jm_debugDpi_2 [this p_densityDpi p_stringBuffer]
-  (let [ l_densityDpi (volatile! p_densityDpi) l_stringBuffer (volatile! p_stringBuffer)]
+  (let [ l_densityDpi p_densityDpi l_stringBuffer p_stringBuffer]
         nil))
 (JR/signature 'FontDebugBase :jm_debugDpi_2 "ILorg/allbinary/logic/string/StringMaker;" 'jm_debugDpi_2)
 
     
 (defn jm_debugDimension_4 [this p_currentFont p_convertedTextSize p_longestDimensionTotalPixels p_stringBuffer]
-  (let [ l_currentFont (volatile! p_currentFont) l_convertedTextSize (volatile! p_convertedTextSize) l_longestDimensionTotalPixels (volatile! p_longestDimensionTotalPixels) l_stringBuffer (volatile! p_stringBuffer)]
+  (let [ l_currentFont p_currentFont l_convertedTextSize p_convertedTextSize l_longestDimensionTotalPixels p_longestDimensionTotalPixels l_stringBuffer p_stringBuffer]
         nil))
 (JR/signature 'FontDebugBase :jm_debugDimension_4 "Ljavax/microedition/lcdui/Font;FILorg/allbinary/logic/string/StringMaker;" 'jm_debugDimension_4)
 

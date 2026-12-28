@@ -39,10 +39,10 @@
 
     
 (defn jinit_4 [this p_ownerLayerInterface p_gameInput p_inputProbability p_visitor]
-  (let [ l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput) l_inputProbability (volatile! p_inputProbability) l_visitor (volatile! p_visitor)]
-        (BasicAI/jinit_2 this @l_ownerLayerInterface @l_gameInput) (jinitfields this)
-        (JR/fset this :inputProbability @l_inputProbability)
-        (JR/fset this :visitor @l_visitor))
+  (let [ l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput l_inputProbability p_inputProbability l_visitor p_visitor]
+        (BasicAI/jinit_2 this l_ownerLayerInterface l_gameInput) (jinitfields this)
+        (JR/fset this :inputProbability l_inputProbability)
+        (JR/fset this :visitor l_visitor))
   this)
 
 (defn jnew_4 [p_ownerLayerInterface p_gameInput p_inputProbability p_visitor ]
@@ -50,7 +50,7 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_repeat (volatile! nil) l_repeatLikelyhoodIntegerArray (volatile! nil) l_likelyhoodIntegerArray (volatile! nil) l_size (volatile! nil) l_likelyhoodIntegerKeyArray (volatile! nil) l_key (volatile! nil) l_index (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_repeat (volatile! nil) l_repeatLikelyhoodIntegerArray (volatile! nil) l_likelyhoodIntegerArray (volatile! nil) l_size (volatile! nil) l_likelyhoodIntegerKeyArray (volatile! nil) l_key (volatile! nil) l_index (volatile! nil)]
         (if (JR/invoke (JR/invoke (JR/fget this :inputProbability) :jm_getTimeDelayHelper_0) :jm_isTime_1 (JR/fget (JR/scall 'GameTickTimeDelayHelperFactory :jm_getInstance_0) :startTime))
             (do
             (JR/fset this :i_random (JR/invoke (JR/fget this :myRandomFactory) :jm_getAbsoluteNextInt_1 (JR/invoke (JR/fget this :inputProbability) :jm_getMax_0)))

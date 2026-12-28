@@ -38,10 +38,10 @@
 
     
 (defn jm_copy_2 [p_backupFile p_backupFileBak]
-  (let [this nil l_backupFile (volatile! p_backupFile) l_backupFileBak (volatile! p_backupFileBak) l_line (volatile! nil) l_tmpOut (volatile! nil) l_tmpIn (volatile! nil)]
+  (let [this nil l_backupFile p_backupFile l_backupFileBak p_backupFileBak l_line (volatile! nil) l_tmpOut (volatile! nil) l_tmpIn (volatile! nil)]
         (vreset! l_line (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
-        (vreset! l_tmpOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (JR/scall 'AbFileNativeUtil :jm_get_1 @l_backupFileBak))))
-        (vreset! l_tmpIn (JR/jvm-new java.io.BufferedReader (JR/jvm-new java.io.FileReader (JR/scall 'AbFileNativeUtil :jm_get_1 @l_backupFile))))
+        (vreset! l_tmpOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (JR/scall 'AbFileNativeUtil :jm_get_1 l_backupFileBak))))
+        (vreset! l_tmpIn (JR/jvm-new java.io.BufferedReader (JR/jvm-new java.io.FileReader (JR/scall 'AbFileNativeUtil :jm_get_1 l_backupFile))))
         (JR/jwhile false false (JR/invoke @l_tmpIn :jm_ready_0)
             (vreset! l_line (JR/invoke @l_tmpIn :jm_readLine_0))
             (JR/invoke @l_tmpOut :jm_write_3 @l_line 0 (JR/slength @l_line))

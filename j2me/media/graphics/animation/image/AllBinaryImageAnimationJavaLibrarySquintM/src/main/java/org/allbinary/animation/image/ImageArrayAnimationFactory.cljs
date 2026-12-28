@@ -37,12 +37,12 @@
 
     
 (defn jinit_4 [this p_imageArray p_dx p_dy p_animationBehaviorFactory]
-  (let [ l_imageArray (volatile! p_imageArray) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
+  (let [ l_imageArray p_imageArray l_dx p_dx l_dy p_dy l_animationBehaviorFactory p_animationBehaviorFactory]
     nil (jinitfields this)
-        (JR/fset this :imageArray @l_imageArray)
-        (JR/fset this :animationBehaviorFactory @l_animationBehaviorFactory)
-        (JR/fset this :dx @l_dx)
-        (JR/fset this :dy @l_dy))
+        (JR/fset this :imageArray l_imageArray)
+        (JR/fset this :animationBehaviorFactory l_animationBehaviorFactory)
+        (JR/fset this :dx l_dx)
+        (JR/fset this :dy l_dy))
   this)
 
 (defn jnew_4 [p_imageArray p_dx p_dy p_animationBehaviorFactory ]
@@ -50,7 +50,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (if (or (not (== (JR/fget this :dx) 0)) (not (== (JR/fget this :dy) 0)))
             (do
             (AdjustedImageArrayAnimation/jnew_4 (JR/fget this :imageArray) (JR/fget this :dx) (JR/fget this :dy) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0)))
@@ -60,7 +60,7 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'ImageArrayAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

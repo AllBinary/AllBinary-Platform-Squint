@@ -34,7 +34,7 @@
 (defn jinit_0 [this]
   (let []
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0))
+        (BlankModuleConfigurationJPanel/jm_initComponents_0 this))
   this)
 
 (defn jnew_0 []

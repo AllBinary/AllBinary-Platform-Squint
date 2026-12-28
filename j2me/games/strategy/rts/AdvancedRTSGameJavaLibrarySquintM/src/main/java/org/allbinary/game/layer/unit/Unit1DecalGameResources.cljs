@@ -60,8 +60,8 @@
 
     
 (defn jm_append_2 [this p_ROOT p_sizeString]
-  (let [ l_ROOT (volatile! p_ROOT) l_sizeString (volatile! p_sizeString)]
-        (JR/invoke-super 'BasicGameResources this :jm_append_2 @l_ROOT @l_sizeString)))
+  (let [ l_ROOT p_ROOT l_sizeString p_sizeString]
+        (JR/invoke-super 'BasicGameResources this :jm_append_2 l_ROOT l_sizeString)))
 (JR/signature 'Unit1DecalGameResources :jm_append_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_append_2)
 
     

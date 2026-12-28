@@ -42,7 +42,7 @@
 
     
 (defn jm_getInstance_3 [this p_image p_bitmapFactory p_textureFactory]
-  (let [ l_image (volatile! p_image) l_bitmapFactory (volatile! p_bitmapFactory) l_textureFactory (volatile! p_textureFactory)]
+  (let [ l_image p_image l_bitmapFactory p_bitmapFactory l_textureFactory p_textureFactory]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'OpenGLImageFactory :jm_getInstance_3 "Ljavax/microedition/lcdui/Image;Lorg/allbinary/platform/graphics/PlatformBitmapBaseFactory;Lorg/allbinary/platform/opengles/PlatformTextureBaseFactory;" 'jm_getInstance_3)
 

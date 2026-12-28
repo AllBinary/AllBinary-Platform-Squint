@@ -41,7 +41,7 @@
 
     
 (defn jm_visit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :TRUE)))
 (JR/signature 'AllCommandsVisitor :jm_visit_1 "Ljava/lang/Object;" 'jm_visit_1)
 

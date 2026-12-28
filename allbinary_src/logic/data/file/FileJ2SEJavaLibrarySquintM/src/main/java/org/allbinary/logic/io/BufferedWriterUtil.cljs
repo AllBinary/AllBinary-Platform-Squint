@@ -55,14 +55,14 @@
 
     
 (defn jm_overwrite_2_oLjava_lang_String_Ljava_lang_String_ [this p_path p_data]
-  (let [ l_path (volatile! p_path) l_data (volatile! p_data) l_abFile (volatile! nil) l_name (volatile! nil) l_abFileDirectory (volatile! nil) l_stringBuilder (volatile! nil) l_result (volatile! nil)]
-        (vreset! l_abFile (JR/scall 'AbFile :jm_createAbFile_1 @l_path))
+  (let [ l_path p_path l_data p_data l_abFile (volatile! nil) l_name (volatile! nil) l_abFileDirectory (volatile! nil) l_stringBuilder (volatile! nil) l_result (volatile! nil)]
+        (vreset! l_abFile (JR/scall 'AbFile :jm_createAbFile_1 l_path))
         (if (JR/invoke @l_abFile :jm_exists_0)
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :REMOVING_OLD)) (JR/s @l_path)) this (JR/fget (JR/fget this :commonStrings) :CREATE))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :REMOVING_OLD)) (JR/s l_path)) this (JR/fget (JR/fget this :commonStrings) :CREATE))
             (JR/invoke @l_abFile :jm_delete_0))
             (do
-            (vreset! l_name (JR/invoke (JR/scall 'AbPathData :jm_getInstance_0) :jm_removeNameFromPath_1 @l_path))
+            (vreset! l_name (JR/invoke (JR/scall 'AbPathData :jm_getInstance_0) :jm_removeNameFromPath_1 l_path))
             (vreset! l_abFileDirectory (JR/scall 'AbFile :jm_createAbFile_1 @l_name))
             (if (JR/invoke @l_abFileDirectory :jm_exists_0)
                 (do
@@ -73,7 +73,7 @@
                 (vreset! l_result (JR/invoke @l_abFileDirectory :jm_mkdirs_0))
                 (JR/invoke @l_stringBuilder :jm_delete_2 0 (JR/invoke @l_stringBuilder :jm_length_0))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringBuilder :jm_append_1 (JR/fget (JR/fget this :commonLabels) :RESULT_)) :jm_appendboolean_1 @l_result)) this (JR/fget (JR/fget this :commonStrings) :CREATE))))))
-        (JR/invoke this :jm_write_2 @l_abFile @l_data)))
+        (JR/invoke this :jm_write_2 @l_abFile l_data)))
 (JR/signature 'BufferedWriterUtil :jm_overwrite_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_overwrite_2_oLjava_lang_String_Ljava_lang_String_)
 
 (declare jm_overwrite_2_oLjava_lang_String_Ljava_lang_String_ jm_overwrite_2_oLorg_allbinary_logic_io_file_AbFile_Ljava_lang_String_)
@@ -82,13 +82,13 @@
 
     
 (defn jm_overwrite_2_oLorg_allbinary_logic_io_file_AbFile_Ljava_lang_String_ [this p_abFile p_data]
-  (let [ l_abFile (volatile! p_abFile) l_data (volatile! p_data) l_name (volatile! nil) l_abFileDirectory (volatile! nil) l_stringBuilder (volatile! nil) l_result (volatile! nil)]
-        (if (JR/invoke @l_abFile :jm_exists_0)
+  (let [ l_abFile p_abFile l_data p_data l_name (volatile! nil) l_abFileDirectory (volatile! nil) l_stringBuilder (volatile! nil) l_result (volatile! nil)]
+        (if (JR/invoke l_abFile :jm_exists_0)
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :REMOVING_OLD)) (JR/s (JR/invoke @l_abFile :jm_getPath_0))) this (JR/fget (JR/fget this :commonStrings) :CREATE))
-            (JR/invoke @l_abFile :jm_delete_0))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :REMOVING_OLD)) (JR/s (JR/invoke l_abFile :jm_getPath_0))) this (JR/fget (JR/fget this :commonStrings) :CREATE))
+            (JR/invoke l_abFile :jm_delete_0))
             (do
-            (vreset! l_name (JR/invoke (JR/scall 'AbPathData :jm_getInstance_0) :jm_removeNameFromPath_1 (JR/invoke @l_abFile :jm_getAbsolutePath_0)))
+            (vreset! l_name (JR/invoke (JR/scall 'AbPathData :jm_getInstance_0) :jm_removeNameFromPath_1 (JR/invoke l_abFile :jm_getAbsolutePath_0)))
             (vreset! l_abFileDirectory (JR/scall 'AbFile :jm_createAbFile_1 @l_name))
             (if (JR/invoke @l_abFileDirectory :jm_exists_0)
                 (do
@@ -99,14 +99,14 @@
                 (vreset! l_result (JR/invoke @l_abFileDirectory :jm_mkdirs_0))
                 (JR/invoke @l_stringBuilder :jm_delete_2 0 (JR/invoke @l_stringBuilder :jm_length_0))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringBuilder :jm_append_1 (JR/fget (JR/fget this :commonLabels) :RESULT_)) :jm_appendboolean_1 @l_result)) this (JR/fget (JR/fget this :commonStrings) :CREATE))))))
-        (JR/invoke this :jm_write_2 @l_abFile @l_data)))
+        (JR/invoke this :jm_write_2 l_abFile l_data)))
 (JR/signature 'BufferedWriterUtil :jm_overwrite_2 "Lorg/allbinary/logic/io/file/AbFile;Ljava/lang/String;" 'jm_overwrite_2_oLorg_allbinary_logic_io_file_AbFile_Ljava_lang_String_)
 
     
 (defn jm_write_2 [this p_abFile p_data]
-  (let [ l_abFile (volatile! p_abFile) l_data (volatile! p_data) l_fileOut (volatile! nil)]
-        (vreset! l_fileOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (JR/scall 'AbFileNativeUtil :jm_get_1 @l_abFile))))
-        (JR/invoke @l_fileOut :jm_write_3 @l_data 0 (JR/slength @l_data))
+  (let [ l_abFile p_abFile l_data p_data l_fileOut (volatile! nil)]
+        (vreset! l_fileOut (JR/jvm-new java.io.BufferedWriter (JR/jvm-new java.io.FileWriter (JR/scall 'AbFileNativeUtil :jm_get_1 l_abFile))))
+        (JR/invoke @l_fileOut :jm_write_3 l_data 0 (JR/slength l_data))
         (JR/invoke @l_fileOut :jm_newLine_0)
         (JR/invoke @l_fileOut :jm_flush_0)))
 (JR/signature 'BufferedWriterUtil :jm_write_2 "Lorg/allbinary/logic/io/file/AbFile;Ljava/lang/String;" 'jm_write_2)

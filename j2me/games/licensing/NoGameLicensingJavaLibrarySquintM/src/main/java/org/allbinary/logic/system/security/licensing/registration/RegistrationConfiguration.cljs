@@ -69,8 +69,8 @@
 
     
 (defn jm_setRegistrationCode_1 [this p_registrationCode]
-  (let [ l_registrationCode (volatile! p_registrationCode)]
-        (JR/fset this :registrationCode @l_registrationCode)))
+  (let [ l_registrationCode p_registrationCode]
+        (JR/fset this :registrationCode l_registrationCode)))
 (JR/signature 'RegistrationConfiguration :jm_setRegistrationCode_1 "Ljava/lang/String;" 'jm_setRegistrationCode_1)
 
     

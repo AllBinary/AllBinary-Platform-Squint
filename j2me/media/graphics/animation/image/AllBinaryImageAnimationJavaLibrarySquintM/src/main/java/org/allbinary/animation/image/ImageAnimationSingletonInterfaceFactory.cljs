@@ -31,8 +31,8 @@
 
     
 (defn jinit_3 [this p_animationInterface p_width p_height]
-  (let [ l_animationInterface (volatile! p_animationInterface) l_width (volatile! p_width) l_height (volatile! p_height)]
-        (SingletonAnimationInterfaceFactory/jinit_1 this (ImageAnimation/jnew_2 (JR/invoke (JR/scall 'AnimationFrameToImageUtil :jm_getInstance_0) :jm_getInstanceWH_3 @l_width @l_height @l_animationInterface) (JR/scall 'AnimationBehavior :jm_getInstance_0))) (jinitfields this))
+  (let [ l_animationInterface p_animationInterface l_width p_width l_height p_height]
+        (SingletonAnimationInterfaceFactory/jinit_1 this (ImageAnimation/jnew_2 (JR/invoke (JR/scall 'AnimationFrameToImageUtil :jm_getInstance_0) :jm_getInstanceWH_3 l_width l_height l_animationInterface) (JR/scall 'AnimationBehavior :jm_getInstance_0))) (jinitfields this))
   this)
 
 (defn jnew_3 [p_animationInterface p_width p_height ]

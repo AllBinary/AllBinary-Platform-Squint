@@ -44,21 +44,21 @@
 
     
 (defn jm_createDXY_5 [p_text p_fontSize p_dx p_dy p_animationBehaviorFactory]
-  (let [this nil l_text (volatile! p_text) l_fontSize (volatile! p_fontSize) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory) l_customTextAnimationFactory (volatile! nil)]
-        (vreset! l_customTextAnimationFactory (CustomTextAnimationFactory/jnew_3 @l_text @l_fontSize @l_animationBehaviorFactory))
-        (JR/fset @l_customTextAnimationFactory :dx @l_dx)
-        (JR/fset @l_customTextAnimationFactory :dy @l_dy)
+  (let [this nil l_text p_text l_fontSize p_fontSize l_dx p_dx l_dy p_dy l_animationBehaviorFactory p_animationBehaviorFactory l_customTextAnimationFactory (volatile! nil)]
+        (vreset! l_customTextAnimationFactory (CustomTextAnimationFactory/jnew_3 l_text l_fontSize l_animationBehaviorFactory))
+        (JR/fset @l_customTextAnimationFactory :dx l_dx)
+        (JR/fset @l_customTextAnimationFactory :dy l_dy)
         @l_customTextAnimationFactory))
 
     
 (defn jinit_3 [this p_text p_fontSize p_animationBehaviorFactory]
-  (let [ l_text (volatile! p_text) l_fontSize (volatile! p_fontSize) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
+  (let [ l_text p_text l_fontSize p_fontSize l_animationBehaviorFactory p_animationBehaviorFactory]
     nil (jinitfields this)
         (JR/fset this :scaleProperties (ScaleProperties/jnew_0))
-        (JR/fset this :text @l_text)
-        (JR/fset (JR/fget this :scaleProperties) :scaleHeight (int (JR/unchecked-subtract @l_fontSize (JR/idiv @l_fontSize 4))))
+        (JR/fset this :text l_text)
+        (JR/fset (JR/fget this :scaleProperties) :scaleHeight (int (JR/unchecked-subtract l_fontSize (JR/idiv l_fontSize 4))))
         (JR/fset this :initScaleHeight (JR/fget (JR/fget this :scaleProperties) :scaleHeight))
-        (JR/fset this :animationBehaviorFactory @l_animationBehaviorFactory)
+        (JR/fset this :animationBehaviorFactory l_animationBehaviorFactory)
         (JR/fset this :font (JR/scall 'Font :jm_getFont_3 (JR/sget 'Font "FACE_SYSTEM") (JR/sget 'Font "STYLE_PLAIN") (JR/fget this :initScaleHeight))))
   this)
 
@@ -67,7 +67,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_customTextAnimation (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_customTextAnimation (volatile! nil)]
         (vreset! l_customTextAnimation nil)
         (if (or (not (== (JR/fget this :dx) 0)) (not (== (JR/fget this :dy) 0)))
             (do
@@ -80,7 +80,7 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'CustomTextAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

@@ -45,10 +45,10 @@
 
     
 (defn jinit_1 [this p_maxTime]
-  (let [ l_maxTime (volatile! p_maxTime)]
+  (let [ l_maxTime p_maxTime]
     nil (jinitfields this)
-        (JR/fset this :primitiveLongUtil (JR/scall 'PrimitiveLongUtil :jm_createPowerOfTen_1 @l_maxTime))
-        (JR/fset this :maxTime @l_maxTime))
+        (JR/fset this :primitiveLongUtil (JR/scall 'PrimitiveLongUtil :jm_createPowerOfTen_1 l_maxTime))
+        (JR/fset this :maxTime l_maxTime))
   this)
 
 (defn jnew_1 [p_maxTime ]
@@ -86,14 +86,14 @@
 
     
 (defn jm_reduce_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :modifier (JR/unchecked-subtract (JR/fget this :modifier) @l_value))))
+  (let [ l_value p_value]
+        (JR/fset this :modifier (JR/unchecked-subtract (JR/fget this :modifier) l_value))))
 (JR/signature 'HudTimer :jm_reduce_1 "I" 'jm_reduce_1)
 
     
 (defn jm_add_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :modifier (JR/unchecked-add (JR/fget this :modifier) @l_value))))
+  (let [ l_value p_value]
+        (JR/fset this :modifier (JR/unchecked-add (JR/fget this :modifier) l_value))))
 (JR/signature 'HudTimer :jm_add_1 "I" 'jm_add_1)
 
     

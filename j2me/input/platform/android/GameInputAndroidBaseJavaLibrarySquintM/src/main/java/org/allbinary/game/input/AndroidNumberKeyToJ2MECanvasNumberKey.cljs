@@ -47,14 +47,14 @@
 
     
 (defn jm_getKey_1 [p_key]
-  (let [this nil l_key (volatile! p_key) l_value (volatile! nil)](JR/method
-        (if (< @l_key (JR/alen (AndroidNumberKeyToJ2MECanvasNumberKey/jstatic_androidtoJavaMicroEditionKeyMap)))
+  (let [this nil l_key p_key l_value (volatile! nil)](JR/method
+        (if (< l_key (JR/alen (AndroidNumberKeyToJ2MECanvasNumberKey/jstatic_androidtoJavaMicroEditionKeyMap)))
             (do
-            (vreset! l_value (JR/aget* (AndroidNumberKeyToJ2MECanvasNumberKey/jstatic_androidtoJavaMicroEditionKeyMap) @l_key))
+            (vreset! l_value (JR/aget* (AndroidNumberKeyToJ2MECanvasNumberKey/jstatic_androidtoJavaMicroEditionKeyMap) l_key))
             (if (not (== @l_value 0))
                 (do
                 (JR/jreturn @l_value)))))
-        @l_key)))
+        l_key)))
 
 
 

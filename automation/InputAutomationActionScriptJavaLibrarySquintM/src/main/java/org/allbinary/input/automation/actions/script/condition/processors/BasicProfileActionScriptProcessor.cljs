@@ -31,8 +31,8 @@
 
     
 (defn jinit_2 [this p_label p_node]
-  (let [ l_label (volatile! p_label) l_node (volatile! p_node)]
-        (ProfileActionScriptItem/jinit_2 this @l_label @l_node) (jinitfields this))
+  (let [ l_label p_label l_node p_node]
+        (ProfileActionScriptItem/jinit_2 this l_label l_node) (jinitfields this))
   this)
 
 (defn jnew_2 [p_label p_node ]
@@ -40,8 +40,8 @@
 
     
 (defn jinit_1 [this p_label]
-  (let [ l_label (volatile! p_label)]
-        (ProfileActionScriptItem/jinit_1 this @l_label) (jinitfields this))
+  (let [ l_label p_label]
+        (ProfileActionScriptItem/jinit_1 this l_label) (jinitfields this))
   this)
 
 (defn jnew_1 [p_label ]
@@ -49,9 +49,9 @@
 
     
 (defn jm_actionPerformed_1 [this p_actionEvent]
-  (let [ l_actionEvent (volatile! p_actionEvent) l_profileActionScriptConditionInterface (volatile! nil)]
-        (JR/invoke-super 'ProfileActionScriptItem this :jm_actionPerformed_1 @l_actionEvent)
-        (if (== (JR/invoke (JR/invoke @l_actionEvent :jm_getActionCommand_0) :jm_compareTo_1 (JR/sget 'BasicProfileActionScriptProcessor "DELETE")) 0)
+  (let [ l_actionEvent p_actionEvent l_profileActionScriptConditionInterface (volatile! nil)]
+        (JR/invoke-super 'ProfileActionScriptItem this :jm_actionPerformed_1 l_actionEvent)
+        (if (== (JR/invoke (JR/invoke l_actionEvent :jm_getActionCommand_0) :jm_compareTo_1 (JR/sget 'BasicProfileActionScriptProcessor "DELETE")) 0)
             (do
             (if (JR/instance-of (JR/invoke this :jm_getParent_0) 'ProfileActionScriptConditionInterface)
                 (do
@@ -62,8 +62,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'GenericProfileActionScriptProcessorData "NAME")))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'GenericProfileActionScriptProcessorData "NAME")))
         @l_node))
 (JR/signature 'BasicProfileActionScriptProcessor :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

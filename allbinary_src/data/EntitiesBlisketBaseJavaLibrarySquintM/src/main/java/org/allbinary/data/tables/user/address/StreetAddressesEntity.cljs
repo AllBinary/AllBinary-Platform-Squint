@@ -43,9 +43,9 @@
 
     
 (defn jinit_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName)]
+  (let [ l_userName p_userName]
         (AbSqlBean/jinit_1 this (UserDbInitInfo/jnew_0)) (jinitfields this)
-        (JR/fset this :userName @l_userName))
+        (JR/fset this :userName l_userName))
   this)
 
 (defn jnew_1 [p_userName ]
@@ -53,11 +53,11 @@
 
     
 (defn jm_remove_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_whereHashMap (volatile! nil) l_e (volatile! nil)]
+  (let [ l_index p_index l_whereHashMap (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_whereHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
             (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'UserData "USERNAME") (JR/fget this :userName))
-            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'StreetAddressData "ID") (JR/to-string-of @l_index))
+            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'StreetAddressData "ID") (JR/to-string-of l_index))
             (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_1 @l_whereHashMap)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
@@ -71,24 +71,24 @@
 
     
 (defn jm_add_1 [this p_address]
-  (let [ l_address (volatile! p_address)]
-        (JR/invoke this :jm_add_2 @l_address (JR/fget (JR/scall 'TableDataFactory :jm_getInstance_0) :INTEGER_MAX_VALUE_STRING))))
+  (let [ l_address p_address]
+        (StreetAddressesEntity/jm_add_2 this l_address (JR/fget (JR/scall 'TableDataFactory :jm_getInstance_0) :INTEGER_MAX_VALUE_STRING))))
 (JR/signature 'StreetAddressesEntity :jm_add_1 "Lorg/allbinary/business/user/address/StreetAddress;" 'jm_add_1)
 
     
 (defn jm_add_2 [this p_address p_index]
-  (let [ l_address (volatile! p_address) l_index (volatile! p_index) l_values (volatile! nil) l_calendar (volatile! nil) l_time (volatile! nil) l_e (volatile! nil)]
+  (let [ l_address p_address l_index p_index l_values (volatile! nil) l_calendar (volatile! nil) l_time (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_values (BasicArrayListD/jnew_0))
-            (JR/invoke @l_values :jm_add_1 @l_index)
+            (JR/invoke @l_values :jm_add_1 l_index)
             (JR/invoke @l_values :jm_add_1 (JR/fget this :userName))
             (JR/invoke @l_values :jm_add_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
-            (JR/invoke @l_values :jm_add_1 (JR/invoke @l_address :jm_getName_0))
-            (JR/invoke @l_values :jm_add_1 (JR/invoke @l_address :jm_getStreet_0))
-            (JR/invoke @l_values :jm_add_1 (JR/invoke @l_address :jm_getCity_0))
-            (JR/invoke @l_values :jm_add_1 (JR/invoke @l_address :jm_getState_0))
-            (JR/invoke @l_values :jm_add_1 (JR/invoke @l_address :jm_getCode_0))
-            (JR/invoke @l_values :jm_add_1 (JR/invoke @l_address :jm_getCountry_0))
+            (JR/invoke @l_values :jm_add_1 (JR/invoke l_address :jm_getName_0))
+            (JR/invoke @l_values :jm_add_1 (JR/invoke l_address :jm_getStreet_0))
+            (JR/invoke @l_values :jm_add_1 (JR/invoke l_address :jm_getCity_0))
+            (JR/invoke @l_values :jm_add_1 (JR/invoke l_address :jm_getState_0))
+            (JR/invoke @l_values :jm_add_1 (JR/invoke l_address :jm_getCode_0))
+            (JR/invoke @l_values :jm_add_1 (JR/invoke l_address :jm_getCountry_0))
             (vreset! l_calendar (java.util.Calendar/getInstance))
             (vreset! l_time (JR/new-string (JR/to-string-of (long (JR/invoke @l_calendar :jm_getTimeInMillis_0)))))
             (JR/invoke @l_values :jm_add_1 @l_time)
@@ -106,14 +106,14 @@
 
     
 (defn jm_update_1 [this p_address]
-  (let [ l_address (volatile! p_address) l_addressHashMap (volatile! nil) l_whereKeyValuePairs (volatile! nil) l_e (volatile! nil)]
+  (let [ l_address p_address l_addressHashMap (volatile! nil) l_whereKeyValuePairs (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_addressHashMap (JR/invoke @l_address :jm_toHashMap_0))
+            (vreset! l_addressHashMap (JR/invoke l_address :jm_toHashMap_0))
             (vreset! l_whereKeyValuePairs (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_whereKeyValuePairs :jm_put_2 (JR/sget 'StreetAddressData "ID") (JR/invoke @l_address :jm_getId_0))
+            (JR/invoke @l_whereKeyValuePairs :jm_put_2 (JR/sget 'StreetAddressData "ID") (JR/invoke l_address :jm_getId_0))
             (JR/invoke @l_whereKeyValuePairs :jm_put_2 (JR/sget 'UserData "USERNAME") (JR/fget this :userName))
             (JR/invoke-super 'AbSqlBean this :jm_updateWhere_2 @l_whereKeyValuePairs @l_addressHashMap)
-            (JR/invoke this :jm_setDefault_1 (JR/invoke @l_address :jm_getId_0))
+            (JR/invoke this :jm_setDefault_1 (JR/invoke l_address :jm_getId_0))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this "update"))))
@@ -155,11 +155,11 @@
 
     
 (defn jm_get_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_keyAndValue (volatile! nil) l_addressHashMap (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_index p_index l_keyAndValue (volatile! nil) l_addressHashMap (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_keyAndValue (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
             (JR/invoke @l_keyAndValue :jm_put_2 (JR/sget 'UserData "USERNAME") (JR/fget this :userName))
-            (JR/invoke @l_keyAndValue :jm_put_2 (JR/sget 'StreetAddressData "ID") (JR/to-string-of @l_index))
+            (JR/invoke @l_keyAndValue :jm_put_2 (JR/sget 'StreetAddressData "ID") (JR/to-string-of l_index))
             (vreset! l_addressHashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_keyAndValue))
             (if (some? @l_addressHashMap)
                 (do
@@ -204,7 +204,7 @@
 
     
 (defn jm_setDefault_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_updateKeyAndValue (volatile! nil) l_whereKeyAndValue (volatile! nil) l_streetAddress (volatile! nil) l_e (volatile! nil)]
+  (let [ l_value p_value l_updateKeyAndValue (volatile! nil) l_whereKeyAndValue (volatile! nil) l_streetAddress (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_updateKeyAndValue (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
             (vreset! l_whereKeyAndValue (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
@@ -215,7 +215,7 @@
                 (JR/invoke @l_updateKeyAndValue :jm_put_2 (JR/sget 'StreetAddressData "DEFAULT") (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
                 (JR/invoke @l_whereKeyAndValue :jm_put_2 (JR/sget 'StreetAddressData "ID") (JR/invoke @l_streetAddress :jm_getId_0))
                 (JR/invoke-super 'AbSqlBean this :jm_updateWhere_2 @l_whereKeyAndValue @l_updateKeyAndValue)))
-            (JR/invoke @l_whereKeyAndValue :jm_put_2 (JR/sget 'StreetAddressData "ID") @l_value)
+            (JR/invoke @l_whereKeyAndValue :jm_put_2 (JR/sget 'StreetAddressData "ID") l_value)
             (JR/invoke @l_updateKeyAndValue :jm_put_2 (JR/sget 'StreetAddressData "DEFAULT") (JR/sget 'StreetAddressData "DEFAULT"))
             (JR/invoke-super 'AbSqlBean this :jm_updateWhere_2 @l_whereKeyAndValue @l_updateKeyAndValue)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
@@ -243,7 +243,7 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (StreetAddressesEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_drop_0 [this]

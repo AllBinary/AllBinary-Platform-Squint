@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_1 [p_basicColor]
-  (let [this nil l_basicColor (volatile! p_basicColor)]
-        (TouchButtonsPaintable/jnew_1 @l_basicColor)))
+  (let [this nil l_basicColor p_basicColor]
+        (TouchButtonsPaintable/jnew_1 l_basicColor)))
 
 
 

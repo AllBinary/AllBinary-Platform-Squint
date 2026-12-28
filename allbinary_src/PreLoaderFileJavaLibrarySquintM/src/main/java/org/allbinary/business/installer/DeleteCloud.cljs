@@ -43,13 +43,13 @@
 
     
 (defn jm_delete_3 [this p_prePath p_current p_total]
-  (let [ l_prePath (volatile! p_prePath) l_current (volatile! p_current) l_total (volatile! p_total) l_stringBuffer (volatile! nil) l_path (volatile! nil) l_file (volatile! nil) l_fileBasicArrayList (volatile! nil) l_size (volatile! nil) l_portion (volatile! nil) l_start (volatile! nil) l_end (volatile! nil) l_nextFile (volatile! nil) l_e (volatile! nil) l_index (volatile! nil)](JR/method
+  (let [ l_prePath p_prePath l_current p_current l_total p_total l_stringBuffer (volatile! nil) l_path (volatile! nil) l_file (volatile! nil) l_fileBasicArrayList (volatile! nil) l_size (volatile! nil) l_portion (volatile! nil) l_start (volatile! nil) l_end (volatile! nil) l_nextFile (volatile! nil) l_e (volatile! nil) l_index (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/scall 'AbIOSystem :jm_getInstance_0) :jm_isType_1 "com.vobject.appengine.java.io")
                 (do
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'URLGLOBALS :jm_getWebappPath_0))
-                (JR/invoke @l_stringBuffer :jm_append_1 @l_prePath)
+                (JR/invoke @l_stringBuffer :jm_append_1 l_prePath)
                 (vreset! l_path (AbPath/jnew_2 (JR/to-string-of @l_stringBuffer) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
                 (vreset! l_file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 @l_path))
                 (vreset! l_fileBasicArrayList (JR/invoke (JR/scall 'Directory :jm_getInstance_0) :jm_search_2 @l_file true))
@@ -59,8 +59,8 @@
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_path :jm_toFileSystemString_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 " BasicArrayList: ")
                 (JR/invoke @l_stringBuffer :jm_appendint_1 @l_size)
-                (vreset! l_portion (int (JR/unchecked-add (JR/idiv @l_size @l_total) 1)))
-                (vreset! l_start (JR/imul @l_portion @l_current))
+                (vreset! l_portion (int (JR/unchecked-add (JR/idiv @l_size l_total) 1)))
+                (vreset! l_start (JR/imul @l_portion l_current))
                 (vreset! l_end (int (JR/unchecked-add @l_start @l_portion)))
                 (if (> @l_end @l_size)
                     (do

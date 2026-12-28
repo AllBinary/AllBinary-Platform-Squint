@@ -47,14 +47,14 @@
 
     
 (defn jinit_7 [this p_highScoresFactoryInterface p_highScoresHelper p_abeClientInformation p_gameInfo p_cmdListener p_name p_highScore]
-  (let [ l_highScoresFactoryInterface (volatile! p_highScoresFactoryInterface) l_highScoresHelper (volatile! p_highScoresHelper) l_abeClientInformation (volatile! p_abeClientInformation) l_gameInfo (volatile! p_gameInfo) l_cmdListener (volatile! p_cmdListener) l_name (volatile! p_name) l_highScore (volatile! p_highScore)]
+  (let [ l_highScoresFactoryInterface p_highScoresFactoryInterface l_highScoresHelper p_highScoresHelper l_abeClientInformation p_abeClientInformation l_gameInfo p_gameInfo l_cmdListener p_cmdListener l_name p_name l_highScore p_highScore]
     nil (jinitfields this)
-        (JR/fset this :highScoresFactoryInterface @l_highScoresFactoryInterface)
-        (JR/fset this :highScoresHelper @l_highScoresHelper)
+        (JR/fset this :highScoresFactoryInterface l_highScoresFactoryInterface)
+        (JR/fset this :highScoresHelper l_highScoresHelper)
         (JR/fset this :highScoresArray (JR/invoke (JR/fget this :highScoresHelper) :jm_getHighScoresArray_0))
-        (JR/fset this :highScore @l_highScore)
-        (JR/fset this :abeClientInformation @l_abeClientInformation)
-        (JR/fset this :gameInfo @l_gameInfo))
+        (JR/fset this :highScore l_highScore)
+        (JR/fset this :abeClientInformation l_abeClientInformation)
+        (JR/fset this :gameInfo l_gameInfo))
   this)
 
 (defn jnew_7 [p_highScoresFactoryInterface p_highScoresHelper p_abeClientInformation p_gameInfo p_cmdListener p_name p_highScore ]
@@ -62,17 +62,17 @@
 
     
 (defn jm_setHighScoresArray_1 [this p_highScoresArray]
-  (let [ l_highScoresArray (volatile! p_highScoresArray)]
-        (JR/fset this :highScoresArray @l_highScoresArray)
+  (let [ l_highScoresArray p_highScoresArray]
+        (JR/fset this :highScoresArray l_highScoresArray)
         (JR/fset this :firstTime false)
         (JR/invoke this :jm_saveHighScore_0)))
 (JR/signature 'HighScoreUtil :jm_setHighScoresArray_1 "[Lorg/allbinary/game/score/HighScores;" 'jm_setHighScoresArray_1)
 
     
 (defn jm_update_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/invoke (JR/scall 'HighScoreNamePersistanceSingleton :jm_getInstance_0) :jm_save_3 (JR/fget this :abeClientInformation) (JR/fget this :gameInfo) @l_name)
-        (JR/invoke (JR/fget this :highScore) :jm_setName_1 @l_name)))
+  (let [ l_name p_name]
+        (JR/invoke (JR/scall 'HighScoreNamePersistanceSingleton :jm_getInstance_0) :jm_save_3 (JR/fget this :abeClientInformation) (JR/fget this :gameInfo) l_name)
+        (JR/invoke (JR/fget this :highScore) :jm_setName_1 l_name)))
 (JR/signature 'HighScoreUtil :jm_update_1 "Ljava/lang/String;" 'jm_update_1)
 
     
@@ -97,9 +97,9 @@
 
     
 (defn jm_submit_1 [this p_myCanvas]
-  (let [ l_myCanvas (volatile! p_myCanvas) l_commandListener (volatile! nil)]
-        (vreset! l_commandListener (JR/invoke @l_myCanvas :jm_getCustomCommandListener_0))
-        (JR/invoke @l_commandListener :jm_commandAction_2 (HighScoreUtil/jstatic_SUBMIT_TEXTBOX_COMMAND) @l_myCanvas)))
+  (let [ l_myCanvas p_myCanvas l_commandListener (volatile! nil)]
+        (vreset! l_commandListener (JR/invoke l_myCanvas :jm_getCustomCommandListener_0))
+        (JR/invoke @l_commandListener :jm_commandAction_2 (HighScoreUtil/jstatic_SUBMIT_TEXTBOX_COMMAND) l_myCanvas)))
 (JR/signature 'HighScoreUtil :jm_submit_1 "Lorg/allbinary/graphics/displayable/MyCanvas;" 'jm_submit_1)
 
 

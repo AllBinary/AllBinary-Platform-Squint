@@ -45,10 +45,10 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :request (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0))
-        (JR/invoke this :jm_getFormData_0))
+        (InventoryItemView/jm_getFormData_0 this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -56,8 +56,8 @@
 
     
 (defn jinit_2 [this p_transformInfoInterface p_empty]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_empty (volatile! p_empty)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_empty p_empty]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :request (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0)))
   this)
 
@@ -72,7 +72,7 @@
     
 (defn jm_getFormData_0 [this]
   (let [ l_imageFileItemObject (volatile! nil) l_fileItem (volatile! nil) l_pathData (volatile! nil) l_pathUtil (volatile! nil) l_stringBuffer (volatile! nil)]
-        (JR/invoke this :jm_setRequestHashMap_1 (JR/invoke (MultipartRequestParams/jnew_1 (JR/fget this :request)) :jm_toHashMap_0))
+        (InventoryItemView/jm_setRequestHashMap_1 this (JR/invoke (MultipartRequestParams/jnew_1 (JR/fget this :request)) :jm_toHashMap_0))
         (vreset! l_imageFileItemObject (JR/invoke (JR/invoke this :jm_getRequestHashMap_0) :jm_get_1 (JR/fget (JR/fget this :basicItemData) :IMAGE)))
         (if (JR/invoke (JR/scall 'HttpFileUploadUtil :jm_getInstance_0) :jm_isValid_1 @l_imageFileItemObject)
             (do
@@ -142,8 +142,8 @@
 
     
 (defn jm_setRequestHashMap_1 [this p_requestHashMap]
-  (let [ l_requestHashMap (volatile! p_requestHashMap)]
-        (JR/fset this :requestHashMap @l_requestHashMap)))
+  (let [ l_requestHashMap p_requestHashMap]
+        (JR/fset this :requestHashMap l_requestHashMap)))
 (JR/signature 'InventoryItemView :jm_setRequestHashMap_1 "Ljava/util/HashMap;" 'jm_setRequestHashMap_1)
 
     

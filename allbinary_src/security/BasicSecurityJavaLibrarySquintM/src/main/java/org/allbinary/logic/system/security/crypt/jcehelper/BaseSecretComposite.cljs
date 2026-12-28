@@ -42,13 +42,13 @@
 
     
 (defn jm_encrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array)]
+  (let [ l_array p_array]
         (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_BYTE_ARRAY)))
 (JR/signature 'BaseSecretComposite :jm_encrypt_1 "[B" 'jm_encrypt_1)
 
     
 (defn jm_decrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array)]
+  (let [ l_array p_array]
         (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_BYTE_ARRAY)))
 (JR/signature 'BaseSecretComposite :jm_decrypt_1 "[B" 'jm_decrypt_1)
 

@@ -34,9 +34,9 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/fset this :categoryPropertiesInterface (CategoryProperties/jnew_1 @l_name)))
+        (JR/fset this :categoryPropertiesInterface (CategoryProperties/jnew_1 l_name)))
   this)
 
 (declare jinit_1_oLjava_lang_String_ jinit_1_oLorg_w3c_dom_Node_ jinit_1_oLjava_util_HashMap_)
@@ -48,16 +48,16 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
     nil (jinitfields this)
-        (JR/fset this :categoryPropertiesInterface (CategoryProperties/jnew_1 @l_node)))
+        (JR/fset this :categoryPropertiesInterface (CategoryProperties/jnew_1 l_node)))
   this)
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_categoryPropertiesHashMap]
-  (let [ l_categoryPropertiesHashMap (volatile! p_categoryPropertiesHashMap)]
+  (let [ l_categoryPropertiesHashMap p_categoryPropertiesHashMap]
     nil (jinitfields this)
-        (JR/fset this :categoryPropertiesInterface (CategoryProperties/jnew_1 @l_categoryPropertiesHashMap)))
+        (JR/fset this :categoryPropertiesInterface (CategoryProperties/jnew_1 l_categoryPropertiesHashMap)))
   this)
 
     

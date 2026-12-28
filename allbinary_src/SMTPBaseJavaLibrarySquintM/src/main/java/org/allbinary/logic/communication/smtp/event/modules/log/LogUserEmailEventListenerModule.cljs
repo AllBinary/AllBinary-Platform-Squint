@@ -43,10 +43,10 @@
 
     
 (defn jm_onEmailSendRequest_1 [this p_userEmailInfoEvent]
-  (let [ l_userEmailInfoEvent (volatile! p_userEmailInfoEvent) l_message (volatile! nil)]
+  (let [ l_userEmailInfoEvent p_userEmailInfoEvent l_message (volatile! nil)]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
-            (vreset! l_message (str (JR/s "Logging EmailEvent - Temporary Listener for debugging.\n\n") (JR/s (JR/to-string-of @l_userEmailInfoEvent))))
+            (vreset! l_message (str (JR/s "Logging EmailEvent - Temporary Listener for debugging.\n\n") (JR/s (JR/to-string-of l_userEmailInfoEvent))))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_message this "onEmailSendRequest")))))
 (JR/signature 'LogUserEmailEventListenerModule :jm_onEmailSendRequest_1 "Lorg/allbinary/logic/communication/smtp/event/EmailEvent;" 'jm_onEmailSendRequest_1)
 

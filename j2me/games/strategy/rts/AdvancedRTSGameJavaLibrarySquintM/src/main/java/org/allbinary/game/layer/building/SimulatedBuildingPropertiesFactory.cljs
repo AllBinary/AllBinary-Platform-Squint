@@ -47,13 +47,13 @@
 
     
 (defn jm_getEfficiencyPerLevel_1 [this p_buildingLayer]
-  (let [ l_buildingLayer (volatile! p_buildingLayer)]
+  (let [ l_buildingLayer p_buildingLayer]
         0))
 (JR/signature 'SimulatedBuildingPropertiesFactory :jm_getEfficiencyPerLevel_1 "Lorg/allbinary/game/layer/building/BuildingLayer;" 'jm_getEfficiencyPerLevel_1)
 
     
 (defn jm_getDamageFloaters_1 [this p_buildingLayer]
-  (let [ l_buildingLayer (volatile! p_buildingLayer) l_damageFloaters (volatile! nil)]
+  (let [ l_buildingLayer p_buildingLayer l_damageFloaters (volatile! nil)]
         (vreset! l_damageFloaters (JR/scall 'DamageFloaters :jm_getInstance_0))
         (JR/fset this :damageFloatersPaintableInterface @l_damageFloaters)
         @l_damageFloaters))
@@ -61,7 +61,7 @@
 
     
 (defn jm_getHealthBar_1 [this p_buildingLayer]
-  (let [ l_buildingLayer (volatile! p_buildingLayer)]
+  (let [ l_buildingLayer p_buildingLayer]
         (JR/scall 'NullPaintable :jm_getInstance_0)))
 (JR/signature 'SimulatedBuildingPropertiesFactory :jm_getHealthBar_1 "Lorg/allbinary/game/layer/building/BuildingLayer;" 'jm_getHealthBar_1)
 
@@ -72,7 +72,7 @@
 
     
 (defn jm_getTrackingEvent_1 [this p_buildingLayer]
-  (let [ l_buildingLayer (volatile! p_buildingLayer)]
+  (let [ l_buildingLayer p_buildingLayer]
         (TrackingEvent/jnew_1 (JR/scall 'TrackingEventHandler :jm_getInstance_0))))
 (JR/signature 'SimulatedBuildingPropertiesFactory :jm_getTrackingEvent_1 "Lorg/allbinary/game/layer/building/BuildingLayer;" 'jm_getTrackingEvent_1)
 

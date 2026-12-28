@@ -36,14 +36,14 @@
 
     
 (defn jinit_2 [this p_subject p_textBody]
-  (let [ l_subject (volatile! p_subject) l_textBody (volatile! p_textBody) l_commonStrings (volatile! nil)]
+  (let [ l_subject p_subject l_textBody p_textBody l_commonStrings (volatile! nil)]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :START) this (JR/fget @l_commonStrings :CONSTRUCTOR))))
-        (JR/fset this :subject @l_subject)
-        (JR/fset this :textBody @l_textBody))
+        (JR/fset this :subject l_subject)
+        (JR/fset this :textBody l_textBody))
   this)
 
 (defn jnew_2 [p_subject p_textBody ]
@@ -66,8 +66,8 @@
 
     
 (defn jm_setEmailServerConfigurationInterface_1 [this p_emailServerConfigurationInterface]
-  (let [ l_emailServerConfigurationInterface (volatile! p_emailServerConfigurationInterface)]
-        (JR/fset this :emailServerConfigurationInterface @l_emailServerConfigurationInterface)))
+  (let [ l_emailServerConfigurationInterface p_emailServerConfigurationInterface]
+        (JR/fset this :emailServerConfigurationInterface l_emailServerConfigurationInterface)))
 (JR/signature 'BasicEmailInfo :jm_setEmailServerConfigurationInterface_1 "Lorg/allbinary/logic/communication/smtp/configuration/server/EmailServerConfigurationInterface;" 'jm_setEmailServerConfigurationInterface_1)
 
     

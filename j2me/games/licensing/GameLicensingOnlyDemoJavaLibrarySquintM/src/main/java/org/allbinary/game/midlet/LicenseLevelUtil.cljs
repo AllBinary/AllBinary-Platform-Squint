@@ -47,8 +47,8 @@
 
     
 (defn jm_getMaxLevel_2 [this p_maxLevel p_demoLevel]
-  (let [ l_maxLevel (volatile! p_maxLevel) l_demoLevel (volatile! p_demoLevel)]
-        @l_demoLevel))
+  (let [ l_maxLevel p_maxLevel l_demoLevel p_demoLevel]
+        l_demoLevel))
 (JR/signature 'LicenseLevelUtil :jm_getMaxLevel_2 "II" 'jm_getMaxLevel_2)
 
 

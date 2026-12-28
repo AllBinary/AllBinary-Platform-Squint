@@ -55,9 +55,9 @@
 
     
 (defn jm_getBasicItemIdColumn_1 [this p_searchRequest]
-  (let [ l_searchRequest (volatile! p_searchRequest) l_inventoryEntityInterface (volatile! nil) l_storeFrontInterface (volatile! nil) l_inventorySearchUtil (volatile! nil) l_column (volatile! nil) l_subStoreVector (volatile! nil) l_size (volatile! nil) l_subStore (volatile! nil) l_substoreIdColumn (volatile! nil) l_index (volatile! nil)]
+  (let [ l_searchRequest p_searchRequest l_inventoryEntityInterface (volatile! nil) l_storeFrontInterface (volatile! nil) l_inventorySearchUtil (volatile! nil) l_column (volatile! nil) l_subStoreVector (volatile! nil) l_size (volatile! nil) l_subStore (volatile! nil) l_substoreIdColumn (volatile! nil) l_index (volatile! nil)]
         (vreset! l_inventoryEntityInterface (JR/invoke (JR/scall 'InventoryEntityFactory :jm_getInstance_0) :jm_getInventoryEntityInstance_0))
-        (vreset! l_storeFrontInterface (JR/invoke @l_searchRequest :jm_getStoreFront_0))
+        (vreset! l_storeFrontInterface (JR/invoke l_searchRequest :jm_getStoreFront_0))
         (vreset! l_inventorySearchUtil (JR/scall 'InventoryColumnUtil :jm_getInstance_0))
         (vreset! l_column (JR/invoke @l_inventorySearchUtil :jm_getColumnWhereLike_3 @l_inventoryEntityInterface (JR/invoke @l_storeFrontInterface :jm_getCategoryPath_0) (JR/fget (JR/fget this :basicItemData) :ID)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRODUCTSEARCHLOGGING))
@@ -78,10 +78,10 @@
 
     
 (defn jm_getNoResults_2 [this p_viewDocumentInterface p_inventoryNode]
-  (let [ l_viewDocumentInterface (volatile! p_viewDocumentInterface) l_inventoryNode (volatile! p_inventoryNode) l_success (volatile! nil)]
-        (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0) (JR/sget 'SearchData "TOTAL_NUMBER_PAGES") (JR/fget (JR/fget this :commonPhoneStrings) :ZERO)))
-        (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0) (JR/sget 'SearchData "TOTAL_NUMBER_ITEMS") (JR/fget (JR/fget this :commonPhoneStrings) :ZERO)))
-        (vreset! l_success (JR/scall 'XmlDocumentHelper :jm_toString_1 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0)))
+  (let [ l_viewDocumentInterface p_viewDocumentInterface l_inventoryNode p_inventoryNode l_success (volatile! nil)]
+        (JR/invoke l_inventoryNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 (JR/invoke l_viewDocumentInterface :jm_getDoc_0) (JR/sget 'SearchData "TOTAL_NUMBER_PAGES") (JR/fget (JR/fget this :commonPhoneStrings) :ZERO)))
+        (JR/invoke l_inventoryNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 (JR/invoke l_viewDocumentInterface :jm_getDoc_0) (JR/sget 'SearchData "TOTAL_NUMBER_ITEMS") (JR/fget (JR/fget this :commonPhoneStrings) :ZERO)))
+        (vreset! l_success (JR/scall 'XmlDocumentHelper :jm_toString_1 (JR/invoke l_viewDocumentInterface :jm_getDoc_0)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRODUCTSEARCHLOGGING))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "No Results Xml: ") (JR/s @l_success)) this "search")))
@@ -90,10 +90,10 @@
 
     
 (defn jm_search_3 [this p_abeClientInformation p_searchRequest p_column]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_searchRequest (volatile! p_searchRequest) l_column (volatile! p_column) l_inventoryEntityInterface (volatile! nil) l_searchParams (volatile! nil) l_startPage (volatile! nil) l_endPage (volatile! nil) l_pageLength (volatile! nil) l_savedPagesInRange (volatile! nil) l_columnValueHashMap (volatile! nil) l_keyword (volatile! nil) l_stringBuffer (volatile! nil) l_MAXPAGES (volatile! nil) l_productListingPages (volatile! nil) l_documents (volatile! nil) l_inventoryNodes (volatile! nil) l_lastPage (volatile! nil) l_numberOfResultsOnCurrentPage (volatile! nil) l_numberOfResults (volatile! nil) l_viewDocumentInterface (volatile! nil) l_inventoryNode (volatile! nil) l_currentPage (volatile! nil) l_size (volatile! nil) l_product (volatile! nil) l_itemInterface (volatile! nil) l_keywords (volatile! nil) l_itemNode (volatile! nil) l_index (volatile! nil) l_tempDocument (volatile! nil) l_pageIndex (volatile! nil) l_success (volatile! nil) l_result (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_searchRequest p_searchRequest l_column p_column l_inventoryEntityInterface (volatile! nil) l_searchParams (volatile! nil) l_startPage (volatile! nil) l_endPage (volatile! nil) l_pageLength (volatile! nil) l_savedPagesInRange (volatile! nil) l_columnValueHashMap (volatile! nil) l_keyword (volatile! nil) l_stringBuffer (volatile! nil) l_MAXPAGES (volatile! nil) l_productListingPages (volatile! nil) l_documents (volatile! nil) l_inventoryNodes (volatile! nil) l_lastPage (volatile! nil) l_numberOfResultsOnCurrentPage (volatile! nil) l_numberOfResults (volatile! nil) l_viewDocumentInterface (volatile! nil) l_inventoryNode (volatile! nil) l_currentPage (volatile! nil) l_size (volatile! nil) l_product (volatile! nil) l_itemInterface (volatile! nil) l_keywords (volatile! nil) l_itemNode (volatile! nil) l_index (volatile! nil) l_tempDocument (volatile! nil) l_pageIndex (volatile! nil) l_success (volatile! nil) l_result (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_inventoryEntityInterface (JR/invoke (JR/scall 'InventoryEntityFactory :jm_getInstance_0) :jm_getInventoryEntityInstance_0))
-            (vreset! l_searchParams (JR/invoke @l_searchRequest :jm_getParams_0))
+            (vreset! l_searchParams (JR/invoke l_searchRequest :jm_getParams_0))
             (vreset! l_startPage (JR/invoke (JR/invoke @l_searchParams :jm_getStartPageInt_0) :jm_intValue_0))
             (vreset! l_endPage (JR/invoke (JR/invoke @l_searchParams :jm_getEndPageInt_0) :jm_intValue_0))
             (vreset! l_pageLength (JR/invoke (JR/invoke @l_searchParams :jm_getLengthInt_0) :jm_intValue_0))
@@ -117,18 +117,18 @@
                 (vreset! l_lastPage (int (JR/unchecked-negate (JR/c2i 1))))
                 (vreset! l_numberOfResultsOnCurrentPage 0)
                 (vreset! l_numberOfResults 0)
-                (vreset! l_viewDocumentInterface (JR/scall 'TransformStoreDocumentFactory :jm_getInstance_1 @l_searchRequest))
+                (vreset! l_viewDocumentInterface (JR/scall 'TransformStoreDocumentFactory :jm_getInstance_1 l_searchRequest))
                 (vreset! l_inventoryNode (JR/invoke (JR/invoke @l_viewDocumentInterface :jm_getDoc_0) :jm_createElement_1 (JR/sget 'InventoryData "INVENTORY")))
                 (JR/invoke (JR/invoke @l_viewDocumentInterface :jm_getBaseNode_0) :jm_appendChild_1 @l_inventoryNode)
                 (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0) (JR/sget 'SearchData "PAGE") (JR/to-string-of (long @l_startPage))))
-                (if (some? (JR/invoke @l_searchRequest :jm_getFileBaseName_0))
+                (if (some? (JR/invoke l_searchRequest :jm_getFileBaseName_0))
                     (do
-                    (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/invoke @l_searchRequest :jm_getFileBaseNameNode_1 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0)))))
+                    (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/invoke l_searchRequest :jm_getFileBaseNameNode_1 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0)))))
                 (vreset! l_currentPage (int (JR/unchecked-negate (JR/c2i 1))))
-                (vreset! l_size (JR/invoke @l_column :jm_size_0))
+                (vreset! l_size (JR/invoke l_column :jm_size_0))
                 (do (vreset! l_index 0)
                     (JR/jfor true false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-                    (vreset! l_product (JR/new-string (JR/invoke @l_column :jm_get_1 @l_index)))
+                    (vreset! l_product (JR/new-string (JR/invoke l_column :jm_get_1 @l_index)))
                     (vreset! l_itemInterface (JR/invoke @l_inventoryEntityInterface :jm_getItem_1 @l_product))
                     (vreset! l_keywords (JR/invoke @l_itemInterface :jm_getKeywords_0))
                     (vreset! l_keywords (JR/invoke @l_keywords :jm_toUpperCase_0))
@@ -149,13 +149,13 @@
                                 (JR/aset* @l_documents @l_currentPage (JR/invoke @l_viewDocumentInterface :jm_getDoc_0))
                                 (JR/aset* @l_inventoryNodes @l_currentPage @l_inventoryNode)
                                 (JR/vinc l_savedPagesInRange 1 :int false)
-                                (vreset! l_viewDocumentInterface (JR/scall 'TransformStoreDocumentFactory :jm_getInstance_1 @l_searchRequest))
+                                (vreset! l_viewDocumentInterface (JR/scall 'TransformStoreDocumentFactory :jm_getInstance_1 l_searchRequest))
                                 (vreset! l_inventoryNode (JR/invoke (JR/invoke @l_viewDocumentInterface :jm_getDoc_0) :jm_createElement_1 (JR/sget 'InventoryData "INVENTORY")))
                                 (JR/invoke (JR/invoke @l_viewDocumentInterface :jm_getBaseNode_0) :jm_appendChild_1 @l_inventoryNode)
                                 (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0) (JR/sget 'SearchData "PAGE") (JR/to-string-of (long (int (JR/unchecked-add @l_currentPage 1))))))
-                                (if (some? (JR/invoke @l_searchRequest :jm_getFileBaseName_0))
+                                (if (some? (JR/invoke l_searchRequest :jm_getFileBaseName_0))
                                     (do
-                                    (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/invoke @l_searchRequest :jm_getFileBaseNameNode_1 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0)))))))
+                                    (JR/invoke @l_inventoryNode :jm_appendChild_1 (JR/invoke l_searchRequest :jm_getFileBaseNameNode_1 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0)))))))
                             (vreset! l_lastPage @l_currentPage)
                             (vreset! l_numberOfResultsOnCurrentPage 0)))
                         (JR/vinc l_numberOfResults 1 :int false)
@@ -184,7 +184,7 @@
                         (do (vreset! l_pageIndex 0)
                             (JR/jfor false false (<= @l_pageIndex @l_lastPage) (do (JR/vinc l_pageIndex 1 :int false))
                             (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
-                            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_searchRequest :jm_getFileBaseName_0))
+                            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_searchRequest :jm_getFileBaseName_0))
                             (if (> (JR/invoke @l_stringBuffer :jm_length_0) 0)
                                 (do
                                 (if (not (== @l_pageIndex 0))
@@ -194,11 +194,11 @@
                                 (do
                                 (JR/invoke (JR/aget* @l_inventoryNodes @l_index) :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_4 @l_tempDocument (JR/sget 'SearchData "PAGE_INFO") (JR/s @l_pageIndex) (JR/sget 'SearchData "SEARCH")))))))
                         (vreset! l_success (JR/scall 'XmlDocumentHelper :jm_toString_1 @l_tempDocument))
-                        (JR/aset* @l_productListingPages @l_index (JR/invoke (StoreTransformer/jnew_2 @l_abeClientInformation (TransformInfoHttpSearch/jnew_1 @l_searchRequest)) :jm_translate_1 @l_success))))))
+                        (JR/aset* @l_productListingPages @l_index (JR/invoke (StoreTransformer/jnew_2 l_abeClientInformation (TransformInfoHttpSearch/jnew_1 l_searchRequest)) :jm_translate_1 @l_success))))))
                 (if (== @l_savedPagesInRange 0)
                     (do
-                    (vreset! l_result (JR/invoke this :jm_getNoResults_2 @l_viewDocumentInterface @l_inventoryNode))
-                    (JR/aset* @l_productListingPages 0 (JR/invoke (StoreTransformer/jnew_2 @l_abeClientInformation (TransformInfoHttpSearch/jnew_1 @l_searchRequest)) :jm_translate_1 @l_result))))
+                    (vreset! l_result (InventorySearchUtil/jm_getNoResults_2 this @l_viewDocumentInterface @l_inventoryNode))
+                    (JR/aset* @l_productListingPages 0 (JR/invoke (StoreTransformer/jnew_2 l_abeClientInformation (TransformInfoHttpSearch/jnew_1 l_searchRequest)) :jm_translate_1 @l_result))))
                 (JR/jreturn @l_productListingPages))
                 (do
                 (JR/jreturn nil))))

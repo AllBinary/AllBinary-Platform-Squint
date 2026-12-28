@@ -51,9 +51,9 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values) l_e (volatile! nil)]
+  (let [ l_values p_values l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)
+            (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget this :INSERT)))))
@@ -66,11 +66,11 @@
 
     
 (defn jm_delete_2 [this p_name p_storeName]
-  (let [ l_name (volatile! p_name) l_storeName (volatile! p_storeName) l_keysAndValues (volatile! nil) l_e (volatile! nil)]
+  (let [ l_name p_name l_storeName p_storeName l_keysAndValues (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME) @l_name)
-            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) @l_storeName)
+            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME) l_name)
+            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) l_storeName)
             (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_1 @l_keysAndValues)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
@@ -84,11 +84,11 @@
 
     
 (defn jm_get_2 [this p_name p_storeName]
-  (let [ l_name (volatile! p_name) l_storeName (volatile! p_storeName) l_keysAndValues (volatile! nil) l_hashMap (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_name p_name l_storeName p_storeName l_keysAndValues (volatile! nil) l_hashMap (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME) @l_name)
-            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) @l_storeName)
+            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME) l_name)
+            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) l_storeName)
             (vreset! l_hashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_keysAndValues))
             (JR/jreturn (JR/invoke (JR/scall 'DbWorkFlowFactory :jm_getInstance_0) :jm_getInstance_2 (JR/fget this :abeClientInformation) @l_hashMap)))
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -106,11 +106,11 @@
 
     
 (defn jm_get_1 [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName) l_workFlowsVector (volatile! nil) l_keysAndValues (volatile! nil) l_hashMapVector (volatile! nil) l_size (volatile! nil) l_workFlowHashMap (volatile! nil) l_i (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_storeName p_storeName l_workFlowsVector (volatile! nil) l_keysAndValues (volatile! nil) l_hashMapVector (volatile! nil) l_size (volatile! nil) l_workFlowHashMap (volatile! nil) l_i (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_workFlowsVector (BasicArrayListD/jnew_0))
             (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) @l_storeName)
+            (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) l_storeName)
             (vreset! l_hashMapVector (JR/invoke-super 'AbSqlBean this :jm_getRows_1 @l_keysAndValues))
             (vreset! l_size (JR/invoke @l_hashMapVector :jm_size_0))
             (do (vreset! l_i 0)
@@ -130,12 +130,12 @@
 
     
 (defn jm_update_1 [this p_updatedValues]
-  (let [ l_updatedValues (volatile! p_updatedValues) l_wherekeysAndValues (volatile! nil) l_e (volatile! nil)]
+  (let [ l_updatedValues p_updatedValues l_wherekeysAndValues (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_wherekeysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_wherekeysAndValues :jm_put_2 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME) (JR/invoke @l_updatedValues :jm_get_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME)))
-            (JR/invoke @l_wherekeysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/invoke @l_updatedValues :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
-            (JR/invoke-super 'AbSqlBean this :jm_updateWhere_2 @l_wherekeysAndValues @l_updatedValues))
+            (JR/invoke @l_wherekeysAndValues :jm_put_2 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME) (JR/invoke l_updatedValues :jm_get_1 (JR/fget (JR/scall 'WorkFlowData :jm_getInstance_0) :NAME)))
+            (JR/invoke @l_wherekeysAndValues :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) (JR/invoke l_updatedValues :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+            (JR/invoke-super 'AbSqlBean this :jm_updateWhere_2 @l_wherekeysAndValues l_updatedValues))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
@@ -154,7 +154,7 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (WorkFlowEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_dropTable_0 [this]

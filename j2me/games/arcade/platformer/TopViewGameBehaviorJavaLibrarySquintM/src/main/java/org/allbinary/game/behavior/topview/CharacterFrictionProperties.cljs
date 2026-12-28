@@ -34,11 +34,11 @@
 
     
 (defn jinit_3 [this p_airFriction p_waterFriction p_collisionFriction]
-  (let [ l_airFriction (volatile! p_airFriction) l_waterFriction (volatile! p_waterFriction) l_collisionFriction (volatile! p_collisionFriction)]
+  (let [ l_airFriction p_airFriction l_waterFriction p_waterFriction l_collisionFriction p_collisionFriction]
     (FrictionProperties/jinit_0 this) (jinitfields this)
-        (JR/fset this :AIR_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) @l_airFriction)))
-        (JR/fset this :COLLISION_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) @l_collisionFriction)))
-        (JR/fset this :WATER_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) @l_waterFriction))))
+        (JR/fset this :AIR_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) l_airFriction)))
+        (JR/fset this :COLLISION_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) l_collisionFriction)))
+        (JR/fset this :WATER_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) l_waterFriction))))
   this)
 
 (defn jnew_3 [p_airFriction p_waterFriction p_collisionFriction ]

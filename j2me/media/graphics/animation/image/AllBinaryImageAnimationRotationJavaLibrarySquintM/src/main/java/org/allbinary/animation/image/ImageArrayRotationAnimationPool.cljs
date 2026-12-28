@@ -35,8 +35,8 @@
 
     
 (defn jinit_1 [this p_cacheableInterfaceFactoryInterface]
-  (let [ l_cacheableInterfaceFactoryInterface (volatile! p_cacheableInterfaceFactoryInterface)]
-        (BasicArrayListResetablePool/jinit_1 this @l_cacheableInterfaceFactoryInterface) (jinitfields this))
+  (let [ l_cacheableInterfaceFactoryInterface p_cacheableInterfaceFactoryInterface]
+        (BasicArrayListResetablePool/jinit_1 this l_cacheableInterfaceFactoryInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_cacheableInterfaceFactoryInterface ]
@@ -49,9 +49,9 @@
 
     
 (defn jm_remove_1 [this p_key]
-  (let [ l_key (volatile! p_key) l_cacheableInterface (volatile! nil) l_allBinaryImageRotationAnimationInfo (volatile! nil) l_imageArrayRotationAnimationCacheable (volatile! nil)]
-        (vreset! l_cacheableInterface (JR/invoke-super 'BasicArrayListResetablePool this :jm_remove_1 @l_key))
-        (vreset! l_allBinaryImageRotationAnimationInfo @l_key)
+  (let [ l_key p_key l_cacheableInterface (volatile! nil) l_allBinaryImageRotationAnimationInfo (volatile! nil) l_imageArrayRotationAnimationCacheable (volatile! nil)]
+        (vreset! l_cacheableInterface (JR/invoke-super 'BasicArrayListResetablePool this :jm_remove_1 l_key))
+        (vreset! l_allBinaryImageRotationAnimationInfo l_key)
         (vreset! l_imageArrayRotationAnimationCacheable @l_cacheableInterface)
         (JR/invoke @l_imageArrayRotationAnimationCacheable :jm_setImageArray_1 (JR/invoke @l_allBinaryImageRotationAnimationInfo :jm_getImageArray_0))
         @l_cacheableInterface))

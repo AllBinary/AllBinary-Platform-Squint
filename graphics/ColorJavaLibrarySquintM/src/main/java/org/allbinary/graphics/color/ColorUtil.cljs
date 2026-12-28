@@ -47,8 +47,8 @@
 
     
 (defn jm_isGreyishOrWhiteLike_1 [this p_color]
-  (let [ l_color (volatile! p_color)](JR/method
-        (if (or (or (> (abs (int (JR/unchecked-subtract (JR/invoke @l_color :jm_getRed_0) (JR/invoke @l_color :jm_getGreen_0)))) 20) (> (abs (int (JR/unchecked-subtract (JR/invoke @l_color :jm_getRed_0) (JR/invoke @l_color :jm_getBlue_0)))) 20)) (> (abs (int (JR/unchecked-subtract (JR/invoke @l_color :jm_getGreen_0) (JR/invoke @l_color :jm_getBlue_0)))) 20))
+  (let [ l_color p_color](JR/method
+        (if (or (or (> (abs (int (JR/unchecked-subtract (JR/invoke l_color :jm_getRed_0) (JR/invoke l_color :jm_getGreen_0)))) 20) (> (abs (int (JR/unchecked-subtract (JR/invoke l_color :jm_getRed_0) (JR/invoke l_color :jm_getBlue_0)))) 20)) (> (abs (int (JR/unchecked-subtract (JR/invoke l_color :jm_getGreen_0) (JR/invoke l_color :jm_getBlue_0)))) 20))
             (do
             (JR/jreturn false)))
         true)))
@@ -56,8 +56,8 @@
 
     
 (defn jm_isDark_1 [this p_color]
-  (let [ l_color (volatile! p_color)](JR/method
-        (if (and (and (< (JR/invoke @l_color :jm_getRed_0) (int 0x77)) (< (JR/invoke @l_color :jm_getRed_0) (int 0x77))) (< (JR/invoke @l_color :jm_getRed_0) (int 0x77)))
+  (let [ l_color p_color](JR/method
+        (if (and (and (< (JR/invoke l_color :jm_getRed_0) (int 0x77)) (< (JR/invoke l_color :jm_getRed_0) (int 0x77))) (< (JR/invoke l_color :jm_getRed_0) (int 0x77)))
             (do
             (JR/jreturn true)))
         false)))

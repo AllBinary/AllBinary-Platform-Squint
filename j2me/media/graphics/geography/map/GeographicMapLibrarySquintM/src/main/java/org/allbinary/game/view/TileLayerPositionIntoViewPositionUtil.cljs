@@ -38,11 +38,11 @@
 
     
 (defn jm_init_2 [p_gameCanvasInterface p_viewPosition]
-  (let [this nil l_gameCanvasInterface (volatile! p_gameCanvasInterface) l_viewPosition (volatile! p_viewPosition) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_tiledLayer (volatile! nil)]
-        (vreset! l_geographicMapCompositeInterface (JR/invoke @l_gameCanvasInterface :jm_getLayerManager_0))
+  (let [this nil l_gameCanvasInterface p_gameCanvasInterface l_viewPosition p_viewPosition l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_tiledLayer (volatile! nil)]
+        (vreset! l_geographicMapCompositeInterface (JR/invoke l_gameCanvasInterface :jm_getLayerManager_0))
         (vreset! l_geographicMapInterface (JR/aget* (JR/invoke @l_geographicMapCompositeInterface :jm_getGeographicMapInterface_0) 0))
         (vreset! l_tiledLayer (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
-        (JR/invoke @l_viewPosition :jm_setTiledLayer_1 @l_tiledLayer)))
+        (JR/invoke l_viewPosition :jm_setTiledLayer_1 @l_tiledLayer)))
 
 
 

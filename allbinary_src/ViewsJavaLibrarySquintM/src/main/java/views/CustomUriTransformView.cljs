@@ -41,12 +41,12 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
+  (let [ l_transformInfoInterface p_transformInfoInterface]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "View Name: ") (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
-        (JR/invoke this :jm_setTransformInfoInterface_1 @l_transformInfoInterface)
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "View Name: ") (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
+        (JR/invoke this :jm_setTransformInfoInterface_1 l_transformInfoInterface)
         (JR/invoke this :jm_setTransformDocumentInterface_1 (JR/scall 'TransformDocumentFactory :jm_getInstance_0)))
   this)
 
@@ -65,8 +65,8 @@
 
     
 (defn jm_setTransformInfoInterface_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)))
 (JR/signature 'CustomUriTransformView :jm_setTransformInfoInterface_1 "Lorg/allbinary/logic/visual/transform/info/TransformInfoInterface;" 'jm_setTransformInfoInterface_1)
 
     
@@ -76,8 +76,8 @@
 
     
 (defn jm_setTransformDocumentInterface_1 [this p_transformDocumentInterface]
-  (let [ l_transformDocumentInterface (volatile! p_transformDocumentInterface)]
-        (JR/fset this :transformDocumentInterface @l_transformDocumentInterface)))
+  (let [ l_transformDocumentInterface p_transformDocumentInterface]
+        (JR/fset this :transformDocumentInterface l_transformDocumentInterface)))
 (JR/signature 'CustomUriTransformView :jm_setTransformDocumentInterface_1 "Lorg/allbinary/logic/visual/transform/data/TransformDocumentInterface;" 'jm_setTransformDocumentInterface_1)
 
     

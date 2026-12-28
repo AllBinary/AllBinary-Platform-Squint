@@ -34,11 +34,11 @@
 
     
 (defn jinit_4 [this p_sprite p_image p_basicColorArray p_animationBehavior]
-  (let [ l_sprite (volatile! p_sprite) l_image (volatile! p_image) l_basicColorArray (volatile! p_basicColorArray) l_animationBehavior (volatile! p_animationBehavior)]
-        (IndexedAnimation/jinit_1 this @l_animationBehavior) (jinitfields this)
-        (JR/fset this :sprite @l_sprite)
-        (JR/fset this :image @l_image)
-        (JR/fset this :basicColorArray @l_basicColorArray)
+  (let [ l_sprite p_sprite l_image p_image l_basicColorArray p_basicColorArray l_animationBehavior p_animationBehavior]
+        (IndexedAnimation/jinit_1 this l_animationBehavior) (jinitfields this)
+        (JR/fset this :sprite l_sprite)
+        (JR/fset this :image l_image)
+        (JR/fset this :basicColorArray l_basicColorArray)
         (if (and (not (== (JR/alen (JR/fget this :basicColorArray)) 0)) (not (== (JR/invoke this :jm_getSize_0) (JR/alen (JR/fget this :basicColorArray)))))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :TOTAL_LABEL)) :jm_appendint_1 (JR/invoke this :jm_getSize_0)) :jm_append_1 "!=") :jm_appendint_1 (JR/alen (JR/fget this :basicColorArray)))))))))
@@ -54,10 +54,10 @@
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor) l_index (volatile! nil)]
+  (let [ l_basicColor p_basicColor l_index (volatile! nil)]
         (do (vreset! l_index 0)
             (JR/jfor true false (< @l_index (JR/alen (JR/fget this :basicColorArray))) (do (JR/vinc l_index 1 :int false))
-            (if (JR/eq @l_basicColor (JR/aget* (JR/fget this :basicColorArray) @l_index))
+            (if (JR/eq l_basicColor (JR/aget* (JR/fget this :basicColorArray) @l_index))
                 (do
                 (JR/invoke this :jm_setFrame_1 @l_index)
                 (JR/jbreak)))))))
@@ -74,23 +74,23 @@
 
     
 (defn jm_paintFrame_4 [this p_graphics p_frame p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_frame (volatile! p_frame) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke this :jm_setFrame_1 @l_frame)
-        (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 @l_x @l_y)
-        (JR/invoke (JR/fget this :sprite) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics l_frame p_frame l_x p_x l_y p_y]
+        (JR/invoke this :jm_setFrame_1 l_frame)
+        (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 l_x l_y)
+        (JR/invoke (JR/fget this :sprite) :jm_paint_1 l_graphics)))
 (JR/signature 'SpriteIndexedAnimation :jm_paintFrame_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintFrame_4)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 @l_x @l_y)
-        (JR/invoke (JR/fget this :sprite) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 l_x l_y)
+        (JR/invoke (JR/fget this :sprite) :jm_paint_1 l_graphics)))
 (JR/signature 'SpriteIndexedAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :sprite) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :sprite) :jm_paint_1 l_graphics)))
 (JR/signature 'SpriteIndexedAnimation :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
@@ -110,8 +110,8 @@
 
     
 (defn jm_setFrame_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
-        (JR/invoke (JR/fget this :sprite) :jm_setFrame_1 @l_frame)))
+  (let [ l_frame p_frame]
+        (JR/invoke (JR/fget this :sprite) :jm_setFrame_1 l_frame)))
 (JR/signature 'SpriteIndexedAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
@@ -135,7 +135,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'SpriteIndexedAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 

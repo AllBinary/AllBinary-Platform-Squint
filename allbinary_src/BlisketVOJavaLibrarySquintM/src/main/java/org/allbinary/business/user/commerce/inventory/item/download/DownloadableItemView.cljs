@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_downloadableItem]
-  (let [ l_downloadableItem (volatile! p_downloadableItem)]
+  (let [ l_downloadableItem p_downloadableItem]
     nil (jinitfields this)
-        (JR/fset this :downloadableItem @l_downloadableItem))
+        (JR/fset this :downloadableItem l_downloadableItem))
   this)
 
 (defn jnew_1 [p_downloadableItem ]
@@ -46,7 +46,7 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil) l_totalTime (volatile! nil) l_calendar (volatile! nil) l_year (volatile! nil) l_month (volatile! nil) l_day (volatile! nil) l_hour (volatile! nil) l_minute (volatile! nil) l_second (volatile! nil) l_yearDelta (volatile! nil) l_monthDelta (volatile! nil) l_dayDelta (volatile! nil) l_hourDelta (volatile! nil) l_minuteDelta (volatile! nil) l_secondDelta (volatile! nil) l_keySet (volatile! nil) l_node (volatile! nil) l_stringUtil (volatile! nil) l_nameArray (volatile! nil) l_size (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_index (volatile! nil)]
+  (let [ l_document p_document l_hashMap (volatile! nil) l_totalTime (volatile! nil) l_calendar (volatile! nil) l_year (volatile! nil) l_month (volatile! nil) l_day (volatile! nil) l_hour (volatile! nil) l_minute (volatile! nil) l_second (volatile! nil) l_yearDelta (volatile! nil) l_monthDelta (volatile! nil) l_dayDelta (volatile! nil) l_hourDelta (volatile! nil) l_minuteDelta (volatile! nil) l_secondDelta (volatile! nil) l_keySet (volatile! nil) l_node (volatile! nil) l_stringUtil (volatile! nil) l_nameArray (volatile! nil) l_size (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_index (volatile! nil)]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRODUCTSEARCHLOGGING))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "toXmlNode")))
@@ -73,7 +73,7 @@
         (JR/invoke @l_hashMap :jm_put_2 (JR/sget 'DownloadItemData "VALID_TIME_MINUTES") (JR/s (int (JR/unchecked-subtract @l_minuteDelta @l_minute))))
         (JR/invoke @l_hashMap :jm_put_2 (JR/sget 'DownloadItemData "VALID_TIME_SECONDS") (JR/s (int (JR/unchecked-subtract @l_secondDelta @l_second))))
         (vreset! l_keySet (JR/invoke @l_hashMap :jm_keySet_0))
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'DownloadItemData "NAME")))
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'DownloadItemData "NAME")))
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (vreset! l_nameArray (JR/invoke @l_keySet :jm_toArray_0))
         (vreset! l_size (JR/alen @l_nameArray))
@@ -82,7 +82,7 @@
             (vreset! l_name (JR/aget* @l_nameArray @l_index))
             (vreset! l_value (JR/invoke @l_hashMap :jm_get_1 @l_name))
             (vreset! l_value (JR/invoke @l_stringUtil :jm_getNonNull_1 @l_value))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document @l_name @l_value))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document @l_name @l_value))))
         @l_node))
 (JR/signature 'DownloadableItemView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

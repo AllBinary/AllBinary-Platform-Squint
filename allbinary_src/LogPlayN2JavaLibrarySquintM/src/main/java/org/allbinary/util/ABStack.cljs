@@ -38,8 +38,8 @@
 
     
 (defn jm_push_1 [this p_item]
-  (let [ l_item (volatile! p_item)]
-        (JR/invoke-super java.util.Stack this :jm_push_1 @l_item)))
+  (let [ l_item p_item]
+        (JR/invoke-super java.util.Stack this :jm_push_1 l_item)))
 (JR/signature 'ABStack :jm_push_1 "Lorg/allbinary/util/E;" 'jm_push_1)
 
     
@@ -59,14 +59,14 @@
 
     
 (defn jm_search_1 [this p_obj]
-  (let [ l_obj (volatile! p_obj)]
-        (JR/invoke-super java.util.Stack this :jm_search_1 @l_obj)))
+  (let [ l_obj p_obj]
+        (JR/invoke-super java.util.Stack this :jm_search_1 l_obj)))
 (JR/signature 'ABStack :jm_search_1 "Ljava/lang/Object;" 'jm_search_1)
 
     
 (defn jm_removeElement_1 [this p_obj]
-  (let [ l_obj (volatile! p_obj)]
-        (JR/invoke-super java.util.Stack this :jm_removeElement_1 @l_obj)))
+  (let [ l_obj p_obj]
+        (JR/invoke-super java.util.Stack this :jm_removeElement_1 l_obj)))
 (JR/signature 'ABStack :jm_removeElement_1 "Ljava/lang/Object;" 'jm_removeElement_1)
 
 

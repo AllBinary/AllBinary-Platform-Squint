@@ -35,8 +35,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_httpTransformInfoInterface (volatile! nil)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_httpTransformInfoInterface (volatile! nil)]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (vreset! l_httpTransformInfoInterface (JR/invoke this :jm_getTransformInfoInterface_0))
         (JR/fset this :request (JR/invoke (JR/invoke @l_httpTransformInfoInterface :jm_getPageContext_0) :jm_getRequest_0)))
   this)
@@ -51,15 +51,15 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_billingAddressesNode (volatile! nil) l_size (volatile! nil) l_streetAddress (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_billingAddressesNode (volatile! nil) l_size (volatile! nil) l_streetAddress (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_billingAddressesNode (JR/invoke @l_document :jm_createElement_1 (JR/sget 'ShippingAddressData "MULTIPLE")))
+            (vreset! l_billingAddressesNode (JR/invoke l_document :jm_createElement_1 (JR/sget 'ShippingAddressData "MULTIPLE")))
             (vreset! l_size (JR/invoke (JR/fget this :streetAddressList) :jm_size_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_streetAddress (JR/invoke (JR/fget this :streetAddressList) :jm_get_1 @l_index))
-                (JR/invoke @l_billingAddressesNode :jm_appendChild_1 (JR/invoke @l_streetAddress :jm_toXmlNode_1 @l_document))))
-            (JR/invoke @l_billingAddressesNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'StreetAddressData "NUMBEROFADDRESSES") (JR/to-string-of (long (JR/invoke (JR/fget this :streetAddressList) :jm_size_0)))))
+                (JR/invoke @l_billingAddressesNode :jm_appendChild_1 (JR/invoke @l_streetAddress :jm_toXmlNode_1 l_document))))
+            (JR/invoke @l_billingAddressesNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'StreetAddressData "NUMBEROFADDRESSES") (JR/to-string-of (long (JR/invoke (JR/fget this :streetAddressList) :jm_size_0)))))
             (JR/jreturn @l_billingAddressesNode))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

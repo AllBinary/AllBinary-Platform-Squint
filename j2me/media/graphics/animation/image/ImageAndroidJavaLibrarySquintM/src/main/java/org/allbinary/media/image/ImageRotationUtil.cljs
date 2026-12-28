@@ -54,17 +54,17 @@
 
     
 (defn jm_createRotatedImage_2 [this p_originalImage p_rotationInDegrees]
-  (let [ l_originalImage (volatile! p_originalImage) l_rotationInDegrees (volatile! p_rotationInDegrees) l_image (volatile! nil) l_bitmap (volatile! nil) l_width (volatile! nil) l_height (volatile! nil) l_canvas (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'ImageCreationUtil :jm_getInstance_0) :jm_createImageWH_2 (JR/invoke @l_originalImage :jm_getWidth_0) (JR/invoke @l_originalImage :jm_getHeight_0)))
+  (let [ l_originalImage p_originalImage l_rotationInDegrees p_rotationInDegrees l_image (volatile! nil) l_bitmap (volatile! nil) l_width (volatile! nil) l_height (volatile! nil) l_canvas (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'ImageCreationUtil :jm_getInstance_0) :jm_createImageWH_2 (JR/invoke l_originalImage :jm_getWidth_0) (JR/invoke l_originalImage :jm_getHeight_0)))
         (if (JR/invoke @l_image :jm_isMutable_0)
             (do
             (vreset! l_bitmap (JR/invoke @l_image :jm_getBitmap_0))
             (vreset! l_width (JR/invoke @l_bitmap :jm_getWidth_0))
             (vreset! l_height (JR/invoke @l_bitmap :jm_getHeight_0))
-            (JR/invoke (JR/fget this :matrix) :jm_setRotate_3 (JR/f32 @l_rotationInDegrees) (JR/f32 (JR/ishr @l_width 1)) (JR/f32 (JR/ishr @l_height 1)))
+            (JR/invoke (JR/fget this :matrix) :jm_setRotate_3 (JR/f32 l_rotationInDegrees) (JR/f32 (JR/ishr @l_width 1)) (JR/f32 (JR/ishr @l_height 1)))
             (vreset! l_canvas (JR/invoke @l_image :jm_getCanvas_0))
             (JR/invoke @l_canvas :jm_concat_1 (JR/fget this :matrix))
-            (JR/invoke (JR/invoke @l_image :jm_getGraphics_0) :jm_drawImage_4 @l_originalImage 0 0 (JR/fget this :anchor))
+            (JR/invoke (JR/invoke @l_image :jm_getGraphics_0) :jm_drawImage_4 l_originalImage 0 0 (JR/fget this :anchor))
             @l_image)
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Not Mutable"))))))

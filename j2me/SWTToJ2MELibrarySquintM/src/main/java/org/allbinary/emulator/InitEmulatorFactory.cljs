@@ -49,8 +49,8 @@
 
     
 (defn jm_setInitEmulator_1 [this p_initEmulator]
-  (let [ l_initEmulator (volatile! p_initEmulator)]
-        (JR/fset this :initEmulator @l_initEmulator)))
+  (let [ l_initEmulator p_initEmulator]
+        (JR/fset this :initEmulator l_initEmulator)))
 (JR/signature 'InitEmulatorFactory :jm_setInitEmulator_1 "Z" 'jm_setInitEmulator_1)
 
     

@@ -60,48 +60,48 @@
 
     
 (defn jm_putL_1 [this p_log]
-  (let [ l_log (volatile! p_log) l_specialMessage (volatile! nil) l_anyType (volatile! nil) l_functionName (volatile! nil) l_exception (volatile! nil)](JR/method
-        (if (nil? @l_log)
+  (let [ l_log p_log l_specialMessage (volatile! nil) l_anyType (volatile! nil) l_functionName (volatile! nil) l_exception (volatile! nil)](JR/method
+        (if (nil? l_log)
             (do
             (JR/jreturn)))
-        (vreset! l_specialMessage (JR/invoke @l_log :jm_getSpecialMessage_0))
-        (vreset! l_anyType (JR/invoke @l_log :jm_getObject_0))
-        (vreset! l_functionName (JR/invoke @l_log :jm_getFunctionName_0))
-        (vreset! l_exception (JR/invoke @l_log :jm_getThrowable_0))
+        (vreset! l_specialMessage (JR/invoke l_log :jm_getSpecialMessage_0))
+        (vreset! l_anyType (JR/invoke l_log :jm_getObject_0))
+        (vreset! l_functionName (JR/invoke l_log :jm_getFunctionName_0))
+        (vreset! l_exception (JR/invoke l_log :jm_getThrowable_0))
         (JR/invoke this :jm_put_4 @l_specialMessage @l_anyType @l_functionName @l_exception))))
 (JR/signature 'LogUtil :jm_putL_1 "Lorg/allbinary/logic/communication/log/Log;" 'jm_putL_1)
 
     
 (defn jm_putF_3 [this p_specialMessage p_anyType p_functionName]
-  (let [ l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName)]
+  (let [ l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName]
         nil))
 (JR/signature 'LogUtil :jm_putF_3 "Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;" 'jm_putF_3)
 
     
 (defn jm_putFS_3 [this p_specialMessage p_className p_functionName]
-  (let [ l_specialMessage (volatile! p_specialMessage) l_className (volatile! p_className) l_functionName (volatile! p_functionName)]
+  (let [ l_specialMessage p_specialMessage l_className p_className l_functionName p_functionName]
         nil))
 (JR/signature 'LogUtil :jm_putFS_3 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;" 'jm_putFS_3)
 
     
 (defn jm_put_4 [this p_specialMessage p_anyType p_functionName p_exception]
-  (let [ l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception) l_className (volatile! nil) l_message (volatile! nil) l_hashtable (volatile! nil) l_e (volatile! nil)](JR/method
-        (if (some? @l_exception)
+  (let [ l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception l_className (volatile! nil) l_message (volatile! nil) l_hashtable (volatile! nil) l_e (volatile! nil)](JR/method
+        (if (some? l_exception)
             (do
-            (if (== (JR/invoke (JR/class-name @l_exception) :jm_compareTo_1 (JR/invoke (JR/class-literal 'XmlRpcException) :jm_getName_0)) 0)
+            (if (== (JR/invoke (JR/class-name l_exception) :jm_compareTo_1 (JR/invoke (JR/class-literal 'XmlRpcException) :jm_getName_0)) 0)
                 (do
                 (JR/jreturn)))
-            (if (== (JR/invoke (JR/class-name @l_exception) :jm_compareTo_1 (JR/invoke "IOException" :jm_getName_0)) 0)
+            (if (== (JR/invoke (JR/class-name l_exception) :jm_compareTo_1 (JR/invoke "IOException" :jm_getName_0)) 0)
                 (do
                 (JR/jreturn)))
             (if (or (JR/fget this :isFirstException) (JR/invoke (JR/fget this :timeDelayHelper) :jm_isTimeTNT_0))
                 (do
                 (vreset! l_className (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :EMPTY))
                 (JR/fset this :isFirstException false)
-                (if (and (some? @l_anyType) (some? (JR/class-name @l_anyType)))
+                (if (and (some? l_anyType) (some? (JR/class-name l_anyType)))
                     (do
-                    (vreset! l_className (JR/new-string (JR/class-name @l_anyType)))))
-                (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
+                    (vreset! l_className (JR/new-string (JR/class-name l_anyType)))))
+                (vreset! l_message (JR/invoke (JR/scall 'LogFormatUtil :jm_getInstance_0) :jm_get_4 @l_className l_functionName l_specialMessage l_exception))
                 (try (do
                     (JR/println* "Eeeek")
                     (if (nil? (JR/fget this :abeClientInformation))

@@ -38,7 +38,7 @@
 
     
 (defn jm_getInstance_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
         (BasicArrayListCacheable/jnew_0)))
 (JR/signature 'BasicArrayListCacheableInterfaceFactory :jm_getInstance_1 "Ljava/lang/Object;" 'jm_getInstance_1)
 

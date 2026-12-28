@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_upgradableRTSLayerHudPaintable]
-  (let [ l_upgradableRTSLayerHudPaintable (volatile! p_upgradableRTSLayerHudPaintable)]
-        (RTSLayerCompositePaintable/jinit_1 this @l_upgradableRTSLayerHudPaintable) (jinitfields this))
+  (let [ l_upgradableRTSLayerHudPaintable p_upgradableRTSLayerHudPaintable]
+        (RTSLayerCompositePaintable/jinit_1 this l_upgradableRTSLayerHudPaintable) (jinitfields this))
   this)
 
 (defn jnew_1 [p_upgradableRTSLayerHudPaintable ]
@@ -42,21 +42,21 @@
 
     
 (defn jm_update_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/invoke-super 'RTSLayerCompositePaintable this :jm_update_1 @l_rtsLayer)
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/invoke-super 'RTSLayerCompositePaintable this :jm_update_1 l_rtsLayer)
         (JR/invoke this :jm_setCost_1 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke this :jm_getUpgradeCost_0)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE)) :jm_append_1 (JR/invoke this :jm_getDownGradeCost_0))))))
 (JR/signature 'UpgradableWideRTSLayerPaintable :jm_update_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_update_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/invoke this :jm_getCost_0) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :textX) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :costY) 0)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke l_graphics :jm_drawString_4 (JR/invoke this :jm_getCost_0) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :textX) (JR/fget (JR/fget this :upgradableRTSLayerHudPaintable) :costY) 0)))
 (JR/signature 'UpgradableWideRTSLayerPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_setCost_1 [this p_cost]
-  (let [ l_cost (volatile! p_cost)]
-        (JR/fset this :cost @l_cost)))
+  (let [ l_cost p_cost]
+        (JR/fset this :cost l_cost)))
 (JR/signature 'UpgradableWideRTSLayerPaintable :jm_setCost_1 "Ljava/lang/String;" 'jm_setCost_1)
 
     

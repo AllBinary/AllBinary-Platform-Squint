@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_ownerLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer)]
+  (let [ l_ownerLayer p_ownerLayer]
     (DestroyableBaseBehavior/jinit_0 this) (jinitfields this)
-        (JR/fset this :ownerLayer @l_ownerLayer))
+        (JR/fset this :ownerLayer l_ownerLayer))
   this)
 
 (defn jnew_1 [p_ownerLayer ]
@@ -49,8 +49,8 @@
 
     
 (defn jm_setDestroyed_1 [this p_destroyed]
-  (let [ l_destroyed (volatile! p_destroyed)]
-        (JR/fset this :destroyed @l_destroyed)
+  (let [ l_destroyed p_destroyed]
+        (JR/fset this :destroyed l_destroyed)
         (if (JR/invoke this :jm_isDestroyed_0)
             (do
             (JR/invoke (JR/scall 'DestroyedLayerProcessor :jm_getInstance_0) :jm_add_1 (JR/fget this :ownerLayer))))))

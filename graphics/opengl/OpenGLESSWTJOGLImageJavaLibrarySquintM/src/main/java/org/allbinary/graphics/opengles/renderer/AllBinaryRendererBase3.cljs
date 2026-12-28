@@ -40,18 +40,18 @@
 
     
 (defn jm_update_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl) l_openGLESImage (volatile! nil)]
+  (let [ l_gl p_gl l_openGLESImage (volatile! nil)]
         (JR/jwhile false false (> (JR/invoke (JR/fget this :list) :jm_size_0) 0)
             (vreset! l_openGLESImage (JR/invoke (JR/fget this :list) :jm_removeAt_1 0))
             (if (some? @l_openGLESImage)
                 (do
-                (JR/invoke @l_openGLESImage :jm_set_1 @l_gl))))))
+                (JR/invoke @l_openGLESImage :jm_set_1 l_gl))))))
 (JR/signature 'AllBinaryRendererBase3 :jm_update_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_update_1)
 
     
 (defn jm_add_1 [this p_image]
-  (let [ l_image (volatile! p_image)]
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_image)))
+  (let [ l_image p_image]
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_image)))
 (JR/signature 'AllBinaryRendererBase3 :jm_add_1 "Ljavax/microedition/lcdui/Image;" 'jm_add_1)
 
 

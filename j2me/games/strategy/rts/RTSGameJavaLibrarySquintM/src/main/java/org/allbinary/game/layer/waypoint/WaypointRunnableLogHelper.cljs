@@ -47,13 +47,13 @@
 
     
 (defn jm_start_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
         nil))
 (JR/signature 'WaypointRunnableLogHelper :jm_start_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_start_1)
 
     
 (defn jm_end_1 [this p_pathFindingLayerInterface]
-  (let [ l_pathFindingLayerInterface (volatile! p_pathFindingLayerInterface)]
+  (let [ l_pathFindingLayerInterface p_pathFindingLayerInterface]
         nil))
 (JR/signature 'WaypointRunnableLogHelper :jm_end_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_end_1)
 

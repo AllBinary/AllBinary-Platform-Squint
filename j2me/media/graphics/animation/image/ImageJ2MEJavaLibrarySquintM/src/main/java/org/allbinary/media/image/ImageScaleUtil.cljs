@@ -50,14 +50,14 @@
 
     
 (defn jm_createImage2_7 [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached]
-  (let [ l_imageCache (volatile! p_imageCache) l_originalImage (volatile! p_originalImage) l_scaleNominatorX (volatile! p_scaleNominatorX) l_scaleDenominatorX (volatile! p_scaleDenominatorX) l_scaleNominatorY (volatile! p_scaleNominatorY) l_scaleDenominatorY (volatile! p_scaleDenominatorY) l_cached (volatile! p_cached)]
-        (JR/invoke this :jm_createImage3_8 @l_imageCache @l_originalImage @l_scaleNominatorX @l_scaleDenominatorX @l_scaleNominatorY @l_scaleDenominatorY @l_cached true)))
+  (let [ l_imageCache p_imageCache l_originalImage p_originalImage l_scaleNominatorX p_scaleNominatorX l_scaleDenominatorX p_scaleDenominatorX l_scaleNominatorY p_scaleNominatorY l_scaleDenominatorY p_scaleDenominatorY l_cached p_cached]
+        (JR/invoke this :jm_createImage3_8 l_imageCache l_originalImage l_scaleNominatorX l_scaleDenominatorX l_scaleNominatorY l_scaleDenominatorY l_cached true)))
 (JR/signature 'ImageScaleUtil :jm_createImage2_7 "Lorg/allbinary/image/ImageCache;Ljavax/microedition/lcdui/Image;FFFFZ" 'jm_createImage2_7)
 
     
 (defn jm_createImage3_8 [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached p_mutable]
-  (let [ l_imageCache (volatile! p_imageCache) l_originalImage (volatile! p_originalImage) l_scaleNominatorX (volatile! p_scaleNominatorX) l_scaleDenominatorX (volatile! p_scaleDenominatorX) l_scaleNominatorY (volatile! p_scaleNominatorY) l_scaleDenominatorY (volatile! p_scaleDenominatorY) l_cached (volatile! p_cached) l_mutable (volatile! p_mutable)]
-        @l_originalImage))
+  (let [ l_imageCache p_imageCache l_originalImage p_originalImage l_scaleNominatorX p_scaleNominatorX l_scaleDenominatorX p_scaleDenominatorX l_scaleNominatorY p_scaleNominatorY l_scaleDenominatorY p_scaleDenominatorY l_cached p_cached l_mutable p_mutable]
+        l_originalImage))
 (JR/signature 'ImageScaleUtil :jm_createImage3_8 "Lorg/allbinary/image/ImageCache;Ljavax/microedition/lcdui/Image;FFFFZZ" 'jm_createImage3_8)
 
 

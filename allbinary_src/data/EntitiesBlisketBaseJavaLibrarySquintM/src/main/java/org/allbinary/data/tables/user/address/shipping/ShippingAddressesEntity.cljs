@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName)]
-        (StreetAddressesEntity/jinit_1 this @l_userName) (jinitfields this)
+  (let [ l_userName p_userName]
+        (StreetAddressesEntity/jinit_1 this l_userName) (jinitfields this)
         (JR/invoke this :jm_setTableName_1 (JR/fget this :TABLENAME)))
   this)
 

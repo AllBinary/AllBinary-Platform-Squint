@@ -51,32 +51,32 @@
 
     
 (defn jm_setCommand_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
-        (JR/fset this :command @l_command)))
+  (let [ l_command p_command]
+        (JR/fset this :command l_command)))
 (JR/signature 'AuthenticationTag :jm_setCommand_1 "Ljava/lang/String;" 'jm_setCommand_1)
 
     
 (defn jm_setUserName_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName)]
-        (JR/fset this :userName @l_userName)))
+  (let [ l_userName p_userName]
+        (JR/fset this :userName l_userName)))
 (JR/signature 'AuthenticationTag :jm_setUserName_1 "Ljava/lang/String;" 'jm_setUserName_1)
 
     
 (defn jm_setPassword_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :password @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :password l_value)))
 (JR/signature 'AuthenticationTag :jm_setPassword_1 "Ljava/lang/String;" 'jm_setPassword_1)
 
     
 (defn jm_setNewPassword_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :newPassword @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :newPassword l_value)))
 (JR/signature 'AuthenticationTag :jm_setNewPassword_1 "Ljava/lang/String;" 'jm_setNewPassword_1)
 
     
 (defn jm_setRoles_1 [this p_values]
-  (let [ l_values (volatile! p_values)]
-        (JR/fset this :roles @l_values)))
+  (let [ l_values p_values]
+        (JR/fset this :roles l_values)))
 (JR/signature 'AuthenticationTag :jm_setRoles_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setRoles_1)
 
     
@@ -287,7 +287,7 @@
                     (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                         (do
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "New Password" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                    (if (not (JR/invoke this :jm_newPassword_0))
+                    (if (not (AuthenticationTag/jm_newPassword_0 this))
                         (do
                         (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 "New Password Request Failed.<p/>")
                         (JR/jreturn (JR/sget 'AuthenticationTag "EVAL_BODY_INCLUDE")))
@@ -299,7 +299,7 @@
                     (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                         (do
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Change Password" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                    (if (not (JR/invoke this :jm_changePassword_0))
+                    (if (not (AuthenticationTag/jm_changePassword_0 this))
                         (do
                         (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 "Password Change Attempt Failed.<p/>")
                         (JR/jreturn (JR/sget 'AuthenticationTag "EVAL_BODY_INCLUDE")))
@@ -311,11 +311,11 @@
                     (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                         (do
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "INVALIDATESESSION" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                    (JR/jreturn (JR/invoke this :jm_invalidateSession_0)))
+                    (JR/jreturn (AuthenticationTag/jm_invalidateSession_0 this)))
                     (do
-                    (if (JR/invoke this :jm_isSessionOld_0)
+                    (if (AuthenticationTag/jm_isSessionOld_0 this)
                         (do
-                        (if (JR/invoke this :jm_processInvalidation_0)
+                        (if (AuthenticationTag/jm_processInvalidation_0 this)
                             (do
                             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                                 (do
@@ -335,7 +335,7 @@
                                 (JR/jreturn javax.servlet.jsp.tagext.TagSupport/SKIP_BODY))
                                 (do
                                 (JR/jreturn javax.servlet.jsp.tagext.TagSupport/EVAL_BODY_INCLUDE)))))))
-                    (if (and (and (and (or (nil? (JR/fget this :userName)) (== (JR/invoke (JR/fget this :userName) :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0)) (or (nil? (JR/fget this :password)) (== (JR/invoke (JR/fget this :password) :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0))) (some? (JR/fget this :roles))) (JR/invoke this :jm_isAuthenticationSessionValid_0))
+                    (if (and (and (and (or (nil? (JR/fget this :userName)) (== (JR/invoke (JR/fget this :userName) :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0)) (or (nil? (JR/fget this :password)) (== (JR/invoke (JR/fget this :password) :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0))) (some? (JR/fget this :roles))) (AuthenticationTag/jm_isAuthenticationSessionValid_0 this))
                         (do
                         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                             (do
@@ -345,17 +345,17 @@
                             (JR/jreturn javax.servlet.jsp.tagext.TagSupport/EVAL_BODY_INCLUDE))
                             (do
                             (JR/jreturn javax.servlet.jsp.tagext.TagSupport/SKIP_BODY)))))
-                    (if (and (and (some? (JR/fget this :userName)) (some? (JR/fget this :password))) (JR/invoke this :jm_processIfNewLogin_0))
+                    (if (and (and (some? (JR/fget this :userName)) (some? (JR/fget this :password))) (AuthenticationTag/jm_processIfNewLogin_0 this))
                         (do
                         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                             (do
                             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Processing new login." this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                        (if (JR/invoke this :jm_isRoleValid_0)
+                        (if (AuthenticationTag/jm_isRoleValid_0 this)
                             (do
                             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                                 (do
                                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Role is valid - Processing new login" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                            (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_validRole_0))
+                            (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (AuthenticationTag/jm_validRole_0 this))
                             (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'GLOBALS2 "PROCESSBODYIFAUTHENTICATED")) 0)
                                 (do
                                 (JR/jreturn (JR/sget 'AuthenticationTag "EVAL_BODY_INCLUDE")))
@@ -365,7 +365,7 @@
                             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAG))
                                 (do
                                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Role is not valid - Processing new login" this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
-                            (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_invalidRole_0))
+                            (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (AuthenticationTag/jm_invalidRole_0 this))
                             (if (== (JR/invoke (JR/fget this :command) :jm_compareTo_1 (JR/sget 'GLOBALS2 "PROCESSBODYIFAUTHENTICATED")) 0)
                                 (do
                                 (JR/jreturn (JR/sget 'AuthenticationTag "SKIP_BODY")))

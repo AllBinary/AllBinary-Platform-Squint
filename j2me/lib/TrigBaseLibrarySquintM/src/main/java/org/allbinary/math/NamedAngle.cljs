@@ -32,9 +32,9 @@
 
     
 (defn jinit_2 [this p_angle p_name]
-  (let [ l_angle (volatile! p_angle) l_name (volatile! p_name)]
-        (Angle/jinit_1 this @l_angle) (jinitfields this)
-        (JR/fset this :name @l_name))
+  (let [ l_angle p_angle l_name p_name]
+        (Angle/jinit_1 this l_angle) (jinitfields this)
+        (JR/fset this :name l_name))
   this)
 
 (defn jnew_2 [p_angle p_name ]

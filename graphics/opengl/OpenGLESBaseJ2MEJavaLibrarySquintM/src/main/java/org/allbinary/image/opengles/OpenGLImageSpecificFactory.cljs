@@ -51,8 +51,8 @@
 
     
 (defn jm_setImageFactory_1 [this p_imageFactory]
-  (let [ l_imageFactory (volatile! p_imageFactory)]
-        (JR/fset this :imageFactory @l_imageFactory)
+  (let [ l_imageFactory p_imageFactory]
+        (JR/fset this :imageFactory l_imageFactory)
         (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Selected Image Factory: ") :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 (JR/fget this :imageFactory)))) this "setImageFactory")))
 (JR/signature 'OpenGLImageSpecificFactory :jm_setImageFactory_1 "Lorg/allbinary/image/opengles/OpenGLImageFactory;" 'jm_setImageFactory_1)
 

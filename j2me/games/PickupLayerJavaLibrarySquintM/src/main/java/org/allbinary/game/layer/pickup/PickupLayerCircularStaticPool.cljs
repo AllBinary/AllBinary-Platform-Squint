@@ -50,10 +50,10 @@
 
     
 (defn jm_getInstanceXYZ_4 [this p_pickedUpLayerInterfaceFactoryInterface p_x p_y p_z]
-  (let [ l_pickedUpLayerInterfaceFactoryInterface (volatile! p_pickedUpLayerInterfaceFactoryInterface) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z) l_pickupLayer (volatile! nil)]
+  (let [ l_pickedUpLayerInterfaceFactoryInterface p_pickedUpLayerInterfaceFactoryInterface l_x p_x l_y p_y l_z p_z l_pickupLayer (volatile! nil)]
         (vreset! l_pickupLayer (JR/invoke this :jm_getNextInstance_0))
-        (JR/invoke @l_pickupLayer :jm_initXYZ_3 @l_x @l_y @l_z)
-        (JR/invoke @l_pickupLayer :jm_init_2 @l_pickedUpLayerInterfaceFactoryInterface (JR/invoke @l_pickedUpLayerInterfaceFactoryInterface :jm_getAnimationInterface_0))
+        (JR/invoke @l_pickupLayer :jm_initXYZ_3 l_x l_y l_z)
+        (JR/invoke @l_pickupLayer :jm_init_2 l_pickedUpLayerInterfaceFactoryInterface (JR/invoke l_pickedUpLayerInterfaceFactoryInterface :jm_getAnimationInterface_0))
         @l_pickupLayer))
 (JR/signature 'PickupLayerCircularStaticPool :jm_getInstanceXYZ_4 "Lorg/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface;III" 'jm_getInstanceXYZ_4)
 

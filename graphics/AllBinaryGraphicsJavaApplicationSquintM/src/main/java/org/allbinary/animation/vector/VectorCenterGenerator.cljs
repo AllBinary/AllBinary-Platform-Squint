@@ -59,15 +59,15 @@
 
     
 (defn jm_calculate_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_graphicItemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil) l_max (volatile! nil) l_middle (volatile! nil) l_commonLabels (volatile! nil) l_s (volatile! nil) l_currentMiddleX (volatile! nil) l_currentMiddleY (volatile! nil)]
-        (vreset! l_graphicItemArray (JR/invoke (JR/invoke @l_hashMap :jm_keySet_0) :jm_toArray_0))
+  (let [ l_hashMap p_hashMap l_graphicItemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil) l_max (volatile! nil) l_middle (volatile! nil) l_commonLabels (volatile! nil) l_s (volatile! nil) l_currentMiddleX (volatile! nil) l_currentMiddleY (volatile! nil)]
+        (vreset! l_graphicItemArray (JR/invoke (JR/invoke l_hashMap :jm_keySet_0) :jm_toArray_0))
         (vreset! l_size (JR/alen @l_graphicItemArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_item (JR/invoke @l_hashMap :jm_get_1 (JR/aget* @l_graphicItemArray @l_index)))
+            (vreset! l_item (JR/invoke l_hashMap :jm_get_1 (JR/aget* @l_graphicItemArray @l_index)))
             (if (JR/eq (JR/invoke @l_item :jm_getName_0) (JR/scall 'LinesGraphicItem :jm_getStaticName_0))
                 (do
-                (JR/invoke this :jm_getInstance_1 (JR/invoke (JR/invoke @l_item :jm_getPointsInterface_0) :jm_getPoints_0))))))
+                (VectorCenterGenerator/jm_getInstance_1 this (JR/invoke (JR/invoke @l_item :jm_getPointsInterface_0) :jm_getPoints_0))))))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s (str (JR/s (str (JR/s (str (JR/s (str (JR/s "minX: ") (JR/s (JR/fget this :minX)))) (JR/s " minY: "))) (JR/s (JR/fget this :minY)))) (JR/s " maxX: "))) (JR/s (JR/fget this :maxX)))) (JR/s " maxY: "))) (JR/s (JR/fget this :maxY))) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))
         (JR/invoke this :jm_setWidth_1 (int (JR/unchecked-subtract (JR/fget this :maxX) (JR/fget this :minX))))
         (JR/invoke this :jm_setHeight_1 (int (JR/unchecked-subtract (JR/fget this :maxY) (JR/fget this :minY))))
@@ -87,14 +87,14 @@
 
     
 (defn jm_transform_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_graphicItemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_list (volatile! nil) l_newPoints (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke this :jm_calculate_1 @l_hashMap)
+  (let [ l_hashMap p_hashMap l_graphicItemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_list (volatile! nil) l_newPoints (volatile! nil) l_index (volatile! nil)]
+        (JR/invoke this :jm_calculate_1 l_hashMap)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 " dx: ") :jm_appendint_1 (JR/fget this :dx)) :jm_append_1 " dy: ") :jm_appendint_1 (JR/fget this :dy))) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))
-        (vreset! l_graphicItemArray (JR/invoke (JR/invoke @l_hashMap :jm_keySet_0) :jm_toArray_0))
+        (vreset! l_graphicItemArray (JR/invoke (JR/invoke l_hashMap :jm_keySet_0) :jm_toArray_0))
         (vreset! l_size (JR/alen @l_graphicItemArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_item (JR/invoke @l_hashMap :jm_get_1 (JR/aget* @l_graphicItemArray @l_index)))
+            (vreset! l_item (JR/invoke l_hashMap :jm_get_1 (JR/aget* @l_graphicItemArray @l_index)))
             (vreset! l_list (VectorCenterGenerator/jm_translate_3 (JR/invoke (JR/invoke @l_item :jm_getPointsInterface_0) :jm_getPoints_0) (JR/fget this :dx) (JR/fget this :dy)))
             (vreset! l_newPoints (Points/jnew_0))
             (JR/invoke @l_newPoints :jm_addPoints_1 @l_list)
@@ -103,12 +103,12 @@
 
     
 (defn jm_getInstance_1 [this p_pointVector]
-  (let [ l_pointVector (volatile! p_pointVector) l_size (volatile! nil) l_point (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_pointVector p_pointVector l_size (volatile! nil) l_point (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_size (JR/invoke @l_pointVector :jm_size_0))
+            (vreset! l_size (JR/invoke l_pointVector :jm_size_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-                (vreset! l_point (JR/invoke @l_pointVector :jm_get_1 @l_index))
+                (vreset! l_point (JR/invoke l_pointVector :jm_get_1 @l_index))
                 (if (< (JR/invoke @l_point :jm_getX_0) (JR/fget this :minX))
                     (do
                     (JR/fset this :minX (JR/invoke @l_point :jm_getX_0))))
@@ -129,10 +129,10 @@
 
     
 (defn jm_translate_3 [p_list p_x p_y]
-  (let [this nil l_list (volatile! p_list) l_x (volatile! p_x) l_y (volatile! p_y) l_graphicsPipe (volatile! nil)]
-        (vreset! l_graphicsPipe (BasicGraphicsPipeline/jnew_1 @l_list))
+  (let [this nil l_list p_list l_x p_x l_y p_y l_graphicsPipe (volatile! nil)]
+        (vreset! l_graphicsPipe (BasicGraphicsPipeline/jnew_1 l_list))
         (JR/invoke @l_graphicsPipe :jm_createMatrix_0)
-        (JR/invoke @l_graphicsPipe :jm_translate_2 @l_x @l_y)
+        (JR/invoke @l_graphicsPipe :jm_translate_2 l_x l_y)
         (JR/invoke @l_graphicsPipe :jm_getMatrix_0)))
 
     
@@ -142,8 +142,8 @@
 
     
 (defn jm_setWidth_1 [this p_width]
-  (let [ l_width (volatile! p_width)]
-        (JR/fset this :width @l_width)))
+  (let [ l_width p_width]
+        (JR/fset this :width l_width)))
 (JR/signature 'VectorCenterGenerator :jm_setWidth_1 "I" 'jm_setWidth_1)
 
     
@@ -153,8 +153,8 @@
 
     
 (defn jm_setHeight_1 [this p_height]
-  (let [ l_height (volatile! p_height)]
-        (JR/fset this :height @l_height)))
+  (let [ l_height p_height]
+        (JR/fset this :height l_height)))
 (JR/signature 'VectorCenterGenerator :jm_setHeight_1 "I" 'jm_setHeight_1)
 
 

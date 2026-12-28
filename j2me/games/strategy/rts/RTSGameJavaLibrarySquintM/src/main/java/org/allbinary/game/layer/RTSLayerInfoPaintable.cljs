@@ -48,21 +48,21 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :initUpdatePaintable) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :initUpdatePaintable) :jm_paint_1 l_graphics)))
 (JR/signature 'RTSLayerInfoPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_updateRTSLayerInfoInit_1 [this p_hudPaintable]
-  (let [ l_hudPaintable (volatile! p_hudPaintable)]
-        (JR/fset this :initUpdatePaintable @l_hudPaintable)))
+  (let [ l_hudPaintable p_hudPaintable]
+        (JR/fset this :initUpdatePaintable l_hudPaintable)))
 (JR/signature 'RTSLayerInfoPaintable :jm_updateRTSLayerInfoInit_1 "Lorg/allbinary/graphics/paint/InitUpdatePaintable;" 'jm_updateRTSLayerInfoInit_1)
 
     
 (defn jm_updateRTSLayerInfoSelection_1 [this p_hudPaintable]
-  (let [ l_hudPaintable (volatile! p_hudPaintable)]
-        (JR/invoke @l_hudPaintable :jm_updateSelectionInfo_0)
-        (JR/fset this :initUpdatePaintable @l_hudPaintable)))
+  (let [ l_hudPaintable p_hudPaintable]
+        (JR/invoke l_hudPaintable :jm_updateSelectionInfo_0)
+        (JR/fset this :initUpdatePaintable l_hudPaintable)))
 (JR/signature 'RTSLayerInfoPaintable :jm_updateRTSLayerInfoSelection_1 "Lorg/allbinary/game/layer/SelectionHudPaintable;" 'jm_updateRTSLayerInfoSelection_1)
 
 

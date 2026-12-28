@@ -35,12 +35,12 @@
 
     
 (defn jinit_2 [this p_p1 p_p2]
-  (let [ l_p1 (volatile! p_p1) l_p2 (volatile! p_p2)]
+  (let [ l_p1 p_p1 l_p2 p_p2]
     nil (jinitfields this)
         (JR/fset this :p1 (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO))
         (JR/fset this :p2 (JR/fget this :p1))
-        (JR/invoke this :jm_setP1_1 @l_p1)
-        (JR/invoke this :jm_setP2_1 @l_p2))
+        (JR/invoke this :jm_setP1_1 l_p1)
+        (JR/invoke this :jm_setP2_1 l_p2))
   this)
 
 (defn jnew_2 [p_p1 p_p2 ]
@@ -79,16 +79,16 @@
 
     
 (defn jm_setP1_1 [this p_p1]
-  (let [ l_p1 (volatile! p_p1)]
-        (JR/fset this :p1 @l_p1)
-        (JR/invoke this :jm_update_0)))
+  (let [ l_p1 p_p1]
+        (JR/fset this :p1 l_p1)
+        (Line/jm_update_0 this)))
 (JR/signature 'Line :jm_setP1_1 "Lorg/allbinary/graphics/GPoint;" 'jm_setP1_1)
 
     
 (defn jm_setP2_1 [this p_p2]
-  (let [ l_p2 (volatile! p_p2)]
-        (JR/fset this :p2 @l_p2)
-        (JR/invoke this :jm_update_0)))
+  (let [ l_p2 p_p2]
+        (JR/fset this :p2 l_p2)
+        (Line/jm_update_0 this)))
 (JR/signature 'Line :jm_setP2_1 "Lorg/allbinary/graphics/GPoint;" 'jm_setP2_1)
 
 

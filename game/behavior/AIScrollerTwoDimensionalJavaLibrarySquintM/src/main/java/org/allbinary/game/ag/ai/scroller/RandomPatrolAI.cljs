@@ -33,9 +33,9 @@
 
     
 (defn jinit_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (BasePatrolAI/jinit_3 this @l_hashtable @l_ownerLayerInterface @l_gameInput) (jinitfields this)
-        (JR/invoke this :jm_updateRandomDistance_0))
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (BasePatrolAI/jinit_3 this l_hashtable l_ownerLayerInterface l_gameInput) (jinitfields this)
+        (RandomPatrolAI/jm_updateRandomDistance_0 this))
   this)
 
 (defn jnew_3 [p_hashtable p_ownerLayerInterface p_gameInput ]
@@ -48,13 +48,13 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager]
         (JR/invoke-super 'BasePatrolAI this :jm_update_0)
         (JR/invoke-super 'BasePatrolAI this :jm_processKeyAI_1 (JR/fget this :keyDirection))
         (if (JR/fget this :changedDirection)
             (do
             (JR/invoke-super 'BasePatrolAI this :jm_processKeyAI_1 (JR/sget 'Canvas "KEY_NUM1"))
-            (JR/invoke this :jm_updateRandomDistance_0)
+            (RandomPatrolAI/jm_updateRandomDistance_0 this)
             (JR/fset this :changedDirection false)))))
 (JR/signature 'RandomPatrolAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 

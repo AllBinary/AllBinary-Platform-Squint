@@ -45,8 +45,8 @@
 
     
 (defn jm_visit_1_oLjava_lang_Object_ [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke this :jm_visit_1 @l_anyType)))
+  (let [ l_anyType p_anyType]
+        (JR/invoke this :jm_visit_1 l_anyType)))
 (JR/signature 'InputAutomationRobotOSGIServiceVisitor :jm_visit_1 "Ljava/lang/Object;" 'jm_visit_1_oLjava_lang_Object_)
 
 (declare jm_visit_1_oLjava_lang_Object_ jm_visit_1_oLorg_allbinary_osgi_OSGIServiceInterface_)
@@ -55,10 +55,10 @@
 
     
 (defn jm_visit_1_oLorg_allbinary_osgi_OSGIServiceInterface_ [this p_osgiServiceInterface]
-  (let [ l_osgiServiceInterface (volatile! p_osgiServiceInterface) l_inputAutomationRobotServiceInterface (volatile! nil) l_inputRobotInterfaceArray (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_osgiServiceInterface p_osgiServiceInterface l_inputAutomationRobotServiceInterface (volatile! nil) l_inputRobotInterfaceArray (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "visit")
-            (vreset! l_inputAutomationRobotServiceInterface @l_osgiServiceInterface)
+            (vreset! l_inputAutomationRobotServiceInterface l_osgiServiceInterface)
             (vreset! l_inputRobotInterfaceArray (JR/invoke @l_inputAutomationRobotServiceInterface :jm_getInputRobotInterfaceArray_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index (JR/alen @l_inputRobotInterfaceArray)) (do (JR/vinc l_index 1 :int false))

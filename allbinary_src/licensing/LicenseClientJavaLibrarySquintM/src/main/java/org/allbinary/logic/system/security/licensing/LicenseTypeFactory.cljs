@@ -53,11 +53,11 @@
 
     
 (defn jm_getInstance_1 [this p_name]
-  (let [ l_name (volatile! p_name)](JR/method
-        (if (== (JR/invoke (JR/invoke (JR/fget this :DEMO) :jm_getName_0) :jm_compareTo_1 @l_name) 0)
+  (let [ l_name p_name](JR/method
+        (if (== (JR/invoke (JR/invoke (JR/fget this :DEMO) :jm_getName_0) :jm_compareTo_1 l_name) 0)
             (do
             (JR/jreturn (JR/fget this :DEMO)))
-            (if (== (JR/invoke (JR/invoke (JR/fget this :NORMAL) :jm_getName_0) :jm_compareTo_1 @l_name) 0)
+            (if (== (JR/invoke (JR/invoke (JR/fget this :NORMAL) :jm_getName_0) :jm_compareTo_1 l_name) 0)
             (do
             (JR/jreturn (JR/fget this :NORMAL)))))
         (JR/fget this :UNKNOWN))))

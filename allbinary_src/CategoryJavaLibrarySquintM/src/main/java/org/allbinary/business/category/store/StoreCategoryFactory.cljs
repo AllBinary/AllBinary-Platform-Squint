@@ -34,12 +34,12 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
+  (let [ l_transformInfoInterface p_transformInfoInterface]
     (CategoryAbstractFactory/jinit_0 this) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")))
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface))
+        (JR/fset this :transformInfoInterface l_transformInfoInterface))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -60,10 +60,10 @@
 
     
 (defn jm_getRootInstance_1 [this p_categoryPath]
-  (let [ l_categoryPath (volatile! p_categoryPath) l_level (volatile! nil) l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_categoryPath p_categoryPath l_level (volatile! nil) l_categoryPropertiesFactoryInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_level (JR/scall 'CategoryUtil :jm_getPathLevel_1 @l_categoryPath))
-            (vreset! l_categoryPropertiesFactoryInterface (RootStoreCategoryPropertiesFactory/jnew_2 (JR/fget this :transformInfoInterface) @l_categoryPath))
+            (vreset! l_level (JR/scall 'CategoryUtil :jm_getPathLevel_1 l_categoryPath))
+            (vreset! l_categoryPropertiesFactoryInterface (RootStoreCategoryPropertiesFactory/jnew_2 (JR/fget this :transformInfoInterface) l_categoryPath))
             (JR/jreturn (Category/jnew_2 @l_categoryPropertiesFactoryInterface @l_level)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -75,10 +75,10 @@
 
     
 (defn jm_getRootInstanceFromNode_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_categoryPropertiesFactoryInterface (volatile! nil) l_categoryPath (volatile! nil) l_level (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_node p_node l_categoryPropertiesFactoryInterface (volatile! nil) l_categoryPath (volatile! nil) l_level (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_categoryPropertiesFactoryInterface (RootStoreCategoryPropertiesFactory/jnew_2 (JR/fget this :transformInfoInterface) @l_node))
-            (vreset! l_categoryPath (AbPath/jnew_2 (JR/scall 'CategoryUtil :jm_getNameFromNode_1 @l_node) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+            (vreset! l_categoryPropertiesFactoryInterface (RootStoreCategoryPropertiesFactory/jnew_2 (JR/fget this :transformInfoInterface) l_node))
+            (vreset! l_categoryPath (AbPath/jnew_2 (JR/scall 'CategoryUtil :jm_getNameFromNode_1 l_node) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
             (vreset! l_level (JR/scall 'CategoryUtil :jm_getPathLevel_1 @l_categoryPath))
             (JR/jreturn (Category/jnew_2 @l_categoryPropertiesFactoryInterface @l_level)))
             (catch :default jt (let [je (JR/caught jt)] (cond

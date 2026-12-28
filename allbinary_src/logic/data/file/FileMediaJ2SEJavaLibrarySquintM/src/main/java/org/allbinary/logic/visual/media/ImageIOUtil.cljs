@@ -26,13 +26,13 @@
 
     
 (defn jm_read_1 [p_file]
-  (let [this nil l_file (volatile! p_file)]
-        (javax.imageio.ImageIO/read (JR/scall 'AbFileNativeUtil :jm_get_1 @l_file))))
+  (let [this nil l_file p_file]
+        (javax.imageio.ImageIO/read (JR/scall 'AbFileNativeUtil :jm_get_1 l_file))))
 
     
 (defn jm_write_3 [p_renderedImage p_name p_file]
-  (let [this nil l_renderedImage (volatile! p_renderedImage) l_name (volatile! p_name) l_file (volatile! p_file)]
-        (javax.imageio.ImageIO/write @l_renderedImage @l_name (JR/scall 'AbFileNativeUtil :jm_get_1 @l_file))))
+  (let [this nil l_renderedImage p_renderedImage l_name p_name l_file p_file]
+        (javax.imageio.ImageIO/write l_renderedImage l_name (JR/scall 'AbFileNativeUtil :jm_get_1 l_file))))
 
 
 

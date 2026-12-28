@@ -37,10 +37,10 @@
 
     
 (defn jinit_2 [this p_commandFormInputProcessor p_command]
-  (let [ l_commandFormInputProcessor (volatile! p_commandFormInputProcessor) l_command (volatile! p_command)]
+  (let [ l_commandFormInputProcessor p_commandFormInputProcessor l_command p_command]
     nil (jinitfields this)
-        (JR/fset this :commandFormInputProcessor @l_commandFormInputProcessor)
-        (JR/fset this :command @l_command))
+        (JR/fset this :commandFormInputProcessor l_commandFormInputProcessor)
+        (JR/fset this :command l_command))
   this)
 
 (defn jnew_2 [p_commandFormInputProcessor p_command ]

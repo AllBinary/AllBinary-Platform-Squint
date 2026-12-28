@@ -43,21 +43,21 @@
 
     
 (defn jm_saveWithBatik_2 [this p_file p_bufferedImage]
-  (let [ l_file (volatile! p_file) l_bufferedImage (volatile! p_bufferedImage) l_batikPNGImageWriter (volatile! nil) l_fileOutputStream (volatile! nil)]
+  (let [ l_file p_file l_bufferedImage p_bufferedImage l_batikPNGImageWriter (volatile! nil) l_fileOutputStream (volatile! nil)]
         (vreset! l_batikPNGImageWriter (PNGImageWriter/jnew_0))
-        (vreset! l_fileOutputStream (JR/scall 'AbFileOutputStream :jm_createFromAbFile_1 @l_file))
+        (vreset! l_fileOutputStream (JR/scall 'AbFileOutputStream :jm_createFromAbFile_1 l_file))
         (try (do
-            (JR/invoke @l_batikPNGImageWriter :jm_writeImage_2 @l_bufferedImage @l_fileOutputStream))
+            (JR/invoke @l_batikPNGImageWriter :jm_writeImage_2 l_bufferedImage @l_fileOutputStream))
             (finally
             (JR/invoke @l_fileOutputStream :jm_flush_0)
             (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_close_1 @l_fileOutputStream)))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Wrote Image: ") (JR/s (JR/invoke @l_file :jm_getAbsolutePath_0))) this (JR/fget (JR/fget this :commonStrings) :SAVE))))
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Wrote Image: ") (JR/s (JR/invoke l_file :jm_getAbsolutePath_0))) this (JR/fget (JR/fget this :commonStrings) :SAVE))))
 (JR/signature 'ImagePersistanceUtil :jm_saveWithBatik_2 "Lorg/allbinary/logic/io/file/AbFile;Ljava/awt/image/BufferedImage;" 'jm_saveWithBatik_2)
 
     
 (defn jm_saveWithImageIO_2_oLjava_lang_String_Ljava_awt_image_BufferedImage_ [this p_filePath p_bufferedImage]
-  (let [ l_filePath (volatile! p_filePath) l_bufferedImage (volatile! p_bufferedImage)]
-        (JR/invoke this :jm_saveWithImageIO_2 (JR/jvm-new java.io.File @l_filePath) @l_bufferedImage)))
+  (let [ l_filePath p_filePath l_bufferedImage p_bufferedImage]
+        (JR/invoke this :jm_saveWithImageIO_2 (JR/jvm-new java.io.File l_filePath) l_bufferedImage)))
 (JR/signature 'ImagePersistanceUtil :jm_saveWithImageIO_2 "Ljava/lang/String;Ljava/awt/image/BufferedImage;" 'jm_saveWithImageIO_2_oLjava_lang_String_Ljava_awt_image_BufferedImage_)
 
 (declare jm_saveWithImageIO_2_oLjava_lang_String_Ljava_awt_image_BufferedImage_ jm_saveWithImageIO_2_oLjava_io_File_Ljava_awt_image_BufferedImage_)
@@ -66,7 +66,7 @@
 
     
 (defn jm_saveWithImageIO_2_oLjava_io_File_Ljava_awt_image_BufferedImage_ [this p_file p_bufferedImage]
-  (let [ l_file (volatile! p_file) l_bufferedImage (volatile! p_bufferedImage) l_writer (volatile! nil) l_ios (volatile! nil) l_e (volatile! nil) l_e2 (volatile! nil) l_iter (volatile! nil) l_iwp (volatile! nil)](JR/method
+  (let [ l_file p_file l_bufferedImage p_bufferedImage l_writer (volatile! nil) l_ios (volatile! nil) l_e (volatile! nil) l_e2 (volatile! nil) l_iter (volatile! nil) l_iwp (volatile! nil)](JR/method
         (vreset! l_writer nil)
         (vreset! l_ios nil)
         (try (do
@@ -76,13 +76,13 @@
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Unable to save image to jpeg file type." this (JR/fget (JR/fget this :commonStrings) :SAVE))
                 (JR/jreturn)))
             (vreset! l_writer (JR/invoke @l_iter :jm_next_0))
-            (vreset! l_ios (javax.imageio.ImageIO/createImageOutputStream @l_file))
+            (vreset! l_ios (javax.imageio.ImageIO/createImageOutputStream l_file))
             (JR/invoke @l_writer :jm_setOutput_1 @l_ios)
             (vreset! l_iwp (JR/invoke @l_writer :jm_getDefaultWriteParam_0))
             (JR/invoke @l_iwp :jm_setCompressionMode_1 javax.imageio.ImageWriteParam/MODE_EXPLICIT)
             (JR/invoke @l_iwp :jm_setCompressionQuality_1 0.95)
-            (JR/invoke @l_writer :jm_write_3 nil (JR/jvm-new javax.imageio.IIOImage @l_bufferedImage nil nil) @l_iwp)
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Wrote Image: ") (JR/s (JR/invoke @l_file :jm_getAbsolutePath_0))) this (JR/fget (JR/fget this :commonStrings) :SAVE)))
+            (JR/invoke @l_writer :jm_write_3 nil (JR/jvm-new javax.imageio.IIOImage l_bufferedImage nil nil) @l_iwp)
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Wrote Image: ") (JR/s (JR/invoke l_file :jm_getAbsolutePath_0))) this (JR/fget (JR/fget this :commonStrings) :SAVE)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :SAVE) @l_e)) :else (throw jt))))

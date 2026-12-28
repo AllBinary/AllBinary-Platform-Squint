@@ -33,10 +33,10 @@
 
     
 (defn jinit_4 [this p_angleInfo p_currentPoints p_basicColor p_animationBehavior]
-  (let [ l_angleInfo (volatile! p_angleInfo) l_currentPoints (volatile! p_currentPoints) l_basicColor (volatile! p_basicColor) l_animationBehavior (volatile! p_animationBehavior)]
-        (RotationAnimation/jinit_3 this @l_angleInfo (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/idiv 360 (JR/invoke (JR/invoke @l_angleInfo :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0))) @l_animationBehavior) (jinitfields this)
-        (JR/invoke this :jm_setPoints_1 @l_currentPoints)
-        (JR/invoke this :jm_setBasicColorP_1 @l_basicColor))
+  (let [ l_angleInfo p_angleInfo l_currentPoints p_currentPoints l_basicColor p_basicColor l_animationBehavior p_animationBehavior]
+        (RotationAnimation/jinit_3 this l_angleInfo (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/idiv 360 (JR/invoke (JR/invoke l_angleInfo :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0))) l_animationBehavior) (jinitfields this)
+        (JR/invoke this :jm_setPoints_1 l_currentPoints)
+        (JR/invoke this :jm_setBasicColorP_1 l_basicColor))
   this)
 
 (defn jnew_4 [p_angleInfo p_currentPoints p_basicColor p_animationBehavior ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 l_index)))
 (JR/signature 'VectorBaseRotationAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
@@ -75,7 +75,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'VectorBaseRotationAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
@@ -86,8 +86,8 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_nextPointX (volatile! nil) l_nextPointY (volatile! nil) l_nextPoint (volatile! nil) l_point (volatile! nil) l_currentPointsFrame (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
-        (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/fget this :basicColor))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_nextPointX (volatile! nil) l_nextPointY (volatile! nil) l_nextPoint (volatile! nil) l_point (volatile! nil) l_currentPointsFrame (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+        (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 l_graphics (JR/fget this :basicColor))
         (try (do
             (vreset! l_nextPointX 0)
             (vreset! l_nextPointY 0)
@@ -103,7 +103,7 @@
                 (vreset! l_nextPointY (JR/aget* @l_nextPoint 1))
                 (if (not (== @l_nextPointX 1000))
                     (do
-                    (JR/invoke @l_graphics :jm_drawLine_4 (int (JR/unchecked-add (JR/aget* @l_point 0) @l_x)) (int (JR/unchecked-add (JR/aget* @l_point 1) @l_y)) (int (JR/unchecked-add @l_nextPointX @l_x)) (int (JR/unchecked-add @l_nextPointY @l_y))))
+                    (JR/invoke l_graphics :jm_drawLine_4 (int (JR/unchecked-add (JR/aget* @l_point 0) l_x)) (int (JR/unchecked-add (JR/aget* @l_point 1) l_y)) (int (JR/unchecked-add @l_nextPointX l_x)) (int (JR/unchecked-add @l_nextPointY l_y))))
                     (do
                     (JR/vinc l_index -1 :int false)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -113,14 +113,14 @@
 
     
 (defn jm_getPoints_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
-        (JR/aget* (JR/fget this :currentPoints) @l_frame)))
+  (let [ l_frame p_frame]
+        (JR/aget* (JR/fget this :currentPoints) l_frame)))
 (JR/signature 'VectorBaseRotationAnimation :jm_getPoints_1 "I" 'jm_getPoints_1)
 
     
 (defn jm_setPoints_1 [this p_currentPoints]
-  (let [ l_currentPoints (volatile! p_currentPoints)]
-        (JR/fset this :currentPoints @l_currentPoints)
+  (let [ l_currentPoints p_currentPoints]
+        (JR/fset this :currentPoints l_currentPoints)
         (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/alen (JR/fget this :currentPoints))))))
 (JR/signature 'VectorBaseRotationAnimation :jm_setPoints_1 "[[[I" 'jm_setPoints_1)
 
@@ -131,8 +131,8 @@
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/invoke-super 'RotationAnimation this :jm_setBasicColorP_1 @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/invoke-super 'RotationAnimation this :jm_setBasicColorP_1 l_basicColor)))
 (JR/signature 'VectorBaseRotationAnimation :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
 

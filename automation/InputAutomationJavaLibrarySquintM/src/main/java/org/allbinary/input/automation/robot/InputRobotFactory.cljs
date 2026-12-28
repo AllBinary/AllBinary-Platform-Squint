@@ -69,16 +69,16 @@
 
     
 (defn jm_addListener_1 [this p_helpSetListenerInterface]
-  (let [ l_helpSetListenerInterface (volatile! p_helpSetListenerInterface)]
-        (JR/fset this :helpSetListenerInterface @l_helpSetListenerInterface)))
+  (let [ l_helpSetListenerInterface p_helpSetListenerInterface]
+        (JR/fset this :helpSetListenerInterface l_helpSetListenerInterface)))
 (JR/signature 'InputRobotFactory :jm_addListener_1 "Ljavax/help/event/HelpSetListener;" 'jm_addListener_1)
 
     
 (defn jm_add_1 [this p_inputRobotInterface]
-  (let [ l_inputRobotInterface (volatile! p_inputRobotInterface) l_helpSet (volatile! nil) l_helpSetEvent (volatile! nil)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Adding InputRobotInterface: ") (JR/s (JR/invoke @l_inputRobotInterface :jm_getName_0))) this "add")
-        (JR/invoke (JR/invoke this :jm_get_0) :jm_put_2 (JR/invoke @l_inputRobotInterface :jm_getName_0) @l_inputRobotInterface)
-        (vreset! l_helpSet (JR/invoke @l_inputRobotInterface :jm_getHelpSet_0))
+  (let [ l_inputRobotInterface p_inputRobotInterface l_helpSet (volatile! nil) l_helpSetEvent (volatile! nil)]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Adding InputRobotInterface: ") (JR/s (JR/invoke l_inputRobotInterface :jm_getName_0))) this "add")
+        (JR/invoke (JR/invoke this :jm_get_0) :jm_put_2 (JR/invoke l_inputRobotInterface :jm_getName_0) l_inputRobotInterface)
+        (vreset! l_helpSet (JR/invoke l_inputRobotInterface :jm_getHelpSet_0))
         (if (some? (JR/fget this :helpSetListenerInterface))
             (do
             (if (some? @l_helpSet)
@@ -88,7 +88,7 @@
                     (vreset! l_helpSetEvent (JR/jvm-new javax.help.event.HelpSetEvent this @l_helpSet javax.help.event.HelpSetEvent/HELPSET_ADDED))
                     (JR/invoke (JR/fget this :helpSetListenerInterface) :jm_helpSetAdded_1 @l_helpSetEvent))))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Null HelpSet For: ") (JR/s (JR/invoke @l_inputRobotInterface :jm_getName_0))) this "add"))))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Null HelpSet For: ") (JR/s (JR/invoke l_inputRobotInterface :jm_getName_0))) this "add"))))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "No HelpSet Listener" this "add")))))
 (JR/signature 'InputRobotFactory :jm_add_1 "Lorg/allbinary/input/automation/robot/InputRobotInterface;" 'jm_add_1)
@@ -107,21 +107,21 @@
 
     
 (defn jm_loadLibraries_1 [p_collection]
-  (let [this nil l_collection (volatile! p_collection) l_logUtil (volatile! nil) l_iterator (volatile! nil)]
+  (let [this nil l_collection p_collection l_logUtil (volatile! nil) l_iterator (volatile! nil)]
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (JR/invoke @l_logUtil :jm_putF_3 "Loading Libraries" "InputRobotFactory" "loadLibraries")
-        (vreset! l_iterator (JR/invoke @l_collection :jm_iterator_0))
+        (vreset! l_iterator (JR/invoke l_collection :jm_iterator_0))
         (JR/jwhile false false (JR/invoke @l_iterator :jm_hasNext_0)
             (InputRobotFactory/jm_loadLibrary_1 (JR/invoke @l_iterator :jm_next_0)))))
 
     
 (defn jm_loadLibrary_1 [p_inputRobotInterface]
-  (let [this nil l_inputRobotInterface (volatile! p_inputRobotInterface) l_logUtil (volatile! nil) l_securedNativeLibraryInterface (volatile! nil)]
+  (let [this nil l_inputRobotInterface p_inputRobotInterface l_logUtil (volatile! nil) l_securedNativeLibraryInterface (volatile! nil)]
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
-        (if (JR/scall 'InterfaceUtil :jm_isImplemented_2 (JR/class-literal 'SecuredNativeLibraryInterface) @l_inputRobotInterface)
+        (if (JR/scall 'InterfaceUtil :jm_isImplemented_2 (JR/class-literal 'SecuredNativeLibraryInterface) l_inputRobotInterface)
             (do
-            (JR/invoke @l_logUtil :jm_putF_3 (str (JR/s "Loading Library: ") (JR/s (JR/invoke @l_inputRobotInterface :jm_getName_0))) "InputRobotFactory" "loadLibraries")
-            (vreset! l_securedNativeLibraryInterface @l_inputRobotInterface)
+            (JR/invoke @l_logUtil :jm_putF_3 (str (JR/s "Loading Library: ") (JR/s (JR/invoke l_inputRobotInterface :jm_getName_0))) "InputRobotFactory" "loadLibraries")
+            (vreset! l_securedNativeLibraryInterface l_inputRobotInterface)
             (JR/invoke @l_securedNativeLibraryInterface :jm_load_0)))))
 
     
@@ -148,9 +148,9 @@
 
     
 (defn jm_get_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Getting Robot: ") (JR/s @l_name)) this "getRobots")
-        (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_name)))
+  (let [ l_name p_name]
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Getting Robot: ") (JR/s l_name)) this "getRobots")
+        (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_name)))
 (JR/signature 'InputRobotFactory :jm_get_1 "Ljava/lang/String;" 'jm_get_1)
 
 

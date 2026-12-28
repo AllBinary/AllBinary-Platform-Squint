@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_1 [this p_canvasJPanel]
-  (let [ l_canvasJPanel (volatile! p_canvasJPanel)]
-        (SelectionTool/jnew_1 @l_canvasJPanel)))
+  (let [ l_canvasJPanel p_canvasJPanel]
+        (SelectionTool/jnew_1 l_canvasJPanel)))
 (JR/signature 'SelectionToolFactory :jm_getInstance_1 "Lorg/allbinary/graphics/j2me/workarea/canvas/CanvasJPanel;" 'jm_getInstance_1)
 
 

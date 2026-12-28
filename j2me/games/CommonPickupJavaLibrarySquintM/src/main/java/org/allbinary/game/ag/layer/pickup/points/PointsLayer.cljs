@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
+  (let [ l_points p_points]
         (AllBinaryLayer/jinit_3 this (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (Rectangle/jnew_3 (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO) 0 0) (JR/scall 'ViewPosition :jm_getInstanceD_0)) (jinitfields this)
-        (JR/fset this :points @l_points))
+        (JR/fset this :points l_points))
   this)
 
 (defn jnew_1 [p_points ]
@@ -42,14 +42,14 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'PointsLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_visit_1 [this p_scoreableInterface]
-  (let [ l_scoreableInterface (volatile! p_scoreableInterface)]
-        (JR/invoke @l_scoreableInterface :jm_addPoints_1 (JR/fget this :points))))
+  (let [ l_scoreableInterface p_scoreableInterface]
+        (JR/invoke l_scoreableInterface :jm_addPoints_1 (JR/fget this :points))))
 (JR/signature 'PointsLayer :jm_visit_1 "Lorg/allbinary/game/score/ScoreableInterface;" 'jm_visit_1)
 
 

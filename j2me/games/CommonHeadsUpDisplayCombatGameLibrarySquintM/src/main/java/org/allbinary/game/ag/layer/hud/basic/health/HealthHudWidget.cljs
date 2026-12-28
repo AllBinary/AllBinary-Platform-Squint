@@ -46,17 +46,17 @@
 
     
 (defn jinit_4 [this p_animationInterface p_healthInterface p_location p_direction]
-  (let [ l_animationInterface (volatile! p_animationInterface) l_healthInterface (volatile! p_healthInterface) l_location (volatile! p_location) l_direction (volatile! p_direction)]
-        (BasicHud/jinit_4 this @l_location @l_direction 2 (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE)) (jinitfields this)
-        (JR/fset this :animationInterface @l_animationInterface)
-        (JR/fset this :healthInterface @l_healthInterface)
+  (let [ l_animationInterface p_animationInterface l_healthInterface p_healthInterface l_location p_location l_direction p_direction]
+        (BasicHud/jinit_4 this l_location l_direction 2 (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE)) (jinitfields this)
+        (JR/fset this :animationInterface l_animationInterface)
+        (JR/fset this :healthInterface l_healthInterface)
         (JR/invoke (JR/fget this :healthInterface) :jm_addListener_1 this)
         (JR/fset this :healthScale (int (JR/unchecked-add (JR/idiv (JR/invoke (JR/fget this :healthInterface) :jm_getMaxHealth_0) 6) 1)))
         (JR/invoke this :jm_onHealthChange_0)
-        (JR/fset this :updateMaxWidth (JR/imul (JR/invoke @l_healthInterface :jm_getMaxHealth_0) 16))
+        (JR/fset this :updateMaxWidth (JR/imul (JR/invoke l_healthInterface :jm_getMaxHealth_0) 16))
         (JR/fset this :updateMaxHeight 16)
         (JR/fset this :xArray (JR/anew "INT" 1 30))
-        (JR/invoke this :jm_update_0))
+        (HealthHudWidget/jm_update_0 this))
   this)
 
 (defn jnew_4 [p_animationInterface p_healthInterface p_location p_direction ]
@@ -73,9 +73,9 @@
 
     
 (defn jm_setX_1 [this p_x]
-  (let [ l_x (volatile! p_x)]
-        (JR/invoke-super 'BasicHud this :jm_setX_1 @l_x)
-        (JR/invoke this :jm_update_0)))
+  (let [ l_x p_x]
+        (JR/invoke-super 'BasicHud this :jm_setX_1 l_x)
+        (HealthHudWidget/jm_update_0 this)))
 (JR/signature 'HealthHudWidget :jm_setX_1 "I" 'jm_setX_1)
 
     
@@ -97,18 +97,18 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_index (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
+  (let [ l_graphics p_graphics l_index (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/fget this :max)) (do (JR/vinc l_index 1 :int false))
             (if (JR/invoke (JR/fget this :timeDelayHelper) :jm_isTime_1 (JR/fget (JR/fget this :gameTickTimeDelayHelper) :startTime))
                 (do
-                (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics (JR/aget* (JR/fget this :xArray) @l_index) (JR/invoke this :jm_getY_0))))))))
+                (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 l_graphics (JR/aget* (JR/fget this :xArray) @l_index) (JR/invoke this :jm_getY_0))))))))
 (JR/signature 'HealthHudWidget :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'HealthHudWidget :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 

@@ -52,26 +52,26 @@
 
     
 (defn jm_getInstance_2 [this p_abeClientInformation p_transformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface) l_commonStrings (volatile! nil) l_params (volatile! nil) l_classes (volatile! nil) l_anyType (volatile! nil) l_stringBuffer (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface l_commonStrings (volatile! nil) l_params (volatile! nil) l_classes (volatile! nil) l_anyType (volatile! nil) l_stringBuffer (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORY))
                 (do
                 (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Creating View: ") (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))) this (JR/fget @l_commonStrings :GET_INSTANCE))))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Creating View: ") (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))) this (JR/fget @l_commonStrings :GET_INSTANCE))))
             (vreset! l_params (JR/anew "Object" 1 1))
             (vreset! l_classes (JR/anew "Object" 1 1))
             (JR/aset* @l_classes 0 (JR/class-literal 'TransformInfoInterface))
-            (JR/aset* @l_params 0 @l_transformInfoInterface)
-            (vreset! l_anyType (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 @l_abeClientInformation (JR/invoke @l_transformInfoInterface :jm_getObjectFile_0) @l_classes @l_params))
+            (JR/aset* @l_params 0 l_transformInfoInterface)
+            (vreset! l_anyType (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 l_abeClientInformation (JR/invoke l_transformInfoInterface :jm_getObjectFile_0) @l_classes @l_params))
             (if (nil? @l_anyType)
                 (do
-                (if (some? @l_transformInfoInterface)
+                (if (some? l_transformInfoInterface)
                     (do
                     (vreset! l_stringBuffer (StringMaker/jnew_0))
                     (JR/invoke @l_stringBuffer :jm_append_1 "\nNo Such View Name: ")
-                    (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_transformInfoInterface :jm_getName_0))
+                    (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_transformInfoInterface :jm_getName_0))
                     (JR/invoke @l_stringBuffer :jm_append_1 "\nNo Such View Object: ")
-                    (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_transformInfoInterface :jm_getObjectFile_0))
+                    (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_transformInfoInterface :jm_getObjectFile_0))
                     (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of @l_stringBuffer))))
                     (do
                     (JR/jthrow (JR/jvm-new java.lang.Exception "No Such View Object since transformInfo is null"))))))
@@ -79,9 +79,9 @@
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'LicensingException) (do (vreset! l_e je)
             (vreset! l_error "Failed To Get Instance: ")
-            (if (some? @l_transformInfoInterface)
+            (if (some? l_transformInfoInterface)
                 (do
-                (vreset! l_error (str (JR/s @l_error) (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))))))
+                (vreset! l_error (str (JR/s @l_error) (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))))))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))
                 (do
                 (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -89,9 +89,9 @@
             (JR/jthrow @l_e))
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_error "Failed To Get Instance: ")
-            (if (some? @l_transformInfoInterface)
+            (if (some? l_transformInfoInterface)
                 (do
-                (vreset! l_error (str (JR/s @l_error) (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))))))
+                (vreset! l_error (str (JR/s @l_error) (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))))))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))
                 (do
                 (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

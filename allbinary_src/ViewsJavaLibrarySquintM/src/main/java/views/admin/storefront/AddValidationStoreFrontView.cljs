@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpContextView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpContextView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :newStoreFrontInterface (StoreFront/jnew_1 (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0)))
         (if (nil? (JR/invoke (JR/fget this :newStoreFrontInterface) :jm_getName_0))
             (do
@@ -56,7 +56,7 @@
             (if (some? (JR/scall 'StoreFrontFactory :jm_getInstance_1 (JR/invoke (JR/fget this :newStoreFrontInterface) :jm_getName_0)))
                 (do
                 (vreset! l_valid false)))
-            (if (JR/invoke (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 (AbPath/jnew_2 (JR/invoke this :jm_getStoreViewsPath_0) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))) :jm_isFile_0)
+            (if (JR/invoke (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 (AbPath/jnew_2 (AddValidationStoreFrontView/jm_getStoreViewsPath_0 this) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))) :jm_isFile_0)
                 (do
                 (vreset! l_valid false)))
             (JR/jreturn @l_valid))
@@ -87,7 +87,7 @@
             (if (some? (JR/scall 'StoreFrontFactory :jm_getInstance_1 (JR/invoke (JR/fget this :newStoreFrontInterface) :jm_getName_0)))
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 "Store name already used<br/>")))
-            (if (JR/invoke (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 (AbPath/jnew_2 (JR/invoke this :jm_getStoreViewsPath_0) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))) :jm_isFile_0)
+            (if (JR/invoke (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 (AbPath/jnew_2 (AddValidationStoreFrontView/jm_getStoreViewsPath_0 this) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))) :jm_isFile_0)
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 "Store name clashes with template name<br/>")))
             (JR/jreturn (JR/to-string-of @l_stringBuffer)))
@@ -105,7 +105,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'AddValidationStoreFrontView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

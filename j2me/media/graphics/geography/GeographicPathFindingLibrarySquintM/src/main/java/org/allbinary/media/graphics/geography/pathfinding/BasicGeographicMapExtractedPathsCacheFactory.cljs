@@ -40,14 +40,14 @@
 
     
 (defn jm_init_2 [this p_maxConcurrentPaths p_maxPaths]
-  (let [ l_maxConcurrentPaths (volatile! p_maxConcurrentPaths) l_maxPaths (volatile! p_maxPaths) l_index (volatile! nil)]
-        (if (not (== @l_maxConcurrentPaths (JR/fget this :maxConcurrentPaths)))
+  (let [ l_maxConcurrentPaths p_maxConcurrentPaths l_maxPaths p_maxPaths l_index (volatile! nil)]
+        (if (not (== l_maxConcurrentPaths (JR/fget this :maxConcurrentPaths)))
             (do
-            (do (vreset! l_index @l_maxConcurrentPaths)
+            (do (vreset! l_index l_maxConcurrentPaths)
                 (JR/jfor false false (>= @l_index (JR/fget this :maxConcurrentPaths)) (do (JR/vinc l_index -1 :int false))
-                (JR/invoke (JR/fget this :list) :jm_add_1 (BasicArrayListS/jnew_1 @l_maxPaths))))
-            (JR/fset this :maxConcurrentPaths @l_maxConcurrentPaths)))
-        (JR/fset this :maxPaths @l_maxPaths)))
+                (JR/invoke (JR/fget this :list) :jm_add_1 (BasicArrayListS/jnew_1 l_maxPaths))))
+            (JR/fset this :maxConcurrentPaths l_maxConcurrentPaths)))
+        (JR/fset this :maxPaths l_maxPaths)))
 (JR/signature 'BasicGeographicMapExtractedPathsCacheFactory :jm_init_2 "II" 'jm_init_2)
 
     
@@ -61,12 +61,12 @@
 
     
 (defn jm_release_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_index (volatile! nil)]
-        (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke @l_list :jm_size_0) 1)))
+  (let [ l_list p_list l_index (volatile! nil)]
+        (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke l_list :jm_size_0) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (JR/invoke (JR/scall 'BasicGeographicMapExtractedPathCacheFactory :jm_getInstance_0) :jm_release_1 (JR/invoke @l_list :jm_get_1 @l_index))))
-        (JR/invoke @l_list :jm_clear_0)
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_list)))
+            (JR/invoke (JR/scall 'BasicGeographicMapExtractedPathCacheFactory :jm_getInstance_0) :jm_release_1 (JR/invoke l_list :jm_get_1 @l_index))))
+        (JR/invoke l_list :jm_clear_0)
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_list)))
 (JR/signature 'BasicGeographicMapExtractedPathsCacheFactory :jm_release_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_release_1)
 
 

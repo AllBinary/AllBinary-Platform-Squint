@@ -35,9 +35,9 @@
 
     
 (defn jinit_1 [this p_file]
-  (let [ l_file (volatile! p_file)]
+  (let [ l_file p_file]
     nil (jinitfields this)
-        (JR/fset this :fileBasicArrayList (JR/invoke (JR/scall 'Directory :jm_getInstance_0) :jm_search_1 @l_file))
+        (JR/fset this :fileBasicArrayList (JR/invoke (JR/scall 'Directory :jm_getInstance_0) :jm_search_1 l_file))
         (JR/fset this :transformDocumentInterface (JR/scall 'TransformDocumentFactory :jm_getInstance_0)))
   this)
 
@@ -56,8 +56,8 @@
 
     
 (defn jm_setTransformDocumentInterface_1 [this p_transformDocumentInterface]
-  (let [ l_transformDocumentInterface (volatile! p_transformDocumentInterface)]
-        (JR/fset this :transformDocumentInterface @l_transformDocumentInterface)))
+  (let [ l_transformDocumentInterface p_transformDocumentInterface]
+        (JR/fset this :transformDocumentInterface l_transformDocumentInterface)))
 (JR/signature 'DirectoryDataModel :jm_setTransformDocumentInterface_1 "Lorg/allbinary/logic/visual/transform/data/TransformDocumentInterface;" 'jm_setTransformDocumentInterface_1)
 
     
@@ -67,15 +67,15 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_dirNode (volatile! nil) l_size (volatile! nil) l_nextFile (volatile! nil) l_fileNode (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_dirNode (JR/invoke @l_document :jm_createElement_1 "dir"))
+  (let [ l_document p_document l_dirNode (volatile! nil) l_size (volatile! nil) l_nextFile (volatile! nil) l_fileNode (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_dirNode (JR/invoke l_document :jm_createElement_1 "dir"))
         (vreset! l_size (JR/invoke (JR/fget this :fileBasicArrayList) :jm_size_0))
         (vreset! l_nextFile nil)
         (vreset! l_fileNode nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_nextFile (JR/invoke (JR/fget this :fileBasicArrayList) :jm_get_1 @l_index))
-            (vreset! l_fileNode (JR/invoke (FileDomDataModel/jnew_1 @l_nextFile) :jm_toXmlNode_1 @l_document))
+            (vreset! l_fileNode (JR/invoke (FileDomDataModel/jnew_1 @l_nextFile) :jm_toXmlNode_1 l_document))
             (JR/invoke @l_dirNode :jm_appendChild_1 @l_fileNode)))
         @l_dirNode))
 (JR/signature 'DirectoryDataModel :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)

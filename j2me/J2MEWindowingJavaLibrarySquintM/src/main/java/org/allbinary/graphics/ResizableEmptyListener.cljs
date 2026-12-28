@@ -38,7 +38,7 @@
 
     
 (defn jm_onResizable_1 [this p_isResizable]
-  (let [ l_isResizable (volatile! p_isResizable)]
+  (let [ l_isResizable p_isResizable]
         nil))
 (JR/signature 'ResizableEmptyListener :jm_onResizable_1 "Z" 'jm_onResizable_1)
 

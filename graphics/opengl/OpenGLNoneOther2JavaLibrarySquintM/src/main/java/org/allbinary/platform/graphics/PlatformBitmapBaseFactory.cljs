@@ -42,7 +42,7 @@
 
     
 (defn jm_createBitmap_1 [this p_image]
-  (let [ l_image (volatile! p_image)]
+  (let [ l_image p_image]
         (JR/sget 'PlatformBitmapBase "NULL_PLATFORM_BITMAP_BASE")))
 (JR/signature 'PlatformBitmapBaseFactory :jm_createBitmap_1 "Ljavax/microedition/lcdui/Image;" 'jm_createBitmap_1)
 

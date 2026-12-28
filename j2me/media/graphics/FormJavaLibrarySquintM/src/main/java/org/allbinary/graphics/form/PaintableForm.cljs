@@ -39,8 +39,8 @@
 
     
 (defn jinit_4 [this p_title p_items p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_title (volatile! p_title) l_items (volatile! p_items) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (ABCustomForm/jinit_4 this @l_title @l_items @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this)
+  (let [ l_title p_title l_items p_items l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (ABCustomForm/jinit_4 this l_title l_items l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this)
         (JR/invoke this :jm_setSelectedIndex_1 0))
   this)
 
@@ -49,12 +49,12 @@
 
     
 (defn jm_init_2 [this p_rectangle p_formType]
-  (let [ l_rectangle (volatile! p_rectangle) l_formType (volatile! p_formType) l_point (volatile! nil)]
-        (JR/fset this :rectangle @l_rectangle)
+  (let [ l_rectangle p_rectangle l_formType p_formType l_point (volatile! nil)]
+        (JR/fset this :rectangle l_rectangle)
         (vreset! l_point (JR/invoke (JR/fget this :rectangle) :jm_getPoint_0))
         (JR/fset this :x (JR/invoke @l_point :jm_getX_0))
         (JR/fset this :y (JR/invoke @l_point :jm_getY_0))
-        (JR/fset this :formType @l_formType)))
+        (JR/fset this :formType l_formType)))
 (JR/signature 'PaintableForm :jm_init_2 "Lorg/allbinary/graphics/Rectangle;Lorg/allbinary/graphics/form/FormType;" 'jm_init_2)
 
     

@@ -36,10 +36,10 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node) l_childNodeList (volatile! nil) l_emailEventConfigurationNodeVector (volatile! nil) l_size (volatile! nil) l_userEmailConfigurationNode (volatile! nil) l_userEmailEventConfigurationView (volatile! nil) l_index (volatile! nil)]
+  (let [ l_node p_node l_childNodeList (volatile! nil) l_emailEventConfigurationNodeVector (volatile! nil) l_size (volatile! nil) l_userEmailConfigurationNode (volatile! nil) l_userEmailEventConfigurationView (volatile! nil) l_index (volatile! nil)]
     nil (jinitfields this)
         (JR/fset this :userEmailEventsConfigurationInterface (UserEmailEventsConfiguration/jnew_0))
-        (vreset! l_childNodeList (JR/invoke @l_node :jm_getChildNodes_0))
+        (vreset! l_childNodeList (JR/invoke l_node :jm_getChildNodes_0))
         (vreset! l_emailEventConfigurationNodeVector (JR/scall 'DomSearchHelper :jm_getAllNodesNoThrow_2 (JR/sget 'UserEmailEventConfigurationData "NAME") @l_childNodeList))
         (vreset! l_size (JR/invoke @l_emailEventConfigurationNodeVector :jm_size_0))
         (do (vreset! l_index 0)
@@ -58,9 +58,9 @@
 
     
 (defn jinit_1_oLorg_allbinary_logic_communication_smtp_configuration_user_event_UserEmailEventsConfigurationInterface_ [this p_userEmailEventsConfigurationInterface]
-  (let [ l_userEmailEventsConfigurationInterface (volatile! p_userEmailEventsConfigurationInterface)]
+  (let [ l_userEmailEventsConfigurationInterface p_userEmailEventsConfigurationInterface]
     nil (jinitfields this)
-        (JR/fset this :userEmailEventsConfigurationInterface @l_userEmailEventsConfigurationInterface))
+        (JR/fset this :userEmailEventsConfigurationInterface l_userEmailEventsConfigurationInterface))
   this)
 
     
@@ -70,9 +70,9 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_userEmailConfigurationMapping (volatile! nil) l_node (volatile! nil) l_emailEventHashMap (volatile! nil) l_set (volatile! nil) l_eventNameArray (volatile! nil) l_size (volatile! nil) l_eventName (volatile! nil) l_userEmailEventsConfigurationInterface (volatile! nil) l_userEmailEventConfigurationView (volatile! nil) l_index (volatile! nil)]
+  (let [ l_document p_document l_userEmailConfigurationMapping (volatile! nil) l_node (volatile! nil) l_emailEventHashMap (volatile! nil) l_set (volatile! nil) l_eventNameArray (volatile! nil) l_size (volatile! nil) l_eventName (volatile! nil) l_userEmailEventsConfigurationInterface (volatile! nil) l_userEmailEventConfigurationView (volatile! nil) l_index (volatile! nil)]
         (vreset! l_userEmailConfigurationMapping (UserEmailEventsConfigurationMapping/jnew_1 (JR/fget this :userEmailEventsConfigurationInterface)))
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'UserEmailEventsConfigurationData "NAME")))
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'UserEmailEventsConfigurationData "NAME")))
         (vreset! l_emailEventHashMap (JR/invoke (JR/invoke this :jm_getUserEmailEventsConfigurationInterface_0) :jm_getEventConfigurationHashMap_0))
         (vreset! l_set (JR/invoke @l_emailEventHashMap :jm_keySet_0))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
@@ -85,7 +85,7 @@
             (vreset! l_eventName (JR/aget* @l_eventNameArray @l_index))
             (vreset! l_userEmailEventsConfigurationInterface (JR/invoke @l_emailEventHashMap :jm_get_1 @l_eventName))
             (vreset! l_userEmailEventConfigurationView (UserEmailEventConfigurationView/jnew_1 @l_userEmailEventsConfigurationInterface))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_userEmailEventConfigurationView :jm_toXmlNode_1 @l_document))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_userEmailEventConfigurationView :jm_toXmlNode_1 l_document))))
         @l_node))
 (JR/signature 'UserEmailEventsConfigurationView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

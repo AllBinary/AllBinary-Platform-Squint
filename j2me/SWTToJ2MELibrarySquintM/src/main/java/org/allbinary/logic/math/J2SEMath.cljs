@@ -47,20 +47,20 @@
 
     
 (defn jm_round_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (java.lang.Math/round (double @l_value))))
+  (let [ l_value p_value]
+        (java.lang.Math/round (double l_value))))
 (JR/signature 'J2SEMath :jm_round_1 "F" 'jm_round_1)
 
     
 (defn jm_abs_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (if (< @l_value 0.0) (- @l_value) @l_value)))
+  (let [ l_value p_value]
+        (if (< l_value 0.0) (- l_value) l_value)))
 (JR/signature 'J2SEMath :jm_abs_1 "F" 'jm_abs_1)
 
     
 (defn jm_absdouble_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (if (< @l_value 0.0) (- @l_value) @l_value)))
+  (let [ l_value p_value]
+        (if (< l_value 0.0) (- l_value) l_value)))
 (JR/signature 'J2SEMath :jm_absdouble_1 "D" 'jm_absdouble_1)
 
 

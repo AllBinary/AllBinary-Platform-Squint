@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_basicPaymentType]
-  (let [ l_basicPaymentType (volatile! p_basicPaymentType)]
+  (let [ l_basicPaymentType p_basicPaymentType]
     nil (jinitfields this)
-        (JR/fset this :basicPaymentType @l_basicPaymentType)
+        (JR/fset this :basicPaymentType l_basicPaymentType)
         (JR/fset this :paymentTransactionInterfaceFactoryInterface nil)
         (JR/fset this :paymentProcessorInterfaceFactoryInterface nil)
         (JR/invoke (JR/scall 'PaymentTypeUtil :jm_getInstance_0) :jm_add_1 this))
@@ -47,11 +47,11 @@
 
     
 (defn jinit_3 [this p_basicPaymentType p_paymentTransactionInterfaceFactoryInterface p_paymentProcessorInterfaceFactoryInterface]
-  (let [ l_basicPaymentType (volatile! p_basicPaymentType) l_paymentTransactionInterfaceFactoryInterface (volatile! p_paymentTransactionInterfaceFactoryInterface) l_paymentProcessorInterfaceFactoryInterface (volatile! p_paymentProcessorInterfaceFactoryInterface)]
+  (let [ l_basicPaymentType p_basicPaymentType l_paymentTransactionInterfaceFactoryInterface p_paymentTransactionInterfaceFactoryInterface l_paymentProcessorInterfaceFactoryInterface p_paymentProcessorInterfaceFactoryInterface]
     nil (jinitfields this)
-        (JR/fset this :basicPaymentType @l_basicPaymentType)
-        (JR/fset this :paymentTransactionInterfaceFactoryInterface @l_paymentTransactionInterfaceFactoryInterface)
-        (JR/fset this :paymentProcessorInterfaceFactoryInterface @l_paymentProcessorInterfaceFactoryInterface)
+        (JR/fset this :basicPaymentType l_basicPaymentType)
+        (JR/fset this :paymentTransactionInterfaceFactoryInterface l_paymentTransactionInterfaceFactoryInterface)
+        (JR/fset this :paymentProcessorInterfaceFactoryInterface l_paymentProcessorInterfaceFactoryInterface)
         (JR/invoke (JR/scall 'PaymentTypeUtil :jm_getInstance_0) :jm_add_1 this))
   this)
 

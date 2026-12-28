@@ -37,14 +37,14 @@
 
     
 (defn jinit_6 [this p_name p_label p_description p_objectFileName p_objectConfigFileName p_templateFileName]
-  (let [ l_name (volatile! p_name) l_label (volatile! p_label) l_description (volatile! p_description) l_objectFileName (volatile! p_objectFileName) l_objectConfigFileName (volatile! p_objectConfigFileName) l_templateFileName (volatile! p_templateFileName)]
+  (let [ l_name p_name l_label p_label l_description p_description l_objectFileName p_objectFileName l_objectConfigFileName p_objectConfigFileName l_templateFileName p_templateFileName]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :label @l_label)
-        (JR/fset this :description @l_description)
-        (JR/fset this :objectFileName @l_objectFileName)
-        (JR/fset this :templateFileName @l_templateFileName)
-        (JR/fset this :objectConfigFileName @l_objectConfigFileName))
+        (JR/fset this :name l_name)
+        (JR/fset this :label l_label)
+        (JR/fset this :description l_description)
+        (JR/fset this :objectFileName l_objectFileName)
+        (JR/fset this :templateFileName l_templateFileName)
+        (JR/fset this :objectConfigFileName l_objectConfigFileName))
   this)
 
 (defn jnew_6 [p_name p_label p_description p_objectFileName p_objectConfigFileName p_templateFileName ]
@@ -52,32 +52,32 @@
 
     
 (defn jm_setName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :name @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :name l_value)))
 (JR/signature 'TransformInfoProperties :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_setDescription_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :description @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :description l_value)))
 (JR/signature 'TransformInfoProperties :jm_setDescription_1 "Ljava/lang/String;" 'jm_setDescription_1)
 
     
 (defn jm_setViewFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :objectFileName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :objectFileName l_value)))
 (JR/signature 'TransformInfoProperties :jm_setViewFile_1 "Ljava/lang/String;" 'jm_setViewFile_1)
 
     
 (defn jm_setTemplateFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :templateFileName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :templateFileName l_value)))
 (JR/signature 'TransformInfoProperties :jm_setTemplateFile_1 "Ljava/lang/String;" 'jm_setTemplateFile_1)
 
     
 (defn jm_setObjectConfigFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :objectConfigFileName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :objectConfigFileName l_value)))
 (JR/signature 'TransformInfoProperties :jm_setObjectConfigFile_1 "Ljava/lang/String;" 'jm_setObjectConfigFile_1)
 
     

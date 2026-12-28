@@ -31,8 +31,8 @@
 
     
 (defn jinit_11 [this p_name p_remoteInfo p_movement p_animationInterface p_destroyedAnimationInterface p_rectangle p_viewPosition p_username p_actorSessionId p_id p_multiPlayerType]
-  (let [ l_name (volatile! p_name) l_remoteInfo (volatile! p_remoteInfo) l_movement (volatile! p_movement) l_animationInterface (volatile! p_animationInterface) l_destroyedAnimationInterface (volatile! p_destroyedAnimationInterface) l_rectangle (volatile! p_rectangle) l_viewPosition (volatile! p_viewPosition) l_username (volatile! p_username) l_actorSessionId (volatile! p_actorSessionId) l_id (volatile! p_id) l_multiPlayerType (volatile! p_multiPlayerType)]
-        (WeaponLayer/jinit_8 this @l_name @l_remoteInfo @l_multiPlayerType @l_movement @l_animationInterface @l_destroyedAnimationInterface @l_rectangle @l_viewPosition) (jinitfields this)
+  (let [ l_name p_name l_remoteInfo p_remoteInfo l_movement p_movement l_animationInterface p_animationInterface l_destroyedAnimationInterface p_destroyedAnimationInterface l_rectangle p_rectangle l_viewPosition p_viewPosition l_username p_username l_actorSessionId p_actorSessionId l_id p_id l_multiPlayerType p_multiPlayerType]
+        (WeaponLayer/jinit_8 this l_name l_remoteInfo l_multiPlayerType l_movement l_animationInterface l_destroyedAnimationInterface l_rectangle l_viewPosition) (jinitfields this)
         (JR/invoke this :jm_setCollidableInferface_1 (CollidableDamageWeaponBehavior/jnew_1 true)))
   this)
 

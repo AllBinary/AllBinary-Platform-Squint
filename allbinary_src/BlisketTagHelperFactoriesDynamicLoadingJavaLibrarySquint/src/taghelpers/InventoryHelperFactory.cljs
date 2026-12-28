@@ -49,8 +49,8 @@
 
     
 (defn jm_getInstance_2 [p_hashMap p_pageContext]
-  (let [this nil l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
-        (JR/scall 'HelperFactory :jm_getInstance_4 (InventoryHelperFactory/jstatic_FACTORYNAME) (InventoryHelperFactory/jstatic_CLASSNAME) @l_hashMap @l_pageContext)))
+  (let [this nil l_hashMap p_hashMap l_pageContext p_pageContext]
+        (JR/scall 'HelperFactory :jm_getInstance_4 (InventoryHelperFactory/jstatic_FACTORYNAME) (InventoryHelperFactory/jstatic_CLASSNAME) l_hashMap l_pageContext)))
 
 
 

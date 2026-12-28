@@ -35,10 +35,10 @@
 
     
 (defn jinit_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_velocityInterfaceCompositeInterface (volatile! nil)]
+  (let [ l_layerInterface p_layerInterface l_velocityInterfaceCompositeInterface (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :layerInterface @l_layerInterface)
-        (vreset! l_velocityInterfaceCompositeInterface @l_layerInterface)
+        (JR/fset this :layerInterface l_layerInterface)
+        (vreset! l_velocityInterfaceCompositeInterface l_layerInterface)
         (JR/fset this :velocityInterface (JR/invoke @l_velocityInterfaceCompositeInterface :jm_getVelocityProperties_0)))
   this)
 

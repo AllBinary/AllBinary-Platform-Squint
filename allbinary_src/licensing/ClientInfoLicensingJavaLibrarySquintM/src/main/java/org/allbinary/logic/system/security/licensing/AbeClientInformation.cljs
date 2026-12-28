@@ -34,8 +34,8 @@
 
     
 (defn jinit_4 [this p_name p_version p_specialName p_shortName]
-  (let [ l_name (volatile! p_name) l_version (volatile! p_version) l_specialName (volatile! p_specialName) l_shortName (volatile! p_shortName)]
-        (ClientInformation/jinit_4 this @l_name @l_version @l_specialName @l_shortName) (jinitfields this))
+  (let [ l_name p_name l_version p_version l_specialName p_specialName l_shortName p_shortName]
+        (ClientInformation/jinit_4 this l_name l_version l_specialName l_shortName) (jinitfields this))
   this)
 
 (defn jnew_4 [p_name p_version p_specialName p_shortName ]

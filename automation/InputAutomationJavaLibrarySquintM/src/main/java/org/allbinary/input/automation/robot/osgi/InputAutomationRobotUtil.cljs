@@ -41,8 +41,8 @@
 
     
 (defn jm_getChangeEvent_1 [p_inputRobotInterface]
-  (let [this nil l_inputRobotInterface (volatile! p_inputRobotInterface) l_inputAutomationRobotInterfaceWrapper (volatile! nil) l_inputAutomationRobotChangeEvent (volatile! nil)]
-        (vreset! l_inputAutomationRobotInterfaceWrapper (InputAutomationRobotInterfaceWrapper/jnew_1 @l_inputRobotInterface))
+  (let [this nil l_inputRobotInterface p_inputRobotInterface l_inputAutomationRobotInterfaceWrapper (volatile! nil) l_inputAutomationRobotChangeEvent (volatile! nil)]
+        (vreset! l_inputAutomationRobotInterfaceWrapper (InputAutomationRobotInterfaceWrapper/jnew_1 l_inputRobotInterface))
         (vreset! l_inputAutomationRobotChangeEvent (InputAutomationRobotChangeEvent/jnew_1 @l_inputAutomationRobotInterfaceWrapper))
         @l_inputAutomationRobotChangeEvent))
 

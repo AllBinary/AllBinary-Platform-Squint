@@ -44,9 +44,9 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Document_ [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
+  (let [ l_document p_document l_node (volatile! nil)]
     (Validation/jinit_0 this) (jinitfields this)
-        (vreset! l_node (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'TitleData :jm_getInstance_0) :NAME) (JR/invoke @l_document :jm_getElementsByTagName_1 (JR/fget (JR/scall 'PageData :jm_getInstance_0) :NAME))))
+        (vreset! l_node (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'TitleData :jm_getInstance_0) :NAME) (JR/invoke l_document :jm_getElementsByTagName_1 (JR/fget (JR/scall 'PageData :jm_getInstance_0) :NAME))))
         (JR/fset this :title (TitleValidation/jnew_1 @l_node)))
   this)
 
@@ -59,15 +59,15 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     (Validation/jinit_0 this) (jinitfields this)
-        (JR/invoke this :jm_getFormData_1 @l_hashMap))
+        (JR/invoke this :jm_getFormData_1 l_hashMap))
   this)
 
     
 (defn jm_getFormData_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
-        (JR/fset this :title (TitleValidation/jnew_1 @l_hashMap))))
+  (let [ l_hashMap p_hashMap]
+        (JR/fset this :title (TitleValidation/jnew_1 l_hashMap))))
 (JR/signature 'PageValidation :jm_getFormData_1 "Ljava/util/HashMap;" 'jm_getFormData_1)
 
     
@@ -115,15 +115,15 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'PageValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'PageData :jm_getInstance_0) :NAME)))
-        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke (JR/fget this :title) :jm_toXmlNode_1 @l_document))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'PageData :jm_getInstance_0) :NAME)))
+        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke (JR/fget this :title) :jm_toXmlNode_1 l_document))
         @l_node))
 (JR/signature 'PageValidation :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

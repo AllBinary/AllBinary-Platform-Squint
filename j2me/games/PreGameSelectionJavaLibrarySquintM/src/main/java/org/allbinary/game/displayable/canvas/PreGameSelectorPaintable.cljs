@@ -34,12 +34,12 @@
 
     
 (defn jinit_2 [this p_title p_preGameScrollSelectionForm]
-  (let [ l_title (volatile! p_title) l_preGameScrollSelectionForm (volatile! p_preGameScrollSelectionForm) l_displayInfo (volatile! nil)]
+  (let [ l_title p_title l_preGameScrollSelectionForm p_preGameScrollSelectionForm l_displayInfo (volatile! nil)]
     (InitUpdatePaintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :title @l_title)
+        (JR/fset this :title l_title)
         (vreset! l_displayInfo (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
         (JR/fset this :canvasDrawLineString (CanvasDrawLineString/jnew_2 (JR/invoke @l_displayInfo :jm_getLastHalfWidth_0) 0))
-        (JR/fset this :preGameScrollSelectionForm @l_preGameScrollSelectionForm))
+        (JR/fset this :preGameScrollSelectionForm l_preGameScrollSelectionForm))
   this)
 
 (defn jnew_2 [p_title p_preGameScrollSelectionForm ]
@@ -53,10 +53,10 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE) :jm_intValue_0))
-        (JR/invoke (JR/fget this :canvasDrawLineString) :jm_paint_3 @l_graphics (JR/fget this :title) 0)
-        (JR/invoke (JR/invoke this :jm_getPreGameSelectionForm_0) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke l_graphics :jm_setColor_1 (JR/invoke (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE) :jm_intValue_0))
+        (JR/invoke (JR/fget this :canvasDrawLineString) :jm_paint_3 l_graphics (JR/fget this :title) 0)
+        (JR/invoke (JR/invoke this :jm_getPreGameSelectionForm_0) :jm_paint_1 l_graphics)))
 (JR/signature 'PreGameSelectorPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     

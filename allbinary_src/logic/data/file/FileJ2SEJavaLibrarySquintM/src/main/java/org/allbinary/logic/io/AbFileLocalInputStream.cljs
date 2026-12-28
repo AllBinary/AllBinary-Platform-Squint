@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_file]
-  (let [ l_file (volatile! p_file)]
-        (AbFileInputStream/jinit_1 this (JR/invoke (JR/scall 'AbFileNativeUtil :jm_get_1 @l_file) :jm_getPath_0)) (jinitfields this))
+  (let [ l_file p_file]
+        (AbFileInputStream/jinit_1 this (JR/invoke (JR/scall 'AbFileNativeUtil :jm_get_1 l_file) :jm_getPath_0)) (jinitfields this))
   this)
 
 (defn jnew_1 [p_file ]

@@ -31,8 +31,8 @@
 
     
 (defn jinit_4 [this p_before p_name p_value p_after]
-  (let [ l_before (volatile! p_before) l_name (volatile! p_name) l_value (volatile! p_value) l_after (volatile! p_after)]
-        (HtmlValueInput/jinit_5 this @l_before (JR/fget (JR/scall 'HtmlInputData :jm_getInstance_0) :SUBMIT) @l_name @l_value @l_after) (jinitfields this))
+  (let [ l_before p_before l_name p_name l_value p_value l_after p_after]
+        (HtmlValueInput/jinit_5 this l_before (JR/fget (JR/scall 'HtmlInputData :jm_getInstance_0) :SUBMIT) l_name l_value l_after) (jinitfields this))
   this)
 
 (defn jnew_4 [p_before p_name p_value p_after ]

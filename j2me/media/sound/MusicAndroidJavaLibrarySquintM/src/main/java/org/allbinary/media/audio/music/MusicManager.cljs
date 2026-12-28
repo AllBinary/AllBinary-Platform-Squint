@@ -52,12 +52,12 @@
 
     
 (defn jinit_2 [this p_musicServiceClass p_songList]
-  (let [ l_musicServiceClass (volatile! p_musicServiceClass) l_songList (volatile! p_songList)]
+  (let [ l_musicServiceClass p_musicServiceClass l_songList p_songList]
     nil (jinitfields this)
         (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s (JR/fget (JR/fget this :commonStateStrings) :CONTEXT)) (JR/s (JR/invoke (JR/fget this :resourceUtil) :jm_getContext_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/fset this :musicServiceClass @l_musicServiceClass)
-        (JR/fset this :currentIntent (Intent/jnew_2 (JR/invoke (JR/fget this :resourceUtil) :jm_getContext_0) @l_musicServiceClass))
-        (JR/fset this :songList @l_songList))
+        (JR/fset this :musicServiceClass l_musicServiceClass)
+        (JR/fset this :currentIntent (Intent/jnew_2 (JR/invoke (JR/fget this :resourceUtil) :jm_getContext_0) l_musicServiceClass))
+        (JR/fset this :songList l_songList))
   this)
 
 (defn jnew_2 [p_musicServiceClass p_songList ]
@@ -65,13 +65,13 @@
 
     
 (defn jm_nextSong_3 [this p_nextSongSound p_leftVolume p_rightVolume]
-  (let [ l_nextSongSound (volatile! p_nextSongSound) l_leftVolume (volatile! p_leftVolume) l_rightVolume (volatile! p_rightVolume)]
+  (let [ l_nextSongSound (volatile! p_nextSongSound) l_leftVolume p_leftVolume l_rightVolume p_rightVolume]
         (if (nil? @l_nextSongSound)
             (do
             (vreset! l_nextSongSound (JR/scall 'NoSound :jm_getInstance_0))))
         (JR/fset this :nextSongSound @l_nextSongSound)
-        (JR/fset this :leftVolume @l_leftVolume)
-        (JR/fset this :rightVolume @l_rightVolume)
+        (JR/fset this :leftVolume l_leftVolume)
+        (JR/fset this :rightVolume l_rightVolume)
         (JR/invoke this :jm_reset_0)))
 (JR/signature 'MusicManager :jm_nextSong_3 "Lorg/allbinary/media/audio/Sound;II" 'jm_nextSong_3)
 
@@ -140,21 +140,21 @@
 
     
 (defn jm_pause_2 [p_activity p_musicServiceClass]
-  (let [this nil l_activity (volatile! p_activity) l_musicServiceClass (volatile! p_musicServiceClass) l_commonStateStrings (volatile! nil) l_musicPauseIntent (volatile! nil)]
+  (let [this nil l_activity p_activity l_musicServiceClass p_musicServiceClass l_commonStateStrings (volatile! nil) l_musicPauseIntent (volatile! nil)]
         (vreset! l_commonStateStrings (JR/scall 'CommonStateStrings :jm_getInstance_0))
-        (vreset! l_musicPauseIntent (Intent/jnew_2 @l_activity @l_musicServiceClass))
+        (vreset! l_musicPauseIntent (Intent/jnew_2 l_activity l_musicServiceClass))
         (JR/invoke @l_musicPauseIntent :jm_putExtra_2 (JR/fget @l_commonStateStrings :ON_START_COMMAND) 1)
-        (JR/invoke @l_activity :jm_startService_1 @l_musicPauseIntent)))
+        (JR/invoke l_activity :jm_startService_1 @l_musicPauseIntent)))
 
     
 (defn jm_resume_2 [p_activity p_musicServiceClass]
-  (let [this nil l_activity (volatile! p_activity) l_musicServiceClass (volatile! p_musicServiceClass) l_commonStateStrings (volatile! nil) l_musicResumeIntent (volatile! nil)]
-        (if (JR/invoke (JR/scall 'AndroidServicesUtil :jm_getInstance_0) :jm_isServiceRunning_1 (JR/invoke @l_musicServiceClass :jm_getName_0))
+  (let [this nil l_activity p_activity l_musicServiceClass p_musicServiceClass l_commonStateStrings (volatile! nil) l_musicResumeIntent (volatile! nil)]
+        (if (JR/invoke (JR/scall 'AndroidServicesUtil :jm_getInstance_0) :jm_isServiceRunning_1 (JR/invoke l_musicServiceClass :jm_getName_0))
             (do
             (vreset! l_commonStateStrings (JR/scall 'CommonStateStrings :jm_getInstance_0))
-            (vreset! l_musicResumeIntent (Intent/jnew_2 @l_activity @l_musicServiceClass))
+            (vreset! l_musicResumeIntent (Intent/jnew_2 l_activity l_musicServiceClass))
             (JR/invoke @l_musicResumeIntent :jm_putExtra_2 (JR/fget @l_commonStateStrings :ON_START_COMMAND) 2)
-            (JR/invoke @l_activity :jm_startService_1 @l_musicResumeIntent)))))
+            (JR/invoke l_activity :jm_startService_1 @l_musicResumeIntent)))))
 
 
 

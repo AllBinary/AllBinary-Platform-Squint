@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_file]
-  (let [ l_file (volatile! p_file)]
+  (let [ l_file p_file]
     nil (jinitfields this)
-        (JR/fset this :tmpIn (JR/jvm-new java.io.BufferedReader (JR/jvm-new java.io.FileReader (JR/scall 'AbFileNativeUtil :jm_get_1 @l_file)))))
+        (JR/fset this :tmpIn (JR/jvm-new java.io.BufferedReader (JR/jvm-new java.io.FileReader (JR/scall 'AbFileNativeUtil :jm_get_1 l_file)))))
   this)
 
 (defn jnew_1 [p_file ]
@@ -42,7 +42,7 @@
 
     
 (defn jm_readUpToLines_1 [this p_readAheadIndex]
-  (let [ l_readAheadIndex (volatile! p_readAheadIndex)]
+  (let [ l_readAheadIndex p_readAheadIndex]
         nil))
 (JR/signature 'BufferedLineReader :jm_readUpToLines_1 "J" 'jm_readUpToLines_1)
 

@@ -39,11 +39,11 @@
 
     
 (defn jm_accept_1 [this p_f]
-  (let [ l_f (volatile! p_f) l_s (volatile! nil) l_i (volatile! nil) l_ext (volatile! nil)](JR/method
-        (if (JR/invoke @l_f :jm_isDirectory_0)
+  (let [ l_f p_f l_s (volatile! nil) l_i (volatile! nil) l_ext (volatile! nil)](JR/method
+        (if (JR/invoke l_f :jm_isDirectory_0)
             (do
             (JR/jreturn true)))
-        (vreset! l_s (JR/invoke @l_f :jm_getName_0))
+        (vreset! l_s (JR/invoke l_f :jm_getName_0))
         (vreset! l_i (JR/invoke @l_s :jm_lastIndexOf_1 \.))
         (if (and (> @l_i 0) (< @l_i (int (JR/unchecked-subtract (JR/slength @l_s) 1))))
             (do

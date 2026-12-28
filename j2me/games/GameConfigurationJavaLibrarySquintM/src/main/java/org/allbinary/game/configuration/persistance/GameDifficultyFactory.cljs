@@ -49,8 +49,8 @@
 
     
 (defn jm_setLevel_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
-        (JR/fset this :level @l_level)))
+  (let [ l_level p_level]
+        (JR/fset this :level l_level)))
 (JR/signature 'GameDifficultyFactory :jm_setLevel_1 "I" 'jm_setLevel_1)
 
     

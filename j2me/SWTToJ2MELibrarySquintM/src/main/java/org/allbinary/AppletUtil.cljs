@@ -51,7 +51,7 @@
 
     
 (defn jm_isAppletLoader_1 [p_anyType]
-  (let [this nil l_anyType (volatile! p_anyType)]
+  (let [this nil l_anyType p_anyType]
         (AppletUtil/jstatic_applet)))
 
 

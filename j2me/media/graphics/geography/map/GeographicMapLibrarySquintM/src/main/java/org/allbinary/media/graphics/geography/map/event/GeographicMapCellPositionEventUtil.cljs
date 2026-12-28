@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
     nil (jinitfields this)
-        (JR/fset this :geographicMapCellPositionEvent (GeographicMapCellPositionEvent/jnew_2 @l_anyType (JR/fget (JR/scall 'CellPositionFactory :jm_getInstance_0) :NONE))))
+        (JR/fset this :geographicMapCellPositionEvent (GeographicMapCellPositionEvent/jnew_2 l_anyType (JR/fget (JR/scall 'CellPositionFactory :jm_getInstance_0) :NONE))))
   this)
 
 (defn jnew_1 [p_anyType ]
@@ -44,15 +44,15 @@
 
     
 (defn jm_update_1 [this p_geographicMapCellPositionTracking]
-  (let [ l_geographicMapCellPositionTracking (volatile! p_geographicMapCellPositionTracking)]
-        (JR/invoke (JR/fget this :geographicMapCellPositionEvent) :jm_setGeographicMapCellPosition_1 (JR/invoke @l_geographicMapCellPositionTracking :jm_getCurrentGeographicMapCellPosition_0))
+  (let [ l_geographicMapCellPositionTracking p_geographicMapCellPositionTracking]
+        (JR/invoke (JR/fget this :geographicMapCellPositionEvent) :jm_setGeographicMapCellPosition_1 (JR/invoke l_geographicMapCellPositionTracking :jm_getCurrentGeographicMapCellPosition_0))
         (JR/invoke (JR/fget this :geographicMapCellPositionEventHandler) :jm_fireEvent_1 (JR/fget this :geographicMapCellPositionEvent))))
 (JR/signature 'GeographicMapCellPositionEventUtil :jm_update_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking;" 'jm_update_1)
 
     
 (defn jm_remove_1 [this p_geographicMapCellPositionTracking]
-  (let [ l_geographicMapCellPositionTracking (volatile! p_geographicMapCellPositionTracking)]
-        (JR/invoke (JR/fget this :geographicMapCellPositionEvent) :jm_setGeographicMapCellPosition_1 (JR/invoke @l_geographicMapCellPositionTracking :jm_getCurrentGeographicMapCellPosition_0))
+  (let [ l_geographicMapCellPositionTracking p_geographicMapCellPositionTracking]
+        (JR/invoke (JR/fget this :geographicMapCellPositionEvent) :jm_setGeographicMapCellPosition_1 (JR/invoke l_geographicMapCellPositionTracking :jm_getCurrentGeographicMapCellPosition_0))
         (JR/invoke (JR/fget this :geographicMapCellPositionEventHandler) :jm_fireRemoveEvent_1 (JR/fget this :geographicMapCellPositionEvent))))
 (JR/signature 'GeographicMapCellPositionEventUtil :jm_remove_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking;" 'jm_remove_1)
 

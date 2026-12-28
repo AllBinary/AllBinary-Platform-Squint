@@ -83,8 +83,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil) l_totalLength (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil) l_totalLength (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (vreset! l_totalLength (int (JR/unchecked-add (JR/slength (JR/fget this :HEALTH)) (JR/invoke (JR/scall 'MathUtil :jm_getInstance_0) :jm_getTotalDigits_1 (JR/fget this :currentHealth)))))
         (JR/invoke (JR/fget this :maxHealthHud) :jm_setX_1 (JR/add (JR/fget this :textX) (JR/scall 'MyFontProcessor :jm_defaultStringWidth_2 @l_font @l_totalLength)))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
@@ -92,24 +92,24 @@
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/invoke-super 'SelectionHudPaintable this :jm_setBasicColorP_1 @l_basicColor)
-        (JR/invoke (JR/fget this :productivityHud) :jm_setBasicColorP_1 @l_basicColor)
-        (JR/invoke (JR/fget this :efficiencyHud) :jm_setBasicColorP_1 @l_basicColor)
-        (JR/invoke (JR/fget this :healthHud) :jm_setBasicColorP_1 @l_basicColor)
-        (JR/invoke (JR/fget this :maxHealthHud) :jm_setBasicColorP_1 @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/invoke-super 'SelectionHudPaintable this :jm_setBasicColorP_1 l_basicColor)
+        (JR/invoke (JR/fget this :productivityHud) :jm_setBasicColorP_1 l_basicColor)
+        (JR/invoke (JR/fget this :efficiencyHud) :jm_setBasicColorP_1 l_basicColor)
+        (JR/invoke (JR/fget this :healthHud) :jm_setBasicColorP_1 l_basicColor)
+        (JR/invoke (JR/fget this :maxHealthHud) :jm_setBasicColorP_1 l_basicColor)))
 (JR/signature 'BuildingInfoHudPaintable :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke-super 'SelectionHudPaintable this :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
-        (JR/invoke (JR/fget this :productivityHud) :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/fget this :efficiencyHud) :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/fget this :healthHud) :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/fget this :maxHealthHud) :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/invoke this :jm_getAnimationInterface_0) :jm_paintXY_3 @l_graphics (JR/fget this :imageX) (JR/fget this :y))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke-super 'SelectionHudPaintable this :jm_paint_1 l_graphics)
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
+        (JR/invoke (JR/fget this :productivityHud) :jm_paint_1 l_graphics)
+        (JR/invoke (JR/fget this :efficiencyHud) :jm_paint_1 l_graphics)
+        (JR/invoke (JR/fget this :healthHud) :jm_paint_1 l_graphics)
+        (JR/invoke (JR/fget this :maxHealthHud) :jm_paint_1 l_graphics)
+        (JR/invoke (JR/invoke this :jm_getAnimationInterface_0) :jm_paintXY_3 l_graphics (JR/fget this :imageX) (JR/fget this :y))))
 (JR/signature 'BuildingInfoHudPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
@@ -127,8 +127,8 @@
 
     
 (defn jm_setRtsLayer_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/fset this :rtsLayer @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/fset this :rtsLayer l_rtsLayer)))
 (JR/signature 'BuildingInfoHudPaintable :jm_setRtsLayer_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_setRtsLayer_1)
 
 
@@ -155,13 +155,13 @@
 
         
 (defn jinit_9 [this p_label p_maximum p_basicHudFactory p_basicColor p_baseTextX p_baseY p_row p_prefixLength p_positionBeforeMeasurement]
-  (let [ l_label (volatile! p_label) l_maximum (volatile! p_maximum) l_basicHudFactory (volatile! p_basicHudFactory) l_basicColor (volatile! p_basicColor) l_baseTextX (volatile! p_baseTextX) l_baseY (volatile! p_baseY) l_row (volatile! p_row) l_prefixLength (volatile! p_prefixLength) l_positionBeforeMeasurement (volatile! p_positionBeforeMeasurement)]
-            (NumberStringHud/jinit_6 this @l_label @l_maximum (JR/fget @l_basicHudFactory :ABSOLUTE) (JR/fget @l_basicHudFactory :HORIZONTAL) 0 @l_basicColor) (jinitfields this)
-            (JR/fset this :baseTextX @l_baseTextX)
-            (JR/fset this :baseY @l_baseY)
-            (JR/fset this :row @l_row)
-            (JR/fset this :prefixLength @l_prefixLength)
-            (JR/fset this :positionBeforeMeasurement @l_positionBeforeMeasurement))
+  (let [ l_label p_label l_maximum p_maximum l_basicHudFactory p_basicHudFactory l_basicColor p_basicColor l_baseTextX p_baseTextX l_baseY p_baseY l_row p_row l_prefixLength p_prefixLength l_positionBeforeMeasurement p_positionBeforeMeasurement]
+            (NumberStringHud/jinit_6 this l_label l_maximum (JR/fget l_basicHudFactory :ABSOLUTE) (JR/fget l_basicHudFactory :HORIZONTAL) 0 l_basicColor) (jinitfields this)
+            (JR/fset this :baseTextX l_baseTextX)
+            (JR/fset this :baseY l_baseY)
+            (JR/fset this :row l_row)
+            (JR/fset this :prefixLength l_prefixLength)
+            (JR/fset this :positionBeforeMeasurement l_positionBeforeMeasurement))
   this)
 
 (defn jnew_9 [p_label p_maximum p_basicHudFactory p_basicColor p_baseTextX p_baseY p_row p_prefixLength p_positionBeforeMeasurement ]
@@ -169,16 +169,16 @@
 
         
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
             (if (not (JR/fget this :positionBeforeMeasurement))
                 (do
-                (JR/invoke-super 'NumberStringHud this :jm_updateMeasurement_1 @l_graphics)))
-            (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+                (JR/invoke-super 'NumberStringHud this :jm_updateMeasurement_1 l_graphics)))
+            (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
             (JR/fset this :updateMaxWidth (int (JR/unchecked-add (JR/fget this :baseTextX) (JR/imul (JR/fget this :prefixLength) (JR/invoke @l_font :jm_getHeight_0)))))
             (JR/fset this :updateMaxHeight (int (JR/unchecked-add (JR/fget this :baseY) (JR/imul (JR/fget this :row) (JR/invoke @l_font :jm_getHeight_0)))))
             (if (JR/fget this :positionBeforeMeasurement)
                 (do
-                (JR/invoke-super 'NumberStringHud this :jm_updateMeasurement_1 @l_graphics)))))
+                (JR/invoke-super 'NumberStringHud this :jm_updateMeasurement_1 l_graphics)))))
 (JR/signature 'BuildingInfoHudPaintable_BuildingNumberHud :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
 

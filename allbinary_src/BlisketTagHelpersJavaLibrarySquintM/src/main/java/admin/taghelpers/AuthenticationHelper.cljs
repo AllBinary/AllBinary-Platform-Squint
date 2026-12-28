@@ -39,8 +39,8 @@
 
     
 (defn jinit_2_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_ [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
-        (jinit_2 this @l_hashMap (JR/invoke @l_pageContext :jm_getRequest_0)))
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
+        (jinit_2 this l_hashMap (JR/invoke l_pageContext :jm_getRequest_0)))
   this)
 
 (declare jinit_2_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_ jinit_2_oLjava_util_HashMap_Ljavax_servlet_http_HttpServletRequest_)
@@ -52,10 +52,10 @@
 
     
 (defn jinit_2_oLjava_util_HashMap_Ljavax_servlet_http_HttpServletRequest_ [this p_hashMap p_httpServletRequest]
-  (let [ l_hashMap (volatile! p_hashMap) l_httpServletRequest (volatile! p_httpServletRequest)]
+  (let [ l_hashMap p_hashMap l_httpServletRequest p_httpServletRequest]
     (TagHelper/jinit_0 this) (jinitfields this)
-        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_httpServletRequest))
-        (JR/invoke this :jm_getFormData_0)
+        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 l_hashMap l_httpServletRequest))
+        (AuthenticationHelper/jm_getFormData_0 this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :AUTHENTICATION))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/invoke this :jm_outputSessionInfo_0) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))))
@@ -109,7 +109,7 @@
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :AUTHENTICATION))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Role Is Not In Session" this "isSessionOld()")))))
-        (JR/invoke this :jm_isRarelyUsedSession_0))))
+        (AuthenticationHelper/jm_isRarelyUsedSession_0 this))))
 
     
 (defn jm_isRarelyUsedSession_0 [this]
@@ -180,7 +180,7 @@
 
     
 (defn jm_isAuthenticationSessionValid_1 [this p_roles]
-  (let [ l_roles (volatile! p_roles) l_basicUserRole (volatile! nil) l_basicUserRoleArray (volatile! nil) l_size (volatile! nil) l_mustBeOfRole (volatile! nil) l_userEntityInterface (volatile! nil) l_userInterface (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_roles p_roles l_basicUserRole (volatile! nil) l_basicUserRoleArray (volatile! nil) l_size (volatile! nil) l_mustBeOfRole (volatile! nil) l_userEntityInterface (volatile! nil) l_userInterface (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (some? (JR/fget this :role))
                 (do
@@ -189,7 +189,7 @@
                     (if (some? (JR/fget this :sessionUserName))
                         (do
                         (vreset! l_basicUserRole (JR/invoke (JR/fget this :role) :jm_getBasicUserRole_0))
-                        (vreset! l_basicUserRoleArray (JR/invoke @l_roles :jm_toArray_0))
+                        (vreset! l_basicUserRoleArray (JR/invoke l_roles :jm_toArray_0))
                         (vreset! l_size (JR/alen @l_basicUserRoleArray))
                         (do (vreset! l_index 0)
                             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
@@ -229,19 +229,19 @@
 
     
 (defn jm_processIfNewLogin_2 [this p_userName p_password]
-  (let [ l_userName (volatile! p_userName) l_password (volatile! p_password) l_login (volatile! nil) l_userEntityInterface (volatile! nil) l_userInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_userName p_userName l_password p_password l_login (volatile! nil) l_userEntityInterface (volatile! nil) l_userInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :AUTHENTICATIONERROR))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Starting: ") (JR/s @l_userName)) this "processIfNewLogin()")))
-            (if (and (and (and (some? @l_userName) (not (== (JR/invoke @l_userName :jm_compareTo_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) 0))) (some? @l_password)) (not (== (JR/invoke @l_password :jm_compareTo_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) 0)))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Starting: ") (JR/s l_userName)) this "processIfNewLogin()")))
+            (if (and (and (and (some? l_userName) (not (== (JR/invoke l_userName :jm_compareTo_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) 0))) (some? l_password)) (not (== (JR/invoke l_password :jm_compareTo_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) 0)))
                 (do
                 (vreset! l_login nil)
                 (vreset! l_userEntityInterface (JR/scall 'UserEntityFactory :jm_getInstance_0))
-                (vreset! l_login (JR/invoke @l_userEntityInterface :jm_login_2 @l_userName @l_password))
+                (vreset! l_login (JR/invoke @l_userEntityInterface :jm_login_2 l_userName l_password))
                 (if (== (JR/invoke @l_login :jm_compareTo_1 (JR/sget 'GLOBALS2 "LOGINSUCCESS")) 0)
                     (do
-                    (vreset! l_userInterface (JR/invoke @l_userEntityInterface :jm_getUser_1 @l_userName))
+                    (vreset! l_userInterface (JR/invoke @l_userEntityInterface :jm_getUser_1 l_userName))
                     (if (JR/invoke (JR/invoke @l_userInterface :jm_isSessionValid_0) :jm_booleanValue_0)
                         (do
                         (JR/invoke (JR/fget this :weblisketSession) :jm_setAttempts_1 (long 0))

@@ -33,13 +33,13 @@
 
     
 (defn jinit_2 [this p_image p_animationBehaviorFactory]
-  (let [ l_image (volatile! p_image) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory) l_androidImageInterface (volatile! nil) l_scale (volatile! nil)]
-        (BaseImageAnimationFactory/jinit_7 this @l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) 0 0 0 0 @l_animationBehaviorFactory) (jinitfields this)
+  (let [ l_image p_image l_animationBehaviorFactory p_animationBehaviorFactory l_androidImageInterface (volatile! nil) l_scale (volatile! nil)]
+        (BaseImageAnimationFactory/jinit_7 this l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) 0 0 0 0 l_animationBehaviorFactory) (jinitfields this)
         (if (not (JR/eq (JR/fget this :lastImage) (JR/sget 'NullImage "NULL_IMAGE")))
             (do
             (vreset! l_androidImageInterface (JR/fget this :lastImage))
             (JR/invoke (JR/invoke @l_androidImageInterface :jm_getBitmap_0) :jm_recycle_0)))
-        (vreset! l_scale (JR/invoke (JR/scall 'ScreenRelationalUtil :jm_getInstance_0) :jm_getScaleImage_1 @l_image))
+        (vreset! l_scale (JR/invoke (JR/scall 'ScreenRelationalUtil :jm_getInstance_0) :jm_getScaleImage_1 l_image))
         (JR/fset this :lastImage (JR/invoke (JR/scall 'ImageScaleUtil :jm_getInstance_0) :jm_createImage_5 (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) (JR/invoke this :jm_getImage_0) @l_scale @l_scale false)))
   this)
 
@@ -48,7 +48,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (ImageAnimation/jnew_2 (JR/fget this :lastImage) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
 (JR/signature 'AllBinaryScreenRelationalImageAnimationInterfaceFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 

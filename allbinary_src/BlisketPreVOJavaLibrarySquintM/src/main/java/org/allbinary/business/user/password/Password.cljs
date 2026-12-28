@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_password]
-  (let [ l_password (volatile! p_password)]
+  (let [ l_password p_password]
     nil (jinitfields this)
-        (JR/fset this :password @l_password))
+        (JR/fset this :password l_password))
   this)
 
 (defn jnew_1 [p_password ]
@@ -44,8 +44,8 @@
 
     
 (defn jm_set_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :password @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :password l_value)))
 (JR/signature 'Password :jm_set_1 "Ljava/lang/String;" 'jm_set_1)
 
     
@@ -87,24 +87,24 @@
 
     
 (defn jm_toVector_1 [this p_secret]
-  (let [ l_secret (volatile! p_secret) l_random (volatile! nil) l_vector (volatile! nil)]
+  (let [ l_secret p_secret l_random (volatile! nil) l_vector (volatile! nil)]
         (JR/fset this :password (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getNonNull_1 (JR/fget this :password)))
         (vreset! l_random (JR/invoke (JR/jvm-new java.util.Random) :jm_nextInt_1 (JR/sget 'SuperCrypt "KEYMAX")))
         (vreset! l_vector (BasicArrayListD/jnew_0))
         (JR/invoke @l_vector :jm_add_1 (JR/to-string-of (long @l_random)))
-        (JR/invoke @l_vector :jm_add_1 @l_secret)
+        (JR/invoke @l_vector :jm_add_1 l_secret)
         (JR/invoke @l_vector :jm_add_1 (JR/invoke (SuperCrypt/jnew_1 @l_random) :jm_encrypt_1 (JR/fget this :password)))
         @l_vector))
 (JR/signature 'Password :jm_toVector_1 "Ljava/lang/String;" 'jm_toVector_1)
 
     
 (defn jm_toHashMap_1 [this p_secret]
-  (let [ l_secret (volatile! p_secret) l_values (volatile! nil) l_random (volatile! nil)]
+  (let [ l_secret p_secret l_values (volatile! nil) l_random (volatile! nil)]
         (JR/fset this :password (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getNonNull_1 (JR/fget this :password)))
         (vreset! l_values (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (vreset! l_random (JR/invoke (JR/jvm-new java.util.Random) :jm_nextInt_1 (JR/sget 'SuperCrypt "KEYMAX")))
         (JR/invoke @l_values :jm_put_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ENCRYPTION) (JR/to-string-of (long @l_random)))
-        (JR/invoke @l_values :jm_put_2 (JR/sget 'UserData "SECRET") @l_secret)
+        (JR/invoke @l_values :jm_put_2 (JR/sget 'UserData "SECRET") l_secret)
         (JR/invoke @l_values :jm_put_2 (JR/sget 'UserData "PASSWORD") (JR/invoke (SuperCrypt/jnew_1 @l_random) :jm_encrypt_1 (JR/fget this :password)))
         @l_values))
 (JR/signature 'Password :jm_toHashMap_1 "Ljava/lang/String;" 'jm_toHashMap_1)

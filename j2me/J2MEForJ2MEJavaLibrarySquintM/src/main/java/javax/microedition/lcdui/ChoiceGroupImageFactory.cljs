@@ -80,14 +80,14 @@
 
     
 (defn jm_init_1 [this p_imageArray]
-  (let [ l_imageArray (volatile! p_imageArray)]
-        (JR/fset this :imgMultiOff (JR/aget* @l_imageArray 0))
+  (let [ l_imageArray p_imageArray]
+        (JR/fset this :imgMultiOff (JR/aget* l_imageArray 0))
         (JR/aset* (JR/fget this :imageArray) 0 (JR/fget this :imgMultiOff))
-        (JR/fset this :imgMultiOn (JR/aget* @l_imageArray 1))
+        (JR/fset this :imgMultiOn (JR/aget* l_imageArray 1))
         (JR/aset* (JR/fget this :imageArray) 1 (JR/fget this :imgMultiOn))
-        (JR/fset this :imgRadioOff (JR/aget* @l_imageArray 2))
+        (JR/fset this :imgRadioOff (JR/aget* l_imageArray 2))
         (JR/aset* (JR/fget this :imageArray) 2 (JR/fget this :imgRadioOff))
-        (JR/fset this :imgRadioOn (JR/aget* @l_imageArray 3))
+        (JR/fset this :imgRadioOn (JR/aget* l_imageArray 3))
         (JR/aset* (JR/fget this :imageArray) 3 (JR/fget this :imgRadioOn))))
 (JR/signature 'ChoiceGroupImageFactory :jm_init_1 "[Ljavax/microedition/lcdui/Image;" 'jm_init_1)
 

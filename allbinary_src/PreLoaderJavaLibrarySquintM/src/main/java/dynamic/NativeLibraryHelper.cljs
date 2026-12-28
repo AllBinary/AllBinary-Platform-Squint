@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_library]
-  (let [ l_library (volatile! p_library)]
+  (let [ l_library p_library]
     nil (jinitfields this)
-        (JR/fset this :library @l_library))
+        (JR/fset this :library l_library))
   this)
 
 (defn jnew_1 [p_library ]

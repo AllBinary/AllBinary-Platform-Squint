@@ -49,13 +49,13 @@
 
     
 (defn jm_add_2 [this p_command p_url]
-  (let [ l_command (volatile! p_command) l_url (volatile! p_url)]
+  (let [ l_command p_command l_url p_url]
         nil))
 (JR/signature 'CommandUriAction :jm_add_2 "Ljavax/microedition/lcdui/Command;Ljava/lang/String;" 'jm_add_2)
 
     
 (defn jm_process_1 [this p_command]
-  (let [ l_command (volatile! p_command)]
+  (let [ l_command p_command]
         nil))
 (JR/signature 'CommandUriAction :jm_process_1 "Ljavax/microedition/lcdui/Command;" 'jm_process_1)
 

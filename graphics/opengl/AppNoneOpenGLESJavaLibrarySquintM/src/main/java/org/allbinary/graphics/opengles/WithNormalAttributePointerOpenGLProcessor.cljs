@@ -50,7 +50,7 @@
 
     
 (defn jm_process_2 [this p_gl p_aObject3d]
-  (let [ l_gl (volatile! p_gl) l_aObject3d (volatile! p_aObject3d)]
+  (let [ l_gl p_gl l_aObject3d p_aObject3d]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'WithNormalAttributePointerOpenGLProcessor :jm_process_2 "Ljavax/microedition/khronos/opengles/GL10;Ljava/lang/Object;" 'jm_process_2)
 

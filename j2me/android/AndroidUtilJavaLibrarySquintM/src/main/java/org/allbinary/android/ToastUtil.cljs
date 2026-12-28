@@ -37,8 +37,8 @@
 
     
 (defn jm_makeToast_4 [this p_view p_context p_message p_time]
-  (let [ l_view (volatile! p_view) l_context (volatile! p_context) l_message (volatile! p_message) l_time (volatile! p_time)]
-        (JR/invoke @l_view :jm_post_1 (ToastUtil_MakeToast/jnew_3 @l_context @l_message @l_time))))
+  (let [ l_view p_view l_context p_context l_message p_message l_time p_time]
+        (JR/invoke l_view :jm_post_1 (ToastUtil_MakeToast/jnew_3 l_context l_message l_time))))
 (JR/signature 'ToastUtil :jm_makeToast_4 "Landroid/view/View;Landroid/content/Context;Ljava/lang/String;I" 'jm_makeToast_4)
 
 
@@ -64,11 +64,11 @@
 
         
 (defn jinit_3 [this p_context p_string p_time]
-  (let [ l_context (volatile! p_context) l_string (volatile! p_string) l_time (volatile! p_time)]
+  (let [ l_context p_context l_string p_string l_time p_time]
     nil (jinitfields this)
-            (JR/fset this :context @l_context)
-            (JR/fset this :string @l_string)
-            (JR/fset this :time @l_time))
+            (JR/fset this :context l_context)
+            (JR/fset this :string l_string)
+            (JR/fset this :time l_time))
   this)
 
 (defn jnew_3 [p_context p_string p_time ]

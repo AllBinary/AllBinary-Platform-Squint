@@ -43,8 +43,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (InventoryItemView/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (InventoryItemView/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -98,7 +98,7 @@
                 (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
                 (vreset! l_size (JR/invoke @l_fileItem :jm_getSize_0))
                 (JR/scall 'HttpFileUploadUtil :jm_log_1 @l_fileItem)
-                (if (JR/eq (JR/invoke this :jm_isValid_2 @l_fileName @l_size) false)
+                (if (JR/eq (AddFileValidationView/jm_isValid_2 this @l_fileName @l_size) false)
                     (do
                     (JR/jreturn false)))))
             (JR/jreturn true))
@@ -116,7 +116,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'AddFileValidationView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
@@ -161,7 +161,7 @@
                 (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
                 (vreset! l_fileItemFieldName (JR/invoke @l_fileItem :jm_getFieldName_0))
                 (vreset! l_size (JR/invoke @l_fileItem :jm_getSize_0))
-                (JR/invoke this :jm_validationInfo_4 @l_stringBuffer @l_fileName @l_fileItemFieldName @l_size)))
+                (AddFileValidationView/jm_validationInfo_4 this @l_stringBuffer @l_fileName @l_fileItemFieldName @l_size)))
             (JR/jreturn (JR/to-string-of @l_stringBuffer)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -172,18 +172,18 @@
 
     
 (defn jm_isValid_2 [this p_fileName p_size]
-  (let [ l_fileName (volatile! p_fileName) l_size (volatile! p_size) l_fileData (volatile! nil) l_stringBuffer (volatile! nil) l_pathData (volatile! nil) l_extension (volatile! nil) l_uploadMedia (volatile! nil)](JR/method
+  (let [ l_fileName p_fileName l_size p_size l_fileData (volatile! nil) l_stringBuffer (volatile! nil) l_pathData (volatile! nil) l_extension (volatile! nil) l_uploadMedia (volatile! nil)](JR/method
         (vreset! l_fileData (JR/scall 'FileData :jm_getInstance_0))
-        (if (> @l_size (JR/fget @l_fileData :MINIMAGEFILESIZE))
+        (if (> l_size (JR/fget @l_fileData :MINIMAGEFILESIZE))
             (do
-            (if (< @l_size (JR/fget @l_fileData :MAXIMAGEFILESIZE))
+            (if (< l_size (JR/fget @l_fileData :MAXIMAGEFILESIZE))
                 (do
-                (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 @l_fileName (JR/fget @l_fileData :MINLEN) (JR/fget @l_fileData :MAXLEN)))
+                (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 l_fileName (JR/fget @l_fileData :MINLEN) (JR/fget @l_fileData :MAXLEN)))
                     (do
                     (JR/jreturn false))
                     (do
                     (vreset! l_pathData (JR/scall 'AbPathData :jm_getInstance_0))
-                    (vreset! l_extension (JR/invoke @l_pathData :jm_getExtension_1 @l_fileName))
+                    (vreset! l_extension (JR/invoke @l_pathData :jm_getExtension_1 l_fileName))
                     (vreset! l_uploadMedia (JR/scall 'UploadMediaSingleton :jm_getInstance_0))
                     (if (and (not (JR/invoke @l_uploadMedia :jm_isWriterSupported_1 @l_extension)) (not (JR/invoke @l_uploadMedia :jm_isReaderSupported_1 @l_extension)))
                         (do
@@ -193,7 +193,7 @@
                     (do
                     (vreset! l_stringBuffer (StringMaker/jnew_0))
                     (JR/invoke @l_stringBuffer :jm_append_1 "File Size To Large: ")
-                    (JR/invoke @l_stringBuffer :jm_appendlong_1 @l_size)
+                    (JR/invoke @l_stringBuffer :jm_appendlong_1 l_size)
                     (JR/invoke @l_stringBuffer :jm_append_1 ">")
                     (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXIMAGEFILESIZE))
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :IS_VALID))))
@@ -204,7 +204,7 @@
                 (do
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "File Size To Small: ")
-                (JR/invoke @l_stringBuffer :jm_appendlong_1 @l_size)
+                (JR/invoke @l_stringBuffer :jm_appendlong_1 l_size)
                 (JR/invoke @l_stringBuffer :jm_append_1 ">")
                 (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINIMAGEFILESIZE))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :IS_VALID))))
@@ -214,42 +214,42 @@
 
     
 (defn jm_validationInfo_4 [this p_stringBuffer p_fileName p_fileItemFieldName p_size]
-  (let [ l_stringBuffer (volatile! p_stringBuffer) l_fileName (volatile! p_fileName) l_fileItemFieldName (volatile! p_fileItemFieldName) l_size (volatile! p_size) l_fileData (volatile! nil) l_pathData (volatile! nil) l_extension (volatile! nil) l_uploadMedia (volatile! nil)]
+  (let [ l_stringBuffer p_stringBuffer l_fileName p_fileName l_fileItemFieldName p_fileItemFieldName l_size p_size l_fileData (volatile! nil) l_pathData (volatile! nil) l_extension (volatile! nil) l_uploadMedia (volatile! nil)]
         (vreset! l_fileData (JR/scall 'FileData :jm_getInstance_0))
-        (if (> @l_size (JR/fget @l_fileData :MINIMAGEFILESIZE))
+        (if (> l_size (JR/fget @l_fileData :MINIMAGEFILESIZE))
             (do
-            (if (== (JR/invoke @l_fileItemFieldName :jm_compareTo_1 (JR/fget (JR/fget this :basicItemData) :IMAGE)) 0)
+            (if (== (JR/invoke l_fileItemFieldName :jm_compareTo_1 (JR/fget (JR/fget this :basicItemData) :IMAGE)) 0)
                 (do
-                (if (< @l_size (JR/fget @l_fileData :MAXIMAGEFILESIZE))
+                (if (< l_size (JR/fget @l_fileData :MAXIMAGEFILESIZE))
                     (do
-                    (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 @l_fileName (JR/fget @l_fileData :MINLEN) (JR/fget @l_fileData :MAXLEN)))
+                    (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isValidRequired_3 l_fileName (JR/fget @l_fileData :MINLEN) (JR/fget @l_fileData :MAXLEN)))
                         (do
-                        (JR/invoke @l_stringBuffer :jm_append_1 "FileName must be >")
-                        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINLEN))
-                        (JR/invoke @l_stringBuffer :jm_append_1 " and <")
-                        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXLEN))
-                        (JR/invoke @l_stringBuffer :jm_append_1 "<br/>"))
+                        (JR/invoke l_stringBuffer :jm_append_1 "FileName must be >")
+                        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINLEN))
+                        (JR/invoke l_stringBuffer :jm_append_1 " and <")
+                        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXLEN))
+                        (JR/invoke l_stringBuffer :jm_append_1 "<br/>"))
                         (do
                         (vreset! l_pathData (JR/scall 'AbPathData :jm_getInstance_0))
-                        (vreset! l_extension (JR/invoke @l_pathData :jm_getExtension_1 @l_fileName))
+                        (vreset! l_extension (JR/invoke @l_pathData :jm_getExtension_1 l_fileName))
                         (vreset! l_uploadMedia (JR/scall 'UploadMediaSingleton :jm_getInstance_0))
                         (if (and (not (JR/invoke @l_uploadMedia :jm_isWriterSupported_1 @l_extension)) (not (JR/invoke @l_uploadMedia :jm_isReaderSupported_1 @l_extension)))
                             (do
-                            (JR/invoke @l_stringBuffer :jm_append_1 "Image type: ")
-                            (JR/invoke @l_stringBuffer :jm_append_1 @l_extension)
-                            (JR/invoke @l_stringBuffer :jm_append_1 " not supported.<br />"))))))
+                            (JR/invoke l_stringBuffer :jm_append_1 "Image type: ")
+                            (JR/invoke l_stringBuffer :jm_append_1 @l_extension)
+                            (JR/invoke l_stringBuffer :jm_append_1 " not supported.<br />"))))))
                     (do
-                    (JR/invoke @l_stringBuffer :jm_append_1 "Image File Is To Large. ")
-                    (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINIMAGEFILESIZE))
-                    (JR/invoke @l_stringBuffer :jm_append_1 " < > ")
-                    (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXIMAGEFILESIZE))
-                    (JR/invoke @l_stringBuffer :jm_append_1 "<br/>"))))))
+                    (JR/invoke l_stringBuffer :jm_append_1 "Image File Is To Large. ")
+                    (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINIMAGEFILESIZE))
+                    (JR/invoke l_stringBuffer :jm_append_1 " < > ")
+                    (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXIMAGEFILESIZE))
+                    (JR/invoke l_stringBuffer :jm_append_1 "<br/>"))))))
             (do
-            (JR/invoke @l_stringBuffer :jm_append_1 "Image File Is To Small. ")
-            (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINIMAGEFILESIZE))
-            (JR/invoke @l_stringBuffer :jm_append_1 " < > ")
-            (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXIMAGEFILESIZE))
-            (JR/invoke @l_stringBuffer :jm_append_1 "<br/>")))))
+            (JR/invoke l_stringBuffer :jm_append_1 "Image File Is To Small. ")
+            (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MINIMAGEFILESIZE))
+            (JR/invoke l_stringBuffer :jm_append_1 " < > ")
+            (JR/invoke l_stringBuffer :jm_appendint_1 (JR/fget @l_fileData :MAXIMAGEFILESIZE))
+            (JR/invoke l_stringBuffer :jm_append_1 "<br/>")))))
 (JR/signature 'AddFileValidationView :jm_validationInfo_4 "Lorg/allbinary/logic/string/StringMaker;Ljava/lang/String;Ljava/lang/String;J" 'jm_validationInfo_4)
 
     

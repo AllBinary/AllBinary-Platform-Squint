@@ -37,10 +37,10 @@
 
     
 (defn jinit_3 [this p_angleInfo p_circularIndexUtil p_animationBehavior]
-  (let [ l_angleInfo (volatile! p_angleInfo) l_circularIndexUtil (volatile! p_circularIndexUtil) l_animationBehavior (volatile! p_animationBehavior)]
-        (IndexedAnimation/jinit_1 this @l_animationBehavior) (jinitfields this)
-        (JR/fset this :angleInfo @l_angleInfo)
-        (JR/fset this :circularIndexUtil @l_circularIndexUtil))
+  (let [ l_angleInfo p_angleInfo l_circularIndexUtil p_circularIndexUtil l_animationBehavior p_animationBehavior]
+        (IndexedAnimation/jinit_1 this l_animationBehavior) (jinitfields this)
+        (JR/fset this :angleInfo l_angleInfo)
+        (JR/fset this :circularIndexUtil l_circularIndexUtil))
   this)
 
 (defn jnew_3 [p_angleInfo p_circularIndexUtil p_animationBehavior ]
@@ -78,35 +78,35 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_newFrame (volatile! nil)]
-        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)
+  (let [ l_index p_index l_newFrame (volatile! nil)]
+        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 l_index)
         (vreset! l_newFrame (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0))
         (JR/invoke (JR/fget this :angleInfo) :jm_adjustAngle_1 @l_newFrame)))
 (JR/signature 'RotationAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_setFrameByDirection_1 [this p_direction]
-  (let [ l_direction (volatile! p_direction) l_angle (volatile! nil)]
-        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getFrameAngle_1 @l_direction))
+  (let [ l_direction p_direction l_angle (volatile! nil)]
+        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getFrameAngle_1 l_direction))
         (JR/invoke this :jm_adjustFrameToAngle_1 @l_angle)))
 (JR/signature 'RotationAnimation :jm_setFrameByDirection_1 "Lorg/allbinary/direction/Direction;" 'jm_setFrameByDirection_1)
 
     
 (defn jm_setFrameToAngle_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/invoke this :jm_adjustFrameToAngle_1 @l_angle)))
+  (let [ l_angle p_angle]
+        (JR/invoke this :jm_adjustFrameToAngle_1 l_angle)))
 (JR/signature 'RotationAnimation :jm_setFrameToAngle_1 "Lorg/allbinary/math/Angle;" 'jm_setFrameToAngle_1)
 
     
 (defn jm_adjustFrameToAngle_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/invoke this :jm_adjustFrame_1 (JR/invoke @l_angle :jm_getValue_0))))
+  (let [ l_angle p_angle]
+        (JR/invoke this :jm_adjustFrame_1 (JR/invoke l_angle :jm_getValue_0))))
 (JR/signature 'RotationAnimation :jm_adjustFrameToAngle_1 "Lorg/allbinary/math/Angle;" 'jm_adjustFrameToAngle_1)
 
     
 (defn jm_adjustFrame_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/invoke this :jm_setFrame_1 (JR/invoke (JR/fget this :frameUtil) :jm_getFrameForAngle_2 @l_angle (JR/invoke (JR/invoke (JR/fget this :angleInfo) :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0)))))
+  (let [ l_angle p_angle]
+        (JR/invoke this :jm_setFrame_1 (JR/invoke (JR/fget this :frameUtil) :jm_getFrameForAngle_2 l_angle (JR/invoke (JR/invoke (JR/fget this :angleInfo) :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0)))))
 (JR/signature 'RotationAnimation :jm_adjustFrame_1 "S" 'jm_adjustFrame_1)
 
     

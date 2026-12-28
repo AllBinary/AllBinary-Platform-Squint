@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_inputRobotInterfaceArray]
-  (let [ l_inputRobotInterfaceArray (volatile! p_inputRobotInterfaceArray)]
+  (let [ l_inputRobotInterfaceArray p_inputRobotInterfaceArray]
     nil (jinitfields this)
-        (JR/invoke this :jm_setInputRobotInterfaceArray_1 @l_inputRobotInterfaceArray))
+        (JR/invoke this :jm_setInputRobotInterfaceArray_1 l_inputRobotInterfaceArray))
   this)
 
 (defn jnew_1 [p_inputRobotInterfaceArray ]
@@ -47,8 +47,8 @@
 
     
 (defn jm_setInputRobotInterfaceArray_1 [this p_inputRobotInterfaceArray]
-  (let [ l_inputRobotInterfaceArray (volatile! p_inputRobotInterfaceArray)]
-        (JR/fset this :inputRobotInterfaceArray @l_inputRobotInterfaceArray)))
+  (let [ l_inputRobotInterfaceArray p_inputRobotInterfaceArray]
+        (JR/fset this :inputRobotInterfaceArray l_inputRobotInterfaceArray)))
 (JR/signature 'InputAutomationRobotService :jm_setInputRobotInterfaceArray_1 "[Lorg/allbinary/input/automation/robot/InputRobotInterface;" 'jm_setInputRobotInterfaceArray_1)
 
 

@@ -48,7 +48,7 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args)]
+  (let [this nil l_args p_args]
         (TestRemoteLogUtil/jnew_0)))
 
 

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_updateMeasurementProcessor]
-  (let [ l_updateMeasurementProcessor (volatile! p_updateMeasurementProcessor)]
+  (let [ l_updateMeasurementProcessor p_updateMeasurementProcessor]
     (Processor/jinit_0 this) (jinitfields this)
-        (JR/fset this :updateMeasurementProcessor @l_updateMeasurementProcessor))
+        (JR/fset this :updateMeasurementProcessor l_updateMeasurementProcessor))
   this)
 
 (defn jnew_1 [p_updateMeasurementProcessor ]

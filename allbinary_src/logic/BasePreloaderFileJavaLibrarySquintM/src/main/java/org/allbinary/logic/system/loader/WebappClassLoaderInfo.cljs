@@ -17,14 +17,18 @@
 
 (JR/register 'WebappClassLoaderInfo nil '[])
 
+(def jsv_CLASS_LOCK_OBJECT (atom nil))
 (def jsv_classLoader (atom nil))
 (def jclinit-state (atom 0))
 (declare jclinit)
+(defn jstatic_CLASS_LOCK_OBJECT [] (JR/ensure-init jclinit-state jclinit) @jsv_CLASS_LOCK_OBJECT)
+(defn jstatic_set_CLASS_LOCK_OBJECT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CLASS_LOCK_OBJECT v))
 (defn jstatic_classLoader [] (JR/ensure-init jclinit-state jclinit) @jsv_classLoader)
 (defn jstatic_set_classLoader [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_classLoader v))
 
 (defn jclinit_p1 []
   (let [this nil]
+    (reset! jsv_CLASS_LOCK_OBJECT (SynchObject/jnew_0))
     (reset! jsv_classLoader (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
@@ -45,13 +49,15 @@
 
     
 (defn jm_setLoader_1 [p_classLoader]
-  (JR/locking (JR/the-ns 'WebappClassLoaderInfo) (let [this nil l_classLoader (volatile! p_classLoader)]
-        (WebappClassLoaderInfo/jstatic_set_classLoader @l_classLoader))))
+  (let [this nil l_classLoader p_classLoader]
+        (JR/locking (WebappClassLoaderInfo/jstatic_CLASS_LOCK_OBJECT)
+            (WebappClassLoaderInfo/jstatic_set_classLoader l_classLoader))))
 
     
 (defn jm_getLoader_0 []
-  (JR/locking (JR/the-ns 'WebappClassLoaderInfo) (let [this nil]
-        (WebappClassLoaderInfo/jstatic_classLoader))))
+  (let [this nil](JR/method
+        (JR/locking (WebappClassLoaderInfo/jstatic_CLASS_LOCK_OBJECT)
+            (JR/jreturn (WebappClassLoaderInfo/jstatic_classLoader))))))
 
 
 

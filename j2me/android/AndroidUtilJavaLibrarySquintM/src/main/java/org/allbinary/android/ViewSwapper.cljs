@@ -31,10 +31,10 @@
 
     
 (defn jinit_2 [this p_activity p_rootViewId]
-  (let [ l_activity (volatile! p_activity) l_rootViewId (volatile! p_rootViewId)]
+  (let [ l_activity p_activity l_rootViewId p_rootViewId]
     nil (jinitfields this)
-        (JR/fset this :activity @l_activity)
-        (JR/fset this :rootViewId @l_rootViewId))
+        (JR/fset this :activity l_activity)
+        (JR/fset this :rootViewId l_rootViewId))
   this)
 
 (defn jnew_2 [p_activity p_rootViewId ]
@@ -42,36 +42,36 @@
 
     
 (defn jm_setMainViews_1 [this p_viewArray]
-  (let [ l_viewArray (volatile! p_viewArray)]
-        (JR/fset this :mainViewArray @l_viewArray)))
+  (let [ l_viewArray p_viewArray]
+        (JR/fset this :mainViewArray l_viewArray)))
 (JR/signature 'ViewSwapper :jm_setMainViews_1 "[Landroid/view/View;" 'jm_setMainViews_1)
 
     
 (defn jm_setTopViewArray_1 [this p_topViewArray]
-  (let [ l_topViewArray (volatile! p_topViewArray)]
-        (JR/fset this :topViewArray @l_topViewArray)))
+  (let [ l_topViewArray p_topViewArray]
+        (JR/fset this :topViewArray l_topViewArray)))
 (JR/signature 'ViewSwapper :jm_setTopViewArray_1 "[Landroid/view/View;" 'jm_setTopViewArray_1)
 
     
 (defn jm_setMainView_1 [this p_id]
-  (let [ l_id (volatile! p_id) l_viewGroup (volatile! nil) l_index (volatile! nil)]
+  (let [ l_id p_id l_viewGroup (volatile! nil) l_index (volatile! nil)]
         (vreset! l_viewGroup (JR/invoke (JR/fget this :activity) :jm_findViewById_1 (JR/fget this :rootViewId)))
-        (if (not (== @l_id (JR/fget this :currentMainViewId)))
+        (if (not (== l_id (JR/fget this :currentMainViewId)))
             (do
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index (JR/alen (JR/fget this :topViewArray))) (do (JR/vinc l_index 1 :int false))
                 (JR/invoke @l_viewGroup :jm_removeView_1 (JR/aget* (JR/fget this :topViewArray) @l_index))))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index (JR/alen (JR/fget this :mainViewArray))) (do (JR/vinc l_index 1 :int false))
-                (if (not (JR/eq @l_id (JR/invoke (JR/aget* (JR/fget this :mainViewArray) @l_index) :jm_getId_0)))
+                (if (not (JR/eq l_id (JR/invoke (JR/aget* (JR/fget this :mainViewArray) @l_index) :jm_getId_0)))
                     (do
                     (JR/invoke @l_viewGroup :jm_removeView_1 (JR/aget* (JR/fget this :mainViewArray) @l_index))))))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index (JR/alen (JR/fget this :mainViewArray))) (do (JR/vinc l_index 1 :int false))
-                (if (JR/eq @l_id (JR/invoke (JR/aget* (JR/fget this :mainViewArray) @l_index) :jm_getId_0))
+                (if (JR/eq l_id (JR/invoke (JR/aget* (JR/fget this :mainViewArray) @l_index) :jm_getId_0))
                     (do
                     (JR/invoke @l_viewGroup :jm_addView_1 (JR/aget* (JR/fget this :mainViewArray) @l_index))
-                    (JR/fset this :currentMainViewId @l_id)))))
+                    (JR/fset this :currentMainViewId l_id)))))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index (JR/alen (JR/fget this :topViewArray))) (do (JR/vinc l_index 1 :int false))
                 (JR/invoke @l_viewGroup :jm_addView_1 (JR/aget* (JR/fget this :topViewArray) @l_index))))))))

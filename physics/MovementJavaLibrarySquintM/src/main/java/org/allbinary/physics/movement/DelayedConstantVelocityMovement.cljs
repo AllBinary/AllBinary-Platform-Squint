@@ -33,8 +33,8 @@
 
     
 (defn jinit_2 [this p_basicDecimal p_velocityProperties]
-  (let [ l_basicDecimal (volatile! p_basicDecimal) l_velocityProperties (volatile! p_velocityProperties)]
-        (BasicConstantVelocityMovement/jinit_2 this @l_basicDecimal @l_velocityProperties) (jinitfields this))
+  (let [ l_basicDecimal p_basicDecimal l_velocityProperties p_velocityProperties]
+        (BasicConstantVelocityMovement/jinit_2 this l_basicDecimal l_velocityProperties) (jinitfields this))
   this)
 
 (defn jnew_2 [p_basicDecimal p_velocityProperties ]
@@ -42,16 +42,16 @@
 
     
 (defn jm_init_3 [this p_speedBasicDecimal p_angle p_otherAngle]
-  (let [ l_speedBasicDecimal (volatile! p_speedBasicDecimal) l_angle (volatile! p_angle) l_otherAngle (volatile! p_otherAngle)]
+  (let [ l_speedBasicDecimal p_speedBasicDecimal l_angle p_angle l_otherAngle p_otherAngle]
         nil))
 (JR/signature 'DelayedConstantVelocityMovement :jm_init_3 "Lorg/allbinary/logic/math/BasicDecimal;II" 'jm_init_3)
 
     
 (defn jm_process_1 [this p_layer]
-  (let [ l_layer (volatile! p_layer)]
+  (let [ l_layer p_layer]
         (if (JR/invoke (JR/fget this :timeDelayHelper) :jm_isTime_1 (JR/fget (JR/scall 'GameTickTimeDelayHelperFactory :jm_getInstance_0) :startTime))
             (do
-            (JR/invoke-super 'BasicConstantVelocityMovement this :jm_process_1 @l_layer)))))
+            (JR/invoke-super 'BasicConstantVelocityMovement this :jm_process_1 l_layer)))))
 (JR/signature 'DelayedConstantVelocityMovement :jm_process_1 "Lorg/allbinary/game/layer/AllBinaryGameLayer;" 'jm_process_1)
 
 

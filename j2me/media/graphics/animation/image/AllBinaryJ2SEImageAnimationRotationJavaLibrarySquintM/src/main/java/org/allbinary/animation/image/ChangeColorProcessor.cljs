@@ -47,8 +47,8 @@
 
     
 (defn jm_updateColor_5 [this p_imageModifierUtil p_originalImage p_imageToShow p_index p_basicColor]
-  (let [ l_imageModifierUtil (volatile! p_imageModifierUtil) l_originalImage (volatile! p_originalImage) l_imageToShow (volatile! p_imageToShow) l_index (volatile! p_index) l_basicColor (volatile! p_basicColor)]
-        (JR/invoke @l_imageModifierUtil :jm_changeColor_4 @l_originalImage @l_imageToShow @l_index @l_basicColor)))
+  (let [ l_imageModifierUtil p_imageModifierUtil l_originalImage p_originalImage l_imageToShow p_imageToShow l_index p_index l_basicColor p_basicColor]
+        (JR/invoke l_imageModifierUtil :jm_changeColor_4 l_originalImage l_imageToShow l_index l_basicColor)))
 (JR/signature 'ChangeColorProcessor :jm_updateColor_5 "Lorg/allbinary/media/image/ImageModifierUtil;Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;ILorg/allbinary/graphics/color/BasicColor;" 'jm_updateColor_5)
 
 

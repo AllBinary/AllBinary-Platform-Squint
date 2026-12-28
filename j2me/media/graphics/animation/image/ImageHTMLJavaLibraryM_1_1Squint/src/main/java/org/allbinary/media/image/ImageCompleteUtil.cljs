@@ -51,33 +51,33 @@
 
     
 (defn jm_waitForImage_2 [this p_image p_name]
-  (let [ l_image (volatile! p_image) l_name (volatile! p_name)]
+  (let [ l_image p_image l_name p_name]
         nil))
 (JR/signature 'ImageCompleteUtil :jm_waitForImage_2 "Ljavax/microedition/lcdui/Image;Ljava/lang/String;" 'jm_waitForImage_2)
 
     
 (defn jm_isReady_3 [this p_image p_name p_timeDelayHelper]
-  (let [ l_image (volatile! p_image) l_name (volatile! p_name) l_timeDelayHelper (volatile! p_timeDelayHelper) l_playnImage (volatile! nil) l_playnCoreImage (volatile! nil) l_commonStrings (volatile! nil)](JR/method
-        (vreset! l_playnImage @l_image)
+  (let [ l_image p_image l_name p_name l_timeDelayHelper p_timeDelayHelper l_playnImage (volatile! nil) l_playnCoreImage (volatile! nil) l_commonStrings (volatile! nil)](JR/method
+        (vreset! l_playnImage l_image)
         (vreset! l_playnCoreImage (JR/invoke @l_playnImage :jm_getImage_0))
         (if (or (not (JR/invoke @l_playnCoreImage :jm_isReady_0)) (<= (JR/add (JR/invoke @l_playnCoreImage :jm_width_0) (JR/invoke @l_playnCoreImage :jm_height_0)) 0))
             (do
-            (JR/invoke this :jm_handleTimeout_1 @l_name)
+            (JR/invoke this :jm_handleTimeout_1 l_name)
             (JR/jreturn false)))
-        (if (not (JR/invoke @l_image :jm_isReady_0))
+        (if (not (JR/invoke l_image :jm_isReady_0))
             (do
-            (JR/invoke @l_image :jm_init_1 (JR/invoke @l_image :jm_getImage_0))
-            (if (not (JR/invoke @l_image :jm_isReady_0))
+            (JR/invoke l_image :jm_init_1 (JR/invoke l_image :jm_getImage_0))
+            (if (not (JR/invoke l_image :jm_isReady_0))
                 (do
-                (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s "Waiting for Not Ready Image: ") (JR/s (JR/invoke @l_image :jm_getName_0))) this (JR/fget this :ISREADY))))))
+                (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s "Waiting for Not Ready Image: ") (JR/s (JR/invoke l_image :jm_getName_0))) this (JR/fget this :ISREADY))))))
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-        (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s (JR/fget this :COMPLETE)) (JR/s (JR/invoke @l_image :jm_getName_0))) this (JR/fget @l_commonStrings :SUCCESS))
+        (JR/scall 'PreLogUtil :jm_put_3 (str (JR/s (JR/fget this :COMPLETE)) (JR/s (JR/invoke l_image :jm_getName_0))) this (JR/fget @l_commonStrings :SUCCESS))
         true)))
 (JR/signature 'ImageCompleteUtil :jm_isReady_3 "Ljavax/microedition/lcdui/Image;Ljava/lang/String;Lorg/allbinary/time/TimeDelayHelper;" 'jm_isReady_3)
 
     
 (defn jm_handleTimeout_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
         nil))
 (JR/signature 'ImageCompleteUtil :jm_handleTimeout_1 "Ljava/lang/String;" 'jm_handleTimeout_1)
 

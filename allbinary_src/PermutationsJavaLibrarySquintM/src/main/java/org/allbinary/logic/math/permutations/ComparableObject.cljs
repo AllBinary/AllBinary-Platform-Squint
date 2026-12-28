@@ -38,11 +38,11 @@
 
     
 (defn jm_compareTo_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)](JR/method
-        (if (< (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 this) (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 @l_anyType))
+  (let [ l_anyType p_anyType](JR/method
+        (if (< (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 this) (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 l_anyType))
             (do
             (JR/jreturn (int (JR/unchecked-negate (JR/c2i 1)))))
-            (if (> (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 this) (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 @l_anyType))
+            (if (> (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 this) (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 l_anyType))
             (do
             (JR/jreturn 1))))
         0)))

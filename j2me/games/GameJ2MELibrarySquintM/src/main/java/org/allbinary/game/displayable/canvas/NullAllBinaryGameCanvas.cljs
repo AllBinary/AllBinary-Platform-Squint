@@ -47,7 +47,7 @@
 
     
 (defn jm_addCommand_1 [this p_cmd]
-  (let [ l_cmd (volatile! p_cmd)]
+  (let [ l_cmd p_cmd]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullAllBinaryGameCanvas :jm_addCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_addCommand_1)
 
@@ -63,13 +63,13 @@
 
     
 (defn jm_removeCommand_1 [this p_cmd]
-  (let [ l_cmd (volatile! p_cmd)]
+  (let [ l_cmd p_cmd]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullAllBinaryGameCanvas :jm_removeCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_removeCommand_1)
 
     
 (defn jm_setCommandListener_1 [this p_l]
-  (let [ l_l (volatile! p_l)]
+  (let [ l_l p_l]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullAllBinaryGameCanvas :jm_setCommandListener_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_setCommandListener_1)
 

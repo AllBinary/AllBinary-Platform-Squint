@@ -31,11 +31,11 @@
 
     
 (defn jinit_1 [this p_size]
-  (let [ l_size (volatile! p_size) l_index (volatile! nil)]
+  (let [ l_size p_size l_index (volatile! nil)]
     (BaseCircularPool/jinit_0 this) (jinitfields this)
-        (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 @l_size))
-        (JR/fset this :OBJECT_ARRAY (JR/anew "Object" 1 @l_size))
-        (do (vreset! l_index (int (JR/unchecked-subtract @l_size 1)))
+        (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 l_size))
+        (JR/fset this :OBJECT_ARRAY (JR/anew "Object" 1 l_size))
+        (do (vreset! l_index (int (JR/unchecked-subtract l_size 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (JR/aset* (JR/fget this :OBJECT_ARRAY) @l_index (JR/scall 'CustomGPoint :jm_getInstance3_2 0 0)))))
   this)

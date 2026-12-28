@@ -38,16 +38,16 @@
 
     
 (defn jm_getInstance_1 [this p_raceTrackData]
-  (let [ l_raceTrackData (volatile! p_raceTrackData) l_mapArray (volatile! nil)]
-        (vreset! l_mapArray (JR/invoke @l_raceTrackData :jm_getMapArray_0))
-        (TiledLayer/jnew_5 (JR/alen (JR/aget* @l_mapArray 0)) (JR/alen @l_mapArray) (JR/invoke @l_raceTrackData :jm_getTileSetImage_0) (JR/invoke @l_raceTrackData :jm_getCellWidth_0) (JR/invoke @l_raceTrackData :jm_getCellHeight_0))))
+  (let [ l_raceTrackData p_raceTrackData l_mapArray (volatile! nil)]
+        (vreset! l_mapArray (JR/invoke l_raceTrackData :jm_getMapArray_0))
+        (TiledLayer/jnew_5 (JR/alen (JR/aget* @l_mapArray 0)) (JR/alen @l_mapArray) (JR/invoke l_raceTrackData :jm_getTileSetImage_0) (JR/invoke l_raceTrackData :jm_getCellWidth_0) (JR/invoke l_raceTrackData :jm_getCellHeight_0))))
 (JR/signature 'TiledLayerFactory :jm_getInstance_1 "Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackData;" 'jm_getInstance_1)
 
     
 (defn jm_getMiniInstance_1 [this p_raceTrackData]
-  (let [ l_raceTrackData (volatile! p_raceTrackData) l_mapArray (volatile! nil)]
-        (vreset! l_mapArray (JR/invoke @l_raceTrackData :jm_getMapArray_0))
-        (TiledLayer/jnew_5 (JR/alen (JR/aget* @l_mapArray 0)) (JR/alen @l_mapArray) (JR/invoke @l_raceTrackData :jm_getMiniTileSetImage_0) (JR/invoke @l_raceTrackData :jm_getMiniCellWidth_0) (JR/invoke @l_raceTrackData :jm_getMiniCellHeight_0))))
+  (let [ l_raceTrackData p_raceTrackData l_mapArray (volatile! nil)]
+        (vreset! l_mapArray (JR/invoke l_raceTrackData :jm_getMapArray_0))
+        (TiledLayer/jnew_5 (JR/alen (JR/aget* @l_mapArray 0)) (JR/alen @l_mapArray) (JR/invoke l_raceTrackData :jm_getMiniTileSetImage_0) (JR/invoke l_raceTrackData :jm_getMiniCellWidth_0) (JR/invoke l_raceTrackData :jm_getMiniCellHeight_0))))
 (JR/signature 'TiledLayerFactory :jm_getMiniInstance_1 "Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackData;" 'jm_getMiniInstance_1)
 
 

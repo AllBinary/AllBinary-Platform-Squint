@@ -38,12 +38,12 @@
 
     
 (defn jm_getVector_1 [p_nodeList]
-  (let [this nil l_nodeList (volatile! p_nodeList) l_vector (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [this nil l_nodeList p_nodeList l_vector (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (vreset! l_vector (BasicArrayListD/jnew_0))
-        (vreset! l_size (JR/invoke @l_nodeList :jm_getLength_0))
+        (vreset! l_size (JR/invoke l_nodeList :jm_getLength_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke @l_vector :jm_add_1 (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 (JR/invoke @l_nodeList :jm_item_1 @l_index)))))
+            (JR/invoke @l_vector :jm_add_1 (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 (JR/invoke l_nodeList :jm_item_1 @l_index)))))
         @l_vector))
 
 

@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (RandomPatrolAI/jnew_3 @l_hashtable @l_ownerLayerInterface @l_gameInput)))
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (RandomPatrolAI/jnew_3 l_hashtable l_ownerLayerInterface l_gameInput)))
 (JR/signature 'RandomPatrolAIFactory :jm_getInstance_3 "Lorg/allbinary/util/ABHashtable;Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/input/GameInput;" 'jm_getInstance_3)
 
 

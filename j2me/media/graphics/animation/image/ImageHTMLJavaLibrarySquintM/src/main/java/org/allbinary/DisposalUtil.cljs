@@ -47,10 +47,10 @@
 
     
 (defn jm_dispose_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource)]
-        (if (not (JR/invoke @l_resource :jm_isDisposed_0))
+  (let [ l_resource p_resource]
+        (if (not (JR/invoke l_resource :jm_isDisposed_0))
             (do
-            (JR/invoke @l_resource :jm_dispose_0)))))
+            (JR/invoke l_resource :jm_dispose_0)))))
 (JR/signature 'DisposalUtil :jm_dispose_1 "Lorg/eclipse/swt/graphics/Resource;" 'jm_dispose_1)
 
 

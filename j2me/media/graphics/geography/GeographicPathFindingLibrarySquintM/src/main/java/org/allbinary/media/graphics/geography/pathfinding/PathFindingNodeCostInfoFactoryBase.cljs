@@ -42,13 +42,13 @@
 
     
 (defn jm_create_5 [this p_geographicMapInterface p_comingFromGeographicMapCellPosition p_geographicMapCellPosition p_costFromStart p_costToEnd]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_comingFromGeographicMapCellPosition (volatile! p_comingFromGeographicMapCellPosition) l_geographicMapCellPosition (volatile! p_geographicMapCellPosition) l_costFromStart (volatile! p_costFromStart) l_costToEnd (volatile! p_costToEnd)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_comingFromGeographicMapCellPosition p_comingFromGeographicMapCellPosition l_geographicMapCellPosition p_geographicMapCellPosition l_costFromStart p_costFromStart l_costToEnd p_costToEnd]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'PathFindingNodeCostInfoFactoryBase :jm_create_5 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;JJ" 'jm_create_5)
 
     
 (defn jm_getTotalCost_3 [this p_geographicMapInterface p_comingFromGeographicMapCellPosition p_geographicMapCellPosition]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_comingFromGeographicMapCellPosition (volatile! p_comingFromGeographicMapCellPosition) l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_comingFromGeographicMapCellPosition p_comingFromGeographicMapCellPosition l_geographicMapCellPosition p_geographicMapCellPosition]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'PathFindingNodeCostInfoFactoryBase :jm_getTotalCost_3 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getTotalCost_3)
 

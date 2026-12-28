@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_midlet]
-  (let [ l_midlet (volatile! p_midlet)]
+  (let [ l_midlet p_midlet]
     (Processor/jinit_0 this) (jinitfields this)
-        (JR/fset this :midlet @l_midlet))
+        (JR/fset this :midlet l_midlet))
   this)
 
 (defn jnew_1 [p_midlet ]

@@ -41,10 +41,10 @@
 
     
 (defn jm_getInstance_1 [p_request]
-  (let [this nil l_request (volatile! p_request) l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_request p_request l_logUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (try (do
-            (JR/jreturn (Payment/jnew_1 @l_request)))
+            (JR/jreturn (Payment/jnew_1 l_request)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

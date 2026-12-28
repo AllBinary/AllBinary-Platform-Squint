@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_1 [this p_geographicMapInterface]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface)]
-        (BasicGeographicMapCellPositionFactory/jnew_1 @l_geographicMapInterface)))
+  (let [ l_geographicMapInterface p_geographicMapInterface]
+        (BasicGeographicMapCellPositionFactory/jnew_1 l_geographicMapInterface)))
 (JR/signature 'GeographicMapCellPositionBaseFactory :jm_getInstance_1 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_getInstance_1)
 
 

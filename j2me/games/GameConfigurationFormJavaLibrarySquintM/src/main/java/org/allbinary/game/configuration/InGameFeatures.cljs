@@ -48,12 +48,12 @@
             (vreset! l_inGameExclusiveOrientationSensorVectorCanBeNull (JR/invoke (JR/invoke @l_inGameFeatureChoiceGroups :jm_get_0) :jm_get_1 (JR/fget @l_orientationData :ORIENTATION_SENSOR_INPUT)))
             (if (nil? @l_inGameExclusiveOrientationSensorVectorCanBeNull)
                 (do
-                (JR/invoke this :jm_addToInGameMenu_0))
+                (InGameFeatures/jm_addToInGameMenu_0 this))
                 (do
                 (vreset! l_inGameExclusiveOrientationSensorVector @l_inGameExclusiveOrientationSensorVectorCanBeNull)
                 (if (== (JR/invoke @l_inGameExclusiveOrientationSensorVector :jm_size_0) 0)
                     (do
-                    (JR/invoke this :jm_addToInGameMenu_0)))))))
+                    (InGameFeatures/jm_addToInGameMenu_0 this)))))))
         (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
         (if (or (or (JR/invoke @l_features :jm_isFeature_1 (JR/fget (JR/scall 'TouchFeatureFactory :jm_getInstance_0) :SHOW_SCREEN_BUTTONS)) (JR/invoke @l_features :jm_isFeature_1 (JR/fget (JR/scall 'TouchFeatureFactory :jm_getInstance_0) :AUTO_HIDE_SHOW_SCREEN_BUTTONS))) (JR/invoke @l_features :jm_isFeature_1 (JR/fget (JR/scall 'TouchFeatureFactory :jm_getInstance_0) :HIDE_SCREEN_BUTTONS)))
             (do

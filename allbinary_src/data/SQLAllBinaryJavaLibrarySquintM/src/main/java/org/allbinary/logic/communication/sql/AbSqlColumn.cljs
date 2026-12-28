@@ -43,8 +43,8 @@
 
     
 (defn jinit_1 [this p_databaseConnectionInfoInterface]
-  (let [ l_databaseConnectionInfoInterface (volatile! p_databaseConnectionInfoInterface)]
-        (AbSqlTable/jinit_1 this @l_databaseConnectionInfoInterface) (jinitfields this))
+  (let [ l_databaseConnectionInfoInterface p_databaseConnectionInfoInterface]
+        (AbSqlTable/jinit_1 this l_databaseConnectionInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_databaseConnectionInfoInterface ]
@@ -52,23 +52,23 @@
 
     
 (defn jm_getLargestIntegerInColumnWhere_3 [this p_columnName p_key p_value]
-  (let [ l_columnName (volatile! p_columnName) l_key (volatile! p_key) l_value (volatile! p_value) l_stringBuffer (volatile! nil) l_sqlStatement (volatile! nil) l_largest (volatile! nil) l_rset (volatile! nil) l_intValue (volatile! nil) l_largestAsString (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_columnName p_columnName l_key p_key l_value p_value l_stringBuffer (volatile! nil) l_sqlStatement (volatile! nil) l_largest (volatile! nil) l_rset (volatile! nil) l_intValue (volatile! nil) l_largestAsString (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :SELECT))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_columnName)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_columnName)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :FROM))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getTableName_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :WHERE))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_key)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_key)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :EQUAL_QUOTE))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_value)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_value)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :CLOSE_QUOTE))
         (vreset! l_sqlStatement (JR/to-string-of @l_stringBuffer))
         (try (do
             (vreset! l_largest 0)
             (vreset! l_rset (JR/invoke this :jm_executeSQLStatement_1 @l_sqlStatement))
             (JR/jwhile false false (JR/invoke @l_rset :jm_next_0)
-                (vreset! l_intValue (JR/invoke @l_rset :jm_getInt_1 @l_columnName))
+                (vreset! l_intValue (JR/invoke @l_rset :jm_getInt_1 l_columnName))
                 (if (> @l_intValue @l_largest)
                     (do
                     (vreset! l_largest @l_intValue))))
@@ -92,18 +92,18 @@
 
     
 (defn jm_getColumn_1 [this p_columnName]
-  (let [ l_columnName (volatile! p_columnName) l_column (volatile! nil) l_stringBuffer (volatile! nil) l_sqlStatement (volatile! nil) l_rset (volatile! nil) l_field (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_columnName p_columnName l_column (volatile! nil) l_stringBuffer (volatile! nil) l_sqlStatement (volatile! nil) l_rset (volatile! nil) l_field (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_column (BasicArrayListD/jnew_0))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :SELECT))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_columnName)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_columnName)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :FROM))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getTableName_0))
         (vreset! l_sqlStatement (JR/to-string-of @l_stringBuffer))
         (try (do
             (vreset! l_rset (JR/invoke this :jm_executeSQLStatement_1 @l_sqlStatement))
             (JR/jwhile false false (JR/invoke @l_rset :jm_next_0)
-                (vreset! l_field (JR/to-string-of (JR/invoke @l_rset :jm_getObject_1 @l_columnName)))
+                (vreset! l_field (JR/to-string-of (JR/invoke @l_rset :jm_getObject_1 l_columnName)))
                 (JR/invoke @l_column :jm_add_1 @l_field))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
@@ -124,16 +124,16 @@
 
     
 (defn jm_getColumnWhere_3 [this p_columnName p_key p_value]
-  (let [ l_columnName (volatile! p_columnName) l_key (volatile! p_key) l_value (volatile! p_value) l_stringBuffer (volatile! nil) l_sqlStatement (volatile! nil) l_column (volatile! nil) l_rset (volatile! nil) l_field (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_columnName p_columnName l_key p_key l_value p_value l_stringBuffer (volatile! nil) l_sqlStatement (volatile! nil) l_column (volatile! nil) l_rset (volatile! nil) l_field (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :SELECT))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_columnName)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_columnName)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :FROM))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getTableName_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :WHERE))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_key)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_key)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :EQUAL_QUOTE))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_value)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_value)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :sqlStrings) :CLOSE_QUOTE))
         (vreset! l_sqlStatement (JR/to-string-of @l_stringBuffer))
         (vreset! l_column (BasicArrayListD/jnew_0))
@@ -142,7 +142,7 @@
         (try (do
             (vreset! l_rset (JR/invoke this :jm_executeSQLStatement_1 @l_sqlStatement))
             (JR/jwhile false false (JR/invoke @l_rset :jm_next_0)
-                (vreset! l_field (JR/to-string-of (JR/invoke @l_rset :jm_getObject_1 @l_columnName)))
+                (vreset! l_field (JR/to-string-of (JR/invoke @l_rset :jm_getObject_1 l_columnName)))
                 (JR/invoke @l_column :jm_add_1 @l_field))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do

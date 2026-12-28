@@ -34,12 +34,12 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (ModifyTable/jinit_0 this) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGS))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
-        (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0)))
+        (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0)))
   this)
 
 (defn jnew_2 [p_hashMap p_pageContext ]

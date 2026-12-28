@@ -42,16 +42,16 @@
 
     
 (defn jinit_2 [this p_userName p_request]
-  (let [ l_userName (volatile! p_userName) l_request (volatile! p_request) l_quoteRequestData (volatile! nil)]
+  (let [ l_userName p_userName l_request p_request l_quoteRequestData (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_quoteRequestData (JR/scall 'QuoteRequestData :jm_getInstance_0))
         (JR/fset this :id (JR/invoke (QuoteRequestIdGenerator/jnew_0) :jm_getNext_0))
-        (JR/invoke this :jm_setUserName_1 @l_userName)
-        (JR/invoke this :jm_setProjectInfo_1 (JR/invoke @l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :PROJECT_INFO)))
-        (JR/invoke this :jm_setUserComments_1 (JR/invoke @l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :CUSTOMER_COMMENTS)))
-        (JR/invoke this :jm_setBudget_1 (JR/invoke @l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :BUDGET)))
-        (JR/invoke this :jm_setTimeFrame_1 (JR/invoke @l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :TIMEFRAME)))
-        (JR/invoke this :jm_setComments_1 (JR/invoke @l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :COMMENTS)))
+        (JR/invoke this :jm_setUserName_1 l_userName)
+        (JR/invoke this :jm_setProjectInfo_1 (JR/invoke l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :PROJECT_INFO)))
+        (JR/invoke this :jm_setUserComments_1 (JR/invoke l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :CUSTOMER_COMMENTS)))
+        (JR/invoke this :jm_setBudget_1 (JR/invoke l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :BUDGET)))
+        (JR/invoke this :jm_setTimeFrame_1 (JR/invoke l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :TIMEFRAME)))
+        (JR/invoke this :jm_setComments_1 (JR/invoke l_request :jm_getParameter_1 (JR/fget @l_quoteRequestData :COMMENTS)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPER))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Created with: ") (JR/s (JR/invoke this :jm_toHashMap_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))))
@@ -62,16 +62,16 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_quoteRequestData (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_quoteRequestData (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_quoteRequestData (JR/scall 'QuoteRequestData :jm_getInstance_0))
-        (JR/fset this :id (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :ID)))
-        (JR/invoke this :jm_setUserName_1 (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'UserData "USERNAME")))
-        (JR/invoke this :jm_setProjectInfo_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :PROJECT_INFO)))
-        (JR/invoke this :jm_setUserComments_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :CUSTOMER_COMMENTS)))
-        (JR/invoke this :jm_setBudget_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :BUDGET)))
-        (JR/invoke this :jm_setTimeFrame_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :TIMEFRAME)))
-        (JR/invoke this :jm_setComments_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :COMMENTS)))
+        (JR/fset this :id (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :ID)))
+        (JR/invoke this :jm_setUserName_1 (JR/invoke l_hashMap :jm_get_1 (JR/sget 'UserData "USERNAME")))
+        (JR/invoke this :jm_setProjectInfo_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :PROJECT_INFO)))
+        (JR/invoke this :jm_setUserComments_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :CUSTOMER_COMMENTS)))
+        (JR/invoke this :jm_setBudget_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :BUDGET)))
+        (JR/invoke this :jm_setTimeFrame_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :TIMEFRAME)))
+        (JR/invoke this :jm_setComments_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_quoteRequestData :COMMENTS)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPER))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Created with: ") (JR/s (JR/invoke this :jm_toHashMap_0))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))))
@@ -177,38 +177,38 @@
 
     
 (defn jm_setUserName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :userName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :userName l_value)))
 (JR/signature 'QuoteRequest :jm_setUserName_1 "Ljava/lang/String;" 'jm_setUserName_1)
 
     
 (defn jm_setProjectInfo_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :projectInfo @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :projectInfo l_value)))
 (JR/signature 'QuoteRequest :jm_setProjectInfo_1 "Ljava/lang/String;" 'jm_setProjectInfo_1)
 
     
 (defn jm_setUserComments_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :userComments @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :userComments l_value)))
 (JR/signature 'QuoteRequest :jm_setUserComments_1 "Ljava/lang/String;" 'jm_setUserComments_1)
 
     
 (defn jm_setBudget_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :budget @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :budget l_value)))
 (JR/signature 'QuoteRequest :jm_setBudget_1 "Ljava/lang/String;" 'jm_setBudget_1)
 
     
 (defn jm_setTimeFrame_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :timeFrame @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :timeFrame l_value)))
 (JR/signature 'QuoteRequest :jm_setTimeFrame_1 "Ljava/lang/String;" 'jm_setTimeFrame_1)
 
     
 (defn jm_setComments_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_stringUtil (volatile! nil)]
-        (JR/fset this :comments @l_value)
+  (let [ l_value p_value l_stringUtil (volatile! nil)]
+        (JR/fset this :comments l_value)
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (if (nil? (JR/fget this :comments))
             (do

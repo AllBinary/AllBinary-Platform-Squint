@@ -46,7 +46,7 @@
 (defn jinit_0 [this]
   (let []
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0))
+        (PropertiesJPanel/jm_initComponents_0 this))
   this)
 
 (defn jnew_0 []
@@ -54,8 +54,8 @@
 
     
 (defn jm_set_1 [this p_panel]
-  (let [ l_panel (volatile! p_panel)]
-        (JR/invoke (JR/fget this :workAreaPropertiesJPanel) :jm_add_1 @l_panel)
+  (let [ l_panel p_panel]
+        (JR/invoke (JR/fget this :workAreaPropertiesJPanel) :jm_add_1 l_panel)
         (JR/invoke this :jm_repaint_0)))
 (JR/signature 'PropertiesJPanel :jm_set_1 "Ljavax/swing/JPanel;" 'jm_set_1)
 

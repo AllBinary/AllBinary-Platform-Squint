@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_downloadableItem]
-  (let [ l_downloadableItem (volatile! p_downloadableItem)]
+  (let [ l_downloadableItem p_downloadableItem]
     (Validation/jinit_0 this) (jinitfields this)
-        (JR/fset this :downloadableItem @l_downloadableItem))
+        (JR/fset this :downloadableItem l_downloadableItem))
   this)
 
 (defn jnew_1 [p_downloadableItem ]
@@ -182,7 +182,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'DownloadableItemValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

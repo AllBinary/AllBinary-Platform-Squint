@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_collidable]
-  (let [ l_collidable (volatile! p_collidable)]
-        (CollidableRTSBehavior/jinit_1 this @l_collidable) (jinitfields this))
+  (let [ l_collidable p_collidable]
+        (CollidableRTSBehavior/jinit_1 this l_collidable) (jinitfields this))
   this)
 
 (defn jnew_1 [p_collidable ]
@@ -40,25 +40,25 @@
 
     
 (defn jm_isCollision_2 [this p_ownerLayer p_collisionLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collisionLayer (volatile! p_collisionLayer)]
+  (let [ l_ownerLayer p_ownerLayer l_collisionLayer p_collisionLayer]
         false))
 (JR/signature 'CollidableWaypointBehavior :jm_isCollision_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_isCollision_2)
 
     
 (defn jm_collide_2 [this p_ownerLayer p_collisionLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collisionLayer (volatile! p_collisionLayer)]
+  (let [ l_ownerLayer p_ownerLayer l_collisionLayer p_collisionLayer]
         nil))
 (JR/signature 'CollidableWaypointBehavior :jm_collide_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_collide_2)
 
     
 (defn jm_isCollisionInterface_2 [this p_ownerLayer p_collidableInterface]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterface (volatile! p_collidableInterface)]
+  (let [ l_ownerLayer p_ownerLayer l_collidableInterface p_collidableInterface]
         false))
 (JR/signature 'CollidableWaypointBehavior :jm_isCollisionInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_isCollisionInterface_2)
 
     
 (defn jm_collideInterface_2 [this p_ownerLayer p_collidableInterface]
-  (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterface (volatile! p_collidableInterface)]
+  (let [ l_ownerLayer p_ownerLayer l_collidableInterface p_collidableInterface]
         nil))
 (JR/signature 'CollidableWaypointBehavior :jm_collideInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_collideInterface_2)
 

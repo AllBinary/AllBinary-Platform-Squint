@@ -33,15 +33,15 @@
 
     
 (defn jinit_3 [this p_databaseHashMap p_propertiesHashMap p_pageContext]
-  (let [ l_databaseHashMap (volatile! p_databaseHashMap) l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_stringBuffer (volatile! nil)]
-        (TransformInfoHttp/jinit_3 this @l_databaseHashMap @l_propertiesHashMap @l_pageContext) (jinitfields this)
+  (let [ l_databaseHashMap p_databaseHashMap l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_stringBuffer (volatile! nil)]
+        (TransformInfoHttp/jinit_3 this l_databaseHashMap l_propertiesHashMap l_pageContext) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "Database HashMap: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_databaseHashMap))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_databaseHashMap))
             (JR/invoke @l_stringBuffer :jm_append_1 "\nProperties HashMap: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_propertiesHashMap))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_propertiesHashMap))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
         (JR/invoke this :jm_setStoreName_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
   this)
@@ -51,11 +51,11 @@
 
     
 (defn jinit_2 [this p_propertiesHashMap p_pageContext]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext)]
-        (TransformInfoHttp/jinit_2 this @l_propertiesHashMap @l_pageContext) (jinitfields this)
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext]
+        (TransformInfoHttp/jinit_2 this l_propertiesHashMap l_pageContext) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of @l_propertiesHashMap))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties HashMap: ") (JR/s (JR/to-string-of l_propertiesHashMap))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
         (JR/invoke this :jm_setStoreName_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
   this)
 
@@ -76,17 +76,17 @@
     
 (defn jm_getTemplateFilePath_0 [this]
   (let []
-        (AbPath/jnew_2 (JR/invoke this :jm_getPath_0) (JR/invoke this :jm_getTemplateFile_0))))
+        (AbPath/jnew_2 (TransformInfoHttpContext/jm_getPath_0 this) (JR/invoke this :jm_getTemplateFile_0))))
 
     
 (defn jm_getObjectConfigFilePath_0 [this]
   (let []
-        (AbPath/jnew_2 (JR/invoke this :jm_getPath_0) (JR/invoke this :jm_getObjectConfigFile_0))))
+        (AbPath/jnew_2 (TransformInfoHttpContext/jm_getPath_0 this) (JR/invoke this :jm_getObjectConfigFile_0))))
 
     
 (defn jm_getDataFilePath_0 [this]
   (let []
-        (AbPath/jnew_2 (JR/invoke this :jm_getPath_0) (JR/invoke this :jm_getDataFile_0))))
+        (AbPath/jnew_2 (TransformInfoHttpContext/jm_getPath_0 this) (JR/invoke this :jm_getDataFile_0))))
 
 
 

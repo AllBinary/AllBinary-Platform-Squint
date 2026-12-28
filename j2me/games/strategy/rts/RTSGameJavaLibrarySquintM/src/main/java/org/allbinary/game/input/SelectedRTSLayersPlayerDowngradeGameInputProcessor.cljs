@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_selectedRTSLayersPlayerGameInput]
-  (let [ l_selectedRTSLayersPlayerGameInput (volatile! p_selectedRTSLayersPlayerGameInput)]
-        (SelectedRTSLayersPlayerGameInputProcessor/jinit_1 this @l_selectedRTSLayersPlayerGameInput) (jinitfields this))
+  (let [ l_selectedRTSLayersPlayerGameInput p_selectedRTSLayersPlayerGameInput]
+        (SelectedRTSLayersPlayerGameInputProcessor/jinit_1 this l_selectedRTSLayersPlayerGameInput) (jinitfields this))
   this)
 
 (defn jnew_1 [p_selectedRTSLayersPlayerGameInput ]
@@ -40,7 +40,7 @@
 
     
 (defn jm_processEvent_2 [this p_allbinaryLayerManager p_gameKeyEvent]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_gameKeyEvent p_gameKeyEvent]
         (JR/invoke (JR/fget this :selectedRTSLayersPlayerGameInput) :jm_downgrade_0)))
 (JR/signature 'SelectedRTSLayersPlayerDowngradeGameInputProcessor :jm_processEvent_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_processEvent_2)
 

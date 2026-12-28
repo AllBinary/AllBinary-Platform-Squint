@@ -37,9 +37,9 @@
 
     
 (defn jinit_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (PacePatrolAI/jinit_3 this @l_hashtable @l_ownerLayerInterface @l_gameInput) (jinitfields this)
-        (JR/invoke (JR/scall 'TerrainEventHandler :jm_getInstance_1 @l_ownerLayerInterface) :jm_addListener_1 (JR/fget this :terrainEventListener))
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (PacePatrolAI/jinit_3 this l_hashtable l_ownerLayerInterface l_gameInput) (jinitfields this)
+        (JR/invoke (JR/scall 'TerrainEventHandler :jm_getInstance_1 l_ownerLayerInterface) :jm_addListener_1 (JR/fget this :terrainEventListener))
         (JR/invoke (JR/fget this :terrainEventListener) :jm_onTerrainEvent_1 (JR/invoke (JR/scall 'TerrainEventCircularStaticPool :jm_getInstance_0) :jm_getNext_1 (JR/fget this :CLIFF))))
   this)
 
@@ -50,7 +50,7 @@
 (defn jm_update_0 [this]
   (let []
         (JR/invoke-super 'PacePatrolAI this :jm_update_0)
-        (JR/invoke this :jm_changeDirectionIfCliffReached_0)))
+        (TerrainPatrolAI/jm_changeDirectionIfCliffReached_0 this)))
 
     
 (defn jm_changeDirectionIfCliffReached_0 [this]

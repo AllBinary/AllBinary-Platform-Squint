@@ -41,73 +41,73 @@
 
     
 (defn jm_getMultimedia_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getMultimedia_1 "I" 'jm_getMultimedia_1)
 
     
 (defn jm_getBridge_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getBridge_1 "I" 'jm_getBridge_1)
 
     
 (defn jm_getCpu_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getCpu_1 "I" 'jm_getCpu_1)
 
     
 (defn jm_getEthernet_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getEthernet_1 "I" 'jm_getEthernet_1)
 
     
 (defn jm_getFireWire_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getFireWire_1 "I" 'jm_getFireWire_1)
 
     
 (defn jm_getHardDriveController_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getHardDriveController_1 "I" 'jm_getHardDriveController_1)
 
     
 (defn jm_getHardDrive_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getHardDrive_1 "I" 'jm_getHardDrive_1)
 
     
 (defn jm_getMachineAccessControlAddress_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getMachineAccessControlAddress_1 "I" 'jm_getMachineAccessControlAddress_1)
 
     
 (defn jm_getMonitor_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getMonitor_1 "I" 'jm_getMonitor_1)
 
     
 (defn jm_getUsb_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getUsb_1 "I" 'jm_getUsb_1)
 
     
 (defn jm_getVideo_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getVideo_1 "I" 'jm_getVideo_1)
 
     
 (defn jm_getComponent_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'LinuxHardware :jm_getComponent_1 "I" 'jm_getComponent_1)
 
@@ -118,19 +118,19 @@
 
     
 (defn jm_compareTo_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         true))
 (JR/signature 'LinuxHardware :jm_compareTo_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_compareTo_1)
 
     
 (defn jm_difference_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         (JR/fget (JR/scall 'StdUtil :jm_getInstance_0) :NULL_TABLE)))
 (JR/signature 'LinuxHardware :jm_difference_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_difference_1)
 
     
 (defn jm_isNextHardware_1 [this p_nextLine]
-  (let [ l_nextLine (volatile! p_nextLine)]
+  (let [ l_nextLine p_nextLine]
         false))
 (JR/signature 'LinuxHardware :jm_isNextHardware_1 "Ljava/lang/String;" 'jm_isNextHardware_1)
 

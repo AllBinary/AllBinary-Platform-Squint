@@ -43,8 +43,8 @@
 
     
 (defn jinit_3 [this p_poolName p_numThreads p_priority]
-  (let [ l_poolName (volatile! p_poolName) l_numThreads (volatile! p_numThreads) l_priority (volatile! p_priority)]
-        (ThreadPool/jinit_3 this @l_poolName @l_numThreads @l_priority) (jinitfields this))
+  (let [ l_poolName p_poolName l_numThreads p_numThreads l_priority p_priority]
+        (ThreadPool/jinit_3 this l_poolName l_numThreads l_priority) (jinitfields this))
   this)
 
 (defn jnew_3 [p_poolName p_numThreads p_priority ]
@@ -52,19 +52,20 @@
 
     
 (defn jm_runTask_1 [this p_task]
-  (JR/locking this (let [ l_task (volatile! p_task)]
-        (JR/invoke-super 'ThreadPool this :jm_runTask_1 @l_task))))
+  (let [ l_task p_task]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke-super 'ThreadPool this :jm_runTask_1 l_task))))
 (JR/signature 'ImageThreadPool :jm_runTask_1 "Ljava/lang/Runnable;" 'jm_runTask_1)
 
     
 (defn jm_startTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
+  (let [ l_task p_task]
         nil))
 (JR/signature 'ImageThreadPool :jm_startTask_1 "Ljava/lang/Runnable;" 'jm_startTask_1)
 
     
 (defn jm_completedTask_1 [this p_task]
-  (let [ l_task (volatile! p_task)]
+  (let [ l_task p_task]
         nil))
 (JR/signature 'ImageThreadPool :jm_completedTask_1 "Ljava/lang/Runnable;" 'jm_completedTask_1)
 

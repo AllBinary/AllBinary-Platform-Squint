@@ -63,8 +63,8 @@
 
     
 (defn jm_setTiledLayer_1 [p_tiledLayer]
-  (let [this nil l_tiledLayer (volatile! p_tiledLayer)]
-        (StaticTileLayerIntoPositionViewPosition/jstatic_set_tiledLayer @l_tiledLayer)))
+  (let [this nil l_tiledLayer p_tiledLayer]
+        (StaticTileLayerIntoPositionViewPosition/jstatic_set_tiledLayer l_tiledLayer)))
 
 
 

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_gameCanvas]
-  (let [ l_gameCanvas (volatile! p_gameCanvas)]
+  (let [ l_gameCanvas p_gameCanvas]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :gameCanvas @l_gameCanvas))
+        (JR/fset this :gameCanvas l_gameCanvas))
   this)
 
 (defn jnew_1 [p_gameCanvas ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :gameCanvas) :jm_paintGameOver_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :gameCanvas) :jm_paintGameOver_1 l_graphics)))
 (JR/signature 'EndGamePaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

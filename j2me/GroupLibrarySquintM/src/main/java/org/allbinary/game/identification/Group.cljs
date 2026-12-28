@@ -36,10 +36,10 @@
 
     
 (defn jinit_2 [this p_teamName p_teamId]
-  (let [ l_teamName (volatile! p_teamName) l_teamId (volatile! p_teamId)]
+  (let [ l_teamName p_teamName l_teamId p_teamId]
     nil (jinitfields this)
-        (JR/fset this :teamId @l_teamId)
-        (JR/invoke this :jm_setName_1 @l_teamName))
+        (JR/fset this :teamId l_teamId)
+        (JR/invoke this :jm_setName_1 l_teamName))
   this)
 
 (defn jnew_2 [p_teamName p_teamId ]
@@ -52,8 +52,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name) l_groupCommonFactory (volatile! nil) l_stringBuffer (volatile! nil)]
-        (JR/fset this :name @l_name)
+  (let [ l_name p_name l_groupCommonFactory (volatile! nil) l_stringBuffer (volatile! nil)]
+        (JR/fset this :name l_name)
         (vreset! l_groupCommonFactory (JR/scall 'GroupCommonFactory :jm_getInstance_0))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_groupCommonFactory :GROUP_NAME_LABEL))

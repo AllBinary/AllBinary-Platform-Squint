@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
+  (let [ l_rectangle p_rectangle]
     nil (jinitfields this)
-        (JR/fset this :rectangle @l_rectangle))
+        (JR/fset this :rectangle l_rectangle))
   this)
 
 (defn jnew_1 [p_rectangle ]

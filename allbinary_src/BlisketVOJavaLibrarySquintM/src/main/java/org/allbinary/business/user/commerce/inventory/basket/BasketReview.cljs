@@ -48,8 +48,8 @@
 
     
 (defn jm_addItem_1 [this p_item]
-  (let [ l_item (volatile! p_item)]
-        (JR/invoke (JR/fget this :items) :jm_add_1 @l_item)))
+  (let [ l_item p_item]
+        (JR/invoke (JR/fget this :items) :jm_add_1 l_item)))
 (JR/signature 'BasketReview :jm_addItem_1 "Lorg/allbinary/business/user/commerce/inventory/item/Item;" 'jm_addItem_1)
 
     
@@ -59,28 +59,28 @@
 
     
 (defn jm_removeItem_1 [this p_id]
-  (let [ l_id (volatile! p_id) l_itemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil)]
+  (let [ l_id p_id l_itemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil)]
         (vreset! l_itemArray (JR/invoke (JR/fget this :items) :jm_toArray_0))
         (vreset! l_size (JR/alen @l_itemArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_item (JR/aget* @l_itemArray @l_index))
-            (if (== (JR/invoke (JR/invoke @l_item :jm_getId_0) :jm_compareTo_1 @l_id) 0)
+            (if (== (JR/invoke (JR/invoke @l_item :jm_getId_0) :jm_compareTo_1 l_id) 0)
                 (do
                 (JR/invoke (JR/fget this :items) :jm_remove_1 @l_item)))))))
 (JR/signature 'BasketReview :jm_removeItem_1 "Ljava/lang/String;" 'jm_removeItem_1)
 
     
 (defn jm_adjustItem_2 [this p_id p_num]
-  (let [ l_id (volatile! p_id) l_num (volatile! p_num) l_itemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil)]
+  (let [ l_id p_id l_num p_num l_itemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil)]
         (vreset! l_itemArray (JR/invoke (JR/fget this :items) :jm_toArray_0))
         (vreset! l_size (JR/alen @l_itemArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_item (JR/aget* @l_itemArray @l_index))
-            (if (== (JR/invoke (JR/invoke @l_item :jm_getId_0) :jm_compareTo_1 @l_id) 0)
+            (if (== (JR/invoke (JR/invoke @l_item :jm_getId_0) :jm_compareTo_1 l_id) 0)
                 (do
-                (JR/invoke @l_item :jm_setNumber_1 @l_num)))))))
+                (JR/invoke @l_item :jm_setNumber_1 l_num)))))))
 (JR/signature 'BasketReview :jm_adjustItem_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_adjustItem_2)
 
     
@@ -114,13 +114,13 @@
 
     
 (defn jm_getNumberOf_1 [this p_id]
-  (let [ l_id (volatile! p_id) l_itemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil)](JR/method
+  (let [ l_id p_id l_itemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil)](JR/method
         (vreset! l_itemArray (JR/invoke (JR/fget this :items) :jm_toArray_0))
         (vreset! l_size (JR/alen @l_itemArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_item (JR/aget* @l_itemArray @l_index))
-            (if (== (JR/invoke (JR/invoke @l_item :jm_getId_0) :jm_compareTo_1 @l_id) 0)
+            (if (== (JR/invoke (JR/invoke @l_item :jm_getId_0) :jm_compareTo_1 l_id) 0)
                 (do
                 (JR/jreturn (long (JR/invoke @l_item :jm_getNumber_0)))))))
         (long 0))))
@@ -128,14 +128,14 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_itemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'BasketData "BASKET")))
+  (let [ l_document p_document l_node (volatile! nil) l_itemArray (volatile! nil) l_size (volatile! nil) l_item (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'BasketData "BASKET")))
         (vreset! l_itemArray (JR/invoke (JR/fget this :items) :jm_toArray_0))
         (vreset! l_size (JR/alen @l_itemArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_item (JR/aget* @l_itemArray @l_index))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke (ItemView/jnew_2 @l_item (BasicArrayListD/jnew_0)) :jm_toXmlNode_1 @l_document))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke (ItemView/jnew_2 @l_item (BasicArrayListD/jnew_0)) :jm_toXmlNode_1 l_document))))
         @l_node))
 (JR/signature 'BasketReview :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

@@ -67,10 +67,10 @@
 
     
 (defn jinit_1 [this p_imageProcessorInput]
-  (let [ l_imageProcessorInput (volatile! p_imageProcessorInput)]
+  (let [ l_imageProcessorInput p_imageProcessorInput]
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0)
-        (JR/invoke this :jm_setImageProcessorInput_1 @l_imageProcessorInput))
+        (ImageUnifierJPanel/jm_initComponents_0 this)
+        (JR/invoke this :jm_setImageProcessorInput_1 l_imageProcessorInput))
   this)
 
 (defn jnew_1 [p_imageProcessorInput ]
@@ -95,7 +95,7 @@
                 (JR/aset* (JR/fget this :icon) @l_index (ImageIconUnique/jnew_2 @l_iconBufferedImage @l_index))
                 (JR/invoke @l_defaultListModel :jm_addElement_1 (JR/aget* (JR/fget this :icon) @l_index))))
             (JR/invoke (JR/fget this :imageJList) :jm_setModel_1 @l_defaultListModel)
-            (JR/invoke this :jm_updateOnPropertiesChange_0))
+            (ImageUnifierJPanel/jm_updateOnPropertiesChange_0 this))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :INIT) @l_e)) :else (throw jt)))))))
@@ -124,7 +124,7 @@
                 (if (JR/fget this :isImageFillIn)
                     (do
                     (JR/invoke (JR/fget this :fudgeItJButton) :jm_setEnabled_1 true)))))
-            (JR/invoke this :jm_updateImage_1 @l_tempBufferedImageArray))
+            (ImageUnifierJPanel/jm_updateImage_1 this @l_tempBufferedImageArray))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "updateImage" @l_e)) :else (throw jt)))))))
@@ -143,15 +143,15 @@
             (vreset! l_totalImages (* (JR/invoke (JR/fget this :imageUnifierProperties) :jm_getRows_0) (JR/invoke (JR/fget this :imageUnifierProperties) :jm_getColumns_0)))
             (vreset! l_averageRatio (JR/invoke (JR/fget this :imagesRatioUtil) :jm_getAverage_2 @l_tempBufferedImageArray @l_totalImages))
             (vreset! l_fudgedBufferedImageArray (JR/invoke (JR/fget this :imagesRatioUtil) :jm_fudge_3 @l_tempBufferedImageArray @l_totalImages @l_averageRatio))
-            (JR/invoke this :jm_updateImage_1 @l_fudgedBufferedImageArray))
+            (ImageUnifierJPanel/jm_updateImage_1 this @l_fudgedBufferedImageArray))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "updateImageWithFudgedImages" @l_e)) :else (throw jt)))))))
 
     
 (defn jm_updateImage_1 [this p_tempBufferedImageArray]
-  (let [ l_tempBufferedImageArray (volatile! p_tempBufferedImageArray) l_image (volatile! nil) l_label (volatile! nil)]
-        (JR/fset this :result (JR/invoke (JR/scall 'ImageUnifierUtil :jm_getInstance_0) :jm_getImage_2 @l_tempBufferedImageArray (JR/fget this :imageUnifierProperties)))
+  (let [ l_tempBufferedImageArray p_tempBufferedImageArray l_image (volatile! nil) l_label (volatile! nil)]
+        (JR/fset this :result (JR/invoke (JR/scall 'ImageUnifierUtil :jm_getInstance_0) :jm_getImage_2 l_tempBufferedImageArray (JR/fget this :imageUnifierProperties)))
         (vreset! l_image (JR/jvm-new javax.swing.ImageIcon (JR/fget this :result)))
         (vreset! l_label (JR/jvm-new javax.swing.JLabel @l_image))
         (JR/invoke (JR/invoke (JR/fget this :jScrollPane2) :jm_getViewport_0) :jm_add_1 @l_label)
@@ -174,7 +174,7 @@
                 (do
                 (vreset! l_cellRatioString (JR/invoke @l_cellRatioString :jm_substring_2 0 4))))
             (JR/invoke (JR/fget this :cellRatioJTextField) :jm_setText_1 @l_cellRatioString)
-            (JR/invoke this :jm_updateImage_0)))))
+            (ImageUnifierJPanel/jm_updateImage_0 this)))))
 
     
 (defn jm_initComponents_0 [this]
@@ -207,61 +207,61 @@
         (JR/invoke (JR/fget this :imageJList) :jm_setMinimumSize_1 (JR/jvm-new java.awt.Dimension 50 0))
         (JR/invoke (JR/fget this :jScrollPane1) :jm_setViewportView_1 (JR/fget this :imageJList))
         (JR/invoke (JR/fget this :jButton1) :jm_setText_1 "Save")
-        (JR/invoke (JR/fget this :jButton1) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_jButton1ActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :jButton1) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_jButton1ActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :upJButton) :jm_setText_1 "Up")
-        (JR/invoke (JR/fget this :upJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_upJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :upJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_upJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :downJButton) :jm_setText_1 "Down")
-        (JR/invoke (JR/fget this :downJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_downJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :downJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_downJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :fudgeItJButton) :jm_setText_1 "Fudge It!")
-        (JR/invoke (JR/fget this :fudgeItJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_fudgeItJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :fudgeItJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_fudgeItJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel2) :jm_setText_1 "Columns:")
         (JR/invoke (JR/fget this :columnsJTextField) :jm_setText_1 (JR/fget @l_commonPhoneStrings :TWO))
-        (JR/invoke (JR/fget this :columnsJTextField) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_columnsJTextFieldActionPerformed_1 @l_evt)))} [])))
-        (JR/invoke (JR/fget this :columnsJTextField) :jm_addPropertyChangeListener_1 (let [] (JR/anon java.beans.PropertyChangeListener this {
-            :jm_propertyChange_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_columnsJTextFieldPropertyChange_1 @l_evt)))} [])))
-        (JR/invoke (JR/fget this :columnsJTextField) :jm_addKeyListener_1 (let [] (JR/anon java.awt.event.KeyAdapter this {
-            :jm_keyPressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_columnsJTextFieldKeyPressed_1 @l_evt)))
-            :jm_keyTyped_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_columnsJTextFieldKeyTyped_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :columnsJTextField) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_columnsJTextFieldActionPerformed_1 l_evt)))} [])] jthis))
+        (JR/invoke (JR/fget this :columnsJTextField) :jm_addPropertyChangeListener_1 (let [ jthis (JR/anon java.beans.PropertyChangeListener this {
+            :jm_propertyChange_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_columnsJTextFieldPropertyChange_1 l_evt)))} [])] jthis))
+        (JR/invoke (JR/fget this :columnsJTextField) :jm_addKeyListener_1 (let [ jthis (JR/anon java.awt.event.KeyAdapter this {
+            :jm_keyPressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_columnsJTextFieldKeyPressed_1 l_evt)))
+            :jm_keyTyped_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_columnsJTextFieldKeyTyped_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel1) :jm_setText_1 "Rows:")
         (JR/invoke (JR/fget this :rowsJTextField) :jm_setText_1 (JR/fget @l_commonPhoneStrings :TWO))
-        (JR/invoke (JR/fget this :rowsJTextField) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_rowsJTextFieldActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :rowsJTextField) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_rowsJTextFieldActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel3) :jm_setText_1 "Cell Width:")
         (JR/invoke (JR/fget this :cellWidthJTextField) :jm_setText_1 "200")
-        (JR/invoke (JR/fget this :cellWidthJTextField) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_cellWidthJTextFieldActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :cellWidthJTextField) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_cellWidthJTextFieldActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel4) :jm_setText_1 "Cell Height:")
         (JR/invoke (JR/fget this :cellHeightJTextField) :jm_setText_1 "150")
-        (JR/invoke (JR/fget this :cellHeightJTextField) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_cellHeightJTextFieldActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :cellHeightJTextField) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_cellHeightJTextFieldActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel5) :jm_setText_1 "Cell Ratio:")
         (JR/invoke (JR/fget this :cellRatioJTextField) :jm_setEditable_1 false)
         (JR/invoke (JR/fget this :jLabel6) :jm_setText_1 "Avg Image Ratio:")
         (JR/invoke (JR/fget this :avgRatioJTextField) :jm_setEditable_1 false)
         (JR/invoke (JR/fget this :jButton2) :jm_setText_1 (JR/fget (JR/fget this :commonStrings) :UPDATE))
-        (JR/invoke (JR/fget this :jButton2) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_jButton2ActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :jButton2) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_jButton2ActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jButtonOrder) :jm_setText_1 "Order")
-        (JR/invoke (JR/fget this :jButtonOrder) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_jButtonOrderActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :jButtonOrder) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_jButtonOrderActionPerformed_1 l_evt)))} [])] jthis))
         (vreset! l_jPanel1Layout (JR/jvm-new javax.swing.GroupLayout (JR/fget this :jPanel1)))
         (JR/invoke (JR/fget this :jPanel1) :jm_setLayout_1 @l_jPanel1Layout)
         (JR/invoke @l_jPanel1Layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_2 javax.swing.GroupLayout$Alignment/TRAILING (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createSequentialGroup_0) :jm_addContainerGap_0) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/TRAILING) :jm_addComponent_4 (JR/fget this :jButton1) javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createSequentialGroup_0) :jm_addComponent_4 (JR/fget this :upJButton) javax.swing.GroupLayout/PREFERRED_SIZE 71 javax.swing.GroupLayout/PREFERRED_SIZE) :jm_addPreferredGap_3 javax.swing.LayoutStyle$ComponentPlacement/RELATED 10 java.lang.Short/MAX_VALUE) :jm_addComponent_4 (JR/fget this :downJButton) javax.swing.GroupLayout/PREFERRED_SIZE 70 javax.swing.GroupLayout/PREFERRED_SIZE)) :jm_addComponent_5 (JR/fget this :fudgeItJButton) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE) :jm_addGroup_2 javax.swing.GroupLayout$Alignment/LEADING (JR/invoke (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createSequentialGroup_0) :jm_addComponent_1 (JR/fget this :jLabel3)) :jm_addPreferredGap_3 javax.swing.LayoutStyle$ComponentPlacement/RELATED 99 javax.swing.GroupLayout/PREFERRED_SIZE)) :jm_addGroup_2 javax.swing.GroupLayout$Alignment/LEADING (JR/invoke (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createSequentialGroup_0) :jm_addComponent_1 (JR/fget this :jLabel4)) :jm_addPreferredGap_3 javax.swing.LayoutStyle$ComponentPlacement/RELATED 96 javax.swing.GroupLayout/PREFERRED_SIZE)) :jm_addComponent_5 (JR/fget this :avgRatioJTextField) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE) :jm_addComponent_5 (JR/fget this :jLabel6) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE) :jm_addComponent_5 (JR/fget this :cellRatioJTextField) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE) :jm_addComponent_5 (JR/fget this :jLabel5) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE) :jm_addComponent_5 (JR/fget this :cellHeightJTextField) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE) :jm_addComponent_5 (JR/fget this :cellWidthJTextField) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE) :jm_addComponent_5 (JR/fget this :jButton2) javax.swing.GroupLayout$Alignment/LEADING javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE) :jm_addGroup_2 javax.swing.GroupLayout$Alignment/LEADING (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createSequentialGroup_0) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addComponent_1 (JR/fget this :jLabel2)) :jm_addComponent_1 (JR/fget this :jLabel1))) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addComponent_4 (JR/fget this :rowsJTextField) javax.swing.GroupLayout/DEFAULT_SIZE 103 java.lang.Short/MAX_VALUE) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createSequentialGroup_0) :jm_addComponent_4 (JR/fget this :columnsJTextField) javax.swing.GroupLayout/DEFAULT_SIZE 102 java.lang.Short/MAX_VALUE) :jm_addGap_3 1 1 1)))) :jm_addComponent_4 (JR/fget this :jButtonOrder) javax.swing.GroupLayout/DEFAULT_SIZE 151 java.lang.Short/MAX_VALUE)) :jm_addContainerGap_0)))
@@ -273,61 +273,61 @@
 
     
 (defn jm_jButton2ActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_updateOnPropertiesChange_0)))
+  (let [ l_evt p_evt]
+        (ImageUnifierJPanel/jm_updateOnPropertiesChange_0 this)))
 (JR/signature 'ImageUnifierJPanel :jm_jButton2ActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_jButton2ActionPerformed_1)
 
     
 (defn jm_columnsJTextFieldKeyPressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         nil))
 (JR/signature 'ImageUnifierJPanel :jm_columnsJTextFieldKeyPressed_1 "Ljava/awt/event/KeyEvent;" 'jm_columnsJTextFieldKeyPressed_1)
 
     
 (defn jm_columnsJTextFieldKeyTyped_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         nil))
 (JR/signature 'ImageUnifierJPanel :jm_columnsJTextFieldKeyTyped_1 "Ljava/awt/event/KeyEvent;" 'jm_columnsJTextFieldKeyTyped_1)
 
     
 (defn jm_columnsJTextFieldPropertyChange_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         nil))
 (JR/signature 'ImageUnifierJPanel :jm_columnsJTextFieldPropertyChange_1 "Ljava/beans/PropertyChangeEvent;" 'jm_columnsJTextFieldPropertyChange_1)
 
     
 (defn jm_fudgeItJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_updateImageWithFudgedImages_0)))
+  (let [ l_evt p_evt]
+        (ImageUnifierJPanel/jm_updateImageWithFudgedImages_0 this)))
 (JR/signature 'ImageUnifierJPanel :jm_fudgeItJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_fudgeItJButtonActionPerformed_1)
 
     
 (defn jm_cellHeightJTextFieldActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_updateOnPropertiesChange_0)))
+  (let [ l_evt p_evt]
+        (ImageUnifierJPanel/jm_updateOnPropertiesChange_0 this)))
 (JR/signature 'ImageUnifierJPanel :jm_cellHeightJTextFieldActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_cellHeightJTextFieldActionPerformed_1)
 
     
 (defn jm_cellWidthJTextFieldActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_updateOnPropertiesChange_0)))
+  (let [ l_evt p_evt]
+        (ImageUnifierJPanel/jm_updateOnPropertiesChange_0 this)))
 (JR/signature 'ImageUnifierJPanel :jm_cellWidthJTextFieldActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_cellWidthJTextFieldActionPerformed_1)
 
     
 (defn jm_columnsJTextFieldActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_updateOnPropertiesChange_0)))
+  (let [ l_evt p_evt]
+        (ImageUnifierJPanel/jm_updateOnPropertiesChange_0 this)))
 (JR/signature 'ImageUnifierJPanel :jm_columnsJTextFieldActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_columnsJTextFieldActionPerformed_1)
 
     
 (defn jm_rowsJTextFieldActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_updateOnPropertiesChange_0)))
+  (let [ l_evt p_evt]
+        (ImageUnifierJPanel/jm_updateOnPropertiesChange_0 this)))
 (JR/signature 'ImageUnifierJPanel :jm_rowsJTextFieldActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_rowsJTextFieldActionPerformed_1)
 
     
 (defn jm_jButton1ActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_fileArray (volatile! nil) l_file (volatile! nil) l_filePath (volatile! nil) l_extensionIndex (volatile! nil) l_outputFile (volatile! nil) l_e (volatile! nil)]
+  (let [ l_evt p_evt l_fileArray (volatile! nil) l_file (volatile! nil) l_filePath (volatile! nil) l_extensionIndex (volatile! nil) l_outputFile (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_fileArray (JR/invoke (JR/fget this :imageProcessorInput) :jm_getFiles_0))
             (vreset! l_file (JR/aget* @l_fileArray 0))
@@ -344,7 +344,7 @@
 
     
 (defn jm_downJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_index (volatile! nil) l_defaultListModel (volatile! nil) l_indexedImageIcon (volatile! nil)]
+  (let [ l_evt p_evt l_index (volatile! nil) l_defaultListModel (volatile! nil) l_indexedImageIcon (volatile! nil)]
         (vreset! l_index (JR/invoke (JR/fget this :imageJList) :jm_getSelectedIndex_0))
         (vreset! l_defaultListModel (JR/invoke (JR/fget this :imageJList) :jm_getModel_0))
         (if (and (>= @l_index 0) (< (int (JR/unchecked-add @l_index 1)) (JR/invoke @l_defaultListModel :jm_size_0)))
@@ -352,12 +352,12 @@
             (vreset! l_indexedImageIcon (JR/remove-at @l_defaultListModel (int @l_index)))
             (JR/invoke @l_defaultListModel :jm_insertElementAt_2 @l_indexedImageIcon (int (JR/unchecked-add @l_index 1)))
             (JR/invoke (JR/fget this :imageJList) :jm_setSelectedIndex_1 (int (JR/unchecked-add @l_index 1)))
-            (JR/invoke this :jm_updateImage_0)))))
+            (ImageUnifierJPanel/jm_updateImage_0 this)))))
 (JR/signature 'ImageUnifierJPanel :jm_downJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_downJButtonActionPerformed_1)
 
     
 (defn jm_upJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_index (volatile! nil) l_defaultListModel (volatile! nil) l_indexedImageIcon (volatile! nil)]
+  (let [ l_evt p_evt l_index (volatile! nil) l_defaultListModel (volatile! nil) l_indexedImageIcon (volatile! nil)]
         (vreset! l_index (JR/invoke (JR/fget this :imageJList) :jm_getSelectedIndex_0))
         (if (> @l_index 0)
             (do
@@ -365,12 +365,12 @@
             (vreset! l_indexedImageIcon (JR/remove-at @l_defaultListModel (int @l_index)))
             (JR/invoke @l_defaultListModel :jm_insertElementAt_2 @l_indexedImageIcon (int (JR/unchecked-subtract @l_index 1)))
             (JR/invoke (JR/fget this :imageJList) :jm_setSelectedIndex_1 (int (JR/unchecked-subtract @l_index 1)))
-            (JR/invoke this :jm_updateImage_0)))))
+            (ImageUnifierJPanel/jm_updateImage_0 this)))))
 (JR/signature 'ImageUnifierJPanel :jm_upJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_upJButtonActionPerformed_1)
 
     
 (defn jm_jButtonOrderActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt) l_defaultListModel (volatile! nil) l_size (volatile! nil) l_last (volatile! nil) l_indexedImageIcon (volatile! nil) l_index (volatile! nil)]
+  (let [ l_evt p_evt l_defaultListModel (volatile! nil) l_size (volatile! nil) l_last (volatile! nil) l_indexedImageIcon (volatile! nil) l_index (volatile! nil)]
         (vreset! l_defaultListModel (JR/invoke (JR/fget this :imageJList) :jm_getModel_0))
         (vreset! l_size (JR/invoke @l_defaultListModel :jm_size_0))
         (vreset! l_last (int (JR/unchecked-subtract @l_size 1)))
@@ -381,7 +381,7 @@
         (if (> @l_size 0)
             (do
             (JR/invoke (JR/fget this :imageJList) :jm_setSelectedIndex_1 0)
-            (JR/invoke this :jm_updateImage_0)))))
+            (ImageUnifierJPanel/jm_updateImage_0 this)))))
 (JR/signature 'ImageUnifierJPanel :jm_jButtonOrderActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_jButtonOrderActionPerformed_1)
 
     
@@ -391,8 +391,8 @@
 
     
 (defn jm_setImageProcessorInput_1 [this p_imageProcessorInput]
-  (let [ l_imageProcessorInput (volatile! p_imageProcessorInput)]
-        (JR/fset this :imageProcessorInput @l_imageProcessorInput)
+  (let [ l_imageProcessorInput p_imageProcessorInput]
+        (JR/fset this :imageProcessorInput l_imageProcessorInput)
         (JR/invoke this :jm_init_0)))
 (JR/signature 'ImageUnifierJPanel :jm_setImageProcessorInput_1 "Lorg/allbinary/media/image/ImageProcessorInput;" 'jm_setImageProcessorInput_1)
 

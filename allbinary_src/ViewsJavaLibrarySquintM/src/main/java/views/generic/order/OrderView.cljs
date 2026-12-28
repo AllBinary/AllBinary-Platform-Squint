@@ -37,10 +37,10 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :request (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0))
-        (JR/invoke this :jm_getFormData_0))
+        (OrderView/jm_getFormData_0 this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -58,11 +58,11 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_orderHistoryNode (volatile! nil) l_node (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_orderHistoryNode (volatile! nil) l_node (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_orderHistoryNode (JR/invoke (JR/fget this :orderHistory) :jm_toXmlNode_1 @l_document))
-            (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/invoke (JR/fget this :orderHistory) :jm_getPaymentMethod_0)))
-            (JR/invoke @l_orderHistoryNode :jm_appendChild_1 (JR/invoke (JR/fget this :basketReview) :jm_toXmlNode_1 @l_document))
+            (vreset! l_orderHistoryNode (JR/invoke (JR/fget this :orderHistory) :jm_toXmlNode_1 l_document))
+            (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/invoke (JR/fget this :orderHistory) :jm_getPaymentMethod_0)))
+            (JR/invoke @l_orderHistoryNode :jm_appendChild_1 (JR/invoke (JR/fget this :basketReview) :jm_toXmlNode_1 l_document))
             (JR/invoke @l_node :jm_appendChild_1 @l_orderHistoryNode)
             (JR/jreturn @l_node))
             (catch :default jt (let [je (JR/caught jt)] (cond

@@ -47,8 +47,8 @@
 
     
 (defn jm_compareTo_1 [this p_componentInterface]
-  (let [ l_componentInterface (volatile! p_componentInterface)](JR/method
-        (if (JR/eq this @l_componentInterface)
+  (let [ l_componentInterface p_componentInterface](JR/method
+        (if (JR/eq this l_componentInterface)
             (do
             (JR/jreturn true)))
         false)))

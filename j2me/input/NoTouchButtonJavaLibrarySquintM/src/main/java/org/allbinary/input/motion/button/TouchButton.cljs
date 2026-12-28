@@ -45,14 +45,14 @@
 
     
 (defn jinit_6 [this p_touchButtonInput p_animationInterface p_rawRectangle p_cellPosition p_xBorder p_yBorder]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput) l_animationInterface (volatile! p_animationInterface) l_rawRectangle (volatile! p_rawRectangle) l_cellPosition (volatile! p_cellPosition) l_xBorder (volatile! p_xBorder) l_yBorder (volatile! p_yBorder)]
+  (let [ l_touchButtonInput p_touchButtonInput l_animationInterface p_animationInterface l_rawRectangle p_rawRectangle l_cellPosition p_cellPosition l_xBorder p_xBorder l_yBorder p_yBorder]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :touchButtonInput @l_touchButtonInput)
-        (JR/fset this :animationInterface @l_animationInterface)
-        (JR/fset this :rawRectangle @l_rawRectangle)
-        (JR/fset this :cellPosition @l_cellPosition)
-        (JR/fset this :xBorder @l_xBorder)
-        (JR/fset this :yBorder @l_yBorder)
+        (JR/fset this :touchButtonInput l_touchButtonInput)
+        (JR/fset this :animationInterface l_animationInterface)
+        (JR/fset this :rawRectangle l_rawRectangle)
+        (JR/fset this :cellPosition l_cellPosition)
+        (JR/fset this :xBorder l_xBorder)
+        (JR/fset this :yBorder l_yBorder)
         (JR/invoke this :jm_updateRectangle_0)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Created: ") :jm_append_1 (JR/to-string-of this))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR)))
   this)
@@ -62,8 +62,8 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics (JR/fget this :animationX) (JR/fget this :animationY))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 l_graphics (JR/fget this :animationX) (JR/fget this :animationY))))
 (JR/signature 'TouchButton :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     

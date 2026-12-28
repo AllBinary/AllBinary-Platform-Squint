@@ -45,9 +45,9 @@
 
     
 (defn jm_visit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType) l_basicAI (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_anyType p_anyType l_basicAI (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_basicAI @l_anyType)
+            (vreset! l_basicAI l_anyType)
             (JR/invoke @l_basicAI :jm_processKeyAI_1 (JR/sget 'Canvas "UP")))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

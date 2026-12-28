@@ -52,14 +52,14 @@
 
     
 (defn jm_getInstance_2 [this p_abeClientInformation p_hashMap]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_hashMap (volatile! p_hashMap) l_className (volatile! nil) l_params (volatile! nil) l_classes (volatile! nil) l_anyType (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_hashMap p_hashMap l_className (volatile! nil) l_params (volatile! nil) l_classes (volatile! nil) l_anyType (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_className (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
+            (vreset! l_className (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
             (vreset! l_params (JR/anew "Object" 1 1))
             (vreset! l_classes (JR/anew "Object" 1 1))
-            (JR/aset* @l_classes 0 (JR/class-name @l_hashMap))
-            (JR/aset* @l_params 0 @l_hashMap)
-            (vreset! l_anyType (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 @l_abeClientInformation @l_className @l_classes @l_params))
+            (JR/aset* @l_classes 0 (JR/class-name l_hashMap))
+            (JR/aset* @l_params 0 l_hashMap)
+            (vreset! l_anyType (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 l_abeClientInformation @l_className @l_classes @l_params))
             (JR/jreturn (WorkFlowWrapper/jnew_1 @l_anyType)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'LicensingException) (do (vreset! l_e je)

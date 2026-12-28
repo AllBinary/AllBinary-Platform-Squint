@@ -47,8 +47,8 @@
 
     
 (defn jm_setFullScreen_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity) l_window (volatile! nil) l_windowInsetsController (volatile! nil)]
-        (vreset! l_window (JR/invoke @l_activity :jm_getWindow_0))
+  (let [ l_activity p_activity l_window (volatile! nil) l_windowInsetsController (volatile! nil)]
+        (vreset! l_window (JR/invoke l_activity :jm_getWindow_0))
         (vreset! l_windowInsetsController (JR/scall 'WindowCompat :jm_getInsetsController_2 @l_window (JR/invoke @l_window :jm_getDecorView_0)))
         (JR/invoke @l_windowInsetsController :jm_hide_1 (JR/invoke (JR/sget 'WindowInsetsCompat "Type") :jm_systemBars_0))
         (JR/invoke @l_windowInsetsController :jm_setSystemBarsBehavior_1 (JR/sget 'WindowInsetsControllerCompat "BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE"))))

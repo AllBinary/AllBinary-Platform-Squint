@@ -45,10 +45,10 @@
 
     
 (defn jm_getNominator_4 [p_bufferedImage p_min_x p_max_x p_y]
-  (let [this nil l_bufferedImage (volatile! p_bufferedImage) l_min_x (volatile! p_min_x) l_max_x (volatile! p_max_x) l_y (volatile! p_y) l_colorInteger (volatile! nil) l_automaticCacheInterface (volatile! nil) l_colorCacheable (volatile! nil) l_color (volatile! nil) l_index (volatile! nil)](JR/method
-        (do (vreset! l_index (JR/invoke @l_max_x :jm_intValue_0))
-            (JR/jfor false false (> @l_index (JR/invoke @l_min_x :jm_intValue_0)) (do (vreset! l_index (int (JR/unchecked-subtract @l_index 1))))
-            (vreset! l_colorInteger (JR/s (JR/invoke @l_bufferedImage :jm_getRGB_2 @l_index (JR/invoke @l_y :jm_intValue_0))))
+  (let [this nil l_bufferedImage p_bufferedImage l_min_x p_min_x l_max_x p_max_x l_y p_y l_colorInteger (volatile! nil) l_automaticCacheInterface (volatile! nil) l_colorCacheable (volatile! nil) l_color (volatile! nil) l_index (volatile! nil)](JR/method
+        (do (vreset! l_index (JR/invoke l_max_x :jm_intValue_0))
+            (JR/jfor false false (> @l_index (JR/invoke l_min_x :jm_intValue_0)) (do (vreset! l_index (int (JR/unchecked-subtract @l_index 1))))
+            (vreset! l_colorInteger (JR/s (JR/invoke l_bufferedImage :jm_getRGB_2 @l_index (JR/invoke l_y :jm_intValue_0))))
             (vreset! l_automaticCacheInterface (JR/scall 'ColorCacheFactory :jm_getInstance_0))
             (vreset! l_colorCacheable (JR/invoke @l_automaticCacheInterface :jm_get_1 @l_colorInteger))
             (vreset! l_color (JR/invoke @l_colorCacheable :jm_getColor_0))
@@ -56,7 +56,7 @@
                 (do
                 nil)
                 (do
-                (JR/jreturn (double (JR/c2i (int (JR/unchecked-subtract @l_index (JR/invoke @l_min_x :jm_intValue_0))))))))))
+                (JR/jreturn (double (JR/c2i (int (JR/unchecked-subtract @l_index (JR/invoke l_min_x :jm_intValue_0))))))))))
         0.0)))
 
 

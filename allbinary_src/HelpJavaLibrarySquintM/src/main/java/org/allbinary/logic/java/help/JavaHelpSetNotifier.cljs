@@ -50,9 +50,9 @@
 
     
 (defn jm_isNotified_1 [p_helpSet]
-  (let [this nil l_helpSet (volatile! p_helpSet) l_isNotified (volatile! nil) l_url (volatile! nil) l_size (volatile! nil) l_urlArray (volatile! nil) l_nextURL (volatile! nil) l_i (volatile! nil)]
+  (let [this nil l_helpSet p_helpSet l_isNotified (volatile! nil) l_url (volatile! nil) l_size (volatile! nil) l_urlArray (volatile! nil) l_nextURL (volatile! nil) l_i (volatile! nil)]
         (vreset! l_isNotified false)
-        (vreset! l_url (JR/invoke @l_helpSet :jm_getHelpSetURL_0))
+        (vreset! l_url (JR/invoke l_helpSet :jm_getHelpSetURL_0))
         (vreset! l_size (JR/invoke (JavaHelpSetNotifier/jstatic_vector) :jm_size_0))
         (vreset! l_urlArray (JR/invoke (JavaHelpSetNotifier/jstatic_vector) :jm_toArray_0))
         (do (vreset! l_i 0)

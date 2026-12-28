@@ -33,7 +33,7 @@
 
     
 (defn jinit_1 [this p_storeFrontInterface]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface) l_userEntityInterface (volatile! nil) l_userVector (volatile! nil) l_size (volatile! nil) l_userInterface (volatile! nil) l_nextUserRole (volatile! nil) l_currentNumberOfUsersForRole (volatile! nil) l_index (volatile! nil)]
+  (let [ l_storeFrontInterface p_storeFrontInterface l_userEntityInterface (volatile! nil) l_userVector (volatile! nil) l_size (volatile! nil) l_userInterface (volatile! nil) l_nextUserRole (volatile! nil) l_currentNumberOfUsersForRole (volatile! nil) l_index (volatile! nil)]
     nil (jinitfields this)
         (JR/fset this :totalUsersByRoleHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
         (vreset! l_userEntityInterface (JR/scall 'UserEntityFactory :jm_getInstance_0))
@@ -44,7 +44,7 @@
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_userInterface (JR/invoke @l_userVector :jm_get_1 @l_index))
             (vreset! l_nextUserRole (JR/invoke @l_userInterface :jm_getRole_0))
-            (vreset! l_currentNumberOfUsersForRole (JR/invoke this :jm_getNewTotal_1 @l_nextUserRole))
+            (vreset! l_currentNumberOfUsersForRole (StoreFrontUsersStatistics/jm_getNewTotal_1 this @l_nextUserRole))
             (JR/invoke (JR/fget this :totalUsersByRoleHashMap) :jm_put_2 @l_nextUserRole @l_currentNumberOfUsersForRole))))
   this)
 
@@ -53,8 +53,8 @@
 
     
 (defn jm_getNewTotal_1 [this p_userRole]
-  (let [ l_userRole (volatile! p_userRole) l_numberOfUsersForRoleLong (volatile! nil)]
-        (vreset! l_numberOfUsersForRoleLong (JR/invoke (JR/fget this :totalUsersByRoleHashMap) :jm_get_1 @l_userRole))
+  (let [ l_userRole p_userRole l_numberOfUsersForRoleLong (volatile! nil)]
+        (vreset! l_numberOfUsersForRoleLong (JR/invoke (JR/fget this :totalUsersByRoleHashMap) :jm_get_1 l_userRole))
         (if (nil? @l_numberOfUsersForRoleLong)
             (do
             (vreset! l_numberOfUsersForRoleLong (long 0))))
@@ -68,8 +68,8 @@
 
     
 (defn jm_getNumberOfUsersByRole_1 [this p_role]
-  (let [ l_role (volatile! p_role) l_totalForRole (volatile! nil)]
-        (vreset! l_totalForRole (JR/invoke (JR/fget this :totalUsersByRoleHashMap) :jm_get_1 @l_role))
+  (let [ l_role p_role l_totalForRole (volatile! nil)]
+        (vreset! l_totalForRole (JR/invoke (JR/fget this :totalUsersByRoleHashMap) :jm_get_1 l_role))
         @l_totalForRole))
 (JR/signature 'StoreFrontUsersStatistics :jm_getNumberOfUsersByRole_1 "Ljava/lang/String;" 'jm_getNumberOfUsersByRole_1)
 

@@ -17,6 +17,7 @@
 
 (JR/register 'UserEmailEventNameData nil '[])
 
+(def jsv_CLASS_LOCK_OBJECT (atom nil))
 (def jsv_userNameEvenNameHashMap (atom nil))
 (def jsv_nextId (atom 0))
 (def jsv_INSTALLER (atom nil))
@@ -45,6 +46,8 @@
 (def jsv_NEWPASSWORD (atom nil))
 (def jclinit-state (atom 0))
 (declare jclinit)
+(defn jstatic_CLASS_LOCK_OBJECT [] (JR/ensure-init jclinit-state jclinit) @jsv_CLASS_LOCK_OBJECT)
+(defn jstatic_set_CLASS_LOCK_OBJECT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CLASS_LOCK_OBJECT v))
 (defn jstatic_userNameEvenNameHashMap [] (JR/ensure-init jclinit-state jclinit) @jsv_userNameEvenNameHashMap)
 (defn jstatic_set_userNameEvenNameHashMap [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_userNameEvenNameHashMap v))
 (defn jstatic_nextId [] (JR/ensure-init jclinit-state jclinit) @jsv_nextId)
@@ -100,6 +103,7 @@
 
 (defn jclinit_p1 []
   (let [this nil]
+    (reset! jsv_CLASS_LOCK_OBJECT (JR/jvm-new java.lang.Object))
     (reset! jsv_userNameEvenNameHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
     (reset! jsv_nextId 0)
     (reset! jsv_INSTALLER (UserEmailEventNameData/jnew_1 "Installer"))
@@ -131,16 +135,18 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :eventNameId 0)
   (JR/fdefault this :eventHandlerName nil)
+    (JR/fset this :lockObject (JR/jvm-new java.lang.Object))
   this)
 
     
 (defn jinit_1 [this p_eventHandlerName]
-  (let [ l_eventHandlerName (volatile! p_eventHandlerName)]
+  (let [ l_eventHandlerName p_eventHandlerName]
     nil (jinitfields this)
-        (JR/fset this :eventHandlerName @l_eventHandlerName)
-        (JR/invoke this :jm_initNextId_0)
+        (JR/fset this :eventHandlerName l_eventHandlerName)
+        (UserEmailEventNameData/jm_initNextId_0 this)
         (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_put_2 (JR/fget this :eventHandlerName) this))
   this)
 
@@ -149,25 +155,27 @@
 
     
 (defn jm_initNextId_0 [this]
-  (JR/locking this (let []
-        (JR/fset this :eventNameId (UserEmailEventNameData/jstatic_nextId))
-        (JR/ginc (fn [] (UserEmailEventNameData/jstatic_nextId)) (fn [v] (UserEmailEventNameData/jstatic_set_nextId v)) 1 :int false))))
+  (let []
+        (JR/locking (JR/fget this :lockObject)
+            (JR/fset this :eventNameId (UserEmailEventNameData/jstatic_nextId))
+            (JR/ginc (fn [] (UserEmailEventNameData/jstatic_nextId)) (fn [v] (UserEmailEventNameData/jstatic_set_nextId v)) 1 :int false))))
 
     
 (defn jm_isEvent_1 [this p_userEmailEventNameString]
-  (let [ l_userEmailEventNameString (volatile! p_userEmailEventNameString)]
-        (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_containsKey_1 @l_userEmailEventNameString)))
+  (let [ l_userEmailEventNameString p_userEmailEventNameString]
+        (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_containsKey_1 l_userEmailEventNameString)))
 (JR/signature 'UserEmailEventNameData :jm_isEvent_1 "Ljava/lang/String;" 'jm_isEvent_1)
 
     
 (defn jm_getInstance_1 [p_userEmailEventNameString]
-  (JR/locking (JR/the-ns 'UserEmailEventNameData) (let [this nil l_userEmailEventNameString (volatile! p_userEmailEventNameString) l_userEmailEventNameData (volatile! nil)]
-        (vreset! l_userEmailEventNameData (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_get_1 @l_userEmailEventNameString))
-        (if (nil? @l_userEmailEventNameData)
-            (do
-            (JR/jthrow (JR/jvm-new java.lang.Exception)))
-            (do
-            @l_userEmailEventNameData)))))
+  (let [this nil l_userEmailEventNameString p_userEmailEventNameString l_userEmailEventNameData (volatile! nil)](JR/method
+        (JR/locking (UserEmailEventNameData/jstatic_CLASS_LOCK_OBJECT)
+            (vreset! l_userEmailEventNameData (JR/invoke (UserEmailEventNameData/jstatic_userNameEvenNameHashMap) :jm_get_1 l_userEmailEventNameString))
+            (if (nil? @l_userEmailEventNameData)
+                (do
+                (JR/jthrow (JR/jvm-new java.lang.Exception)))
+                (do
+                (JR/jreturn @l_userEmailEventNameData)))))))
 
     
 (defn jm_toString_0 [this]

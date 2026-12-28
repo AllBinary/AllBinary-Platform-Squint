@@ -44,7 +44,7 @@
 
     
 (defn jm_onMotionGestureCompleted_1 [this p_list]
-  (let [ l_list (volatile! p_list)]
+  (let [ l_list p_list]
         nil))
 (JR/signature 'NullCompleteMotionGestureReceiver :jm_onMotionGestureCompleted_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_onMotionGestureCompleted_1)
 

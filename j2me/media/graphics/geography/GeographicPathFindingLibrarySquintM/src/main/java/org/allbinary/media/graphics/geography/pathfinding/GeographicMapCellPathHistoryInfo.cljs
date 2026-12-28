@@ -53,8 +53,8 @@
 
     
 (defn jm_setPreviousGeographicMapCellPosition_1 [this p_previousGeographicMapCellPosition]
-  (let [ l_previousGeographicMapCellPosition (volatile! p_previousGeographicMapCellPosition)]
-        (JR/fset this :previousGeographicMapCellPosition @l_previousGeographicMapCellPosition)))
+  (let [ l_previousGeographicMapCellPosition p_previousGeographicMapCellPosition]
+        (JR/fset this :previousGeographicMapCellPosition l_previousGeographicMapCellPosition)))
 (JR/signature 'GeographicMapCellPathHistoryInfo :jm_setPreviousGeographicMapCellPosition_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_setPreviousGeographicMapCellPosition_1)
 
     
@@ -64,8 +64,8 @@
 
     
 (defn jm_setPreviousOnPathGeographicMapCellPosition_1 [this p_previousOnPathGeographicMapCellPosition]
-  (let [ l_previousOnPathGeographicMapCellPosition (volatile! p_previousOnPathGeographicMapCellPosition)]
-        (JR/fset this :previousOnPathGeographicMapCellPosition @l_previousOnPathGeographicMapCellPosition)))
+  (let [ l_previousOnPathGeographicMapCellPosition p_previousOnPathGeographicMapCellPosition]
+        (JR/fset this :previousOnPathGeographicMapCellPosition l_previousOnPathGeographicMapCellPosition)))
 (JR/signature 'GeographicMapCellPathHistoryInfo :jm_setPreviousOnPathGeographicMapCellPosition_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_setPreviousOnPathGeographicMapCellPosition_1)
 
     
@@ -75,8 +75,8 @@
 
     
 (defn jm_setNextUnvisitedOnPathGeographicMapCellPosition_1 [this p_nextUnvisitedOnPathGeographicMapCellPosition]
-  (let [ l_nextUnvisitedOnPathGeographicMapCellPosition (volatile! p_nextUnvisitedOnPathGeographicMapCellPosition)]
-        (JR/fset this :nextUnvisitedOnPathGeographicMapCellPosition @l_nextUnvisitedOnPathGeographicMapCellPosition)))
+  (let [ l_nextUnvisitedOnPathGeographicMapCellPosition p_nextUnvisitedOnPathGeographicMapCellPosition]
+        (JR/fset this :nextUnvisitedOnPathGeographicMapCellPosition l_nextUnvisitedOnPathGeographicMapCellPosition)))
 (JR/signature 'GeographicMapCellPathHistoryInfo :jm_setNextUnvisitedOnPathGeographicMapCellPosition_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_setNextUnvisitedOnPathGeographicMapCellPosition_1)
 
     
@@ -86,8 +86,8 @@
 
     
 (defn jm_setNextOnPathGeographicMapCellPosition_1 [this p_nextOnPathGeographicMapCellPosition]
-  (let [ l_nextOnPathGeographicMapCellPosition (volatile! p_nextOnPathGeographicMapCellPosition)]
-        (JR/fset this :nextOnPathGeographicMapCellPosition @l_nextOnPathGeographicMapCellPosition)))
+  (let [ l_nextOnPathGeographicMapCellPosition p_nextOnPathGeographicMapCellPosition]
+        (JR/fset this :nextOnPathGeographicMapCellPosition l_nextOnPathGeographicMapCellPosition)))
 (JR/signature 'GeographicMapCellPathHistoryInfo :jm_setNextOnPathGeographicMapCellPosition_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_setNextOnPathGeographicMapCellPosition_1)
 
     
@@ -97,8 +97,8 @@
 
     
 (defn jm_setNextChosenOnPathGeographicMapCellPosition_1 [this p_nextChosenOnPathGeographicMapCellPosition]
-  (let [ l_nextChosenOnPathGeographicMapCellPosition (volatile! p_nextChosenOnPathGeographicMapCellPosition)]
-        (JR/fset this :nextChosenOnPathGeographicMapCellPosition @l_nextChosenOnPathGeographicMapCellPosition)))
+  (let [ l_nextChosenOnPathGeographicMapCellPosition p_nextChosenOnPathGeographicMapCellPosition]
+        (JR/fset this :nextChosenOnPathGeographicMapCellPosition l_nextChosenOnPathGeographicMapCellPosition)))
 (JR/signature 'GeographicMapCellPathHistoryInfo :jm_setNextChosenOnPathGeographicMapCellPosition_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_setNextChosenOnPathGeographicMapCellPosition_1)
 
 

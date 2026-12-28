@@ -40,26 +40,26 @@
 
     
 (defn jm_init_3 [this p_geographicMapInterface p_pathFindingInfo p_mapArray]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_pathFindingInfo (volatile! p_pathFindingInfo) l_mapArray (volatile! p_mapArray)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_pathFindingInfo p_pathFindingInfo l_mapArray p_mapArray]
         nil
-        (JR/invoke (JR/invoke @l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0) :jm_visit_1 (let [jlocal (BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor/jnew_4 this @l_geographicMapInterface @l_pathFindingInfo @l_mapArray)] (JR/fset jlocal :jcap_geographicMapInterface @l_geographicMapInterface) (JR/fset jlocal :jcap_pathFindingInfo @l_pathFindingInfo) (JR/fset jlocal :jcap_mapArray @l_mapArray) jlocal))))
+        (JR/invoke (JR/invoke l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0) :jm_visit_1 (let [jlocal (BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor/jnew_4 this l_geographicMapInterface l_pathFindingInfo l_mapArray)] (JR/fset jlocal :jcap_geographicMapInterface l_geographicMapInterface) (JR/fset jlocal :jcap_pathFindingInfo l_pathFindingInfo) (JR/fset jlocal :jcap_mapArray l_mapArray) jlocal))))
 (JR/signature 'BasePathFindingInfoFactory :jm_init_3 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingInfo;[[I" 'jm_init_3)
 
     
 (defn jm_addStartPathFindingNode_2 [this p_pathFindingInfo p_startGeographicMapCellPosition]
-  (let [ l_pathFindingInfo (volatile! p_pathFindingInfo) l_startGeographicMapCellPosition (volatile! p_startGeographicMapCellPosition)]
-        (JR/invoke @l_pathFindingInfo :jm_addStartPathFindingNode_1 (PathFindingNode/jnew_2 (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT) @l_startGeographicMapCellPosition))))
+  (let [ l_pathFindingInfo p_pathFindingInfo l_startGeographicMapCellPosition p_startGeographicMapCellPosition]
+        (JR/invoke l_pathFindingInfo :jm_addStartPathFindingNode_1 (PathFindingNode/jnew_2 (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT) l_startGeographicMapCellPosition))))
 (JR/signature 'BasePathFindingInfoFactory :jm_addStartPathFindingNode_2 "Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingInfo;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_addStartPathFindingNode_2)
 
     
 (defn jm_addEndPathFindingNode_2 [this p_pathFindingInfo p_endGeographicMapCellPosition]
-  (let [ l_pathFindingInfo (volatile! p_pathFindingInfo) l_endGeographicMapCellPosition (volatile! p_endGeographicMapCellPosition)]
-        (JR/invoke @l_pathFindingInfo :jm_addEndPathFindingNode_1 (PathFindingNode/jnew_2 (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT) @l_endGeographicMapCellPosition))))
+  (let [ l_pathFindingInfo p_pathFindingInfo l_endGeographicMapCellPosition p_endGeographicMapCellPosition]
+        (JR/invoke l_pathFindingInfo :jm_addEndPathFindingNode_1 (PathFindingNode/jnew_2 (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT) l_endGeographicMapCellPosition))))
 (JR/signature 'BasePathFindingInfoFactory :jm_addEndPathFindingNode_2 "Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingInfo;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_addEndPathFindingNode_2)
 
     
 (defn jm_getInstancePathFindingInfo_2 [this p_geographicMapInterface p_graphArray]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_graphArray (volatile! p_graphArray)]
+  (let [ l_geographicMapInterface p_geographicMapInterface l_graphArray p_graphArray]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'BasePathFindingInfoFactory :jm_getInstancePathFindingInfo_2 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;[[I" 'jm_getInstancePathFindingInfo_2)
 
@@ -89,13 +89,13 @@
 
             
 (defn jinit_4 [this p_pathFindingInfoFactory p_geographicMapInterface p_pathFindingInfo p_mapArray]
-  (let [ l_pathFindingInfoFactory (volatile! p_pathFindingInfoFactory) l_geographicMapInterface (volatile! p_geographicMapInterface) l_pathFindingInfo (volatile! p_pathFindingInfo) l_mapArray (volatile! p_mapArray) l_raceTrackGeographicMapCellTypeFactory (volatile! nil)]
+  (let [ l_pathFindingInfoFactory p_pathFindingInfoFactory l_geographicMapInterface p_geographicMapInterface l_pathFindingInfo p_pathFindingInfo l_mapArray p_mapArray l_raceTrackGeographicMapCellTypeFactory (volatile! nil)]
     nil (jinitfields this)
-                (JR/fset this :pathFindingInfoFactory @l_pathFindingInfoFactory)
-                (JR/fset this :geographicMapInterface @l_geographicMapInterface)
-                (JR/fset this :pathFindingInfo @l_pathFindingInfo)
-                (JR/fset this :mapArray @l_mapArray)
-                (vreset! l_raceTrackGeographicMapCellTypeFactory (JR/invoke @l_geographicMapInterface :jm_getGeographicMapCellTypeFactory_0))
+                (JR/fset this :pathFindingInfoFactory l_pathFindingInfoFactory)
+                (JR/fset this :geographicMapInterface l_geographicMapInterface)
+                (JR/fset this :pathFindingInfo l_pathFindingInfo)
+                (JR/fset this :mapArray l_mapArray)
+                (vreset! l_raceTrackGeographicMapCellTypeFactory (JR/invoke l_geographicMapInterface :jm_getGeographicMapCellTypeFactory_0))
                 (JR/fset this :startLineId (JR/invoke @l_raceTrackGeographicMapCellTypeFactory :jm_getStartType_0))
                 (JR/fset this :finishLineId (JR/invoke @l_raceTrackGeographicMapCellTypeFactory :jm_getEndType_0)))
   this)
@@ -105,27 +105,27 @@
 
             
 (defn jm_visit_2 [this p_tiledLayer p_cellPosition]
-  (let [ l_tiledLayer (volatile! p_tiledLayer) l_cellPosition (volatile! p_cellPosition) l_row (volatile! nil) l_column (volatile! nil) l_cellTypeId (volatile! nil) l_geographicCellType (volatile! nil) l_raceTrackGeographicMapCellTypeFactory (volatile! nil) l_geographicMapCellTypeFactory (volatile! nil) l_commonSeps (volatile! nil) l_e (volatile! nil)]
-                (vreset! l_row (JR/invoke @l_cellPosition :jm_getRow_0))
-                (vreset! l_column (JR/invoke @l_cellPosition :jm_getColumn_0))
+  (let [ l_tiledLayer p_tiledLayer l_cellPosition p_cellPosition l_row (volatile! nil) l_column (volatile! nil) l_cellTypeId (volatile! nil) l_geographicCellType (volatile! nil) l_raceTrackGeographicMapCellTypeFactory (volatile! nil) l_geographicMapCellTypeFactory (volatile! nil) l_commonSeps (volatile! nil) l_e (volatile! nil)]
+                (vreset! l_row (JR/invoke l_cellPosition :jm_getRow_0))
+                (vreset! l_column (JR/invoke l_cellPosition :jm_getColumn_0))
                 (try (do
                     (vreset! l_cellTypeId (JR/aget* (JR/aget* (JR/fget this :mapArray) @l_row) @l_column))
                     (vreset! l_geographicCellType (JR/invoke (JR/fget this :geographicMapInterface) :jm_getCellTypeFromMapCellTypeInt_1 @l_cellTypeId))
                     (if (== @l_geographicCellType (JR/fget this :startLineId))
                         (do
-                        (JR/invoke (JR/fget this :pathFindingInfoFactory) :jm_addStartPathFindingNode_2 (JR/fget this :pathFindingInfo) @l_cellPosition)))
+                        (JR/invoke (JR/fget this :pathFindingInfoFactory) :jm_addStartPathFindingNode_2 (JR/fget this :pathFindingInfo) l_cellPosition)))
                     (if (== @l_geographicCellType (JR/fget this :finishLineId))
                         (do
                         (if (== @l_geographicCellType (JR/fget this :startLineId))
                             (do
-                            (JR/invoke (JR/fget this :pathFindingInfoFactory) :jm_addEndPathFindingNode_2 (JR/fget this :pathFindingInfo) (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getGeographicMapCellPositionFactoryInterface_0) :jm_getInstance_7 (JR/fget this :geographicMapInterface) (JR/invoke @l_cellPosition :jm_getColumn_0) (JR/invoke @l_cellPosition :jm_getRow_0) (JR/invoke @l_tiledLayer :jm_getColumns_0) (JR/invoke @l_tiledLayer :jm_getRows_0) (JR/invoke @l_tiledLayer :jm_getCellWidth_0) (JR/invoke @l_tiledLayer :jm_getCellHeight_0))))
+                            (JR/invoke (JR/fget this :pathFindingInfoFactory) :jm_addEndPathFindingNode_2 (JR/fget this :pathFindingInfo) (JR/invoke (JR/invoke (JR/fget this :geographicMapInterface) :jm_getGeographicMapCellPositionFactoryInterface_0) :jm_getInstance_7 (JR/fget this :geographicMapInterface) (JR/invoke l_cellPosition :jm_getColumn_0) (JR/invoke l_cellPosition :jm_getRow_0) (JR/invoke l_tiledLayer :jm_getColumns_0) (JR/invoke l_tiledLayer :jm_getRows_0) (JR/invoke l_tiledLayer :jm_getCellWidth_0) (JR/invoke l_tiledLayer :jm_getCellHeight_0))))
                             (do
-                            (JR/invoke (JR/fget this :pathFindingInfoFactory) :jm_addEndPathFindingNode_2 (JR/fget this :pathFindingInfo) @l_cellPosition)))))
+                            (JR/invoke (JR/fget this :pathFindingInfoFactory) :jm_addEndPathFindingNode_2 (JR/fget this :pathFindingInfo) l_cellPosition)))))
                     (vreset! l_raceTrackGeographicMapCellTypeFactory (JR/invoke (JR/fget this :geographicMapInterface) :jm_getGeographicMapCellTypeFactory_0))
                     (vreset! l_geographicMapCellTypeFactory (JR/scall 'GeographicMapCellTypeFactory :jm_getInstance_0))
                     (if (JR/invoke @l_raceTrackGeographicMapCellTypeFactory :jm_isPath_1 (JR/invoke @l_geographicMapCellTypeFactory :jm_get_1 @l_geographicCellType))
                         (do
-                        (JR/invoke (JR/scall 'RaceTrackRoadsGeographicMapCellHistoryFactory :jm_getInstance_0) :jm_track_1 @l_cellPosition))
+                        (JR/invoke (JR/scall 'RaceTrackRoadsGeographicMapCellHistoryFactory :jm_getInstance_0) :jm_track_1 l_cellPosition))
                         (do
                         nil)))
                     (catch :default jt (let [je (JR/caught jt)] (cond

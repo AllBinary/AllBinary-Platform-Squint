@@ -32,9 +32,9 @@
 
     
 (defn jinit_5 [this p_command p_layout p_altText p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_command (volatile! p_command) l_layout (volatile! p_layout) l_altText (volatile! p_altText) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (ABTextItem/jinit_5 this (JR/invoke @l_command :jm_getLabel_0) @l_layout @l_altText @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this)
-        (JR/fset this :command @l_command))
+  (let [ l_command p_command l_layout p_layout l_altText p_altText l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (ABTextItem/jinit_5 this (JR/invoke l_command :jm_getLabel_0) l_layout l_altText l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this)
+        (JR/fset this :command l_command))
   this)
 
 (defn jnew_5 [p_command p_layout p_altText p_backgroundBasicColor p_foregroundBasicColor ]

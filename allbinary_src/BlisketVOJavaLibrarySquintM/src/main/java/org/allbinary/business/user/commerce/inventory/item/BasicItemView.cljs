@@ -39,10 +39,10 @@
 
     
 (defn jinit_2 [this p_itemInterface p_vector]
-  (let [ l_itemInterface (volatile! p_itemInterface) l_vector (volatile! p_vector)]
+  (let [ l_itemInterface p_itemInterface l_vector p_vector]
     nil (jinitfields this)
-        (JR/fset this :itemInterface @l_itemInterface)
-        (JR/fset this :vector @l_vector))
+        (JR/fset this :itemInterface l_itemInterface)
+        (JR/fset this :vector l_vector))
   this)
 
 (defn jnew_2 [p_itemInterface p_vector ]
@@ -50,7 +50,7 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil) l_EMPTY_STRING (volatile! nil) l_stringUtil (volatile! nil) l_keySet (volatile! nil) l_node (volatile! nil) l_nameArray (volatile! nil) l_size2 (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_index (volatile! nil) l_totalNode (volatile! nil) l_size (volatile! nil) l_domNodeInterface (volatile! nil) l_customNode (volatile! nil)]
+  (let [ l_document p_document l_hashMap (volatile! nil) l_EMPTY_STRING (volatile! nil) l_stringUtil (volatile! nil) l_keySet (volatile! nil) l_node (volatile! nil) l_nameArray (volatile! nil) l_size2 (volatile! nil) l_name (volatile! nil) l_value (volatile! nil) l_index (volatile! nil) l_totalNode (volatile! nil) l_size (volatile! nil) l_domNodeInterface (volatile! nil) l_customNode (volatile! nil)]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :PRODUCTSEARCHLOGGING))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "toXmlNode")))
@@ -59,7 +59,7 @@
         (JR/invoke @l_hashMap :jm_put_2 (JR/fget (JR/fget this :basicItemData) :IMAGE) @l_EMPTY_STRING)
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (vreset! l_keySet (JR/invoke @l_hashMap :jm_keySet_0))
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/fget this :basicItemData) :ITEM)))
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/fget this :basicItemData) :ITEM)))
         (vreset! l_nameArray (JR/invoke @l_keySet :jm_toArray_0))
         (vreset! l_size2 (JR/alen @l_nameArray))
         (do (vreset! l_index 0)
@@ -67,14 +67,14 @@
             (vreset! l_name (JR/aget* @l_nameArray @l_index))
             (vreset! l_value (JR/invoke @l_hashMap :jm_get_1 @l_name))
             (vreset! l_value (JR/invoke @l_stringUtil :jm_getNonNull_1 @l_value))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document @l_name @l_value))))
-        (vreset! l_totalNode (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/fget this :basicItemData) :TOTAL) (JR/to-string-of (JR/invoke (JR/fget this :itemInterface) :jm_getTotal_0))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document @l_name @l_value))))
+        (vreset! l_totalNode (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/fget this :basicItemData) :TOTAL) (JR/to-string-of (JR/invoke (JR/fget this :itemInterface) :jm_getTotal_0))))
         (JR/invoke @l_node :jm_appendChild_1 @l_totalNode)
         (vreset! l_size (JR/invoke (JR/fget this :vector) :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_domNodeInterface (JR/invoke (JR/fget this :vector) :jm_get_1 @l_index))
-            (vreset! l_customNode (JR/invoke @l_domNodeInterface :jm_toXmlNode_1 @l_document))
+            (vreset! l_customNode (JR/invoke @l_domNodeInterface :jm_toXmlNode_1 l_document))
             (JR/invoke @l_node :jm_appendChild_1 @l_customNode)))
         @l_node))
 (JR/signature 'BasicItemView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)

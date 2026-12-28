@@ -36,13 +36,13 @@
 
     
 (defn jinit_4 [this p_keywords p_searchParams p_xslFile p_contentType]
-  (let [ l_keywords (volatile! p_keywords) l_searchParams (volatile! p_searchParams) l_xslFile (volatile! p_xslFile) l_contentType (volatile! p_contentType)]
+  (let [ l_keywords p_keywords l_searchParams p_searchParams l_xslFile p_xslFile l_contentType p_contentType]
     nil (jinitfields this)
-        (JR/fset this :keywords @l_keywords)
-        (JR/fset this :searchParams @l_searchParams)
-        (JR/fset this :xslFile @l_xslFile)
+        (JR/fset this :keywords l_keywords)
+        (JR/fset this :searchParams l_searchParams)
+        (JR/fset this :xslFile l_xslFile)
         (JR/fset this :pageName (JR/fget this :pageName))
-        (JR/fset this :contentType @l_contentType))
+        (JR/fset this :contentType l_contentType))
   this)
 
 (defn jnew_4 [p_keywords p_searchParams p_xslFile p_contentType ]
@@ -50,32 +50,32 @@
 
     
 (defn jm_setKeywords_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :keywords @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :keywords l_value)))
 (JR/signature 'TableSearchRequest :jm_setKeywords_1 "Ljava/lang/String;" 'jm_setKeywords_1)
 
     
 (defn jm_setParams_1 [this p_searchParams]
-  (let [ l_searchParams (volatile! p_searchParams)]
-        (JR/fset this :searchParams @l_searchParams)))
+  (let [ l_searchParams p_searchParams]
+        (JR/fset this :searchParams l_searchParams)))
 (JR/signature 'TableSearchRequest :jm_setParams_1 "Lorg/allbinary/logic/control/search/SearchParams;" 'jm_setParams_1)
 
     
 (defn jm_setXslFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :xslFile @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :xslFile l_value)))
 (JR/signature 'TableSearchRequest :jm_setXslFile_1 "Ljava/lang/String;" 'jm_setXslFile_1)
 
     
 (defn jm_setFileBaseName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :pageName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :pageName l_value)))
 (JR/signature 'TableSearchRequest :jm_setFileBaseName_1 "Ljava/lang/String;" 'jm_setFileBaseName_1)
 
     
 (defn jm_setContentType_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :contentType @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :contentType l_value)))
 (JR/signature 'TableSearchRequest :jm_setContentType_1 "Ljava/lang/String;" 'jm_setContentType_1)
 
     
@@ -106,8 +106,8 @@
 
     
 (defn jm_getFileBaseNameNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'SearchData "FILENAME") (JR/invoke this :jm_getFileBaseName_0))))
+  (let [ l_document p_document]
+        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'SearchData "FILENAME") (JR/invoke this :jm_getFileBaseName_0))))
 (JR/signature 'TableSearchRequest :jm_getFileBaseNameNode_1 "Lorg/w3c/dom/Document;" 'jm_getFileBaseNameNode_1)
 
 

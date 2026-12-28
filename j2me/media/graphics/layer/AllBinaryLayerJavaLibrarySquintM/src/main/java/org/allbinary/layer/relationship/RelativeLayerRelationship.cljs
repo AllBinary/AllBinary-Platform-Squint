@@ -33,9 +33,9 @@
 
     
 (defn jinit_3 [this p_layer p_point p_typesAllowedList]
-  (let [ l_layer (volatile! p_layer) l_point (volatile! p_point) l_typesAllowedList (volatile! p_typesAllowedList)]
-        (RelativeRelationship/jinit_2 this @l_point @l_typesAllowedList) (jinitfields this)
-        (JR/fset this :layer @l_layer))
+  (let [ l_layer p_layer l_point p_point l_typesAllowedList p_typesAllowedList]
+        (RelativeRelationship/jinit_2 this l_point l_typesAllowedList) (jinitfields this)
+        (JR/fset this :layer l_layer))
   this)
 
 (defn jnew_3 [p_layer p_point p_typesAllowedList ]

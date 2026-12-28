@@ -33,11 +33,11 @@
 
     
 (defn jinit_2 [this p_midletActivity p_progressCanvas]
-  (let [ l_midletActivity (volatile! p_midletActivity) l_progressCanvas (volatile! p_progressCanvas) l_midletActivity2 (volatile! nil)]
+  (let [ l_midletActivity p_midletActivity l_progressCanvas p_progressCanvas l_midletActivity2 (volatile! nil)]
     (ARunnable/jinit_0 this) (jinitfields this)
-        (vreset! l_midletActivity2 @l_midletActivity)
+        (vreset! l_midletActivity2 l_midletActivity)
         (JR/fset this :midletActivity @l_midletActivity2)
-        (JR/fset this :progressCanvas @l_progressCanvas))
+        (JR/fset this :progressCanvas l_progressCanvas))
   this)
 
 (defn jnew_2 [p_midletActivity p_progressCanvas ]

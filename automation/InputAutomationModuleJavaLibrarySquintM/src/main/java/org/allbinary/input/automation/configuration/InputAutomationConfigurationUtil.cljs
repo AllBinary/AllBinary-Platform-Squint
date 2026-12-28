@@ -41,8 +41,8 @@
 
     
 (defn jm_getChangeEvent_1 [p_inputAutomationModuleInterface]
-  (let [this nil l_inputAutomationModuleInterface (volatile! p_inputAutomationModuleInterface) l_inputAutomationModuleConfiguration (volatile! nil) l_inputAutomationConfigurationModuleChangeEvent (volatile! nil)]
-        (vreset! l_inputAutomationModuleConfiguration (InputAutomationModuleConfiguration/jnew_1 @l_inputAutomationModuleInterface))
+  (let [this nil l_inputAutomationModuleInterface p_inputAutomationModuleInterface l_inputAutomationModuleConfiguration (volatile! nil) l_inputAutomationConfigurationModuleChangeEvent (volatile! nil)]
+        (vreset! l_inputAutomationModuleConfiguration (InputAutomationModuleConfiguration/jnew_1 l_inputAutomationModuleInterface))
         (vreset! l_inputAutomationConfigurationModuleChangeEvent (InputAutomationConfigurationModuleChangeEvent/jnew_1 @l_inputAutomationModuleConfiguration))
         @l_inputAutomationConfigurationModuleChangeEvent))
 

@@ -45,7 +45,7 @@
 (defn jinit_0 [this]
   (let [ l_size (volatile! nil)]
     nil (jinitfields this)
-        (JR/invoke this :jm_init_1 (JR/fget this :DEVICES))
+        (AndroidHardware/jm_init_1 this (JR/fget this :DEVICES))
         (vreset! l_size (JR/invoke (JR/fget this :componentInterfaceVector) :jm_size_0))
         (if (< @l_size (JR/fget this :MINHARDWARE))
             (do
@@ -57,10 +57,10 @@
 
     
 (defn jm_init_1 [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath) l_lineNumberReader (volatile! nil) l_e (volatile! nil)]
+  (let [ l_filePath p_filePath l_lineNumberReader (volatile! nil) l_e (volatile! nil)]
         (vreset! l_lineNumberReader (JR/sget 'NullCloseable "NULL_CLOSEABLE"))
         (try (do
-            (vreset! l_lineNumberReader (JR/invoke this :jm_get_1 @l_filePath)))
+            (vreset! l_lineNumberReader (AndroidHardware/jm_get_1 this l_filePath)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s "Hardware Data: ") (JR/s (JR/to-string-of this))) this (JR/fget (JR/fget this :commonStrings) :INIT) @l_e)
@@ -73,22 +73,24 @@
 
     
 (defn jm_get_1 [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath) l_pciFile (volatile! nil) l_lineNumberReader (volatile! nil) l_nextLine (volatile! nil)]
+  (let [ l_filePath p_filePath l_pciFile (volatile! nil) l_lineNumberReader (volatile! nil) l_nextLine (volatile! nil)]
         (JR/fset this :componentInterfaceVector (BasicArrayListD/jnew_0))
-        (vreset! l_pciFile (JR/jvm-new java.io.FileReader @l_filePath))
+        (vreset! l_pciFile (JR/jvm-new java.io.FileReader l_filePath))
         (vreset! l_lineNumberReader (JR/jvm-new java.io.LineNumberReader @l_pciFile))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "File Found" this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
         (vreset! l_nextLine (JR/invoke @l_lineNumberReader :jm_readLine_0))
         (JR/jwhile false false (some? @l_nextLine)
             (vreset! l_nextLine (JR/invoke @l_lineNumberReader :jm_readLine_0))
-            (JR/invoke (JR/fget this :componentInterfaceVector) :jm_add_1 (UnknownHardware/jnew_1 @l_nextLine)))
+            (if (some? @l_nextLine)
+                (do
+                (JR/invoke (JR/fget this :componentInterfaceVector) :jm_add_1 (UnknownHardware/jnew_1 @l_nextLine)))))
         @l_lineNumberReader))
 (JR/signature 'AndroidHardware :jm_get_1 "Ljava/lang/String;" 'jm_get_1)
 
     
 (defn jm_getComponent_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :componentInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :componentInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'AndroidHardware :jm_getComponent_1 "I" 'jm_getComponent_1)
 
     
@@ -105,13 +107,13 @@
 
     
 (defn jm_compareTo_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         true))
 (JR/signature 'AndroidHardware :jm_compareTo_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_compareTo_1)
 
     
 (defn jm_difference_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         (JR/fget (JR/scall 'StdUtil :jm_getInstance_0) :NULL_TABLE)))
 (JR/signature 'AndroidHardware :jm_difference_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_difference_1)
 

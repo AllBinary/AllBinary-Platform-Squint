@@ -46,8 +46,8 @@
 
     
 (defn jm_setListener_1 [this p_enableListener]
-  (let [ l_enableListener (volatile! p_enableListener)]
-        (JR/fset this :intermissionEnableListener @l_enableListener)))
+  (let [ l_enableListener p_enableListener]
+        (JR/fset this :intermissionEnableListener l_enableListener)))
 (JR/signature 'Intermission :jm_setListener_1 "Lorg/allbinary/game/IntermissionEnableListenerInterface;" 'jm_setListener_1)
 
     
@@ -57,12 +57,12 @@
 
     
 (defn jm_setEnabled_1 [this p_enabled]
-  (let [ l_enabled (volatile! p_enabled)]
-        (JR/fset this :enabled @l_enabled)
+  (let [ l_enabled p_enabled]
+        (JR/fset this :enabled l_enabled)
         (if (JR/invoke this :jm_isEnabled_0)
             (do
             (JR/invoke (JR/invoke this :jm_getTimeDelayHelper_0) :jm_setStartTimeTNT_0)))
-        (JR/invoke (JR/fget this :intermissionEnableListener) :jm_notifyIntermission_1 @l_enabled)))
+        (JR/invoke (JR/fget this :intermissionEnableListener) :jm_notifyIntermission_1 l_enabled)))
 (JR/signature 'Intermission :jm_setEnabled_1 "Z" 'jm_setEnabled_1)
 
     

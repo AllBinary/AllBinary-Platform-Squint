@@ -43,11 +43,11 @@
 
     
 (defn jm_getInstance_1 [p_storeName]
-  (let [this nil l_storeName (volatile! p_storeName) l_logUtil (volatile! nil) l_storeFronts (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_storeName p_storeName l_logUtil (volatile! nil) l_storeFronts (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (try (do
             (vreset! l_storeFronts (JR/invoke (JR/scall 'StoreFrontsEntityFactory :jm_getInstance_0) :jm_getStoreFrontsEntityInstance_0))
-            (JR/jreturn (StoreFrontView/jnew_1 (JR/invoke @l_storeFronts :jm_getStoreFrontInterface_1 @l_storeName))))
+            (JR/jreturn (StoreFrontView/jnew_1 (JR/invoke @l_storeFronts :jm_getStoreFrontInterface_1 l_storeName))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

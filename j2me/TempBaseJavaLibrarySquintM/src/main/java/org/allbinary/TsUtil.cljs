@@ -48,33 +48,33 @@
 
     
 (defn jm_longBitsToDouble_1 [this p_bits]
-  (let [ l_bits (volatile! p_bits)]
-        (java.lang.Double/longBitsToDouble @l_bits)))
+  (let [ l_bits p_bits]
+        (java.lang.Double/longBitsToDouble l_bits)))
 (JR/signature 'TsUtil :jm_longBitsToDouble_1 "J" 'jm_longBitsToDouble_1)
 
     
 (defn jm_intBitsToFloat_1 [this p_bits]
-  (let [ l_bits (volatile! p_bits)]
-        (java.lang.Float/intBitsToFloat @l_bits)))
+  (let [ l_bits p_bits]
+        (java.lang.Float/intBitsToFloat l_bits)))
 (JR/signature 'TsUtil :jm_intBitsToFloat_1 "I" 'jm_intBitsToFloat_1)
 
     
 (defn jm_hashCode_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke @l_anyType :jm_hashCode_0)))
+  (let [ l_anyType p_anyType]
+        (JR/invoke l_anyType :jm_hashCode_0)))
 (JR/signature 'TsUtil :jm_hashCode_1 "Ljava/lang/Object;" 'jm_hashCode_1)
 
     
 (defn jm_waitFor_2 [this p_any p_timeoutMillis]
-  (let [ l_any (volatile! p_any) l_timeoutMillis (volatile! p_timeoutMillis) l_anyType (volatile! nil)]
-        (vreset! l_anyType @l_any)
-        (JR/invoke @l_anyType :jm_wait_1 @l_timeoutMillis)))
+  (let [ l_any p_any l_timeoutMillis p_timeoutMillis l_anyType (volatile! nil)]
+        (vreset! l_anyType l_any)
+        (JR/invoke @l_anyType :jm_wait_1 l_timeoutMillis)))
 (JR/signature 'TsUtil :jm_waitFor_2 "Ljava/lang/Object;J" 'jm_waitFor_2)
 
     
 (defn jm_compareTo_2 [this p_a p_b]
-  (let [ l_a (volatile! p_a) l_b (volatile! p_b)]
-        (JR/invoke @l_a :jm_compareTo_1 @l_b)))
+  (let [ l_a p_a l_b p_b]
+        (JR/invoke l_a :jm_compareTo_1 l_b)))
 (JR/signature 'TsUtil :jm_compareTo_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_compareTo_2)
 
 

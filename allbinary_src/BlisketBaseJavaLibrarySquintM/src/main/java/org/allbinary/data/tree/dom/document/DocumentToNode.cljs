@@ -73,23 +73,23 @@
 
     
 (defn jm_removeXmlDefinitionFromDocumentString_1 [p_documentString]
-  (let [this nil l_documentString (volatile! p_documentString)]
-        (DocumentToNode/jm_remove_3 @l_documentString (DocumentToNode/jstatic_XMLROOTSTART) (DocumentToNode/jstatic_XMLROOTEND))))
+  (let [this nil l_documentString p_documentString]
+        (DocumentToNode/jm_remove_3 l_documentString (DocumentToNode/jstatic_XMLROOTSTART) (DocumentToNode/jstatic_XMLROOTEND))))
 
     
 (defn jm_remove_3 [p_documentString p_start p_end]
-  (let [this nil l_documentString (volatile! p_documentString) l_start (volatile! p_start) l_end (volatile! p_end) l_startIndex (volatile! nil) l_endIndex (volatile! nil) l_startString (volatile! nil) l_resultString (volatile! nil)](JR/method
+  (let [this nil l_documentString p_documentString l_start p_start l_end p_end l_startIndex (volatile! nil) l_endIndex (volatile! nil) l_startString (volatile! nil) l_resultString (volatile! nil)](JR/method
         (vreset! l_startIndex 0)
-        (JR/jwhile false false (not (JR/eq (vreset! l_startIndex (JR/invoke @l_documentString :jm_indexOf_1 @l_start)) (int (JR/unchecked-negate (JR/c2i 1)))))
+        (JR/jwhile false false (not (JR/eq (vreset! l_startIndex (JR/invoke l_documentString :jm_indexOf_1 l_start)) (int (JR/unchecked-negate (JR/c2i 1)))))
             (if (>= @l_startIndex 0)
                 (do
-                (vreset! l_endIndex (JR/invoke @l_documentString :jm_indexOf_2 @l_end @l_startIndex))
+                (vreset! l_endIndex (JR/invoke l_documentString :jm_indexOf_2 l_end @l_startIndex))
                 (if (>= @l_endIndex 0)
                     (do
-                    (vreset! l_startString (JR/invoke @l_documentString :jm_substring_2 0 @l_startIndex))
-                    (vreset! l_resultString (JR/invoke @l_documentString :jm_substring_1 (int (JR/unchecked-add @l_endIndex 1))))
+                    (vreset! l_startString (JR/invoke l_documentString :jm_substring_2 0 @l_startIndex))
+                    (vreset! l_resultString (JR/invoke l_documentString :jm_substring_1 (int (JR/unchecked-add @l_endIndex 1))))
                     (JR/jreturn (str (JR/s @l_startString) (JR/s @l_resultString))))))))
-        @l_documentString)))
+        l_documentString)))
 
 
 

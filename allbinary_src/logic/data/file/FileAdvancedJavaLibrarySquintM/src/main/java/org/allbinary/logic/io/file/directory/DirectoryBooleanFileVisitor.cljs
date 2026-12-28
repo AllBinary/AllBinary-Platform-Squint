@@ -41,8 +41,8 @@
 
     
 (defn jm_visit_1_oLjava_lang_Object_ [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke this :jm_visit_1 @l_anyType)))
+  (let [ l_anyType p_anyType]
+        (JR/invoke this :jm_visit_1 l_anyType)))
 (JR/signature 'DirectoryBooleanFileVisitor :jm_visit_1 "Ljava/lang/Object;" 'jm_visit_1_oLjava_lang_Object_)
 
 (declare jm_visit_1_oLjava_lang_Object_ jm_visit_1_oLorg_allbinary_logic_io_file_AbFile_)
@@ -51,8 +51,8 @@
 
     
 (defn jm_visit_1_oLorg_allbinary_logic_io_file_AbFile_ [this p_file]
-  (let [ l_file (volatile! p_file)](JR/method
-        (if (JR/invoke @l_file :jm_isDirectory_0)
+  (let [ l_file p_file](JR/method
+        (if (JR/invoke l_file :jm_isDirectory_0)
             (do
             (JR/jreturn true)))
         false)))

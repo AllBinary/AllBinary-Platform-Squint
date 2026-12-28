@@ -48,9 +48,9 @@
 
     
 (defn jinit_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
+  (let [ l_frame p_frame]
     nil (jinitfields this)
-        (JR/fset this :frame @l_frame))
+        (JR/fset this :frame l_frame))
   this)
 
 (defn jnew_1 [p_frame ]
@@ -58,23 +58,23 @@
 
     
 (defn jm_addInfo_1 [this p_infoString]
-  (let [ l_infoString (volatile! p_infoString)]
-        (JR/invoke (JR/fget this :infoStringBuffer) :jm_append_1 @l_infoString)))
+  (let [ l_infoString p_infoString]
+        (JR/invoke (JR/fget this :infoStringBuffer) :jm_append_1 l_infoString)))
 (JR/signature 'FrameLog :jm_addInfo_1 "Ljava/lang/String;" 'jm_addInfo_1)
 
     
 (defn jm_addActions_1 [this p_vectorOfStrings]
-  (let [ l_vectorOfStrings (volatile! p_vectorOfStrings) l_size (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_size (JR/invoke @l_vectorOfStrings :jm_size_0))
+  (let [ l_vectorOfStrings p_vectorOfStrings l_size (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_size (JR/invoke l_vectorOfStrings :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/invoke this :jm_addAction_1 (JR/invoke @l_vectorOfStrings :jm_get_1 @l_index))))))
+            (JR/invoke this :jm_addAction_1 (JR/invoke l_vectorOfStrings :jm_get_1 @l_index))))))
 (JR/signature 'FrameLog :jm_addActions_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_addActions_1)
 
     
 (defn jm_addAction_1 [this p_action]
-  (let [ l_action (volatile! p_action)]
-        (JR/invoke (JR/fget this :actionsStringBuffer) :jm_append_1 @l_action)
+  (let [ l_action p_action]
+        (JR/invoke (JR/fget this :actionsStringBuffer) :jm_append_1 l_action)
         (JR/invoke (JR/fget this :actionsStringBuffer) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :NEW_LINE))))
 (JR/signature 'FrameLog :jm_addAction_1 "Ljava/lang/String;" 'jm_addAction_1)
 

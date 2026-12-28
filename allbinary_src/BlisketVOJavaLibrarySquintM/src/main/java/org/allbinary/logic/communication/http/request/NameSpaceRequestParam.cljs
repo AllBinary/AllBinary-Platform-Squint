@@ -36,16 +36,16 @@
 
     
 (defn jinit_2 [this p_nameSpace p_value]
-  (let [ l_nameSpace (volatile! p_nameSpace) l_value (volatile! p_value) l_beginIndex (volatile! nil) l_packages (volatile! nil) l_sepTokenizer (volatile! nil) l_nameSpaceWithPropertiesVector (volatile! nil) l_nameSpaceAndPropertiesTokenizer (volatile! nil) l_packageIndex (volatile! nil) l_list (volatile! nil) l_index (volatile! nil) l_size (volatile! nil) l_nameSpaceWithProperties (volatile! nil) l_nameSpaceAndPropertiesVector (volatile! nil) l_packageName (volatile! nil) l_properties (volatile! nil) l_packagePropertiesHashMap (volatile! nil)]
+  (let [ l_nameSpace p_nameSpace l_value p_value l_beginIndex (volatile! nil) l_packages (volatile! nil) l_sepTokenizer (volatile! nil) l_nameSpaceWithPropertiesVector (volatile! nil) l_nameSpaceAndPropertiesTokenizer (volatile! nil) l_packageIndex (volatile! nil) l_list (volatile! nil) l_index (volatile! nil) l_size (volatile! nil) l_nameSpaceWithProperties (volatile! nil) l_nameSpaceAndPropertiesVector (volatile! nil) l_packageName (volatile! nil) l_properties (volatile! nil) l_packagePropertiesHashMap (volatile! nil)]
     nil (jinitfields this)
         (JR/fset this :nameSpaceVector (BasicArrayListD/jnew_0))
         (JR/fset this :nameSpacePropertiesHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/fset this :value @l_value)
-        (vreset! l_beginIndex (JR/invoke @l_nameSpace :jm_indexOf_1 (JR/sget 'NameSpaceRequestParamData "NAME")))
+        (JR/fset this :value l_value)
+        (vreset! l_beginIndex (JR/invoke l_nameSpace :jm_indexOf_1 (JR/sget 'NameSpaceRequestParamData "NAME")))
         (if (< @l_beginIndex 0)
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Not a NameSpaceRequest"))))
-        (vreset! l_packages (JR/invoke @l_nameSpace :jm_substring_1 (int (JR/unchecked-add (int (JR/unchecked-add @l_beginIndex (JR/invoke (JR/sget 'NameSpaceRequestParamData "NAME") :jm_length_0))) (JR/invoke (JR/sget 'NameSpaceRequestParamData "SEP") :jm_length_0)))))
+        (vreset! l_packages (JR/invoke l_nameSpace :jm_substring_1 (int (JR/unchecked-add (int (JR/unchecked-add @l_beginIndex (JR/invoke (JR/sget 'NameSpaceRequestParamData "NAME") :jm_length_0))) (JR/invoke (JR/sget 'NameSpaceRequestParamData "SEP") :jm_length_0)))))
         (vreset! l_sepTokenizer (Tokenizer/jnew_1 (JR/sget 'NameSpaceRequestParamData "SEP")))
         (vreset! l_nameSpaceWithPropertiesVector (JR/invoke @l_sepTokenizer :jm_getTokensFromString_2 @l_packages (BasicArrayListD/jnew_0)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :HTTPREQUEST))
@@ -73,7 +73,7 @@
                 (if (> (JR/invoke @l_nameSpaceAndPropertiesVector :jm_size_0) 1)
                     (do
                     (vreset! l_properties (JR/invoke @l_nameSpaceAndPropertiesVector :jm_get_1 1))
-                    (vreset! l_packagePropertiesHashMap (JR/invoke this :jm_generatePackagePropertiesHashMap_1 @l_properties))
+                    (vreset! l_packagePropertiesHashMap (NameSpaceRequestParam/jm_generatePackagePropertiesHashMap_1 this @l_properties))
                     (JR/invoke (JR/fget this :nameSpacePropertiesHashMap) :jm_put_2 (JR/s @l_packageIndex) @l_packagePropertiesHashMap)))
                 (JR/vinc l_packageIndex 1 :int false))))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :HTTPREQUEST))
@@ -94,8 +94,8 @@
 
     
 (defn jm_getPackageProperties_1 [this p_packageIndex]
-  (let [ l_packageIndex (volatile! p_packageIndex) l_packagePropertiesHashMap (volatile! nil)]
-        (vreset! l_packagePropertiesHashMap (JR/invoke (JR/fget this :nameSpacePropertiesHashMap) :jm_get_1 (JR/s @l_packageIndex)))
+  (let [ l_packageIndex p_packageIndex l_packagePropertiesHashMap (volatile! nil)]
+        (vreset! l_packagePropertiesHashMap (JR/invoke (JR/fget this :nameSpacePropertiesHashMap) :jm_get_1 (JR/s l_packageIndex)))
         (if (nil? @l_packagePropertiesHashMap)
             (do
             (vreset! l_packagePropertiesHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))))
@@ -115,10 +115,10 @@
 
     
 (defn jm_generatePackagePropertiesHashMap_1 [this p_properties]
-  (let [ l_properties (volatile! p_properties) l_propertiesTokenizer (volatile! nil) l_packagePropertiesHashMap (volatile! nil) l_propertyVector (volatile! nil) l_list (volatile! nil) l_propertyTokenizer (volatile! nil) l_index (volatile! nil) l_size (volatile! nil) l_property (volatile! nil) l_propertyNameValueVector (volatile! nil) l_index2 (volatile! nil) l_propertyName (volatile! nil) l_propertyValue (volatile! nil)]
+  (let [ l_properties p_properties l_propertiesTokenizer (volatile! nil) l_packagePropertiesHashMap (volatile! nil) l_propertyVector (volatile! nil) l_list (volatile! nil) l_propertyTokenizer (volatile! nil) l_index (volatile! nil) l_size (volatile! nil) l_property (volatile! nil) l_propertyNameValueVector (volatile! nil) l_index2 (volatile! nil) l_propertyName (volatile! nil) l_propertyValue (volatile! nil)]
         (vreset! l_propertiesTokenizer (Tokenizer/jnew_1 (JR/sget 'NameSpaceRequestParamData "PROPERTIESSEPARATOR")))
         (vreset! l_packagePropertiesHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (vreset! l_propertyVector (JR/invoke @l_propertiesTokenizer :jm_getTokensFromString_2 @l_properties (BasicArrayListD/jnew_0)))
+        (vreset! l_propertyVector (JR/invoke @l_propertiesTokenizer :jm_getTokensFromString_2 l_properties (BasicArrayListD/jnew_0)))
         (vreset! l_list (BasicArrayListD/jnew_0))
         (vreset! l_propertyTokenizer (Tokenizer/jnew_1 (JR/fget (JR/scall 'HtmlNameMathData :jm_getInstance_0) :EQUALS)))
         (vreset! l_index 0)

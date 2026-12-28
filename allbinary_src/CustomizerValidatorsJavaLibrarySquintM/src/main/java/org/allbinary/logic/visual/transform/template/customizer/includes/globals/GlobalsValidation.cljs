@@ -34,9 +34,9 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName)]
+  (let [ l_storeName p_storeName]
     (Validation/jinit_0 this) (jinitfields this)
-        (JR/fset this :storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 @l_storeName)))
+        (JR/fset this :storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 l_storeName)))
   this)
 
 (declare jinit_1_oLjava_lang_String_ jinit_1_oLorg_w3c_dom_Document_)
@@ -48,7 +48,7 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Document_ [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
     (Validation/jinit_0 this) (jinitfields this)
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED))))
   this)
@@ -86,15 +86,15 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'GlobalsValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'GlobalsData "NAME")))
-        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke (StoreFrontView/jnew_1 (JR/fget this :storeFrontInterface)) :jm_toXmlNode_1 @l_document))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'GlobalsData "NAME")))
+        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke (StoreFrontView/jnew_1 (JR/fget this :storeFrontInterface)) :jm_toXmlNode_1 l_document))
         @l_node))
 (JR/signature 'GlobalsValidation :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

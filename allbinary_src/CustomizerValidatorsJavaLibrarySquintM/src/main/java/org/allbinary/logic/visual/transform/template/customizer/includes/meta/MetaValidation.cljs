@@ -37,16 +37,16 @@
 
     
 (defn jinit_4 [this p_htmlMetaAttributeData p_label p_attributeValue p_contentValue]
-  (let [ l_htmlMetaAttributeData (volatile! p_htmlMetaAttributeData) l_label (volatile! p_label) l_attributeValue (volatile! p_attributeValue) l_contentValue (volatile! p_contentValue)]
+  (let [ l_htmlMetaAttributeData p_htmlMetaAttributeData l_label p_label l_attributeValue p_attributeValue l_contentValue p_contentValue]
     (Validation/jinit_0 this) (jinitfields this)
-        (JR/fset this :label @l_label)
-        (if (JR/invoke @l_htmlMetaAttributeData :jm_equals_1 (JR/fget (JR/scall 'HtmlMetaAttributeDataFactory :jm_getInstance_0) :HTTP_EQUIV))
+        (JR/fset this :label l_label)
+        (if (JR/invoke l_htmlMetaAttributeData :jm_equals_1 (JR/fget (JR/scall 'HtmlMetaAttributeDataFactory :jm_getInstance_0) :HTTP_EQUIV))
             (do
-            (JR/fset this :httpEquiv @l_attributeValue))
-            (if (JR/invoke @l_htmlMetaAttributeData :jm_equals_1 (JR/fget (JR/scall 'HtmlMetaAttributeDataFactory :jm_getInstance_0) :NAME))
+            (JR/fset this :httpEquiv l_attributeValue))
+            (if (JR/invoke l_htmlMetaAttributeData :jm_equals_1 (JR/fget (JR/scall 'HtmlMetaAttributeDataFactory :jm_getInstance_0) :NAME))
             (do
-            (JR/fset this :name @l_attributeValue))))
-        (JR/fset this :content @l_contentValue))
+            (JR/fset this :name l_attributeValue))))
+        (JR/fset this :content l_contentValue))
   this)
 
 (defn jnew_4 [p_htmlMetaAttributeData p_label p_attributeValue p_contentValue ]
@@ -54,7 +54,7 @@
 
     
 (defn jinit_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
     (Validation/jinit_0 this) (jinitfields this)
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED))))
   this)
@@ -95,7 +95,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'MetaValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
@@ -112,8 +112,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/to-string-of (JR/fget (JR/scall 'HtmlMetaData :jm_getInstance_0) :NAME)) (JR/invoke this :jm_toHashMap_0)))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/to-string-of (JR/fget (JR/scall 'HtmlMetaData :jm_getInstance_0) :NAME)) (JR/invoke this :jm_toHashMap_0)))
         @l_node))
 (JR/signature 'MetaValidation :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

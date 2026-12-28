@@ -41,19 +41,19 @@
 
     
 (defn jinit_2 [this p_propertiesHashMap p_pageContext]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_storeName (volatile! nil) l_xslFile (volatile! nil) l_storeFrontInterface (volatile! nil) l_contentType (volatile! nil) l_searchParams (volatile! nil)]
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_storeName (volatile! nil) l_xslFile (volatile! nil) l_storeFrontInterface (volatile! nil) l_contentType (volatile! nil) l_searchParams (volatile! nil)]
     (TagHelper/jinit_0 this) (jinitfields this)
-        (JR/fset this :response (JR/invoke @l_pageContext :jm_getResponse_0))
-        (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0))
-        (vreset! l_storeName (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
-        (vreset! l_xslFile (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :TEMPLATEFILENAME)))
+        (JR/fset this :response (JR/invoke l_pageContext :jm_getResponse_0))
+        (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0))
+        (vreset! l_storeName (JR/invoke l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+        (vreset! l_xslFile (JR/invoke l_propertiesHashMap :jm_get_1 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :TEMPLATEFILENAME)))
         (if (some? @l_storeName)
             (do
             (vreset! l_storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 @l_storeName))
             (vreset! l_contentType (JR/invoke (JR/scall 'AcceptableResponseGenerator :jm_getInstance_0) :jm_get_1 (JR/fget this :request)))
             (vreset! l_searchParams (SearchParams/jnew_1 (JR/fget this :request)))
-            (JR/fset this :searchRequest (SearchRequest/jnew_6 @l_storeFrontInterface @l_searchParams @l_xslFile @l_contentType @l_propertiesHashMap @l_pageContext))))
-        (JR/invoke this :jm_getFormData_0))
+            (JR/fset this :searchRequest (SearchRequest/jnew_6 @l_storeFrontInterface @l_searchParams @l_xslFile @l_contentType l_propertiesHashMap l_pageContext))))
+        (InventoryHelper/jm_getFormData_0 this))
   this)
 
 (defn jnew_2 [p_propertiesHashMap p_pageContext ]

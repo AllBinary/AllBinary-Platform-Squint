@@ -42,10 +42,10 @@
 
     
 (defn jm_getImage_3 [p_paintableInterface p_width p_height]
-  (let [this nil l_paintableInterface (volatile! p_paintableInterface) l_width (volatile! p_width) l_height (volatile! p_height) l_image (volatile! nil) l_graphics (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name (PaintableToImageUtil/jstatic_instance)) @l_width @l_height))
+  (let [this nil l_paintableInterface p_paintableInterface l_width p_width l_height p_height l_image (volatile! nil) l_graphics (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name (PaintableToImageUtil/jstatic_instance)) l_width l_height))
         (vreset! l_graphics (JR/invoke @l_image :jm_getGraphics_0))
-        (JR/invoke @l_paintableInterface :jm_paint_1 @l_graphics)
+        (JR/invoke l_paintableInterface :jm_paint_1 @l_graphics)
         @l_image))
 
 

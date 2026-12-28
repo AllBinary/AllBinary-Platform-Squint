@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (ColorFillPaintable/jinit_1 this @l_basicColor) (jinitfields this))
+  (let [ l_basicColor p_basicColor]
+        (ColorFillPaintable/jinit_1 this l_basicColor) (jinitfields this))
   this)
 
 (defn jnew_1 [p_basicColor ]
@@ -40,9 +40,9 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/fget this :colorP))
-        (JR/invoke @l_graphics :jm_fillRect_4 (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_graphics :jm_getClipX_0)))) (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_graphics :jm_getClipY_0)))) (int (JR/unchecked-add (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastWidth_0) (JR/imul (JR/invoke @l_graphics :jm_getClipX_0) 2))) (int (JR/unchecked-add (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHeight_0) (JR/imul (JR/invoke @l_graphics :jm_getClipY_0) 2))))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke l_graphics :jm_setColor_1 (JR/fget this :colorP))
+        (JR/invoke l_graphics :jm_fillRect_4 (int (JR/unchecked-negate (JR/c2i (JR/invoke l_graphics :jm_getClipX_0)))) (int (JR/unchecked-negate (JR/c2i (JR/invoke l_graphics :jm_getClipY_0)))) (int (JR/unchecked-add (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastWidth_0) (JR/imul (JR/invoke l_graphics :jm_getClipX_0) 2))) (int (JR/unchecked-add (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHeight_0) (JR/imul (JR/invoke l_graphics :jm_getClipY_0) 2))))))
 (JR/signature 'OverScanColorFillPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

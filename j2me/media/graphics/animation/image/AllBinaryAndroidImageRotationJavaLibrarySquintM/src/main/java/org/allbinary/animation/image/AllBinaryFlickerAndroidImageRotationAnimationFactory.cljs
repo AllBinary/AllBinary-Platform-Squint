@@ -35,11 +35,11 @@
 
     
 (defn jinit_5 [this p_image p_width p_height p_angleIncrement p_animationBehaviorFactory]
-  (let [ l_image (volatile! p_image) l_width (volatile! p_width) l_height (volatile! p_height) l_angleIncrement (volatile! p_angleIncrement) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
+  (let [ l_image p_image l_width p_width l_height p_height l_angleIncrement p_angleIncrement l_animationBehaviorFactory p_animationBehaviorFactory]
     nil (jinitfields this)
-        (JR/invoke this :jm_setImage_1 @l_image)
-        (JR/fset this :angleIncrement @l_angleIncrement)
-        (JR/fset this :animationBehaviorFactory @l_animationBehaviorFactory))
+        (JR/invoke this :jm_setImage_1 l_image)
+        (JR/fset this :angleIncrement l_angleIncrement)
+        (JR/fset this :animationBehaviorFactory l_animationBehaviorFactory))
   this)
 
 (defn jnew_5 [p_image p_width p_height p_angleIncrement p_animationBehaviorFactory ]
@@ -47,7 +47,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_image (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_image (volatile! nil)]
         (vreset! l_image (JR/invoke (JR/scall 'ImageCopyUtil :jm_getInstance_0) :jm_createImage_1 (JR/invoke this :jm_getImage_0)))
         (AllBinaryFlickerAndroidImageRotationAnimation/jnew_5 (JR/invoke this :jm_getImage_0) @l_image (JR/scall 'AngleInfo :jm_getInstance_1 (JR/fget this :angleIncrement)) (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :TOTAL_ANGLE) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
 (JR/signature 'AllBinaryFlickerAndroidImageRotationAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
@@ -59,8 +59,8 @@
 
     
 (defn jm_setImage_1 [this p_image]
-  (let [ l_image (volatile! p_image)]
-        (JR/fset this :image @l_image)))
+  (let [ l_image p_image]
+        (JR/fset this :image l_image)))
 (JR/signature 'AllBinaryFlickerAndroidImageRotationAnimationFactory :jm_setImage_1 "Ljavax/microedition/lcdui/Image;" 'jm_setImage_1)
 
     
@@ -70,7 +70,7 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'AllBinaryFlickerAndroidImageRotationAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

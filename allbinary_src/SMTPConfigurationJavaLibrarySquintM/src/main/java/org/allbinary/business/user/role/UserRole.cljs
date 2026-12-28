@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_aBasicUserRole p_aUserFactoryInterface]
-  (let [ l_aBasicUserRole (volatile! p_aBasicUserRole) l_aUserFactoryInterface (volatile! p_aUserFactoryInterface)]
+  (let [ l_aBasicUserRole p_aBasicUserRole l_aUserFactoryInterface p_aUserFactoryInterface]
     nil (jinitfields this)
-        (JR/fset this :basicUserRole @l_aBasicUserRole)
-        (JR/fset this :userFactoryInterface @l_aUserFactoryInterface))
+        (JR/fset this :basicUserRole l_aBasicUserRole)
+        (JR/fset this :userFactoryInterface l_aUserFactoryInterface))
   this)
 
 (defn jnew_2 [p_aBasicUserRole p_aUserFactoryInterface ]

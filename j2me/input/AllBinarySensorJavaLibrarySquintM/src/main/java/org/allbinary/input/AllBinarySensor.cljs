@@ -63,8 +63,8 @@
 
     
 (defn jm_setMax_1 [p_max]
-  (let [this nil l_max (volatile! p_max)]
-        (AllBinarySensor/jstatic_set_max @l_max)))
+  (let [this nil l_max p_max]
+        (AllBinarySensor/jstatic_set_max l_max)))
 
     
 (defn jm_getMax_0 []

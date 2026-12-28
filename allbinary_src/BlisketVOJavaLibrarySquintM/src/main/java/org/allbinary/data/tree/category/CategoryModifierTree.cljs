@@ -37,8 +37,8 @@
 
     
 (defn jinit_1 [this p_categoryFactoryInterface]
-  (let [ l_categoryFactoryInterface (volatile! p_categoryFactoryInterface)]
-        (CategoryPrivateTree/jinit_1 this @l_categoryFactoryInterface) (jinitfields this)
+  (let [ l_categoryFactoryInterface p_categoryFactoryInterface]
+        (CategoryPrivateTree/jinit_1 this l_categoryFactoryInterface) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"))))
@@ -49,49 +49,51 @@
 
     
 (defn jm_insert_2 [this p_parentCategoryInterface p_newChildCategoryInterface]
-  (JR/locking this (let [ l_parentCategoryInterface (volatile! p_parentCategoryInterface) l_newChildCategoryInterface (volatile! p_newChildCategoryInterface) l_directoryToBeCreatedAbPath (volatile! nil) l_e (volatile! nil)]
-        (try (do
-            (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
-                (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Inserting" this "insert()")))
-            (if (JR/invoke (JR/invoke @l_parentCategoryInterface :jm_isValid_0) :jm_booleanValue_0)
-                (do
-                (JR/invoke @l_parentCategoryInterface :jm_addChild_1 @l_newChildCategoryInterface)
-                (vreset! l_directoryToBeCreatedAbPath (AbPath/jnew_2 (str (JR/s (JR/to-string-of (JR/invoke @l_newChildCategoryInterface :jm_getRootFilePath_0))) (JR/s (JR/to-string-of (JR/invoke @l_newChildCategoryInterface :jm_getPath_0)))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
-                (JR/invoke (JR/fget this :directory) :jm_create_1 @l_directoryToBeCreatedAbPath)
+  (let [ l_parentCategoryInterface p_parentCategoryInterface l_newChildCategoryInterface p_newChildCategoryInterface l_directoryToBeCreatedAbPath (volatile! nil) l_e (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (try (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
                     (do
-                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Saving" this "insert()")))
-                (JR/invoke this :jm_save_1 @l_parentCategoryInterface)
-                (JR/invoke this :jm_save_1 @l_newChildCategoryInterface))
-                (do
-                (JR/jthrow (JR/jvm-new java.lang.Exception "Will Not Add Null Category")))))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
-                (do
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :FAILURE) this "insert" @l_e)))) :else (throw jt))))))))
+                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Inserting" this "insert()")))
+                (if (JR/invoke (JR/invoke l_parentCategoryInterface :jm_isValid_0) :jm_booleanValue_0)
+                    (do
+                    (JR/invoke l_parentCategoryInterface :jm_addChild_1 l_newChildCategoryInterface)
+                    (vreset! l_directoryToBeCreatedAbPath (AbPath/jnew_2 (str (JR/s (JR/to-string-of (JR/invoke l_newChildCategoryInterface :jm_getRootFilePath_0))) (JR/s (JR/to-string-of (JR/invoke l_newChildCategoryInterface :jm_getPath_0)))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+                    (JR/invoke (JR/fget this :directory) :jm_create_1 @l_directoryToBeCreatedAbPath)
+                    (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
+                        (do
+                        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Saving" this "insert()")))
+                    (JR/invoke this :jm_save_1 l_parentCategoryInterface)
+                    (JR/invoke this :jm_save_1 l_newChildCategoryInterface))
+                    (do
+                    (JR/jthrow (JR/jvm-new java.lang.Exception "Will Not Add Null Category")))))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
+                    (do
+                    (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :FAILURE) this "insert" @l_e)))) :else (throw jt))))))))
 (JR/signature 'CategoryModifierTree :jm_insert_2 "Lorg/allbinary/business/category/CategoryInterface;Lorg/allbinary/business/category/CategoryInterface;" 'jm_insert_2)
 
     
 (defn jm_delete_2 [this p_parentCategoryInterface p_existingChildCategoryInterface]
-  (JR/locking this (let [ l_parentCategoryInterface (volatile! p_parentCategoryInterface) l_existingChildCategoryInterface (volatile! p_existingChildCategoryInterface) l_directoryToBeDeletedAbPath (volatile! nil) l_e (volatile! nil)]
-        (try (do
-            (if (JR/invoke (JR/invoke @l_parentCategoryInterface :jm_isValid_0) :jm_booleanValue_0)
-                (do
-                (JR/invoke @l_parentCategoryInterface :jm_addChild_1 @l_existingChildCategoryInterface)
-                (vreset! l_directoryToBeDeletedAbPath (AbPath/jnew_2 (str (JR/s (JR/to-string-of (JR/invoke @l_existingChildCategoryInterface :jm_getRootFilePath_0))) (JR/s (JR/to-string-of (JR/invoke @l_existingChildCategoryInterface :jm_getPath_0)))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
-                (JR/invoke this :jm_delete_1 @l_existingChildCategoryInterface)
-                (JR/invoke @l_parentCategoryInterface :jm_removeChild_1 @l_existingChildCategoryInterface)
-                (JR/invoke this :jm_save_1 @l_parentCategoryInterface)
-                (JR/invoke (JR/fget this :directory) :jm_remove_1 @l_directoryToBeDeletedAbPath))
-                (do
-                (JR/jthrow (JR/jvm-new java.lang.Exception "Will Not Add Null Category")))))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
-                (do
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :FAILURE) this (JR/fget (JR/fget this :commonStrings) :delete) @l_e)))) :else (throw jt))))))))
+  (let [ l_parentCategoryInterface p_parentCategoryInterface l_existingChildCategoryInterface p_existingChildCategoryInterface l_directoryToBeDeletedAbPath (volatile! nil) l_e (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (try (do
+                (if (JR/invoke (JR/invoke l_parentCategoryInterface :jm_isValid_0) :jm_booleanValue_0)
+                    (do
+                    (JR/invoke l_parentCategoryInterface :jm_addChild_1 l_existingChildCategoryInterface)
+                    (vreset! l_directoryToBeDeletedAbPath (AbPath/jnew_2 (str (JR/s (JR/to-string-of (JR/invoke l_existingChildCategoryInterface :jm_getRootFilePath_0))) (JR/s (JR/to-string-of (JR/invoke l_existingChildCategoryInterface :jm_getPath_0)))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+                    (JR/invoke this :jm_delete_1 l_existingChildCategoryInterface)
+                    (JR/invoke l_parentCategoryInterface :jm_removeChild_1 l_existingChildCategoryInterface)
+                    (JR/invoke this :jm_save_1 l_parentCategoryInterface)
+                    (JR/invoke (JR/fget this :directory) :jm_remove_1 @l_directoryToBeDeletedAbPath))
+                    (do
+                    (JR/jthrow (JR/jvm-new java.lang.Exception "Will Not Add Null Category")))))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
+                    (do
+                    (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :FAILURE) this (JR/fget (JR/fget this :commonStrings) :delete) @l_e)))) :else (throw jt))))))))
 (JR/signature 'CategoryModifierTree :jm_delete_2 "Lorg/allbinary/business/category/CategoryInterface;Lorg/allbinary/business/category/CategoryInterface;" 'jm_delete_2)
 
 

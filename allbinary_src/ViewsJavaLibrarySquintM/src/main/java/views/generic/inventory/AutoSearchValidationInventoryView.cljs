@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_searchRequest]
-  (let [ l_searchRequest (volatile! p_searchRequest)]
-        (InventorySearch/jinit_1 this @l_searchRequest) (jinitfields this))
+  (let [ l_searchRequest p_searchRequest]
+        (InventorySearch/jinit_1 this l_searchRequest) (jinitfields this))
   this)
 
 (defn jnew_1 [p_searchRequest ]
@@ -50,7 +50,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'AutoSearchValidationInventoryView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

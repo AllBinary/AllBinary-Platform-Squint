@@ -54,26 +54,26 @@
 
     
 (defn jm_addListener_1 [this p_renderer]
-  (let [ l_renderer (volatile! p_renderer)]
-        (JR/fset this :renderer @l_renderer)))
+  (let [ l_renderer p_renderer]
+        (JR/fset this :renderer l_renderer)))
 (JR/signature 'OpenGLImageCache :jm_addListener_1 "Ljava/lang/Object;" 'jm_addListener_1)
 
     
 (defn jm_update_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl) l_openGLESImage (volatile! nil) l_index (volatile! nil)]
-        (JR/fset this :gl @l_gl)
+  (let [ l_gl p_gl l_openGLESImage (volatile! nil) l_index (volatile! nil)]
+        (JR/fset this :gl l_gl)
         (JR/locking (JR/fget this :lock)
             (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke (JR/fget this :list) :jm_size_0) 1)))
                 (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
                 (vreset! l_openGLESImage (JR/aget* (JR/fget (JR/fget this :list) :objectArray) @l_index))
                 (if (not (JR/eq @l_openGLESImage (JR/sget 'OpenGLESImage "NULL_OPENGL_IMAGE")))
                     (do
-                    (JR/invoke @l_openGLESImage :jm_set_1 @l_gl))))))))
+                    (JR/invoke @l_openGLESImage :jm_set_1 l_gl))))))))
 (JR/signature 'OpenGLImageCache :jm_update_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_update_1)
 
     
 (defn jm_createImage_3 [this p_caller p_width p_height]
-  (let [ l_caller (volatile! p_caller) l_width (volatile! p_width) l_height (volatile! p_height) l_textureSize (volatile! nil) l_image2 (volatile! nil) l_image (volatile! nil)]
+  (let [ l_caller p_caller l_width (volatile! p_width) l_height (volatile! p_height) l_textureSize (volatile! nil) l_image2 (volatile! nil) l_image (volatile! nil)]
         (vreset! l_textureSize @l_width)
         (if (> @l_height @l_width)
             (do
@@ -82,7 +82,7 @@
             (JR/vinc l_textureSize 1 :int false))
         (vreset! l_width @l_textureSize)
         (vreset! l_height @l_textureSize)
-        (vreset! l_image2 (JR/invoke (JR/fget this :imageCache) :jm_get_3 @l_caller @l_width @l_height))
+        (vreset! l_image2 (JR/invoke (JR/fget this :imageCache) :jm_get_3 l_caller @l_width @l_height))
         (vreset! l_image (JR/invoke (JR/fget this :preResourceImageUtil) :jm_encapsulate_1 @l_image2))
         (JR/locking (JR/fget this :lock)
             (if (not (JR/eq @l_image (JR/sget 'NullImage "NULL_IMAGE")))
@@ -93,8 +93,8 @@
 
     
 (defn jm_createImageFromInputStream_2 [this p_key p_inputStream]
-  (let [ l_key (volatile! p_key) l_inputStream (volatile! p_inputStream) l_cachedImage (volatile! nil) l_image (volatile! nil)]
-        (vreset! l_cachedImage (JR/invoke (JR/fget this :imageCache) :jm_getWithKey_1 @l_key))
+  (let [ l_key p_key l_inputStream p_inputStream l_cachedImage (volatile! nil) l_image (volatile! nil)]
+        (vreset! l_cachedImage (JR/invoke (JR/fget this :imageCache) :jm_getWithKey_1 l_key))
         (vreset! l_image (JR/invoke (JR/fget this :preResourceImageUtil) :jm_encapsulate_1 @l_cachedImage))
         (JR/locking (JR/fget this :lock)
             (if (not (JR/eq @l_image (JR/sget 'NullImage "NULL_IMAGE")))
@@ -110,14 +110,14 @@
 
     
 (defn jm_init_1 [this p_image]
-  (let [ l_image (volatile! p_image) l_e (volatile! nil)]
+  (let [ l_image p_image l_e (volatile! nil)]
         (try (do
             (JR/locking (JR/fget this :lock)
-                (if (JR/invoke (JR/fget this :list) :jm_contains_1 @l_image)
+                (if (JR/invoke (JR/fget this :list) :jm_contains_1 l_image)
                     (do
                     (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
-                (JR/invoke (JR/fget this :list) :jm_add_1 @l_image))
-            (JR/invoke (JR/fget this :renderer) :jm_add_1 @l_image))
+                (JR/invoke (JR/fget this :list) :jm_add_1 l_image))
+            (JR/invoke (JR/fget this :renderer) :jm_add_1 l_image))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :INIT) @l_e)) :else (throw jt)))))))

@@ -42,39 +42,39 @@
 
     
 (defn jm_processRequest_2 [this p_request p_response]
-  (let [ l_request (volatile! p_request) l_response (volatile! p_response) l_inputStream (volatile! nil) l_requestURI (volatile! nil) l_file (volatile! nil) l_outputStream (volatile! nil) l_byteArray (volatile! nil) l_e (volatile! nil)]
+  (let [ l_request p_request l_response p_response l_inputStream (volatile! nil) l_requestURI (volatile! nil) l_file (volatile! nil) l_outputStream (volatile! nil) l_byteArray (volatile! nil) l_e (volatile! nil)]
         (vreset! l_inputStream nil)
         (try (do
-            (JR/invoke (JR/scall 'BlisketServletUtil :jm_getInstance_0) :jm_init_1 @l_request)
-            (vreset! l_requestURI (JR/invoke @l_request :jm_getRequestURI_0))
+            (JR/invoke (JR/scall 'BlisketServletUtil :jm_getInstance_0) :jm_init_1 l_request)
+            (vreset! l_requestURI (JR/invoke l_request :jm_getRequestURI_0))
             (vreset! l_file (JR/scall 'AbFile :jm_createAbFile_1 (str (JR/s (JR/scall 'URLGLOBALS :jm_getWebappPath_0)) (JR/s @l_requestURI))))
             (vreset! l_inputStream (JR/invoke (JR/scall 'CloudStreamUtil :jm_getInstance_0) :jm_getFile_1 @l_file))
             (vreset! l_outputStream (JR/jvm-new java.io.ByteArrayOutputStream 8000))
             (vreset! l_byteArray (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_getByteArray_3 @l_inputStream @l_outputStream (JR/anew "BYTE" 1 16384)))
-            (JR/invoke @l_response :jm_setContentType_1 "image/jpeg;charset=utf-8")
-            (JR/invoke (JR/invoke @l_response :jm_getOutputStream_0) :jm_write_1 @l_byteArray))
+            (JR/invoke l_response :jm_setContentType_1 "image/jpeg;charset=utf-8")
+            (JR/invoke (JR/invoke l_response :jm_getOutputStream_0) :jm_write_1 @l_byteArray))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEWERROR))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "processRequest()" @l_e)))) :else (throw jt))))
             (finally
-            (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_close_1 (JR/invoke @l_response :jm_getOutputStream_0))
+            (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_close_1 (JR/invoke l_response :jm_getOutputStream_0))
             (if (not (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_close_1 @l_inputStream))
                 (do
-                (JR/invoke @l_response :jm_sendError_1 javax.servlet.http.HttpServletResponse/SC_NOT_FOUND)))))))
+                (JR/invoke l_response :jm_sendError_1 javax.servlet.http.HttpServletResponse/SC_NOT_FOUND)))))))
 (JR/signature 'CloudImageServlet :jm_processRequest_2 "Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;" 'jm_processRequest_2)
 
     
 (defn jm_doGet_2 [this p_request p_response]
-  (let [ l_request (volatile! p_request) l_response (volatile! p_response)]
-        (JR/invoke this :jm_processRequest_2 @l_request @l_response)))
+  (let [ l_request p_request l_response p_response]
+        (JR/invoke this :jm_processRequest_2 l_request l_response)))
 (JR/signature 'CloudImageServlet :jm_doGet_2 "Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;" 'jm_doGet_2)
 
     
 (defn jm_doPost_2 [this p_request p_response]
-  (let [ l_request (volatile! p_request) l_response (volatile! p_response)]
-        (JR/invoke this :jm_processRequest_2 @l_request @l_response)))
+  (let [ l_request p_request l_response p_response]
+        (JR/invoke this :jm_processRequest_2 l_request l_response)))
 (JR/signature 'CloudImageServlet :jm_doPost_2 "Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;" 'jm_doPost_2)
 
     

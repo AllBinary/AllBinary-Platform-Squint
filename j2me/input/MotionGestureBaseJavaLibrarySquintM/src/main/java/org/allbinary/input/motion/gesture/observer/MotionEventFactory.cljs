@@ -37,10 +37,10 @@
 
     
 (defn jinit_2 [this p_source p_id]
-  (let [ l_source (volatile! p_source) l_id (volatile! p_id)]
+  (let [ l_source p_source l_id p_id]
     nil (jinitfields this)
-        (JR/fset this :source @l_source)
-        (JR/fset this :id @l_id)
+        (JR/fset this :source l_source)
+        (JR/fset this :id l_id)
         (MotionEventFactory/jstatic_set_index (JR/invoke (JR/fget (JR/scall 'TouchMotionGestureFactory :jm_getInstance_0) :LAST_MOTION) :jm_getId_0)))
   this)
 

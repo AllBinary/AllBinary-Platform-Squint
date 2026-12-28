@@ -55,11 +55,14 @@
 
     
 (defn jm_getStackTrace_1 [this p_e]
-  (let [ l_e (volatile! p_e) l_bs (volatile! nil) l_output (volatile! nil)]
-        (vreset! l_bs (JR/jvm-new java.io.ByteArrayOutputStream))
-        (JR/invoke @l_e :jm_printStackTrace_0)
-        (vreset! l_output (JR/to-string-of @l_bs))
-        (JR/new-string @l_output)))
+  (let [ l_e p_e l_bs (volatile! nil) l_output (volatile! nil)](JR/method
+        (if (some? l_e)
+            (do
+            (vreset! l_bs (JR/jvm-new java.io.ByteArrayOutputStream))
+            (JR/invoke l_e :jm_printStackTrace_0)
+            (vreset! l_output (JR/to-string-of @l_bs))
+            (JR/jreturn (JR/new-string @l_output))))
+        (JR/fget this :NONE))))
 (JR/signature 'ExceptionUtil :jm_getStackTrace_1 "Ljava/lang/Throwable;" 'jm_getStackTrace_1)
 
 

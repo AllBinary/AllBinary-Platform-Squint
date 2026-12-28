@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_categoryInterface]
-  (let [ l_categoryInterface (volatile! p_categoryInterface)]
+  (let [ l_categoryInterface p_categoryInterface]
     nil (jinitfields this)
-        (JR/fset this :categoryInterface @l_categoryInterface))
+        (JR/fset this :categoryInterface l_categoryInterface))
   this)
 
 (defn jnew_1 [p_categoryInterface ]
@@ -49,8 +49,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_childCategoryVector (volatile! nil) l_size (volatile! nil) l_anyType (volatile! nil) l_categoryPropertiesInterface (volatile! nil) l_isImpl (volatile! nil) l_categoryInterface (volatile! nil) l_childCategoryNode (volatile! nil) l_i (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME)))
+  (let [ l_document p_document l_node (volatile! nil) l_childCategoryVector (volatile! nil) l_size (volatile! nil) l_anyType (volatile! nil) l_categoryPropertiesInterface (volatile! nil) l_isImpl (volatile! nil) l_categoryInterface (volatile! nil) l_childCategoryNode (volatile! nil) l_i (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :NAME)))
         (vreset! l_childCategoryVector (JR/invoke (JR/fget this :categoryInterface) :jm_getChildNodes_0))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :CATEGORY))
             (do
@@ -70,7 +70,7 @@
                 (do
                 (vreset! l_isImpl (JR/scall 'InterfaceUtil :jm_viewAll_2 (JR/class-name @l_anyType) (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :NEW_LINE)))
                 (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s (str (JR/s "CategoryView found unknown object.\n") (JR/s "Show Testing:"))) (JR/s @l_isImpl)))))))
-            (vreset! l_childCategoryNode (JR/invoke (CategoryPropertiesView/jnew_1 @l_categoryPropertiesInterface) :jm_toXmlNode_1 @l_document))
+            (vreset! l_childCategoryNode (JR/invoke (CategoryPropertiesView/jnew_1 @l_categoryPropertiesInterface) :jm_toXmlNode_1 l_document))
             (JR/invoke @l_node :jm_appendChild_1 @l_childCategoryNode)))
         @l_node))
 (JR/signature 'CategoryView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)

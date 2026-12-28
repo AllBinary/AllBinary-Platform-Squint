@@ -40,8 +40,8 @@
 
     
 (defn jinit_1 [this p_animationBehavior]
-  (let [ l_animationBehavior (volatile! p_animationBehavior)]
-        (IndexedAnimation/jinit_1 this @l_animationBehavior) (jinitfields this))
+  (let [ l_animationBehavior p_animationBehavior]
+        (IndexedAnimation/jinit_1 this l_animationBehavior) (jinitfields this))
   this)
 
 (defn jnew_1 [p_animationBehavior ]

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
+  (let [ l_angle p_angle]
     nil (jinitfields this)
-        (JR/fset this :value @l_angle))
+        (JR/fset this :value l_angle))
   this)
 
 (defn jnew_1 [p_angle ]

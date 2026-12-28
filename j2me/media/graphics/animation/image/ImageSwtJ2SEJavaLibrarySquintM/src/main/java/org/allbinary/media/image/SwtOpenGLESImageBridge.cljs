@@ -30,28 +30,28 @@
 
     
 (defn jm_addImage_2 [p_util p_image]
-  (let [this nil l_util (volatile! p_util) l_image (volatile! p_image)]
-        (JR/invoke @l_util :jm_addImage_1 @l_image)))
+  (let [this nil l_util p_util l_image p_image]
+        (JR/invoke l_util :jm_addImage_1 l_image)))
 
     
 (defn jm_isCustomScaling_2 [p_util p_image]
-  (let [this nil l_util (volatile! p_util) l_image (volatile! p_image)]
-        (JR/invoke @l_util :jm_isCustomScaling_1 @l_image)))
+  (let [this nil l_util p_util l_image p_image]
+        (JR/invoke l_util :jm_isCustomScaling_1 l_image)))
 
     
 (defn jm_getOpenGLESImage_1 [p_image]
-  (let [this nil l_image (volatile! p_image)]
-        @l_image))
+  (let [this nil l_image p_image]
+        l_image))
 
     
 (defn jm_getBitmapImage_1 [p_image]
-  (let [this nil l_image (volatile! p_image)]
-        (JR/invoke (JR/fget @l_image :openGLBitmap) :jm_getImage_0)))
+  (let [this nil l_image p_image]
+        (JR/invoke (JR/fget l_image :openGLBitmap) :jm_getImage_0)))
 
     
 (defn jm_asImage_1 [p_image]
-  (let [this nil l_image (volatile! p_image)]
-        @l_image))
+  (let [this nil l_image p_image]
+        l_image))
 
 
 

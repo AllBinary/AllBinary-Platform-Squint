@@ -31,13 +31,13 @@
 
     
 (defn jm_getInstance_3 [p_maxscore p_location p_direction]
-  (let [this nil l_maxscore (volatile! p_maxscore) l_location (volatile! p_location) l_direction (volatile! p_direction)]
-        (ScoreHudWidget/jnew_5 @l_maxscore @l_location @l_direction 2 (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :GREY))))
+  (let [this nil l_maxscore p_maxscore l_location p_location l_direction p_direction]
+        (ScoreHudWidget/jnew_5 l_maxscore l_location l_direction 2 (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :GREY))))
 
     
 (defn jinit_5 [this p_maxscore p_location p_direction p_bufferZone p_basicColor]
-  (let [ l_maxscore (volatile! p_maxscore) l_location (volatile! p_location) l_direction (volatile! p_direction) l_bufferZone (volatile! p_bufferZone) l_basicColor (volatile! p_basicColor)]
-        (NumberStringHud/jinit_6 this "Pts " @l_maxscore @l_location @l_direction @l_bufferZone @l_basicColor) (jinitfields this)
+  (let [ l_maxscore p_maxscore l_location p_location l_direction p_direction l_bufferZone p_bufferZone l_basicColor p_basicColor]
+        (NumberStringHud/jinit_6 this "Pts " l_maxscore l_location l_direction l_bufferZone l_basicColor) (jinitfields this)
         (JR/fset this :updateMaxHeight 14))
   this)
 
@@ -46,10 +46,10 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :updateMaxWidth (JR/imul (JR/invoke @l_font :jm_getSize_0) 5))
-        (JR/invoke-super 'NumberStringHud this :jm_updateMeasurement_1 @l_graphics)))
+        (JR/invoke-super 'NumberStringHud this :jm_updateMeasurement_1 l_graphics)))
 (JR/signature 'ScoreHudWidget :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
 

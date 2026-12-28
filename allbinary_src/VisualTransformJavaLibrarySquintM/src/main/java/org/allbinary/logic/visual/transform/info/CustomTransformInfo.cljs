@@ -31,7 +31,7 @@
 
     
 (defn jinit_8 [this p_outputTypeName p_inputOutputTypeName p_inputOutputTypeFile p_name p_objectFileName p_objectConfigFileName p_templateFileName p_dataFileName]
-  (let [ l_outputTypeName (volatile! p_outputTypeName) l_inputOutputTypeName (volatile! p_inputOutputTypeName) l_inputOutputTypeFile (volatile! p_inputOutputTypeFile) l_name (volatile! p_name) l_objectFileName (volatile! p_objectFileName) l_objectConfigFileName (volatile! p_objectConfigFileName) l_templateFileName (volatile! p_templateFileName) l_dataFileName (volatile! p_dataFileName)]
+  (let [ l_outputTypeName p_outputTypeName l_inputOutputTypeName p_inputOutputTypeName l_inputOutputTypeFile p_inputOutputTypeFile l_name p_name l_objectFileName p_objectFileName l_objectConfigFileName p_objectConfigFileName l_templateFileName p_templateFileName l_dataFileName p_dataFileName]
     (TransformInfo/jinit_0 this) (jinitfields this)
         nil)
   this)

@@ -41,12 +41,12 @@
 
     
 (defn jm_initAllBinaryLayerCircularPool_2 [this p_allbinaryLayerFactoryInterface p_total]
-  (let [ l_allbinaryLayerFactoryInterface (volatile! p_allbinaryLayerFactoryInterface) l_total (volatile! p_total) l_localIndex (volatile! nil)]
-        (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 @l_total))
-        (JR/fset this :OBJECT_ARRAY (JR/anew "Object" 1 @l_total))
+  (let [ l_allbinaryLayerFactoryInterface p_allbinaryLayerFactoryInterface l_total p_total l_localIndex (volatile! nil)]
+        (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 l_total))
+        (JR/fset this :OBJECT_ARRAY (JR/anew "Object" 1 l_total))
         (do (vreset! l_localIndex 0)
-            (JR/jfor false false (< @l_localIndex @l_total) (do (JR/vinc l_localIndex 1 :int false))
-            (JR/aset* (JR/fget this :OBJECT_ARRAY) @l_localIndex (JR/invoke @l_allbinaryLayerFactoryInterface :jm_getInstance_0))))))
+            (JR/jfor false false (< @l_localIndex l_total) (do (JR/vinc l_localIndex 1 :int false))
+            (JR/aset* (JR/fget this :OBJECT_ARRAY) @l_localIndex (JR/invoke l_allbinaryLayerFactoryInterface :jm_getInstance_0))))))
 (JR/signature 'AllBinaryLayerCircularPool :jm_initAllBinaryLayerCircularPool_2 "Lorg/allbinary/layer/AllBinaryLayerFactoryInterface;I" 'jm_initAllBinaryLayerCircularPool_2)
 
 

@@ -53,16 +53,16 @@
 
     
 (defn jm_getDecryptedInputStream_2 [this p_inputStream p_cryptInterface]
-  (let [ l_inputStream (volatile! p_inputStream) l_cryptInterface (volatile! p_cryptInterface) l_buffer (volatile! nil) l_ch (volatile! nil) l_decrypted (volatile! nil) l_decryptedString (volatile! nil) l_index (volatile! nil)]
+  (let [ l_inputStream p_inputStream l_cryptInterface p_cryptInterface l_buffer (volatile! nil) l_ch (volatile! nil) l_decrypted (volatile! nil) l_decryptedString (volatile! nil) l_index (volatile! nil)]
         (vreset! l_buffer (JR/jvm-new java.io.ByteArrayOutputStream))
         (vreset! l_ch 0)
         (JR/jwhile true false true
-            (vreset! l_ch (JR/invoke @l_inputStream :jm_read_0))
+            (vreset! l_ch (JR/invoke l_inputStream :jm_read_0))
             (if (== @l_ch (int (JR/unchecked-negate (JR/c2i 1))))
                 (do
                 (JR/jbreak)))
             (JR/invoke @l_buffer :jm_write_1 @l_ch))
-        (vreset! l_decrypted (JR/invoke @l_cryptInterface :jm_decrypt_1 (JR/invoke @l_buffer :jm_toByteArray_0)))
+        (vreset! l_decrypted (JR/invoke l_cryptInterface :jm_decrypt_1 (JR/invoke @l_buffer :jm_toByteArray_0)))
         (vreset! l_decryptedString (JR/new-string @l_decrypted))
         (vreset! l_index (JR/invoke @l_decryptedString :jm_indexOf_1 (JR/fget this :XML_START)))
         (if (> @l_index 0)

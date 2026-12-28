@@ -42,9 +42,9 @@
 
     
 (defn jinit_1 [this p_angleIncrement]
-  (let [ l_angleIncrement (volatile! p_angleIncrement) l_angleFactory (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil)]
+  (let [ l_angleIncrement p_angleIncrement l_angleFactory (volatile! nil) l_smallIntegerSingletonFactory (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :angleIncrement @l_angleIncrement)
+        (JR/fset this :angleIncrement l_angleIncrement)
         (vreset! l_angleFactory (JR/scall 'AngleFactory :jm_getInstance_0))
         (vreset! l_smallIntegerSingletonFactory (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0))
         (JR/fset this :DOWN_FRAME (JR/invoke @l_smallIntegerSingletonFactory :jm_getAt_1 (JR/idiv (JR/invoke (JR/fget @l_angleFactory :DOWN) :jm_getValue_0) (JR/fget this :angleIncrement))))
@@ -58,8 +58,8 @@
 
     
 (defn jm_getFrameAngle_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
-        (JR/invoke (JR/fget this :frameUtil) :jm_getFrameAngle_2 @l_frame (JR/fget this :angleIncrement))))
+  (let [ l_frame p_frame]
+        (JR/invoke (JR/fget this :frameUtil) :jm_getFrameAngle_2 l_frame (JR/fget this :angleIncrement))))
 (JR/signature 'AngleIncrementInfo :jm_getFrameAngle_1 "I" 'jm_getFrameAngle_1)
 
     
@@ -74,18 +74,18 @@
 
     
 (defn jm_getClosestGeneralDirection_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle) l_closestDirection (volatile! nil)]
+  (let [ l_angle p_angle l_closestDirection (volatile! nil)]
         (vreset! l_closestDirection (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 360))
-        (if (< (int (JR/unchecked-subtract (JR/invoke (JR/fget this :UP_FRAME) :jm_intValue_0) @l_angle)) (int (JR/unchecked-subtract (JR/invoke @l_closestDirection :jm_intValue_0) @l_angle)))
+        (if (< (int (JR/unchecked-subtract (JR/invoke (JR/fget this :UP_FRAME) :jm_intValue_0) l_angle)) (int (JR/unchecked-subtract (JR/invoke @l_closestDirection :jm_intValue_0) l_angle)))
             (do
             (vreset! l_closestDirection (JR/fget this :UP_FRAME))))
-        (if (< (int (JR/unchecked-subtract (JR/invoke (JR/fget this :DOWN_FRAME) :jm_intValue_0) @l_angle)) (int (JR/unchecked-subtract (JR/invoke @l_closestDirection :jm_intValue_0) @l_angle)))
+        (if (< (int (JR/unchecked-subtract (JR/invoke (JR/fget this :DOWN_FRAME) :jm_intValue_0) l_angle)) (int (JR/unchecked-subtract (JR/invoke @l_closestDirection :jm_intValue_0) l_angle)))
             (do
             (vreset! l_closestDirection (JR/fget this :DOWN_FRAME))))
-        (if (< (int (JR/unchecked-subtract (JR/invoke (JR/fget this :LEFT_FRAME) :jm_intValue_0) @l_angle)) (int (JR/unchecked-subtract (JR/invoke @l_closestDirection :jm_intValue_0) @l_angle)))
+        (if (< (int (JR/unchecked-subtract (JR/invoke (JR/fget this :LEFT_FRAME) :jm_intValue_0) l_angle)) (int (JR/unchecked-subtract (JR/invoke @l_closestDirection :jm_intValue_0) l_angle)))
             (do
             (vreset! l_closestDirection (JR/fget this :LEFT_FRAME))))
-        (if (< (int (JR/unchecked-subtract (JR/invoke (JR/fget this :RIGHT_FRAME) :jm_intValue_0) @l_angle)) (int (JR/unchecked-subtract (JR/invoke @l_closestDirection :jm_intValue_0) @l_angle)))
+        (if (< (int (JR/unchecked-subtract (JR/invoke (JR/fget this :RIGHT_FRAME) :jm_intValue_0) l_angle)) (int (JR/unchecked-subtract (JR/invoke @l_closestDirection :jm_intValue_0) l_angle)))
             (do
             (vreset! l_closestDirection (JR/fget this :RIGHT_FRAME))))
         (JR/invoke @l_closestDirection :jm_intValue_0)))

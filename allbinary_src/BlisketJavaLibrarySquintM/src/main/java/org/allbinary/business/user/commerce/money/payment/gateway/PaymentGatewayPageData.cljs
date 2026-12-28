@@ -60,11 +60,11 @@
 
     
 (defn jinit_2 [this p_location p_paymentMethod]
-  (let [ l_location (volatile! p_location) l_paymentMethod (volatile! p_paymentMethod) l_paymentMethodString (volatile! nil) l_stringBuffer (volatile! nil)]
+  (let [ l_location p_location l_paymentMethod p_paymentMethod l_paymentMethodString (volatile! nil) l_stringBuffer (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_paymentMethodString (str (JR/s (PaymentGatewayPageData/jstatic_NAME)) (JR/s @l_paymentMethod)))
+        (vreset! l_paymentMethodString (str (JR/s (PaymentGatewayPageData/jstatic_NAME)) (JR/s l_paymentMethod)))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_location)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_location)
         (JR/invoke @l_stringBuffer :jm_append_1 "MakePayment")
         (JR/invoke @l_stringBuffer :jm_append_1 (PaymentGatewayPageData/jstatic_EXTENSION))
         (JR/fset this :MAKEPAYMENT (JR/to-string-of @l_stringBuffer))

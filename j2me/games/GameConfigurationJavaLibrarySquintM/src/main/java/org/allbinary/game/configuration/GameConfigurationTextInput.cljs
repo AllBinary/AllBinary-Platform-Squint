@@ -47,10 +47,10 @@
 
     
 (defn jinit_2 [this p_label p_text]
-  (let [ l_label (volatile! p_label) l_text (volatile! p_text)]
+  (let [ l_label p_label l_text p_text]
     nil (jinitfields this)
-        (JR/invoke this :jm_setText_1 @l_text)
-        (JR/invoke this :jm_setLabel_1 @l_label)
+        (JR/invoke this :jm_setText_1 l_text)
+        (JR/invoke this :jm_setLabel_1 l_label)
         (JR/invoke (GameConfigurationTextInput/jstatic_hashtable) :jm_put_2 (JR/invoke this :jm_getLabel_0) this))
   this)
 
@@ -59,15 +59,15 @@
 
     
 (defn jm_update_1 [p_textField]
-  (let [this nil l_textField (volatile! p_textField) l_anyType (volatile! nil) l_gameConfigurationTextInput (volatile! nil)]
-        (vreset! l_anyType (JR/invoke @l_textField :jm_getLabel_0))
+  (let [this nil l_textField p_textField l_anyType (volatile! nil) l_gameConfigurationTextInput (volatile! nil)]
+        (vreset! l_anyType (JR/invoke l_textField :jm_getLabel_0))
         (vreset! l_gameConfigurationTextInput (JR/invoke (GameConfigurationTextInput/jstatic_hashtable) :jm_get_1 @l_anyType))
-        (JR/invoke @l_gameConfigurationTextInput :jm_setText_1 (JR/invoke @l_textField :jm_getString_0))))
+        (JR/invoke @l_gameConfigurationTextInput :jm_setText_1 (JR/invoke l_textField :jm_getString_0))))
 
     
 (defn jm_setText_1 [this p_text]
-  (let [ l_text (volatile! p_text)]
-        (JR/fset this :text @l_text)))
+  (let [ l_text p_text]
+        (JR/fset this :text l_text)))
 (JR/signature 'GameConfigurationTextInput :jm_setText_1 "Ljava/lang/String;" 'jm_setText_1)
 
     
@@ -77,8 +77,8 @@
 
     
 (defn jm_setLabel_1 [this p_label]
-  (let [ l_label (volatile! p_label)]
-        (JR/fset this :label @l_label)))
+  (let [ l_label p_label]
+        (JR/fset this :label l_label)))
 (JR/signature 'GameConfigurationTextInput :jm_setLabel_1 "Ljava/lang/String;" 'jm_setLabel_1)
 
     

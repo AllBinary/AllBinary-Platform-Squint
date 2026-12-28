@@ -54,9 +54,9 @@
 
     
 (defn jinit_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (BasicAI/jinit_2 this @l_ownerLayerInterface @l_gameInput) (jinitfields this)
-        (JR/fset this :maxDistance (JR/invoke @l_hashtable :jm_get_1 (BasePatrolAI/jstatic_MAX_DISTANCE)))
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (BasicAI/jinit_2 this l_ownerLayerInterface l_gameInput) (jinitfields this)
+        (JR/fset this :maxDistance (JR/invoke l_hashtable :jm_get_1 (BasePatrolAI/jstatic_MAX_DISTANCE)))
         (JR/fset this :currentDistance (JR/invoke (JR/fget this :maxDistance) :jm_intValue_0)))
   this)
 
@@ -66,8 +66,8 @@
     
 (defn jm_update_0 [this]
   (let []
-        (JR/invoke this :jm_updateTotalDistance_0)
-        (JR/invoke this :jm_changeDirectionIfReachedPacingAreaMax_0)))
+        (BasePatrolAI/jm_updateTotalDistance_0 this)
+        (BasePatrolAI/jm_changeDirectionIfReachedPacingAreaMax_0 this)))
 
     
 (defn jm_updateTotalDistance_0 [this]

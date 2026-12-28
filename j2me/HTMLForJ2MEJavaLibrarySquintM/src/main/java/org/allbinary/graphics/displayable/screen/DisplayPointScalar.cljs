@@ -47,8 +47,8 @@
 
     
 (defn jm_process_1 [this p_point]
-  (let [ l_point (volatile! p_point)]
-        @l_point))
+  (let [ l_point p_point]
+        l_point))
 (JR/signature 'DisplayPointScalar :jm_process_1 "Lorg/allbinary/graphics/GPoint;" 'jm_process_1)
 
 

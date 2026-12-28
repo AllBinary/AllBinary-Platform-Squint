@@ -45,12 +45,12 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
-        (JR/fset this :ftpServer (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'FtpConfigurationData "SERVER")))
-        (JR/fset this :ftpPath (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'FtpConfigurationData "PATH")))
-        (JR/fset this :ftpUserName (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'FtpConfigurationData "USERNAME")))
-        (JR/fset this :ftpPassword (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'FtpConfigurationData "PASSWORD"))))
+        (JR/fset this :ftpServer (JR/invoke l_hashMap :jm_get_1 (JR/sget 'FtpConfigurationData "SERVER")))
+        (JR/fset this :ftpPath (JR/invoke l_hashMap :jm_get_1 (JR/sget 'FtpConfigurationData "PATH")))
+        (JR/fset this :ftpUserName (JR/invoke l_hashMap :jm_get_1 (JR/sget 'FtpConfigurationData "USERNAME")))
+        (JR/fset this :ftpPassword (JR/invoke l_hashMap :jm_get_1 (JR/sget 'FtpConfigurationData "PASSWORD"))))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -78,26 +78,26 @@
 
     
 (defn jm_setServer_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :ftpServer @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :ftpServer l_value)))
 (JR/signature 'FtpConfiguration :jm_setServer_1 "Ljava/lang/String;" 'jm_setServer_1)
 
     
 (defn jm_setPath_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :ftpPath @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :ftpPath l_value)))
 (JR/signature 'FtpConfiguration :jm_setPath_1 "Ljava/lang/String;" 'jm_setPath_1)
 
     
 (defn jm_setUserName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :ftpUserName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :ftpUserName l_value)))
 (JR/signature 'FtpConfiguration :jm_setUserName_1 "Ljava/lang/String;" 'jm_setUserName_1)
 
     
 (defn jm_setPassword_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :ftpPassword @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :ftpPassword l_value)))
 (JR/signature 'FtpConfiguration :jm_setPassword_1 "Ljava/lang/String;" 'jm_setPassword_1)
 
 

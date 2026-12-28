@@ -40,8 +40,8 @@
 
     
 (defn jm_init_1 [this p_config]
-  (let [ l_config (volatile! p_config)]
-        (JR/invoke-super 'HttpServlet this :jm_init_1 @l_config)))
+  (let [ l_config p_config]
+        (JR/invoke-super 'HttpServlet this :jm_init_1 l_config)))
 (JR/signature 'RequestHandler :jm_init_1 "Lservlet/request/ServletConfig;" 'jm_init_1)
 
     
@@ -51,11 +51,11 @@
 
     
 (defn jm_processRequest_2 [this p_request p_response]
-  (let [ l_request (volatile! p_request) l_response (volatile! p_response) l_out (volatile! nil) l_workflowInterface (volatile! nil) l_e (volatile! nil)]
+  (let [ l_request p_request l_response p_response l_out (volatile! nil) l_workflowInterface (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (JR/invoke @l_response :jm_setContentType_1 "text/html")
-            (vreset! l_out (JR/invoke @l_response :jm_getWriter_0))
-            (vreset! l_workflowInterface (JR/scall 'RequestWorkFlowFactory :jm_getInstance_4 @l_request @l_response (JR/invoke this :jm_getServletConfig_0) (JR/invoke this :jm_getServletContext_0)))
+            (JR/invoke l_response :jm_setContentType_1 "text/html")
+            (vreset! l_out (JR/invoke l_response :jm_getWriter_0))
+            (vreset! l_workflowInterface (JR/scall 'RequestWorkFlowFactory :jm_getInstance_4 l_request l_response (JR/invoke this :jm_getServletConfig_0) (JR/invoke this :jm_getServletContext_0)))
             (if (some? @l_workflowInterface)
                 (do
                 (JR/invoke @l_out :jm_print_1 (JR/invoke @l_workflowInterface :jm_process_0))))
@@ -66,24 +66,24 @@
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SERVLETERROR))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Servlet LicensingException" this "processRequest()" @l_e)))
-            (JR/invoke @l_response :jm_sendRedirect_1 (JR/fget (JR/fget (JR/fget (JR/fget this :abcs) :globals) :URLGLOBALS) :LICENSEERRORPAGE)))
+            (JR/invoke l_response :jm_sendRedirect_1 (JR/sget 'URLGLOBALS "LICENSEERRORPAGE")))
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SERVLETERROR))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Servlet Exception" this "processRequest()" @l_e)))
-            (JR/invoke @l_response :jm_sendRedirect_1 (JR/fget (JR/fget (JR/fget (JR/fget this :abcs) :globals) :URLGLOBALS) :ERRORPAGE))) :else (throw jt)))))))
+            (JR/invoke l_response :jm_sendRedirect_1 (JR/sget 'URLGLOBALS "ERRORPAGE"))) :else (throw jt)))))))
 (JR/signature 'RequestHandler :jm_processRequest_2 "Lservlet/request/HttpServletRequest;Lservlet/request/HttpServletResponse;" 'jm_processRequest_2)
 
     
 (defn jm_doGet_2 [this p_request p_response]
-  (let [ l_request (volatile! p_request) l_response (volatile! p_response)]
-        (JR/invoke this :jm_processRequest_2 @l_request @l_response)))
+  (let [ l_request p_request l_response p_response]
+        (JR/invoke this :jm_processRequest_2 l_request l_response)))
 (JR/signature 'RequestHandler :jm_doGet_2 "Lservlet/request/HttpServletRequest;Lservlet/request/HttpServletResponse;" 'jm_doGet_2)
 
     
 (defn jm_doPost_2 [this p_request p_response]
-  (let [ l_request (volatile! p_request) l_response (volatile! p_response)]
-        (JR/invoke this :jm_processRequest_2 @l_request @l_response)))
+  (let [ l_request p_request l_response p_response]
+        (JR/invoke this :jm_processRequest_2 l_request l_response)))
 (JR/signature 'RequestHandler :jm_doPost_2 "Lservlet/request/HttpServletRequest;Lservlet/request/HttpServletResponse;" 'jm_doPost_2)
 
     

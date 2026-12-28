@@ -43,8 +43,8 @@
 
     
 (defn jm_visit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType) l_value (volatile! nil) l_charValue (volatile! nil) l_stringValidationUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
-        (vreset! l_value @l_anyType)
+  (let [ l_anyType p_anyType l_value (volatile! nil) l_charValue (volatile! nil) l_stringValidationUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+        (vreset! l_value l_anyType)
         (if (< (JR/slength @l_value) 2)
             (do
             (vreset! l_charValue (JR/char-at @l_value 0))
@@ -69,8 +69,8 @@
 
     
 (defn jm_isLetter_1 [this p_charValue]
-  (let [ l_charValue (volatile! p_charValue) l_value (volatile! nil)]
-        (vreset! l_value (JR/c2i @l_charValue))
+  (let [ l_charValue p_charValue l_value (volatile! nil)]
+        (vreset! l_value (JR/c2i l_charValue))
         (or (and (> @l_value 64) (< @l_value 91)) (and (> @l_value 96) (< @l_value 123)))))
 (JR/signature 'TextItemUserIdentifierVisitor :jm_isLetter_1 "C" 'jm_isLetter_1)
 

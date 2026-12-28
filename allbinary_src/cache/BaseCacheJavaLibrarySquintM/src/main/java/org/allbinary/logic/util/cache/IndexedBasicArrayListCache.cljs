@@ -37,9 +37,9 @@
 
     
 (defn jm_createCache_1 [p_size]
-  (let [this nil l_size (volatile! p_size) l_indexedBasicArrayListCache (volatile! nil)]
+  (let [this nil l_size p_size l_indexedBasicArrayListCache (volatile! nil)]
         (vreset! l_indexedBasicArrayListCache (IndexedBasicArrayListCache/jnew_0))
-        (JR/invoke @l_indexedBasicArrayListCache :jm_init_1 @l_size)
+        (JR/invoke @l_indexedBasicArrayListCache :jm_init_1 l_size)
         @l_indexedBasicArrayListCache))
 
     
@@ -54,20 +54,20 @@
 
     
 (defn jm_init_1 [this p_size]
-  (let [ l_size (volatile! p_size) l_index (volatile! nil)]
-        (if (< (JR/fget this :size) @l_size)
+  (let [ l_size p_size l_index (volatile! nil)]
+        (if (< (JR/fget this :size) l_size)
             (do
-            (JR/invoke (JR/fget this :list) :jm_ensureCapacity_1 @l_size)
-            (do (vreset! l_index (int (JR/unchecked-subtract @l_size 1)))
+            (JR/invoke (JR/fget this :list) :jm_ensureCapacity_1 l_size)
+            (do (vreset! l_index (int (JR/unchecked-subtract l_size 1)))
                 (JR/jfor false false (>= @l_index (JR/fget this :size)) (do (JR/vinc l_index -1 :int false))
                 (JR/invoke this :jm_addDefault_0)))
-            (JR/fset this :size @l_size)))))
+            (JR/fset this :size l_size)))))
 (JR/signature 'IndexedBasicArrayListCache :jm_init_1 "I" 'jm_init_1)
 
     
 (defn jm_getAt_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/aget* (JR/fget (JR/fget this :list) :objectArray) @l_index)))
+  (let [ l_index p_index]
+        (JR/aget* (JR/fget (JR/fget this :list) :objectArray) l_index)))
 (JR/signature 'IndexedBasicArrayListCache :jm_getAt_1 "I" 'jm_getAt_1)
 
     
@@ -77,19 +77,19 @@
 
     
 (defn jm_addObject_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_anyType)))
+  (let [ l_anyType p_anyType]
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_anyType)))
 (JR/signature 'IndexedBasicArrayListCache :jm_addObject_1 "Ljava/lang/Object;" 'jm_addObject_1)
 
     
 (defn jm_add_1 [this p_cacheableInterface]
-  (let [ l_cacheableInterface (volatile! p_cacheableInterface)]
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_cacheableInterface)))
+  (let [ l_cacheableInterface p_cacheableInterface]
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_cacheableInterface)))
 (JR/signature 'IndexedBasicArrayListCache :jm_add_1 "Lorg/allbinary/logic/util/cache/CacheableInterface;" 'jm_add_1)
 
     
 (defn jm_addArray_1 [this p_cacheableInterfaces]
-  (let [ l_cacheableInterfaces (volatile! p_cacheableInterfaces)]
+  (let [ l_cacheableInterfaces p_cacheableInterfaces]
         (JR/jthrow (JR/jvm-new java.lang.Exception "No Imple"))))
 (JR/signature 'IndexedBasicArrayListCache :jm_addArray_1 "[Lorg/allbinary/logic/util/cache/CacheableInterface;" 'jm_addArray_1)
 

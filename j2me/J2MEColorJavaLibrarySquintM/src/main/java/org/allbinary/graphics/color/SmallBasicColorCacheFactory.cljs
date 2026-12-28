@@ -58,23 +58,23 @@
 
     
 (defn jm_add_1 [this p_basicDefaultColor]
-  (let [ l_basicDefaultColor (volatile! p_basicDefaultColor)]
-        (JR/aset* (JR/fget this :BASIC_COLOR_ARRAY) (JR/fget this :colorIndex) @l_basicDefaultColor)
-        (JR/aset* (JR/fget this :INDEX_TO_COLOR) (JR/fget this :colorIndex) (JR/invoke @l_basicDefaultColor :jm_intValue_0))
+  (let [ l_basicDefaultColor p_basicDefaultColor]
+        (JR/aset* (JR/fget this :BASIC_COLOR_ARRAY) (JR/fget this :colorIndex) l_basicDefaultColor)
+        (JR/aset* (JR/fget this :INDEX_TO_COLOR) (JR/fget this :colorIndex) (JR/invoke l_basicDefaultColor :jm_intValue_0))
         (JR/finc this :colorIndex 1 :int false)))
 (JR/signature 'SmallBasicColorCacheFactory :jm_add_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_add_1)
 
     
 (defn jm_getAndOrCreate_1 [this p_colorAsInt]
-  (let [ l_colorAsInt (volatile! p_colorAsInt) l_basicColor (volatile! nil) l_index (volatile! nil) l_ALPHA_MASK (volatile! nil)](JR/method
+  (let [ l_colorAsInt p_colorAsInt l_basicColor (volatile! nil) l_index (volatile! nil) l_ALPHA_MASK (volatile! nil)](JR/method
         (vreset! l_basicColor nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/fget this :SIZE)) (do (JR/vinc l_index 1 :int false))
-            (if (== (JR/aget* (JR/fget this :INDEX_TO_COLOR) @l_index) @l_colorAsInt)
+            (if (== (JR/aget* (JR/fget this :INDEX_TO_COLOR) @l_index) l_colorAsInt)
                 (do
                 (JR/jreturn (JR/aget* (JR/fget this :BASIC_COLOR_ARRAY) @l_index))))))
         (vreset! l_ALPHA_MASK (int 0xFF000000))
-        (vreset! l_basicColor (JR/invoke (JR/scall 'BasicColorFactory :jm_getInstance_0) :jm_createInstanceAN_3 (bit-and @l_colorAsInt @l_ALPHA_MASK) (bit-and @l_colorAsInt (int 0x00FFFFFF)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+        (vreset! l_basicColor (JR/invoke (JR/scall 'BasicColorFactory :jm_getInstance_0) :jm_createInstanceAN_3 (bit-and l_colorAsInt @l_ALPHA_MASK) (bit-and l_colorAsInt (int 0x00FFFFFF)) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
         (JR/invoke this :jm_add_1 @l_basicColor)
         @l_basicColor)))
 (JR/signature 'SmallBasicColorCacheFactory :jm_getAndOrCreate_1 "I" 'jm_getAndOrCreate_1)

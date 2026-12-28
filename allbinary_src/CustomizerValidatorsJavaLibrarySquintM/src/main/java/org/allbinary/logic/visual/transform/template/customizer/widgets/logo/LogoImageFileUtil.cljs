@@ -35,10 +35,10 @@
 
     
 (defn jinit_2 [this p_imageAbPath p_imageFile]
-  (let [ l_imageAbPath (volatile! p_imageAbPath) l_imageFile (volatile! p_imageFile)]
+  (let [ l_imageAbPath p_imageAbPath l_imageFile p_imageFile]
     nil (jinitfields this)
-        (JR/fset this :fileName @l_imageFile)
-        (JR/fset this :imageFileAbPath @l_imageAbPath))
+        (JR/fset this :fileName l_imageFile)
+        (JR/fset this :imageFileAbPath l_imageAbPath))
   this)
 
 (defn jnew_2 [p_imageAbPath p_imageFile ]
@@ -46,7 +46,7 @@
 
     
 (defn jm_saveFiles_1 [this p_fileItem]
-  (let [ l_fileItem (volatile! p_fileItem) l_originalImageFile (volatile! nil)]
+  (let [ l_fileItem p_fileItem l_originalImageFile (volatile! nil)]
         (if (nil? (JR/fget this :fileName))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Image File Name Was Null"))))
@@ -55,7 +55,7 @@
             (JR/jthrow (JR/jvm-new java.lang.Exception "Unable to save file to non creatable directory"))))
         (vreset! l_originalImageFile (JR/scall 'AbFile :jm_createAbFile_1 (str (JR/s (JR/to-string-of (JR/fget this :imageFileAbPath))) (JR/s (JR/fget this :fileName)))))
         (JR/invoke @l_originalImageFile :jm_createNewFile_0)
-        (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_write_2 (JR/jvm-new java.io.ByteArrayInputStream (JR/invoke @l_fileItem :jm_get_0)) @l_originalImageFile)))
+        (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_write_2 (JR/jvm-new java.io.ByteArrayInputStream (JR/invoke l_fileItem :jm_get_0)) @l_originalImageFile)))
 (JR/signature 'LogoImageFileUtil :jm_saveFiles_1 "Lorg/apache/commons/fileupload/FileItem;" 'jm_saveFiles_1)
 
 

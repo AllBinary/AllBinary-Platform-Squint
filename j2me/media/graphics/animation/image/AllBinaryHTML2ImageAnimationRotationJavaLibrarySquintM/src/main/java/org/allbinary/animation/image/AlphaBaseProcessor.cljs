@@ -47,7 +47,7 @@
 
     
 (defn jm_setAlpha_4 [this p_imageModifierUtil p_originalImage p_imageToShow p_alpha]
-  (let [ l_imageModifierUtil (volatile! p_imageModifierUtil) l_originalImage (volatile! p_originalImage) l_imageToShow (volatile! p_imageToShow) l_alpha (volatile! p_alpha)]
+  (let [ l_imageModifierUtil p_imageModifierUtil l_originalImage p_originalImage l_imageToShow p_imageToShow l_alpha p_alpha]
         nil))
 (JR/signature 'AlphaBaseProcessor :jm_setAlpha_4 "Lorg/allbinary/media/image/ImageModifierUtil;Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;I" 'jm_setAlpha_4)
 

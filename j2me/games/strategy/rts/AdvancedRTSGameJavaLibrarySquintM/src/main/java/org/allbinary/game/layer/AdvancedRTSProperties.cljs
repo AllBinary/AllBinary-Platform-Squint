@@ -45,12 +45,12 @@
 
     
 (defn jinit_4 [this p_shakeListener p_vibration p_duration p_waypointBehaviorBase]
-  (let [ l_shakeListener (volatile! p_shakeListener) l_vibration (volatile! p_vibration) l_duration (volatile! p_duration) l_waypointBehaviorBase (volatile! p_waypointBehaviorBase)]
+  (let [ l_shakeListener p_shakeListener l_vibration p_vibration l_duration p_duration l_waypointBehaviorBase p_waypointBehaviorBase]
     nil (jinitfields this)
-        (JR/fset this :shakeListener @l_shakeListener)
-        (JR/fset this :vibration @l_vibration)
-        (JR/fset this :duration @l_duration)
-        (JR/fset this :waypointBehaviorBase @l_waypointBehaviorBase))
+        (JR/fset this :shakeListener l_shakeListener)
+        (JR/fset this :vibration l_vibration)
+        (JR/fset this :duration l_duration)
+        (JR/fset this :waypointBehaviorBase l_waypointBehaviorBase))
   this)
 
 (defn jnew_4 [p_shakeListener p_vibration p_duration p_waypointBehaviorBase ]

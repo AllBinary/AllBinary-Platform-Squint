@@ -35,9 +35,9 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName) l_contentValue (volatile! nil) l_keywordsMetaValidation (volatile! nil) l_abstractMetaValidation (volatile! nil) l_descriptionMetaValidation (volatile! nil)]
+  (let [ l_storeName p_storeName l_contentValue (volatile! nil) l_keywordsMetaValidation (volatile! nil) l_abstractMetaValidation (volatile! nil) l_descriptionMetaValidation (volatile! nil)]
     (Validation/jinit_0 this) (jinitfields this)
-        (JR/fset this :storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 @l_storeName))
+        (JR/fset this :storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 l_storeName))
         (JR/fset this :metaValidationVector (BasicArrayListD/jnew_0))
         (vreset! l_contentValue (str (JR/s (JR/invoke (JR/fget this :storeFrontInterface) :jm_getName_0)) (JR/s " E-Commerce Site")))
         (vreset! l_keywordsMetaValidation (MetaValidation/jnew_4 (JR/fget (JR/scall 'HtmlMetaAttributeDataFactory :jm_getInstance_0) :NAME) "Keywords" (JR/fget (JR/scall 'HtmlMetaAttributeValuesData :jm_getInstance_0) :KEYWORDS) @l_contentValue))
@@ -57,7 +57,7 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Document_ [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
     (Validation/jinit_0 this) (jinitfields this)
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED))))
   this)
@@ -95,20 +95,20 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'MetasValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_metaArray (volatile! nil) l_size (volatile! nil) l_metaValidation (volatile! nil) l_i (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'HtmlMetasData :jm_getInstance_0) :NAME)))
+  (let [ l_document p_document l_node (volatile! nil) l_metaArray (volatile! nil) l_size (volatile! nil) l_metaValidation (volatile! nil) l_i (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'HtmlMetasData :jm_getInstance_0) :NAME)))
         (vreset! l_metaArray (JR/invoke (JR/fget this :metaValidationVector) :jm_toArrayType_1 (JR/anew "Object" 1 (JR/invoke (JR/fget this :metaValidationVector) :jm_size_0))))
         (vreset! l_size (JR/alen @l_metaArray))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i @l_size) (do (JR/vinc l_i 1 :int false))
             (vreset! l_metaValidation (JR/aget* @l_metaArray @l_i))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_metaValidation :jm_toXmlNode_1 @l_document))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_metaValidation :jm_toXmlNode_1 l_document))))
         @l_node))
 (JR/signature 'MetasValidation :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

@@ -56,23 +56,23 @@
 
     
 (defn jm_getHourOfDay_1 [this p_timeInMillis]
-  (let [ l_timeInMillis (volatile! p_timeInMillis) l_calendar (volatile! nil)]
+  (let [ l_timeInMillis p_timeInMillis l_calendar (volatile! nil)]
         (vreset! l_calendar (java.util.Calendar/getInstance))
-        (JR/invoke @l_calendar :jm_setTimeInMillis_1 @l_timeInMillis)
+        (JR/invoke @l_calendar :jm_setTimeInMillis_1 l_timeInMillis)
         (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/HOUR_OF_DAY)))
 (JR/signature 'TimeTypeUtil :jm_getHourOfDay_1 "J" 'jm_getHourOfDay_1)
 
     
 (defn jm_isNight_1 [this p_timeInMillis]
-  (let [ l_timeInMillis (volatile! p_timeInMillis) l_hoursOfDay (volatile! nil)]
-        (vreset! l_hoursOfDay (JR/invoke this :jm_getHourOfDay_1 @l_timeInMillis))
+  (let [ l_timeInMillis p_timeInMillis l_hoursOfDay (volatile! nil)]
+        (vreset! l_hoursOfDay (JR/invoke this :jm_getHourOfDay_1 l_timeInMillis))
         (or (< @l_hoursOfDay 6) (> @l_hoursOfDay 18))))
 (JR/signature 'TimeTypeUtil :jm_isNight_1 "J" 'jm_isNight_1)
 
     
 (defn jm_getNightOrDay_1 [this p_timeInMillis]
-  (let [ l_timeInMillis (volatile! p_timeInMillis)]
-        (if (JR/invoke this :jm_isNight_1 @l_timeInMillis) (JR/fget this :NIGHT) (JR/fget this :DAY))))
+  (let [ l_timeInMillis p_timeInMillis]
+        (if (JR/invoke this :jm_isNight_1 l_timeInMillis) (JR/fget this :NIGHT) (JR/fget this :DAY))))
 (JR/signature 'TimeTypeUtil :jm_getNightOrDay_1 "J" 'jm_getNightOrDay_1)
 
 

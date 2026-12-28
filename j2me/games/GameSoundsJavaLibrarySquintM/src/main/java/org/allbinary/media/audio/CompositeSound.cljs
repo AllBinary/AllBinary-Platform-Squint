@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource)]
-        (Sound/jinit_1 this @l_resource) (jinitfields this))
+  (let [ l_resource p_resource]
+        (Sound/jinit_1 this l_resource) (jinitfields this))
   this)
 
 (defn jnew_1 [p_resource ]

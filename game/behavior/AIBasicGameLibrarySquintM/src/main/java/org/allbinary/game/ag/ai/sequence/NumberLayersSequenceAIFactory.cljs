@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_4 [this p_numberOfEnemiesLeft p_artificialIntelligenceInterface p_ownerLayerInterface p_gameInput]
-  (let [ l_numberOfEnemiesLeft (volatile! p_numberOfEnemiesLeft) l_artificialIntelligenceInterface (volatile! p_artificialIntelligenceInterface) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (NumberLayersSequenceAI/jnew_4 @l_numberOfEnemiesLeft @l_artificialIntelligenceInterface @l_ownerLayerInterface @l_gameInput)))
+  (let [ l_numberOfEnemiesLeft p_numberOfEnemiesLeft l_artificialIntelligenceInterface p_artificialIntelligenceInterface l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (NumberLayersSequenceAI/jnew_4 l_numberOfEnemiesLeft l_artificialIntelligenceInterface l_ownerLayerInterface l_gameInput)))
 (JR/signature 'NumberLayersSequenceAIFactory :jm_getInstance_4 "I[Lorg/allbinary/ai/ArtificialIntelligenceInterface;Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/input/GameInput;" 'jm_getInstance_4)
 
 

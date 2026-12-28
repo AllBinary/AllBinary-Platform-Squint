@@ -33,9 +33,9 @@
 
     
 (defn jinit_3 [this p_transformInfoInterface p_categoryPropertiesFactoryInterface p_level]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_categoryPropertiesFactoryInterface (volatile! p_categoryPropertiesFactoryInterface) l_level (volatile! p_level)]
-        (Category/jinit_2 this @l_categoryPropertiesFactoryInterface @l_level) (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_categoryPropertiesFactoryInterface p_categoryPropertiesFactoryInterface l_level p_level]
+        (Category/jinit_2 this l_categoryPropertiesFactoryInterface l_level) (jinitfields this)
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
         (JR/fset this :themeVector (BasicArrayListD/jnew_0)))
   this)
 
@@ -44,9 +44,9 @@
 
     
 (defn jinit_4_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_allbinary_business_category_CategoryInterface_Lorg_allbinary_business_category_CategoryInterface_Lorg_allbinary_business_category_properties_CategoryPropertiesFactoryInterface_ [this p_transformInfoInterface p_rootCategoryInterface p_parentCategoryInterface p_categoryPropertiesFactoryInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_rootCategoryInterface (volatile! p_rootCategoryInterface) l_parentCategoryInterface (volatile! p_parentCategoryInterface) l_categoryPropertiesFactoryInterface (volatile! p_categoryPropertiesFactoryInterface)]
-        (Category/jinit_3 this @l_rootCategoryInterface @l_parentCategoryInterface @l_categoryPropertiesFactoryInterface) (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_rootCategoryInterface p_rootCategoryInterface l_parentCategoryInterface p_parentCategoryInterface l_categoryPropertiesFactoryInterface p_categoryPropertiesFactoryInterface]
+        (Category/jinit_3 this l_rootCategoryInterface l_parentCategoryInterface l_categoryPropertiesFactoryInterface) (jinitfields this)
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
         (JR/fset this :themeVector (BasicArrayListD/jnew_0)))
   this)
 
@@ -59,20 +59,20 @@
 
     
 (defn jinit_4_oLorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_w3c_dom_Node_Lorg_allbinary_business_category_properties_CategoryPropertiesFactoryInterface_I [this p_transformInfoInterface p_node p_categoryPropertiesFactoryInterface p_level]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_node (volatile! p_node) l_categoryPropertiesFactoryInterface (volatile! p_categoryPropertiesFactoryInterface) l_level (volatile! p_level)]
-        (Category/jinit_2 this @l_categoryPropertiesFactoryInterface @l_level) (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_node p_node l_categoryPropertiesFactoryInterface p_categoryPropertiesFactoryInterface l_level p_level]
+        (Category/jinit_2 this l_categoryPropertiesFactoryInterface l_level) (jinitfields this)
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
         (JR/fset this :themeVector (BasicArrayListD/jnew_0))
-        (JR/invoke this :jm_addThemes_1 @l_node))
+        (JR/invoke this :jm_addThemes_1 l_node))
   this)
 
     
 (defn jinit_5 [this p_transformInfoInterface p_node p_rootCategoryInterface p_parentCategoryInterface p_categoryPropertiesFactoryInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_node (volatile! p_node) l_rootCategoryInterface (volatile! p_rootCategoryInterface) l_parentCategoryInterface (volatile! p_parentCategoryInterface) l_categoryPropertiesFactoryInterface (volatile! p_categoryPropertiesFactoryInterface)]
-        (Category/jinit_3 this @l_rootCategoryInterface @l_parentCategoryInterface @l_categoryPropertiesFactoryInterface) (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_node p_node l_rootCategoryInterface p_rootCategoryInterface l_parentCategoryInterface p_parentCategoryInterface l_categoryPropertiesFactoryInterface p_categoryPropertiesFactoryInterface]
+        (Category/jinit_3 this l_rootCategoryInterface l_parentCategoryInterface l_categoryPropertiesFactoryInterface) (jinitfields this)
+        (JR/fset this :transformInfoInterface l_transformInfoInterface)
         (JR/fset this :themeVector (BasicArrayListD/jnew_0))
-        (JR/invoke this :jm_addThemes_1 @l_node))
+        (JR/invoke this :jm_addThemes_1 l_node))
   this)
 
 (defn jnew_5 [p_transformInfoInterface p_node p_rootCategoryInterface p_parentCategoryInterface p_categoryPropertiesFactoryInterface ]
@@ -85,8 +85,8 @@
 
     
 (defn jm_addThemes_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_themesNode (volatile! nil) l_nodeList (volatile! nil) l_themeNode (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_themesNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'ThemesData :jm_getInstance_0) :NAME) (JR/invoke @l_node :jm_getChildNodes_0)))
+  (let [ l_node p_node l_themesNode (volatile! nil) l_nodeList (volatile! nil) l_themeNode (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_themesNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/fget (JR/scall 'ThemesData :jm_getInstance_0) :NAME) (JR/invoke l_node :jm_getChildNodes_0)))
         (vreset! l_nodeList (JR/invoke @l_themesNode :jm_getChildNodes_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/invoke @l_nodeList :jm_getLength_0)) (do (JR/vinc l_index 1 :int false))
@@ -98,8 +98,8 @@
 
     
 (defn jm_addTheme_1 [this p_themeValidation]
-  (let [ l_themeValidation (volatile! p_themeValidation)]
-        (JR/invoke (JR/fget this :themeVector) :jm_add_1 @l_themeValidation)))
+  (let [ l_themeValidation p_themeValidation]
+        (JR/invoke (JR/fget this :themeVector) :jm_add_1 l_themeValidation)))
 (JR/signature 'StoreThemeCategory :jm_addTheme_1 "Lorg/allbinary/logic/visual/theme/ThemeValidation;" 'jm_addTheme_1)
 
     

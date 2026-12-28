@@ -31,7 +31,9 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :blankModuleConfigurationJPanel nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
   this)
 
     
@@ -55,8 +57,9 @@
 
     
 (defn jm_getInstance_0 [this]
-  (JR/locking this (let []
-        nil)))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn nil)))))
 
 
 

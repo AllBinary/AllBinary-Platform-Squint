@@ -31,8 +31,8 @@
 
     
 (defn jinit_2 [this p_ownerLayerInterface p_gameInput]
-  (let [ l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (BasicAI/jinit_2 this @l_ownerLayerInterface @l_gameInput) (jinitfields this))
+  (let [ l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (BasicAI/jinit_2 this l_ownerLayerInterface l_gameInput) (jinitfields this))
   this)
 
 (defn jnew_2 [p_ownerLayerInterface p_gameInput ]
@@ -40,7 +40,7 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_ownerLayerInterface (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_x2 (volatile! nil) l_y2 (volatile! nil) l_width (volatile! nil) l_height (volatile! nil) l_displayInfo (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_ownerLayerInterface (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_x2 (volatile! nil) l_y2 (volatile! nil) l_width (volatile! nil) l_height (volatile! nil) l_displayInfo (volatile! nil)]
         (vreset! l_ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface_0))
         (vreset! l_x (JR/invoke @l_ownerLayerInterface :jm_getXP_0))
         (vreset! l_y (JR/invoke @l_ownerLayerInterface :jm_getYP_0))

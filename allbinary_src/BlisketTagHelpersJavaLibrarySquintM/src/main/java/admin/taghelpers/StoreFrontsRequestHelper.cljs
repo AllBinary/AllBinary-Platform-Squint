@@ -27,6 +27,7 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
   (JR/fdefault this :abeClientInformation nil)
   (JR/fdefault this :pageContext nil)
@@ -35,19 +36,20 @@
   (JR/fdefault this :storeName nil)
   (JR/fdefault this :modifyingStoreFrontInterface nil)
   (JR/fdefault this :portion nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :abeClientInformation (JR/scall 'ServiceClientInformationInterfaceFactory :jm_getInstance_0))
   this)
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (ModifyTable/jinit_0 this) (jinitfields this)
-        (JR/fset this :pageContext @l_pageContext)
-        (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0))
-        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_pageContext))
-        (JR/fset this :portion (Portion/jnew_1 @l_hashMap))
-        (JR/invoke this :jm_getFormData_0))
+        (JR/fset this :pageContext l_pageContext)
+        (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0))
+        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 l_hashMap l_pageContext))
+        (JR/fset this :portion (Portion/jnew_1 l_hashMap))
+        (StoreFrontsRequestHelper/jm_getFormData_0 this))
   this)
 
 (defn jnew_2 [p_hashMap p_pageContext ]
@@ -109,45 +111,47 @@
 
     
 (defn jm_install_0 [this]
-  (JR/locking this (let [ l_stringBuffer (volatile! nil) l_success (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
-        (try (do
-            (vreset! l_stringBuffer (StringMaker/jnew_0))
-            (JR/invoke @l_stringBuffer :jm_append_1 "Intall StoreFront Successfully: ")
-            (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke (JR/invoke (JR/fget this :portion) :jm_getCurrent_0) :jm_intValue_0))
-            (JR/invoke @l_stringBuffer :jm_append_1 " of ")
-            (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke (JR/invoke (JR/fget this :portion) :jm_getTotal_0) :jm_intValue_0))
-            (vreset! l_success (JR/to-string-of @l_stringBuffer))
-            (JR/invoke (JR/fget this :modifyingStoreFrontInterface) :jm_install_2 (JR/invoke (JR/invoke (JR/fget this :portion) :jm_getCurrent_0) :jm_intValue_0) (JR/invoke (JR/invoke (JR/fget this :portion) :jm_getTotal_0) :jm_intValue_0))
-            (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGS))
-                (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_success this "install()")))
-            (JR/jreturn @l_success))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (vreset! l_error "Failed to Install storefront")
-            (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGSERROR))
-                (do
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "install()" @l_e)))
-            (JR/jreturn @l_error)) :else (throw jt)))))))))
+  (let [ l_stringBuffer (volatile! nil) l_success (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (try (do
+                (vreset! l_stringBuffer (StringMaker/jnew_0))
+                (JR/invoke @l_stringBuffer :jm_append_1 "Intall StoreFront Successfully: ")
+                (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke (JR/invoke (JR/fget this :portion) :jm_getCurrent_0) :jm_intValue_0))
+                (JR/invoke @l_stringBuffer :jm_append_1 " of ")
+                (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke (JR/invoke (JR/fget this :portion) :jm_getTotal_0) :jm_intValue_0))
+                (vreset! l_success (JR/to-string-of @l_stringBuffer))
+                (JR/invoke (JR/fget this :modifyingStoreFrontInterface) :jm_install_2 (JR/invoke (JR/invoke (JR/fget this :portion) :jm_getCurrent_0) :jm_intValue_0) (JR/invoke (JR/invoke (JR/fget this :portion) :jm_getTotal_0) :jm_intValue_0))
+                (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGS))
+                    (do
+                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_success this "install()")))
+                (JR/jreturn @l_success))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (vreset! l_error "Failed to Install storefront")
+                (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGSERROR))
+                    (do
+                    (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "install()" @l_e)))
+                (JR/jreturn @l_error)) :else (throw jt)))))))))
 
     
 (defn jm_insert_0 [this]
-  (JR/locking this (let [ l_success (volatile! nil) l_values (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
-        (try (do
-            (vreset! l_success "Added Successfully")
-            (vreset! l_values (JR/invoke (JR/fget this :modifyingStoreFrontInterface) :jm_toVector_0))
-            (JR/invoke (JR/invoke (JR/scall 'StoreFrontsEntityFactory :jm_getInstance_0) :jm_getStoreFrontsEntityInstance_0) :jm_insert_1 @l_values)
-            (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGS))
-                (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_success this "insert()")))
-            (JR/jreturn @l_success))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (vreset! l_error "Failed to add storefront")
-            (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGSERROR))
-                (do
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "insert()" @l_e)))
-            (JR/jreturn @l_error)) :else (throw jt)))))))))
+  (let [ l_success (volatile! nil) l_values (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (try (do
+                (vreset! l_success "Added Successfully")
+                (vreset! l_values (JR/invoke (JR/fget this :modifyingStoreFrontInterface) :jm_toVector_0))
+                (JR/invoke (JR/invoke (JR/scall 'StoreFrontsEntityFactory :jm_getInstance_0) :jm_getStoreFrontsEntityInstance_0) :jm_insert_1 @l_values)
+                (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGS))
+                    (do
+                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_success this "insert()")))
+                (JR/jreturn @l_success))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (vreset! l_error "Failed to add storefront")
+                (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGSERROR))
+                    (do
+                    (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "insert()" @l_e)))
+                (JR/jreturn @l_error)) :else (throw jt)))))))))
 
     
 (defn jm_delete_0 [this]

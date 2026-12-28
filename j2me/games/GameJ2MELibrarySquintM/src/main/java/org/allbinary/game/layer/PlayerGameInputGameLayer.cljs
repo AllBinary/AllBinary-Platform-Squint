@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_playerInputId]
-  (let [ l_playerInputId (volatile! p_playerInputId) l_canvasStrings (volatile! nil)]
+  (let [ l_playerInputId p_playerInputId l_canvasStrings (volatile! nil)]
         (AllBinaryGameLayer/jinit_3 this (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (Rectangle/jnew_3 (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO) 0 0) (StaticViewPosition/jnew_3 0 0 0)) (jinitfields this)
-        (JR/fset this :playerGameInput (PlayerGameInput/jnew_3 (JR/invoke this :jm_getGameKeyEventList_0) (BasicArrayListD/jnew_0) @l_playerInputId))
+        (JR/fset this :playerGameInput (PlayerGameInput/jnew_3 (JR/invoke this :jm_getGameKeyEventList_0) (BasicArrayListD/jnew_0) l_playerInputId))
         (vreset! l_canvasStrings (JR/scall 'CanvasStrings :jm_getInstance_0))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Danger Danger Danger: Should Not Be Called Except For Testing Input" this (JR/fget @l_canvasStrings :PAINT)))
   this)
@@ -54,13 +54,13 @@
 
     
 (defn jm_processInput_1 [this p_myManager]
-  (let [ l_myManager (volatile! p_myManager)]
+  (let [ l_myManager p_myManager]
         nil))
 (JR/signature 'PlayerGameInputGameLayer :jm_processInput_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processInput_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'PlayerGameInputGameLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 

@@ -35,10 +35,10 @@
 
     
 (defn jinit_2 [this p_loopTotal p_frameDelayTime]
-  (let [ l_loopTotal (volatile! p_loopTotal) l_frameDelayTime (volatile! p_frameDelayTime)]
+  (let [ l_loopTotal p_loopTotal l_frameDelayTime p_frameDelayTime]
     (AnimationBehavior/jinit_0 this) (jinitfields this)
-        (JR/fset this :loopTotal @l_loopTotal)
-        (JR/fset this :frameDelayTime @l_frameDelayTime))
+        (JR/fset this :loopTotal l_loopTotal)
+        (JR/fset this :frameDelayTime l_frameDelayTime))
   this)
 
 (defn jnew_2 [p_loopTotal p_frameDelayTime ]

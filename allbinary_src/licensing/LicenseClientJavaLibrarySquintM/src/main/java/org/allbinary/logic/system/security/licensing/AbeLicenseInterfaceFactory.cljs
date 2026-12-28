@@ -62,22 +62,22 @@
 
     
 (defn jm_getLicenseInstance_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
-        (if (JR/invoke this :jm_isTimeToGetKey_0)
+  (let [ l_abeClientInformation p_abeClientInformation]
+        (if (AbeLicenseInterfaceFactory/jm_isTimeToGetKey_0 this)
             (do
-            (JR/invoke this :jm_get_1 @l_abeClientInformation))
+            (AbeLicenseInterfaceFactory/jm_get_1 this l_abeClientInformation))
             (do
             (JR/fget this :abeLicenseInterface)))))
 (JR/signature 'AbeLicenseInterfaceFactory :jm_getLicenseInstance_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_getLicenseInstance_1)
 
     
 (defn jm_get_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_licenseClient (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_licenseClient (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Getting Keys" this (JR/fget (JR/fget this :commonStrings) :GET))
             (JR/fset this :abeLicenseInterface (JR/scall 'AbeNoLicense :jm_getInstance_0))
             (vreset! l_licenseClient (AbeLicenseClient/jnew_0))
-            (JR/fset this :abeLicenseInterface (JR/invoke @l_licenseClient :jm_get_1 @l_abeClientInformation))
+            (JR/fset this :abeLicenseInterface (JR/invoke @l_licenseClient :jm_get_1 l_abeClientInformation))
             (if (some? (JR/fget this :abeLicenseInterface))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Default Key: ") (JR/s (JR/invoke (JR/fget this :abeLicenseInterface) :jm_getKey_1 (JR/fget (JR/scall 'AbeClientInformationData :jm_getInstance_0) :KEY)))) this (JR/fget (JR/fget this :commonStrings) :GET))))
@@ -96,7 +96,7 @@
   (let [ l_calendar (volatile! nil) l_currentTime (volatile! nil)]
         (vreset! l_calendar (java.util.Calendar/getInstance))
         (vreset! l_currentTime (JR/invoke @l_calendar :jm_getTimeInMillis_0))
-        (if (or (or (or (or (nil? (JR/fget this :abeLicenseInterface)) (JR/eq (JR/fget this :abeLicenseInterface) (JR/scall 'AbeNoLicense :jm_getInstance_0))) (not (JR/invoke (JR/fget this :abeLicenseInterface) :jm_hasKey_0))) (JR/invoke this :jm_isCheck_0)) (> (JR/unchecked-subtract @l_currentTime (JR/fget this :checkPeriod)) (JR/fget this :time)))
+        (if (or (or (or (or (nil? (JR/fget this :abeLicenseInterface)) (JR/eq (JR/fget this :abeLicenseInterface) (JR/scall 'AbeNoLicense :jm_getInstance_0))) (not (JR/invoke (JR/fget this :abeLicenseInterface) :jm_hasKey_0))) (AbeLicenseInterfaceFactory/jm_isCheck_0 this)) (> (JR/unchecked-subtract @l_currentTime (JR/fget this :checkPeriod)) (JR/fget this :time)))
             (do
             (JR/fset this :abeLicenseInterface nil)
             (JR/fset this :time @l_currentTime)
@@ -106,8 +106,8 @@
 
     
 (defn jm_setCheck_1 [this p_check]
-  (let [ l_check (volatile! p_check)]
-        (JR/fset this :check @l_check)))
+  (let [ l_check p_check]
+        (JR/fset this :check l_check)))
 (JR/signature 'AbeLicenseInterfaceFactory :jm_setCheck_1 "Z" 'jm_setCheck_1)
 
     

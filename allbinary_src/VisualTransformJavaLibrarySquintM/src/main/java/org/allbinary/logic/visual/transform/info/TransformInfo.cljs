@@ -60,9 +60,9 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/invoke this :jm_setName_1 @l_name))
+        (JR/invoke this :jm_setName_1 l_name))
   this)
 
 (defn jnew_1 [p_name ]
@@ -70,13 +70,13 @@
 
     
 (defn jinit_5 [this p_name p_objectFileName p_objectConfigFileName p_templateFileName p_dataFileName]
-  (let [ l_name (volatile! p_name) l_objectFileName (volatile! p_objectFileName) l_objectConfigFileName (volatile! p_objectConfigFileName) l_templateFileName (volatile! p_templateFileName) l_dataFileName (volatile! p_dataFileName)]
+  (let [ l_name p_name l_objectFileName p_objectFileName l_objectConfigFileName p_objectConfigFileName l_templateFileName p_templateFileName l_dataFileName p_dataFileName]
     nil (jinitfields this)
-        (JR/invoke this :jm_setName_1 @l_name)
-        (JR/invoke this :jm_setObjectFile_1 @l_objectFileName)
-        (JR/invoke this :jm_setObjectConfigFile_1 @l_objectConfigFileName)
-        (JR/invoke this :jm_setTemplateFile_1 @l_templateFileName)
-        (JR/invoke this :jm_setDataFile_1 @l_dataFileName))
+        (JR/invoke this :jm_setName_1 l_name)
+        (JR/invoke this :jm_setObjectFile_1 l_objectFileName)
+        (JR/invoke this :jm_setObjectConfigFile_1 l_objectConfigFileName)
+        (JR/invoke this :jm_setTemplateFile_1 l_templateFileName)
+        (JR/invoke this :jm_setDataFile_1 l_dataFileName))
   this)
 
 (defn jnew_5 [p_name p_objectFileName p_objectConfigFileName p_templateFileName p_dataFileName ]
@@ -84,10 +84,10 @@
 
     
 (defn jm_override_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_transformInfoData (volatile! nil) l_stringValidationUtil (volatile! nil) l_aName (volatile! nil) l_stringBuffer (volatile! nil) l_aStoreName (volatile! nil) l_aObjectFileName (volatile! nil) l_fileAbPath (volatile! nil) l_aObject (volatile! nil) l_fileDataString (volatile! nil) l_objectConfigFileName (volatile! nil) l_type (volatile! nil) l_aTemplateFileName (volatile! nil) l_aTemplate (volatile! nil) l_aDataFileName (volatile! nil) l_aData (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_transformInfoData (volatile! nil) l_stringValidationUtil (volatile! nil) l_aName (volatile! nil) l_stringBuffer (volatile! nil) l_aStoreName (volatile! nil) l_aObjectFileName (volatile! nil) l_fileAbPath (volatile! nil) l_aObject (volatile! nil) l_fileDataString (volatile! nil) l_objectConfigFileName (volatile! nil) l_type (volatile! nil) l_aTemplateFileName (volatile! nil) l_aTemplate (volatile! nil) l_aDataFileName (volatile! nil) l_aData (volatile! nil)]
         (vreset! l_transformInfoData (JR/scall 'TransformInfoData :jm_getInstance_0))
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
-        (vreset! l_aName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)))
+        (vreset! l_aName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :NAME)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_aName))
             (do
             (JR/fset this :name @l_aName)))
@@ -97,13 +97,13 @@
             (JR/invoke @l_stringBuffer :jm_append_1 "TransformInfo properties overridden for: ")
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getName_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "\n properties: ")
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_hashMap))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_hashMap))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "override(HashMap hashMap)")))
-        (vreset! l_aStoreName (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+        (vreset! l_aStoreName (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_aStoreName))
             (do
             (JR/fset this :storeName @l_aStoreName)))
-        (vreset! l_aObjectFileName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTFILENAME)))
+        (vreset! l_aObjectFileName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTFILENAME)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_aObjectFileName))
             (do
             (JR/fset this :objectFileName @l_aObjectFileName)))
@@ -113,7 +113,7 @@
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :storeName))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :SEPARATOR))
         (vreset! l_fileAbPath (AbPath/jnew_2 (JR/to-string-of @l_stringBuffer) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
-        (vreset! l_aObject (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECT)))
+        (vreset! l_aObject (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECT)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_aObject))
             (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
@@ -123,31 +123,31 @@
             (if (some? @l_fileDataString)
                 (do
                 (JR/fset this :anyType @l_fileDataString)))))
-        (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIG))))
+        (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIG))))
             (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "TransformInfo override ObjectConfig for: ") (JR/s (JR/invoke this :jm_getName_0))) this "override(HashMap hashMap)")))
-            (JR/invoke this :jm_setObjectConfig_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIG)))))
-        (vreset! l_objectConfigFileName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIGFILENAME)))
+            (JR/invoke this :jm_setObjectConfig_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIG)))))
+        (vreset! l_objectConfigFileName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :OBJECTCONFIGFILENAME)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_objectConfigFileName))
             (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "TransformInfo override ObjectConfig File for: ") (JR/s (JR/invoke this :jm_getName_0))) this "override(HashMap hashMap)")))
             (JR/invoke this :jm_setObjectConfigFile_1 @l_objectConfigFileName)))
-        (vreset! l_type (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'OutputTypeData :jm_getInstance_0) :NAME)))
+        (vreset! l_type (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'OutputTypeData :jm_getInstance_0) :NAME)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_type))
             (do
             (if (nil? (JR/invoke this :jm_getObjectConfigInterface_0))
                 (do
                 (JR/invoke this :jm_setObjectConfigInterface_1 (TransformInfoObjectConfig/jnew_1 this))))
             (JR/invoke (JR/invoke this :jm_getObjectConfigInterface_0) :jm_setOutputTypeName_1 @l_type)))
-        (vreset! l_aTemplateFileName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :TEMPLATEFILENAME)))
+        (vreset! l_aTemplateFileName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :TEMPLATEFILENAME)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_aTemplateFileName))
             (do
             (JR/fset this :templateFileName @l_aTemplateFileName)))
-        (vreset! l_aTemplate (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :TEMPLATE)))
+        (vreset! l_aTemplate (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :TEMPLATE)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_aTemplate))
             (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
@@ -157,11 +157,11 @@
             (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_fileDataString))
                 (do
                 (JR/fset this :template @l_fileDataString)))))
-        (vreset! l_aDataFileName (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :DATAFILENAME)))
+        (vreset! l_aDataFileName (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :DATAFILENAME)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_aDataFileName))
             (do
             (JR/fset this :dataFileName @l_aDataFileName)))
-        (vreset! l_aData (JR/invoke @l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :DATA)))
+        (vreset! l_aData (JR/invoke l_hashMap :jm_get_1 (JR/fget @l_transformInfoData :DATA)))
         (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_aData))
             (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
@@ -219,14 +219,14 @@
 
     
 (defn jm_setName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :name @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :name l_value)))
 (JR/signature 'TransformInfo :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :storeName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :storeName l_value)))
 (JR/signature 'TransformInfo :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
@@ -236,58 +236,58 @@
 
     
 (defn jm_setObject_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
-        (JR/fset this :anyType @l_anyType)))
+  (let [ l_anyType p_anyType]
+        (JR/fset this :anyType l_anyType)))
 (JR/signature 'TransformInfo :jm_setObject_1 "Ljava/lang/Object;" 'jm_setObject_1)
 
     
 (defn jm_setObjectFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :objectFileName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :objectFileName l_value)))
 (JR/signature 'TransformInfo :jm_setObjectFile_1 "Ljava/lang/String;" 'jm_setObjectFile_1)
 
     
 (defn jm_setTemplate_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :template @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :template l_value)))
 (JR/signature 'TransformInfo :jm_setTemplate_1 "Ljava/lang/String;" 'jm_setTemplate_1)
 
     
 (defn jm_setTemplateFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :templateFileName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :templateFileName l_value)))
 (JR/signature 'TransformInfo :jm_setTemplateFile_1 "Ljava/lang/String;" 'jm_setTemplateFile_1)
 
     
 (defn jm_setObjectConfigFileName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :objectConfigFileName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :objectConfigFileName l_value)))
 (JR/signature 'TransformInfo :jm_setObjectConfigFileName_1 "Ljava/lang/String;" 'jm_setObjectConfigFileName_1)
 
     
 (defn jm_setObjectConfigFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :objectConfigFileName @l_value)
+  (let [ l_value p_value]
+        (JR/fset this :objectConfigFileName l_value)
         (JR/invoke this :jm_setObjectConfigInterface_1 (JR/invoke (JR/scall 'TransformInfoObjectConfigAndManipulatorFactory :jm_getInstance_0) :jm_getInstance_3 (JR/fget this :abeClientInformation) this (JR/invoke this :jm_getObjectConfigFilePath_0)))))
 (JR/signature 'TransformInfo :jm_setObjectConfigFile_1 "Ljava/lang/String;" 'jm_setObjectConfigFile_1)
 
     
 (defn jm_setObjectConfig_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_document (volatile! nil)]
-        (vreset! l_document (JR/scall 'DomDocumentHelper :jm_create_1 @l_value))
+  (let [ l_value p_value l_document (volatile! nil)]
+        (vreset! l_document (JR/scall 'DomDocumentHelper :jm_create_1 l_value))
         (JR/invoke this :jm_setObjectConfigInterface_1 (JR/invoke (JR/scall 'TransformInfoObjectConfigAndManipulatorFactory :jm_getInstance_0) :jm_getInstance_3 (JR/fget this :abeClientInformation) this @l_document))))
 (JR/signature 'TransformInfo :jm_setObjectConfig_1 "Ljava/lang/String;" 'jm_setObjectConfig_1)
 
     
 (defn jm_setDataFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :dataFileName @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :dataFileName l_value)))
 (JR/signature 'TransformInfo :jm_setDataFile_1 "Ljava/lang/String;" 'jm_setDataFile_1)
 
     
 (defn jm_setData_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :data @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :data l_value)))
 (JR/signature 'TransformInfo :jm_setData_1 "Ljava/lang/String;" 'jm_setData_1)
 
     
@@ -384,7 +384,7 @@
     
 (defn jm_getDataDocument_0 [this]
   (let [ l_localData (volatile! nil) l_stringValidationUtil (volatile! nil) l_document (volatile! nil)]
-        (vreset! l_localData (JR/invoke this :jm_getData_0))
+        (vreset! l_localData (TransformInfo/jm_getData_0 this))
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
         (if (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_localData)
             (do
@@ -463,8 +463,8 @@
 
     
 (defn jm_setObjectConfigInterface_1 [this p_objectConfigInterface]
-  (let [ l_objectConfigInterface (volatile! p_objectConfigInterface)]
-        (JR/fset this :objectConfigInterface @l_objectConfigInterface)))
+  (let [ l_objectConfigInterface p_objectConfigInterface]
+        (JR/fset this :objectConfigInterface l_objectConfigInterface)))
 (JR/signature 'TransformInfo :jm_setObjectConfigInterface_1 "Lorg/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface;" 'jm_setObjectConfigInterface_1)
 
 

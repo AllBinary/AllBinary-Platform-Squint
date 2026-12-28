@@ -52,7 +52,7 @@
 
     
 (defn jm_setPosition_3 [this p_x p_y p_z]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
+  (let [ l_x p_x l_y p_y l_z p_z]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullVehicleLayer :jm_setPosition_3 "III" 'jm_setPosition_3)
 
@@ -113,13 +113,13 @@
 
     
 (defn jm_moveDXYZ_3 [this p_dx p_dy p_dz]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_dz (volatile! p_dz)]
+  (let [ l_dx p_dx l_dy p_dy l_dz p_dz]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullVehicleLayer :jm_moveDXYZ_3 "III" 'jm_moveDXYZ_3)
 
     
 (defn jm_setVisible_1 [this p_visible]
-  (let [ l_visible (volatile! p_visible)]
+  (let [ l_visible p_visible]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullVehicleLayer :jm_setVisible_1 "Z" 'jm_setVisible_1)
 
@@ -175,7 +175,7 @@
 
     
 (defn jm_setRotationAnimationInterface_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface)]
+  (let [ l_animationInterface p_animationInterface]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullVehicleLayer :jm_setRotationAnimationInterface_1 "Lorg/allbinary/animation/RotationAnimation;" 'jm_setRotationAnimationInterface_1)
 
@@ -211,19 +211,19 @@
 
     
 (defn jm_setGeographicMapCellHistoryArray_1 [this p_geographicMapCellHistory]
-  (let [ l_geographicMapCellHistory (volatile! p_geographicMapCellHistory)]
+  (let [ l_geographicMapCellHistory p_geographicMapCellHistory]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'NullVehicleLayer :jm_setGeographicMapCellHistoryArray_1 "[Lorg/allbinary/media/graphics/geography/map/GeographicMapCellHistory;" 'jm_setGeographicMapCellHistoryArray_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'NullVehicleLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'NullVehicleLayer :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 

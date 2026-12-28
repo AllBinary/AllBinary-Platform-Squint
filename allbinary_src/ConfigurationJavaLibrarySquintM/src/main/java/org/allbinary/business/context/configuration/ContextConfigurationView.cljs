@@ -32,9 +32,9 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node) l_childNodeList (volatile! nil) l_emailConfigurationNode (volatile! nil) l_emailServerConfigurationView (volatile! nil)]
+  (let [ l_node p_node l_childNodeList (volatile! nil) l_emailConfigurationNode (volatile! nil) l_emailServerConfigurationView (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_childNodeList (JR/invoke @l_node :jm_getChildNodes_0))
+        (vreset! l_childNodeList (JR/invoke l_node :jm_getChildNodes_0))
         (JR/fset this :contextConfigurationInterface (ContextConfiguration/jnew_0))
         (vreset! l_emailConfigurationNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'EmailServerConfigurationData "NAME") @l_childNodeList))
         (vreset! l_emailServerConfigurationView (EmailServerConfigurationView/jnew_1 @l_emailConfigurationNode))
@@ -50,9 +50,9 @@
 
     
 (defn jinit_1_oLorg_allbinary_business_context_configuration_ContextConfigurationInterface_ [this p_contextConfigurationInterface]
-  (let [ l_contextConfigurationInterface (volatile! p_contextConfigurationInterface)]
+  (let [ l_contextConfigurationInterface p_contextConfigurationInterface]
     nil (jinitfields this)
-        (JR/fset this :contextConfigurationInterface @l_contextConfigurationInterface))
+        (JR/fset this :contextConfigurationInterface l_contextConfigurationInterface))
   this)
 
     
@@ -62,10 +62,10 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_emailServerConfigurationView (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'ContextConfigurationData :jm_getInstance_0) :NAME)))
+  (let [ l_document p_document l_node (volatile! nil) l_emailServerConfigurationView (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'ContextConfigurationData :jm_getInstance_0) :NAME)))
         (vreset! l_emailServerConfigurationView (EmailServerConfigurationView/jnew_1 (JR/invoke (JR/invoke this :jm_getContextConfigurationInterface_0) :jm_getEmailServerConfigurationInterface_0)))
-        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_emailServerConfigurationView :jm_toXmlNode_1 @l_document))
+        (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_emailServerConfigurationView :jm_toXmlNode_1 l_document))
         @l_node))
 (JR/signature 'ContextConfigurationView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

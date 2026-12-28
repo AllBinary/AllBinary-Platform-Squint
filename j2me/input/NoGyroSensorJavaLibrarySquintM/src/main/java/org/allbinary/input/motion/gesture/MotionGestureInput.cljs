@@ -31,8 +31,8 @@
 
     
 (defn jinit_2 [this p_id p_name]
-  (let [ l_id (volatile! p_id) l_name (volatile! p_name) l_inputFactory (volatile! nil)]
-        (Input/jinit_2 this @l_id @l_name) (jinitfields this)
+  (let [ l_id p_id l_name p_name l_inputFactory (volatile! nil)]
+        (Input/jinit_2 this l_id l_name) (jinitfields this)
         (vreset! l_inputFactory (JR/scall 'InputFactory :jm_getInstance_0))
         (JR/invoke @l_inputFactory :jm_add_2 (JR/invoke this :jm_getId_0) this))
   this)

@@ -33,7 +33,7 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
     nil (jinitfields this)
         nil)
   this)
@@ -53,14 +53,14 @@
 
     
 (defn jm_setHeight_1 [this p_heightSizeConstraintInterface]
-  (let [ l_heightSizeConstraintInterface (volatile! p_heightSizeConstraintInterface)]
-        (JR/fset this :heightSizeConstraintInterface @l_heightSizeConstraintInterface)))
+  (let [ l_heightSizeConstraintInterface p_heightSizeConstraintInterface]
+        (JR/fset this :heightSizeConstraintInterface l_heightSizeConstraintInterface)))
 (JR/signature 'TwoDimensionalConstraint :jm_setHeight_1 "Lorg/allbinary/logic/control/contraints/size/SizeConstraintInterface;" 'jm_setHeight_1)
 
     
 (defn jm_setWidth_1 [this p_widthSizeConstraintInterface]
-  (let [ l_widthSizeConstraintInterface (volatile! p_widthSizeConstraintInterface)]
-        (JR/fset this :widthSizeConstraintInterface @l_widthSizeConstraintInterface)))
+  (let [ l_widthSizeConstraintInterface p_widthSizeConstraintInterface]
+        (JR/fset this :widthSizeConstraintInterface l_widthSizeConstraintInterface)))
 (JR/signature 'TwoDimensionalConstraint :jm_setWidth_1 "Lorg/allbinary/logic/control/contraints/size/SizeConstraintInterface;" 'jm_setWidth_1)
 
 

@@ -31,8 +31,8 @@
 
     
 (defn jinit_4 [this p_clientInformationFactory p_licenseLoadingType p_demoSetupFactory p_licenseCheckRunnableFactory]
-  (let [ l_clientInformationFactory (volatile! p_clientInformationFactory) l_licenseLoadingType (volatile! p_licenseLoadingType) l_demoSetupFactory (volatile! p_demoSetupFactory) l_licenseCheckRunnableFactory (volatile! p_licenseCheckRunnableFactory)]
-        (DemoGameMidlet/jinit_1 this @l_clientInformationFactory) (jinitfields this))
+  (let [ l_clientInformationFactory p_clientInformationFactory l_licenseLoadingType p_licenseLoadingType l_demoSetupFactory p_demoSetupFactory l_licenseCheckRunnableFactory p_licenseCheckRunnableFactory]
+        (DemoGameMidlet/jinit_1 this l_clientInformationFactory) (jinitfields this))
   this)
 
 (defn jnew_4 [p_clientInformationFactory p_licenseLoadingType p_demoSetupFactory p_licenseCheckRunnableFactory ]

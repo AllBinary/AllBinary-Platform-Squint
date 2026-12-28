@@ -42,9 +42,9 @@
 
     
 (defn jm_init_1 [p_viewPositionFactoryInterface]
-  (let [this nil l_viewPositionFactoryInterface (volatile! p_viewPositionFactoryInterface)]
+  (let [this nil l_viewPositionFactoryInterface p_viewPositionFactoryInterface]
         (JR/scall 'MineCountedPickedUpLayerInterfaceFactory :jm_init_0)
-        (JR/invoke (MineLayerCircularStaticPool/jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL) :jm_initAllBinaryLayerCircularPool_2 (MineLayerFactory/jnew_1 @l_viewPositionFactoryInterface) 20)))
+        (JR/invoke (MineLayerCircularStaticPool/jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL) :jm_initAllBinaryLayerCircularPool_2 (MineLayerFactory/jnew_1 l_viewPositionFactoryInterface) 20)))
 
     
 (defn jm_getInstance_0 []

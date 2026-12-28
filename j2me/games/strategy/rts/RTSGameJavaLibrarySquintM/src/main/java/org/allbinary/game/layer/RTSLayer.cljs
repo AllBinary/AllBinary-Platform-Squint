@@ -99,27 +99,27 @@
 
     
 (defn jm_createSimulatedInstance_1 [p_remoteInfo]
-  (let [this nil l_remoteInfo (volatile! p_remoteInfo) l_nullAnimationInterfaceFactoryInterface (volatile! nil) l_nullIndexedAnimationInterfaceFactoryInterface (volatile! nil)]
+  (let [this nil l_remoteInfo p_remoteInfo l_nullAnimationInterfaceFactoryInterface (volatile! nil) l_nullIndexedAnimationInterfaceFactoryInterface (volatile! nil)]
         (vreset! l_nullAnimationInterfaceFactoryInterface (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0))
         (vreset! l_nullIndexedAnimationInterfaceFactoryInterface (JR/scall 'NullIndexedAnimationFactory :jm_getFactoryInstance_0))
         (RTSLayer/jnew_16 (JR/sget 'RemoteInfo "REMOTE_INFO") (JR/fget (JR/scall 'GroupFactory :jm_getInstance_0) :NULL_GROUP_ARRAY) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/sget 'Health "NULL_HEALTH") (JR/scall 'NullRTSFormInputFactory :jm_getInstance_0) @l_nullAnimationInterfaceFactoryInterface @l_nullIndexedAnimationInterfaceFactoryInterface @l_nullAnimationInterfaceFactoryInterface @l_nullAnimationInterfaceFactoryInterface @l_nullIndexedAnimationInterfaceFactoryInterface (JR/scall 'NullIndexedAnimationFactory :jm_getFactoryInstance_0) (JR/sget 'RectangleFactory "SINGLETON") 0 0 (TileLayerPositionIntoViewPosition/jnew_0))))
 
     
 (defn jinit_16 [this p_remoteInfo p_groupInterface p_rootName p_name p_healthInterface p_rtsFormInput p_animationInterfaceFactoryInterface p_emptyAnimationInterfaceFactoryInterface p_baseAnimationInterfaceFactoryInterface p_buildAnimationInterfaceFactoryInterface p_verticleBuildAnimationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface p_rectangle p_x p_y p_viewPosition]
-  (let [ l_remoteInfo (volatile! p_remoteInfo) l_groupInterface (volatile! p_groupInterface) l_rootName (volatile! p_rootName) l_name (volatile! p_name) l_healthInterface (volatile! p_healthInterface) l_rtsFormInput (volatile! p_rtsFormInput) l_animationInterfaceFactoryInterface (volatile! p_animationInterfaceFactoryInterface) l_emptyAnimationInterfaceFactoryInterface (volatile! p_emptyAnimationInterfaceFactoryInterface) l_baseAnimationInterfaceFactoryInterface (volatile! p_baseAnimationInterfaceFactoryInterface) l_buildAnimationInterfaceFactoryInterface (volatile! p_buildAnimationInterfaceFactoryInterface) l_verticleBuildAnimationInterfaceFactoryInterface (volatile! p_verticleBuildAnimationInterfaceFactoryInterface) l_proceduralAnimationInterfaceFactoryInterface (volatile! p_proceduralAnimationInterfaceFactoryInterface) l_rectangle (volatile! p_rectangle) l_x (volatile! p_x) l_y (volatile! p_y) l_viewPosition (volatile! p_viewPosition) l_animation (volatile! nil)]
-        (MultiPlayerGameLayer/jinit_5 this @l_remoteInfo @l_groupInterface @l_name @l_rectangle @l_viewPosition) (jinitfields this)
+  (let [ l_remoteInfo p_remoteInfo l_groupInterface p_groupInterface l_rootName p_rootName l_name p_name l_healthInterface p_healthInterface l_rtsFormInput p_rtsFormInput l_animationInterfaceFactoryInterface p_animationInterfaceFactoryInterface l_emptyAnimationInterfaceFactoryInterface p_emptyAnimationInterfaceFactoryInterface l_baseAnimationInterfaceFactoryInterface p_baseAnimationInterfaceFactoryInterface l_buildAnimationInterfaceFactoryInterface p_buildAnimationInterfaceFactoryInterface l_verticleBuildAnimationInterfaceFactoryInterface p_verticleBuildAnimationInterfaceFactoryInterface l_proceduralAnimationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface l_rectangle p_rectangle l_x p_x l_y p_y l_viewPosition p_viewPosition l_animation (volatile! nil)]
+        (MultiPlayerGameLayer/jinit_5 this l_remoteInfo l_groupInterface l_name l_rectangle l_viewPosition) (jinitfields this)
         (JR/invoke this :jm_initInputProcessors_0)
-        (JR/fset this :rootName @l_rootName)
-        (JR/fset this :healthInterface @l_healthInterface)
-        (JR/fset this :rtsFormInput @l_rtsFormInput)
-        (JR/invoke this :jm_setPosition_3 @l_x @l_y (JR/fget this :z))
-        (JR/fset this :verticleBuildAnimationInterface (JR/invoke @l_verticleBuildAnimationInterfaceFactoryInterface :jm_getInstance_1 0))
-        (JR/fset this :buildAnimationInterface (JR/invoke @l_buildAnimationInterfaceFactoryInterface :jm_getInstance_1 0))
-        (JR/fset this :baseAnimationInterface (JR/invoke @l_baseAnimationInterfaceFactoryInterface :jm_getInstance_1 0))
-        (JR/fset this :emptyAnimationInterface (JR/invoke @l_emptyAnimationInterfaceFactoryInterface :jm_getInstance_1 0))
-        (JR/fset this :indexedButShouldBeRotationAnimationInterface (JR/invoke @l_animationInterfaceFactoryInterface :jm_getInstance_1 0))
+        (JR/fset this :rootName l_rootName)
+        (JR/fset this :healthInterface l_healthInterface)
+        (JR/fset this :rtsFormInput l_rtsFormInput)
+        (JR/invoke this :jm_setPosition_3 l_x l_y (JR/fget this :z))
+        (JR/fset this :verticleBuildAnimationInterface (JR/invoke l_verticleBuildAnimationInterfaceFactoryInterface :jm_getInstance_1 0))
+        (JR/fset this :buildAnimationInterface (JR/invoke l_buildAnimationInterfaceFactoryInterface :jm_getInstance_1 0))
+        (JR/fset this :baseAnimationInterface (JR/invoke l_baseAnimationInterfaceFactoryInterface :jm_getInstance_1 0))
+        (JR/fset this :emptyAnimationInterface (JR/invoke l_emptyAnimationInterfaceFactoryInterface :jm_getInstance_1 0))
+        (JR/fset this :indexedButShouldBeRotationAnimationInterface (JR/invoke l_animationInterfaceFactoryInterface :jm_getInstance_1 0))
         (JR/fset this :initAnimationInterface (JR/fget this :indexedButShouldBeRotationAnimationInterface))
-        (JR/fset this :destroyAnimationInterface (JR/invoke @l_proceduralAnimationInterfaceFactoryInterface :jm_getInstanceAnimation_1 (JR/fget this :indexedButShouldBeRotationAnimationInterface)))
+        (JR/fset this :destroyAnimationInterface (JR/invoke l_proceduralAnimationInterfaceFactoryInterface :jm_getInstanceAnimation_1 (JR/fget this :indexedButShouldBeRotationAnimationInterface)))
         (vreset! l_animation (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0))
         (JR/fset this :rangeAnimation @l_animation)
         (JR/fset this :initRangeAnimation @l_animation)
@@ -134,8 +134,8 @@
 
     
 (defn jm_setAllBinaryGameLayerManager_1 [this p_allBinaryGameLayerManager]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_tiledLayer (volatile! nil) l_viewPosition2 (volatile! nil)]
-        (JR/invoke-super 'MultiPlayerGameLayer this :jm_setAllBinaryGameLayerManager_1 @l_allBinaryGameLayerManager)
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_tiledLayer (volatile! nil) l_viewPosition2 (volatile! nil)]
+        (JR/invoke-super 'MultiPlayerGameLayer this :jm_setAllBinaryGameLayerManager_1 l_allBinaryGameLayerManager)
         (vreset! l_geographicMapCompositeInterface (JR/fget this :allBinaryGameLayerManagerP))
         (vreset! l_geographicMapInterface (JR/aget* (JR/invoke @l_geographicMapCompositeInterface :jm_getGeographicMapInterface_0) 0))
         (vreset! l_tiledLayer (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
@@ -146,13 +146,13 @@
 
     
 (defn jm_updateWaypointBehavior_1 [this p_geographicMapInterface]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface)]
-        (JR/invoke (JR/fget this :geographicMapCellPositionAreaBase) :jm_update_1 @l_geographicMapInterface)))
+  (let [ l_geographicMapInterface p_geographicMapInterface]
+        (JR/invoke (JR/fget this :geographicMapCellPositionAreaBase) :jm_update_1 l_geographicMapInterface)))
 (JR/signature 'RTSLayer :jm_updateWaypointBehavior_1 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_updateWaypointBehavior_1)
 
     
 (defn jm_construct_1 [this p_rtsPlayerLayerInterface]
-  (let [ l_rtsPlayerLayerInterface (volatile! p_rtsPlayerLayerInterface)]
+  (let [ l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface]
         (JR/invoke (JR/scall 'ViewPositionEventHandler :jm_getInstance_0) :jm_addListener_1 this)
         (JR/fset this :animationInterface (JR/fget this :buildAnimationInterface))
         (JR/fset this :hackVerticleBuild 0)))
@@ -175,8 +175,8 @@
 
     
 (defn jm_setSelected_1 [this p_selected]
-  (let [ l_selected (volatile! p_selected)]
-        (JR/fset this :selected @l_selected)))
+  (let [ l_selected p_selected]
+        (JR/fset this :selected l_selected)))
 (JR/signature 'RTSLayer :jm_setSelected_1 "Z" 'jm_setSelected_1)
 
     
@@ -201,19 +201,19 @@
 
     
 (defn jm_processBuiltTick_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager]
         (JR/fset this :animationInterface (JR/fget this :indexedButShouldBeRotationAnimationInterface))))
 (JR/signature 'RTSLayer :jm_processBuiltTick_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processBuiltTick_1)
 
     
 (defn jm_processTick_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_e (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_e (volatile! nil)]
         (try (do
             (if (JR/invoke this :jm_isCompleted_0)
                 (do
-                (JR/invoke this :jm_processBuiltTick_1 @l_allBinaryLayerManager))
+                (JR/invoke this :jm_processBuiltTick_1 l_allBinaryLayerManager))
                 (do
-                (JR/invoke this :jm_build_0))))
+                (RTSLayer/jm_build_0 this))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "processTick" @l_e)) :else (throw jt)))))))
@@ -221,7 +221,7 @@
 
     
 (defn jm_processInput_1 [this p_layerManager]
-  (let [ l_layerManager (volatile! p_layerManager)]
+  (let [ l_layerManager p_layerManager]
         nil))
 (JR/signature 'RTSLayer :jm_processInput_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processInput_1)
 
@@ -232,29 +232,29 @@
 
     
 (defn jm_onMovement_1 [this p_trackingEvent]
-  (let [ l_trackingEvent (volatile! p_trackingEvent)]
+  (let [ l_trackingEvent p_trackingEvent]
         nil))
 (JR/signature 'RTSLayer :jm_onMovement_1 "Lorg/allbinary/game/tracking/TrackingEvent;" 'jm_onMovement_1)
 
     
 (defn jm_onMovementFound_1 [this p_trackingEvent]
-  (let [ l_trackingEvent (volatile! p_trackingEvent)]
+  (let [ l_trackingEvent p_trackingEvent]
         nil))
 (JR/signature 'RTSLayer :jm_onMovementFound_1 "Lorg/allbinary/game/tracking/TrackingEvent;" 'jm_onMovementFound_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_viewPosition (volatile! nil) l_viewX (volatile! nil) l_viewY (volatile! nil)]
-        (JR/invoke-super 'MultiPlayerGameLayer this :jm_paintFirst_1 @l_graphics)
+  (let [ l_graphics p_graphics l_viewPosition (volatile! nil) l_viewX (volatile! nil) l_viewY (volatile! nil)]
+        (JR/invoke-super 'MultiPlayerGameLayer this :jm_paintFirst_1 l_graphics)
         (vreset! l_viewPosition (JR/invoke this :jm_getViewPosition_0))
         (vreset! l_viewX (JR/invoke @l_viewPosition :jm_getX_0))
         (vreset! l_viewY (JR/invoke @l_viewPosition :jm_getY_0))
-        (JR/invoke (JR/invoke this :jm_getAnimationInterface_0) :jm_paintXY_3 @l_graphics @l_viewX @l_viewY)))
+        (JR/invoke (JR/invoke this :jm_getAnimationInterface_0) :jm_paintXY_3 l_graphics @l_viewX @l_viewY)))
 (JR/signature 'RTSLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_damage_2 [this p_damage p_damageType]
-  (let [ l_damage (volatile! p_damage) l_damageType (volatile! p_damageType)]
+  (let [ l_damage p_damage l_damageType p_damageType]
         nil))
 (JR/signature 'RTSLayer :jm_damage_2 "II" 'jm_damage_2)
 
@@ -338,8 +338,8 @@
 
     
 (defn jm_setLevel_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
-        (JR/fset this :level @l_level)))
+  (let [ l_level p_level]
+        (JR/fset this :level l_level)))
 (JR/signature 'RTSLayer :jm_setLevel_1 "I" 'jm_setLevel_1)
 
     
@@ -354,16 +354,16 @@
 
     
 (defn jm_setAnimationInterface_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface)]
-        (JR/fset this :animationInterface @l_animationInterface)))
+  (let [ l_animationInterface p_animationInterface]
+        (JR/fset this :animationInterface l_animationInterface)))
 (JR/signature 'RTSLayer :jm_setAnimationInterface_1 "Lorg/allbinary/animation/Animation;" 'jm_setAnimationInterface_1)
 
     
 (defn jm_setTarget_1 [this p_targetGameLayer]
-  (let [ l_targetGameLayer (volatile! p_targetGameLayer) l_anotherTargetDistance (volatile! nil) l_waypointBehaviorBase (volatile! nil)]
-        (vreset! l_anotherTargetDistance (JR/invoke (JR/fget this :layerDistanceUtil) :jm_getDistance_2 this @l_targetGameLayer))
+  (let [ l_targetGameLayer p_targetGameLayer l_anotherTargetDistance (volatile! nil) l_waypointBehaviorBase (volatile! nil)]
+        (vreset! l_anotherTargetDistance (JR/invoke (JR/fget this :layerDistanceUtil) :jm_getDistance_2 this l_targetGameLayer))
         (vreset! l_waypointBehaviorBase (JR/invoke this :jm_getWaypointBehavior_0))
-        (JR/invoke @l_waypointBehaviorBase :jm_setTargetWithDistance_2 @l_targetGameLayer @l_anotherTargetDistance)))
+        (JR/invoke @l_waypointBehaviorBase :jm_setTargetWithDistance_2 l_targetGameLayer @l_anotherTargetDistance)))
 (JR/signature 'RTSLayer :jm_setTarget_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_setTarget_1)
 
     
@@ -383,8 +383,8 @@
 
     
 (defn jm_setMaxLevel_1 [this p_maxLevel]
-  (let [ l_maxLevel (volatile! p_maxLevel)]
-        (JR/fset this :maxLevel @l_maxLevel)))
+  (let [ l_maxLevel p_maxLevel]
+        (JR/fset this :maxLevel l_maxLevel)))
 (JR/signature 'RTSLayer :jm_setMaxLevel_1 "I" 'jm_setMaxLevel_1)
 
     
@@ -394,8 +394,8 @@
 
     
 (defn jm_setHealthInterface_1 [this p_healthInterface]
-  (let [ l_healthInterface (volatile! p_healthInterface)]
-        (JR/fset this :healthInterface @l_healthInterface)))
+  (let [ l_healthInterface p_healthInterface]
+        (JR/fset this :healthInterface l_healthInterface)))
 (JR/signature 'RTSLayer :jm_setHealthInterface_1 "Lorg/allbinary/game/health/Health;" 'jm_setHealthInterface_1)
 
     
@@ -410,8 +410,8 @@
 
     
 (defn jm_setDestroyed_1 [this p_destroyed]
-  (let [ l_destroyed (volatile! p_destroyed)]
-        (JR/fset this :destroyed @l_destroyed)
+  (let [ l_destroyed p_destroyed]
+        (JR/fset this :destroyed l_destroyed)
         (if (JR/invoke this :jm_isDestroyed_0)
             (do
             (JR/invoke (JR/scall 'DestroyedLayerProcessor :jm_getInstance_0) :jm_add_1 this)
@@ -435,7 +435,7 @@
 
     
 (defn jm_handleCost_1 [this p_ownerLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer)]
+  (let [ l_ownerLayer p_ownerLayer]
         nil))
 (JR/signature 'RTSLayer :jm_handleCost_1 "Lorg/allbinary/game/layer/PathFindingLayerInterface;" 'jm_handleCost_1)
 
@@ -486,7 +486,7 @@
 
     
 (defn jm_init_2 [this p_geographicMapCellHistory p_geographicMapCellPositionBasicArrayList]
-  (let [ l_geographicMapCellHistory (volatile! p_geographicMapCellHistory) l_geographicMapCellPositionBasicArrayList (volatile! p_geographicMapCellPositionBasicArrayList)]
+  (let [ l_geographicMapCellHistory p_geographicMapCellHistory l_geographicMapCellPositionBasicArrayList p_geographicMapCellPositionBasicArrayList]
         nil))
 (JR/signature 'RTSLayer :jm_init_2 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellHistory;Lorg/allbinary/util/BasicArrayList;" 'jm_init_2)
 
@@ -502,25 +502,25 @@
 
     
 (defn jm_getMoveOutOfBuildAreaPath_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'RTSLayer :jm_getMoveOutOfBuildAreaPath_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getMoveOutOfBuildAreaPath_1)
 
     
 (defn jm_setClosestGeographicMapCellHistory_1 [this p_pathsList]
-  (let [ l_pathsList (volatile! p_pathsList)]
+  (let [ l_pathsList p_pathsList]
         nil))
 (JR/signature 'RTSLayer :jm_setClosestGeographicMapCellHistory_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setClosestGeographicMapCellHistory_1)
 
     
 (defn jm_teleportTo_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
         nil))
 (JR/signature 'RTSLayer :jm_teleportTo_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_teleportTo_1)
 
     
 (defn jm_setLoad_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource)]
+  (let [ l_resource p_resource]
         nil))
 (JR/signature 'RTSLayer :jm_setLoad_1 "I" 'jm_setLoad_1)
 
@@ -531,13 +531,13 @@
 
     
 (defn jm_trackTo_1 [this p_reason]
-  (let [ l_reason (volatile! p_reason)]
+  (let [ l_reason p_reason]
         nil))
 (JR/signature 'RTSLayer :jm_trackTo_1 "Ljava/lang/String;" 'jm_trackTo_1)
 
     
 (defn jm_trackToDXY_2 [this p_dx p_dy]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
+  (let [ l_dx p_dx l_dy p_dy]
         nil))
 (JR/signature 'RTSLayer :jm_trackToDXY_2 "II" 'jm_trackToDXY_2)
 
@@ -553,7 +553,7 @@
 
     
 (defn jm_buildingChase_2 [this p_allbinaryLayer p_cellPosition]
-  (let [ l_allbinaryLayer (volatile! p_allbinaryLayer) l_cellPosition (volatile! p_cellPosition)]
+  (let [ l_allbinaryLayer p_allbinaryLayer l_cellPosition p_cellPosition]
         false))
 (JR/signature 'RTSLayer :jm_buildingChase_2 "Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_buildingChase_2)
 
@@ -574,8 +574,8 @@
 
     
 (defn jm_isRTSLayer_1 [p_layerInterface]
-  (let [this nil l_layerInterface (volatile! p_layerInterface)](JR/method
-        (if (and (>= (JR/invoke @l_layerInterface :jm_getType_0) (RTSLayer/jm_getMinStaticType_0)) (<= (JR/invoke @l_layerInterface :jm_getType_0) (RTSLayer/jm_getMaxStaticType_0)))
+  (let [this nil l_layerInterface p_layerInterface](JR/method
+        (if (and (>= (JR/invoke l_layerInterface :jm_getType_0) (RTSLayer/jm_getMinStaticType_0)) (<= (JR/invoke l_layerInterface :jm_getType_0) (RTSLayer/jm_getMaxStaticType_0)))
             (do
             (JR/jreturn true)))
         false)))
@@ -602,14 +602,14 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/invoke this :jm_getRotationAnimationInterface_0) :jm_setFrame_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/invoke this :jm_getRotationAnimationInterface_0) :jm_setFrame_1 l_index)))
 (JR/signature 'RTSLayer :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_setRotationAnimationInterface_1 [this p_rotationAnimationInterface]
-  (let [ l_rotationAnimationInterface (volatile! p_rotationAnimationInterface)]
-        (JR/fset this :indexedButShouldBeRotationAnimationInterface @l_rotationAnimationInterface)))
+  (let [ l_rotationAnimationInterface p_rotationAnimationInterface]
+        (JR/fset this :indexedButShouldBeRotationAnimationInterface l_rotationAnimationInterface)))
 (JR/signature 'RTSLayer :jm_setRotationAnimationInterface_1 "Lorg/allbinary/animation/RotationAnimation;" 'jm_setRotationAnimationInterface_1)
 
 

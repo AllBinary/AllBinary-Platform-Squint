@@ -57,14 +57,14 @@
 
     
 (defn jm_createXY_2 [this p_x p_y]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
-        (GPoint/jnew_3 @l_x @l_y 0)))
+  (let [ l_x p_x l_y p_y]
+        (GPoint/jnew_3 l_x l_y 0)))
 (JR/signature 'PointFactory :jm_createXY_2 "II" 'jm_createXY_2)
 
     
 (defn jm_createXYZ_3 [this p_x p_y p_z]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
-        (GPoint/jnew_3 @l_x @l_y @l_z)))
+  (let [ l_x p_x l_y p_y l_z p_z]
+        (GPoint/jnew_3 l_x l_y l_z)))
 (JR/signature 'PointFactory :jm_createXYZ_3 "III" 'jm_createXYZ_3)
 
 

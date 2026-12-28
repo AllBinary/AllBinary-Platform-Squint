@@ -60,9 +60,9 @@
 
     
 (defn jm_getHelpSet_1_oLjava_lang_String_ [this p_filePath]
-  (let [ l_filePath (volatile! p_filePath) l_helpSetURI (volatile! nil) l_helpSetURL (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_filePath p_filePath l_helpSetURI (volatile! nil) l_helpSetURL (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_helpSetURI (JR/invoke (JR/jvm-new java.io.File @l_filePath) :jm_toURI_0))
+            (vreset! l_helpSetURI (JR/invoke (JR/jvm-new java.io.File l_filePath) :jm_toURI_0))
             (vreset! l_helpSetURL (JR/invoke @l_helpSetURI :jm_toURL_0))
             (JR/jreturn (JR/invoke this :jm_getHelpSet_1 @l_helpSetURL)))
             (catch :default jt (let [je (JR/caught jt)] (cond
@@ -77,9 +77,9 @@
 
     
 (defn jm_getHelpSet_1_oLjava_net_URL_ [this p_url]
-  (let [ l_url (volatile! p_url) l_e (volatile! nil)](JR/method
+  (let [ l_url p_url l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (JR/jvm-new javax.help.HelpSet nil @l_url)))
+            (JR/jreturn (JR/jvm-new javax.help.HelpSet nil l_url)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) (JavaHelpUtil/jm_getInstance_0) "set" @l_e)
@@ -88,9 +88,9 @@
 
     
 (defn jm_show_1 [this p_helpSet]
-  (let [ l_helpSet (volatile! p_helpSet) l_helpBroker (volatile! nil) l_e (volatile! nil)]
+  (let [ l_helpSet p_helpSet l_helpBroker (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_helpBroker (JR/invoke @l_helpSet :jm_createHelpBroker_0))
+            (vreset! l_helpBroker (JR/invoke l_helpSet :jm_createHelpBroker_0))
             (JR/invoke @l_helpBroker :jm_setLocation_1 (JR/fget this :point))
             (JR/invoke @l_helpBroker :jm_setSize_1 (JR/fget this :dimension))
             (JR/invoke (JR/jvm-new javax.help.CSH$DisplayHelpFromSource @l_helpBroker) :jm_actionPerformed_1 (JR/fget this :contextSensitiveHelpActionEvent))
@@ -102,7 +102,7 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_javaHelpUtil (volatile! nil) l_e (volatile! nil)]
+  (let [this nil l_args p_args l_javaHelpUtil (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_javaHelpUtil (JavaHelpUtil/jm_getInstance_0))
             (JR/invoke @l_javaHelpUtil :jm_show_1 (JR/invoke @l_javaHelpUtil :jm_getHelpSet_1 "G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs")))

@@ -32,9 +32,9 @@
 
     
 (defn jinit_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
-  (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput) l_allowedDistance (volatile! nil)]
-        (BasicAI/jinit_2 this @l_ownerLayerInterface @l_gameInput) (jinitfields this)
-        (vreset! l_allowedDistance (JR/invoke @l_hashtable :jm_get_1 (JR/sget 'BasePatrolAI "MAX_DISTANCE")))
+  (let [ l_hashtable p_hashtable l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput l_allowedDistance (volatile! nil)]
+        (BasicAI/jinit_2 this l_ownerLayerInterface l_gameInput) (jinitfields this)
+        (vreset! l_allowedDistance (JR/invoke l_hashtable :jm_get_1 (JR/sget 'BasePatrolAI "MAX_DISTANCE")))
         (JR/fset this :allowedDistance (JR/invoke @l_allowedDistance :jm_intValue_0)))
   this)
 
@@ -43,7 +43,7 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_maxDistance (volatile! nil) l_farAllbinaryLayer (volatile! nil) l_groupLayerManagerListener (volatile! nil) l_list (volatile! nil) l_size (volatile! nil) l_allBinaryLayer (volatile! nil) l_ownerLayerInterface (volatile! nil) l_distance (volatile! nil) l_index (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_maxDistance (volatile! nil) l_farAllbinaryLayer (volatile! nil) l_groupLayerManagerListener (volatile! nil) l_list (volatile! nil) l_size (volatile! nil) l_allBinaryLayer (volatile! nil) l_ownerLayerInterface (volatile! nil) l_distance (volatile! nil) l_index (volatile! nil)]
         (vreset! l_maxDistance 0)
         (vreset! l_farAllbinaryLayer (JR/sget 'AllBinaryLayer "NULL_ALLBINARY_LAYER"))
         (vreset! l_groupLayerManagerListener (JR/scall 'GroupLayerManagerListener :jm_getInstance_0))
@@ -56,7 +56,7 @@
             (vreset! l_allBinaryLayer (JR/invoke @l_list :jm_get_1 @l_index))
             (if (not (== (JR/invoke @l_allBinaryLayer :jm_getType_0) (JR/scall 'WeaponLayer :jm_getStaticType_0)))
                 (do
-                (vreset! l_distance (JR/invoke this :jm_getXYDistance_1 @l_allBinaryLayer))
+                (vreset! l_distance (FlockingAI/jm_getXYDistance_1 this @l_allBinaryLayer))
                 (if (> @l_distance @l_maxDistance)
                     (do
                     (vreset! l_maxDistance @l_distance)
@@ -85,10 +85,10 @@
 
     
 (defn jm_getXYDistance_1 [this p_allBinaryLayer]
-  (let [ l_allBinaryLayer (volatile! p_allBinaryLayer) l_ownerLayerInterface (volatile! nil) l_xTotalDistance (volatile! nil) l_yTotalDistance (volatile! nil) l_mathUtil (volatile! nil) l_totalDistance (volatile! nil)]
+  (let [ l_allBinaryLayer p_allBinaryLayer l_ownerLayerInterface (volatile! nil) l_xTotalDistance (volatile! nil) l_yTotalDistance (volatile! nil) l_mathUtil (volatile! nil) l_totalDistance (volatile! nil)]
         (vreset! l_ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface_0))
-        (vreset! l_xTotalDistance (int (JR/unchecked-subtract (int (JR/unchecked-add (JR/invoke @l_allBinaryLayer :jm_getXP_0) (JR/invoke @l_allBinaryLayer :jm_getHalfWidth_0))) (int (JR/unchecked-add (JR/invoke @l_ownerLayerInterface :jm_getXP_0) (JR/invoke @l_ownerLayerInterface :jm_getHalfWidth_0))))))
-        (vreset! l_yTotalDistance (int (JR/unchecked-subtract (int (JR/unchecked-add (JR/invoke @l_allBinaryLayer :jm_getYP_0) (JR/invoke @l_allBinaryLayer :jm_getHalfHeight_0))) (int (JR/unchecked-add (JR/invoke @l_ownerLayerInterface :jm_getYP_0) (JR/invoke @l_ownerLayerInterface :jm_getHalfHeight_0))))))
+        (vreset! l_xTotalDistance (int (JR/unchecked-subtract (int (JR/unchecked-add (JR/invoke l_allBinaryLayer :jm_getXP_0) (JR/invoke l_allBinaryLayer :jm_getHalfWidth_0))) (int (JR/unchecked-add (JR/invoke @l_ownerLayerInterface :jm_getXP_0) (JR/invoke @l_ownerLayerInterface :jm_getHalfWidth_0))))))
+        (vreset! l_yTotalDistance (int (JR/unchecked-subtract (int (JR/unchecked-add (JR/invoke l_allBinaryLayer :jm_getYP_0) (JR/invoke l_allBinaryLayer :jm_getHalfHeight_0))) (int (JR/unchecked-add (JR/invoke @l_ownerLayerInterface :jm_getYP_0) (JR/invoke @l_ownerLayerInterface :jm_getHalfHeight_0))))))
         (vreset! l_mathUtil (JR/scall 'MathUtil :jm_getInstance_0))
         (vreset! l_totalDistance (int (JR/unchecked-add (JR/invoke @l_mathUtil :jm_abs_1 @l_xTotalDistance) (JR/invoke @l_mathUtil :jm_abs_1 @l_yTotalDistance))))
         @l_totalDistance))

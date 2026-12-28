@@ -45,13 +45,13 @@
 
     
 (defn jinit_3 [this p_gameSkillType p_extra p_time]
-  (let [ l_gameSkillType (volatile! p_gameSkillType) l_extra (volatile! p_extra) l_time (volatile! p_time)]
+  (let [ l_gameSkillType p_gameSkillType l_extra p_extra l_time p_time]
     nil (jinitfields this)
-        (JR/invoke this :jm_setGameSkillType_1 @l_gameSkillType)
-        (JR/invoke this :jm_setExtra_1 @l_extra)
-        (JR/invoke this :jm_setTime_1 @l_time)
+        (JR/invoke this :jm_setGameSkillType_1 l_gameSkillType)
+        (JR/invoke this :jm_setExtra_1 l_extra)
+        (JR/invoke this :jm_setTime_1 l_time)
         (JR/fset this :vector (BasicArrayListD/jnew_0))
-        (JR/invoke (GameSkill/jstatic_hashMap) :jm_put_2 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke (JR/invoke this :jm_getGameSkillType_0) :jm_getName_0)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE)) :jm_append_1 @l_extra)) this))
+        (JR/invoke (GameSkill/jstatic_hashMap) :jm_put_2 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke (JR/invoke this :jm_getGameSkillType_0) :jm_getName_0)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE)) :jm_append_1 l_extra)) this))
   this)
 
 (defn jnew_3 [p_gameSkillType p_extra p_time ]
@@ -64,8 +64,8 @@
 
     
 (defn jm_setGameSkillType_1 [this p_gameSkillType]
-  (let [ l_gameSkillType (volatile! p_gameSkillType)]
-        (JR/fset this :gameSkillType @l_gameSkillType)))
+  (let [ l_gameSkillType p_gameSkillType]
+        (JR/fset this :gameSkillType l_gameSkillType)))
 (JR/signature 'GameSkill :jm_setGameSkillType_1 "Lorg/allbinary/input/automation/module/game/skill/GameSkillType;" 'jm_setGameSkillType_1)
 
     
@@ -75,8 +75,8 @@
 
     
 (defn jm_setExtra_1 [this p_extra]
-  (let [ l_extra (volatile! p_extra)]
-        (JR/fset this :extra @l_extra)))
+  (let [ l_extra p_extra]
+        (JR/fset this :extra l_extra)))
 (JR/signature 'GameSkill :jm_setExtra_1 "Ljava/lang/String;" 'jm_setExtra_1)
 
     
@@ -86,14 +86,14 @@
 
     
 (defn jm_setTime_1 [this p_time]
-  (let [ l_time (volatile! p_time)]
-        (JR/fset this :time @l_time)))
+  (let [ l_time p_time]
+        (JR/fset this :time l_time)))
 (JR/signature 'GameSkill :jm_setTime_1 "I" 'jm_setTime_1)
 
     
 (defn jm_addProperty_1 [this p_gameSkillPropertyInterface]
-  (let [ l_gameSkillPropertyInterface (volatile! p_gameSkillPropertyInterface)]
-        (JR/invoke (JR/fget this :vector) :jm_add_1 @l_gameSkillPropertyInterface)))
+  (let [ l_gameSkillPropertyInterface p_gameSkillPropertyInterface]
+        (JR/invoke (JR/fget this :vector) :jm_add_1 l_gameSkillPropertyInterface)))
 (JR/signature 'GameSkill :jm_addProperty_1 "Lorg/allbinary/input/automation/module/game/skill/GameSkillPropertyInterface;" 'jm_addProperty_1)
 
     
@@ -103,8 +103,8 @@
 
     
 (defn jm_getInstance_2 [p_gameSkillType p_extra]
-  (let [this nil l_gameSkillType (volatile! p_gameSkillType) l_extra (volatile! p_extra)]
-        (JR/invoke (GameSkill/jstatic_hashMap) :jm_get_1 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke @l_gameSkillType :jm_getName_0)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE)) :jm_append_1 @l_extra)))))
+  (let [this nil l_gameSkillType p_gameSkillType l_extra p_extra]
+        (JR/invoke (GameSkill/jstatic_hashMap) :jm_get_1 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke l_gameSkillType :jm_getName_0)) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE)) :jm_append_1 l_extra)))))
 
     
 (defn jm_toString_0 [this]

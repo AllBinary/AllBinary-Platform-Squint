@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_startTime]
-  (let [ l_startTime (volatile! p_startTime)]
+  (let [ l_startTime p_startTime]
     nil (jinitfields this)
-        (JR/fset this :startTime @l_startTime)
+        (JR/fset this :startTime l_startTime)
         (JR/fset this :lastStartTime 0))
   this)
 

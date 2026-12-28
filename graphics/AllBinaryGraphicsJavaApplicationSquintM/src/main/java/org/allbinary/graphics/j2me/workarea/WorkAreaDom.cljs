@@ -45,9 +45,9 @@
 
     
 (defn jinit_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_workAreaNodeList (volatile! nil) l_numberOfworkAreas (volatile! nil) l_numberOfNodes (volatile! nil) l_nameNode (volatile! nil) l_nameTextNode (volatile! nil)]
+  (let [ l_document p_document l_workAreaNodeList (volatile! nil) l_numberOfworkAreas (volatile! nil) l_numberOfNodes (volatile! nil) l_nameNode (volatile! nil) l_nameTextNode (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_workAreaNodeList (JR/invoke @l_document :jm_getElementsByTagName_1 (WorkAreaDom/jstatic_WORKAREA)))
+        (vreset! l_workAreaNodeList (JR/invoke l_document :jm_getElementsByTagName_1 (WorkAreaDom/jstatic_WORKAREA)))
         (if (some? @l_workAreaNodeList)
             (do
             (vreset! l_numberOfworkAreas (JR/invoke @l_workAreaNodeList :jm_getLength_0))

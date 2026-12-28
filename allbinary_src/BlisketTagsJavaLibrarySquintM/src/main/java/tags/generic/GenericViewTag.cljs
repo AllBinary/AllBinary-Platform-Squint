@@ -47,15 +47,15 @@
 
     
 (defn jm_setOutput_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :output @l_value)
+  (let [ l_value p_value]
+        (JR/fset this :output l_value)
         (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/fget (JR/scall 'InputOutputTypeData :jm_getInstance_0) :NAME) (JR/fget this :output))))
 (JR/signature 'GenericViewTag :jm_setOutput_1 "Ljava/lang/String;" 'jm_setOutput_1)
 
     
 (defn jm_setFile_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :file @l_value)
+  (let [ l_value p_value]
+        (JR/fset this :file l_value)
         (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/fget (JR/scall 'InputOutputTypeData :jm_getInstance_0) :FILE) (JR/fget this :file))))
 (JR/signature 'GenericViewTag :jm_setFile_1 "Ljava/lang/String;" 'jm_setFile_1)
 

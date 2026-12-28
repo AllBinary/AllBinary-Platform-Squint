@@ -37,12 +37,12 @@
 
     
 (defn jinit_4 [this p_specialMessage p_anyType p_functionName p_exception]
-  (let [ l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception)]
+  (let [ l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception]
     nil (jinitfields this)
-        (JR/fset this :specialMessage @l_specialMessage)
-        (JR/fset this :anyType @l_anyType)
-        (JR/fset this :functionName @l_functionName)
-        (JR/fset this :exception @l_exception))
+        (JR/fset this :specialMessage l_specialMessage)
+        (JR/fset this :anyType l_anyType)
+        (JR/fset this :functionName l_functionName)
+        (JR/fset this :exception l_exception))
   this)
 
 (defn jnew_4 [p_specialMessage p_anyType p_functionName p_exception ]

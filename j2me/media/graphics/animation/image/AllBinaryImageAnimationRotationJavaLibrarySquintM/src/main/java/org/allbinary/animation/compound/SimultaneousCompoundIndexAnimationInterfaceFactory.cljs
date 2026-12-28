@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_basicAnimationInterfaceFactoryInterfaceArray p_animationBehaviorFactory]
-  (let [ l_basicAnimationInterfaceFactoryInterfaceArray (volatile! p_basicAnimationInterfaceFactoryInterfaceArray) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
+  (let [ l_basicAnimationInterfaceFactoryInterfaceArray p_basicAnimationInterfaceFactoryInterfaceArray l_animationBehaviorFactory p_animationBehaviorFactory]
     nil (jinitfields this)
-        (JR/fset this :basicAnimationInterfaceFactoryInterfaceArray @l_basicAnimationInterfaceFactoryInterfaceArray)
-        (JR/fset this :animationBehaviorFactory @l_animationBehaviorFactory))
+        (JR/fset this :basicAnimationInterfaceFactoryInterfaceArray l_basicAnimationInterfaceFactoryInterfaceArray)
+        (JR/fset this :animationBehaviorFactory l_animationBehaviorFactory))
   this)
 
 (defn jnew_2 [p_basicAnimationInterfaceFactoryInterfaceArray p_animationBehaviorFactory ]
@@ -44,19 +44,19 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_size (volatile! nil) l_animationInterfaceArray (volatile! nil) l_index (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_size (volatile! nil) l_animationInterfaceArray (volatile! nil) l_index (volatile! nil)]
         (vreset! l_size (JR/alen (JR/fget this :basicAnimationInterfaceFactoryInterfaceArray)))
         (vreset! l_animationInterfaceArray (JR/anew "Object" 1 @l_size))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (JR/aset* @l_animationInterfaceArray @l_index (JR/invoke (JR/aget* (JR/fget this :basicAnimationInterfaceFactoryInterfaceArray) @l_index) :jm_getInstance_1 @l_instanceId))))
+            (JR/aset* @l_animationInterfaceArray @l_index (JR/invoke (JR/aget* (JR/fget this :basicAnimationInterfaceFactoryInterfaceArray) @l_index) :jm_getInstance_1 l_instanceId))))
         (JR/invoke this :jm_getOrCreate_1 @l_animationInterfaceArray)))
 (JR/signature 'SimultaneousCompoundIndexAnimationInterfaceFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_getOrCreate_1 [this p_animationInterfaceArray]
-  (let [ l_animationInterfaceArray (volatile! p_animationInterfaceArray)]
-        (SimultaneousCompoundIndexAnimation/jnew_2 @l_animationInterfaceArray (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
+  (let [ l_animationInterfaceArray p_animationInterfaceArray]
+        (SimultaneousCompoundIndexAnimation/jnew_2 l_animationInterfaceArray (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
 (JR/signature 'SimultaneousCompoundIndexAnimationInterfaceFactory :jm_getOrCreate_1 "[Lorg/allbinary/animation/IndexedAnimation;" 'jm_getOrCreate_1)
 
     
@@ -66,7 +66,7 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'SimultaneousCompoundIndexAnimationInterfaceFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

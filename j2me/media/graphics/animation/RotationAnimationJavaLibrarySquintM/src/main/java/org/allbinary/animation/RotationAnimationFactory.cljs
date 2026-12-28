@@ -39,10 +39,10 @@
 
     
 (defn jinit_2 [this p_totalAngle p_angleIncrement]
-  (let [ l_totalAngle (volatile! p_totalAngle) l_angleIncrement (volatile! p_angleIncrement)]
+  (let [ l_totalAngle p_totalAngle l_angleIncrement p_angleIncrement]
     nil (jinitfields this)
-        (JR/fset this :totalAngle @l_totalAngle)
-        (JR/fset this :angleIncrement @l_angleIncrement))
+        (JR/fset this :totalAngle l_totalAngle)
+        (JR/fset this :angleIncrement l_angleIncrement))
   this)
 
 (defn jnew_2 [p_totalAngle p_angleIncrement ]
@@ -50,19 +50,19 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (JR/scall 'NullRotationAnimation :jm_createTotalAngle_3 (JR/scall 'AngleInfo :jm_getInstance_1 (JR/fget this :angleIncrement)) (JR/fget this :totalAngle) (JR/scall 'AnimationBehavior :jm_getInstance_0))))
 (JR/signature 'RotationAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface)]
+  (let [ l_animationInterface p_animationInterface]
         (JR/scall 'NullRotationAnimation :jm_createTotalAngle_3 (JR/scall 'AngleInfo :jm_getInstance_1 (JR/fget this :angleIncrement)) (JR/fget this :totalAngle) (JR/scall 'AnimationBehavior :jm_getInstance_0))))
 (JR/signature 'RotationAnimationFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'RotationAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

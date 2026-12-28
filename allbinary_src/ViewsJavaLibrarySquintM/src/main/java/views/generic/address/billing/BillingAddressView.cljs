@@ -35,8 +35,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :request (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0)))
   this)
 
@@ -50,10 +50,10 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_formNode (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_formNode (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_formNode (JR/invoke @l_document :jm_createElement_1 (JR/sget 'StreetAddressData "FORM")))
-            (JR/invoke @l_formNode :jm_appendChild_1 (JR/invoke (JR/fget this :streetAddress) :jm_toXmlNode_1 @l_document))
+            (vreset! l_formNode (JR/invoke l_document :jm_createElement_1 (JR/sget 'StreetAddressData "FORM")))
+            (JR/invoke @l_formNode :jm_appendChild_1 (JR/invoke (JR/fget this :streetAddress) :jm_toXmlNode_1 l_document))
             (JR/jreturn @l_formNode))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

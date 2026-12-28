@@ -41,20 +41,20 @@
 
     
 (defn jm_getInstance_2 [p_propertiesHashMap p_pageContext]
-  (let [this nil l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_logUtil (volatile! nil) l_weblisketSession (volatile! nil) l_storeFrontInterface (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_logUtil (volatile! nil) l_weblisketSession (volatile! nil) l_storeFrontInterface (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (try (do
-            (vreset! l_weblisketSession (WeblisketSession/jnew_2 @l_propertiesHashMap @l_pageContext))
+            (vreset! l_weblisketSession (WeblisketSession/jnew_2 l_propertiesHashMap l_pageContext))
             (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 (JR/invoke @l_weblisketSession :jm_getStoreName_0)))
                 (do
                 (vreset! l_storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 (JR/invoke @l_weblisketSession :jm_getStoreName_0)))
                 (if (some? @l_storeFrontInterface)
                     (do
-                    (JR/jreturn (TransformInfoHttpStore/jnew_3 @l_storeFrontInterface @l_propertiesHashMap @l_pageContext)))
+                    (JR/jreturn (TransformInfoHttpStore/jnew_3 @l_storeFrontInterface l_propertiesHashMap l_pageContext)))
                     (do
                     (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No StoreFront with: ") (JR/s (JR/invoke @l_weblisketSession :jm_getStoreName_0))))))))
                 (do
-                (JR/jreturn (TransformInfoHttpContext/jnew_2 @l_propertiesHashMap @l_pageContext)))))
+                (JR/jreturn (TransformInfoHttpContext/jnew_2 l_propertiesHashMap l_pageContext)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))

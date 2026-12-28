@@ -74,68 +74,68 @@
 
     
 (defn jm_setVelocityWithBigDecimalAndDirection_3 [this p_magnitudeBasicDecimal p_direction p_otherDirection]
-  (let [ l_magnitudeBasicDecimal (volatile! p_magnitudeBasicDecimal) l_direction (volatile! p_direction) l_otherDirection (volatile! p_otherDirection) l_angle (volatile! nil) l_otherAngle (volatile! nil)]
-        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 @l_direction))
-        (vreset! l_otherAngle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 @l_otherDirection))
-        (JR/invoke this :jm_setVelocityWithBigDecimal_3 @l_magnitudeBasicDecimal @l_angle @l_otherAngle)))
+  (let [ l_magnitudeBasicDecimal p_magnitudeBasicDecimal l_direction p_direction l_otherDirection p_otherDirection l_angle (volatile! nil) l_otherAngle (volatile! nil)]
+        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 l_direction))
+        (vreset! l_otherAngle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 l_otherDirection))
+        (JR/invoke this :jm_setVelocityWithBigDecimal_3 l_magnitudeBasicDecimal @l_angle @l_otherAngle)))
 (JR/signature 'BasicVelocityProperties :jm_setVelocityWithBigDecimalAndDirection_3 "Lorg/allbinary/logic/math/BasicDecimal;Lorg/allbinary/direction/Direction;Lorg/allbinary/direction/Direction;" 'jm_setVelocityWithBigDecimalAndDirection_3)
 
     
 (defn jm_setVelocityWithDirection_3 [this p_magnitude p_direction p_otherDirection]
-  (let [ l_magnitude (volatile! p_magnitude) l_direction (volatile! p_direction) l_otherDirection (volatile! p_otherDirection) l_angle (volatile! nil) l_otherAngle (volatile! nil)]
-        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 @l_direction))
-        (vreset! l_otherAngle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 @l_otherDirection))
-        (JR/invoke this :jm_setVelocity_3 @l_magnitude @l_angle @l_otherAngle)))
+  (let [ l_magnitude p_magnitude l_direction p_direction l_otherDirection p_otherDirection l_angle (volatile! nil) l_otherAngle (volatile! nil)]
+        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 l_direction))
+        (vreset! l_otherAngle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 l_otherDirection))
+        (JR/invoke this :jm_setVelocity_3 l_magnitude @l_angle @l_otherAngle)))
 (JR/signature 'BasicVelocityProperties :jm_setVelocityWithDirection_3 "JLorg/allbinary/direction/Direction;Lorg/allbinary/direction/Direction;" 'jm_setVelocityWithDirection_3)
 
     
 (defn jm_addVelocityWithBigDecimalAndDirection_3 [this p_magnitudeBasicDecimal p_direction p_otherDirection]
-  (let [ l_magnitudeBasicDecimal (volatile! p_magnitudeBasicDecimal) l_direction (volatile! p_direction) l_otherDirection (volatile! p_otherDirection) l_angle (volatile! nil) l_otherAngle (volatile! nil)]
-        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 @l_direction))
-        (vreset! l_otherAngle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 @l_otherDirection))
-        (JR/invoke this :jm_addVelocityWithBigDecimal_3 @l_magnitudeBasicDecimal @l_angle @l_otherAngle)))
+  (let [ l_magnitudeBasicDecimal p_magnitudeBasicDecimal l_direction p_direction l_otherDirection p_otherDirection l_angle (volatile! nil) l_otherAngle (volatile! nil)]
+        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 l_direction))
+        (vreset! l_otherAngle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 l_otherDirection))
+        (JR/invoke this :jm_addVelocityWithBigDecimal_3 l_magnitudeBasicDecimal @l_angle @l_otherAngle)))
 (JR/signature 'BasicVelocityProperties :jm_addVelocityWithBigDecimalAndDirection_3 "Lorg/allbinary/logic/math/BasicDecimal;Lorg/allbinary/direction/Direction;Lorg/allbinary/direction/Direction;" 'jm_addVelocityWithBigDecimalAndDirection_3)
 
     
 (defn jm_addVelocityWithDirection_3 [this p_magnitude p_direction p_otherDirection]
-  (let [ l_magnitude (volatile! p_magnitude) l_direction (volatile! p_direction) l_otherDirection (volatile! p_otherDirection) l_angle (volatile! nil) l_otherAngle (volatile! nil)]
-        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 @l_direction))
-        (vreset! l_otherAngle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 @l_otherDirection))
-        (JR/invoke this :jm_addVelocity_3 @l_magnitude @l_angle @l_otherAngle)))
+  (let [ l_magnitude p_magnitude l_direction p_direction l_otherDirection p_otherDirection l_angle (volatile! nil) l_otherAngle (volatile! nil)]
+        (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 l_direction))
+        (vreset! l_otherAngle (JR/invoke (JR/fget this :directionUtil) :jm_getAngle_1 l_otherDirection))
+        (JR/invoke this :jm_addVelocity_3 l_magnitude @l_angle @l_otherAngle)))
 (JR/signature 'BasicVelocityProperties :jm_addVelocityWithDirection_3 "JLorg/allbinary/direction/Direction;Lorg/allbinary/direction/Direction;" 'jm_addVelocityWithDirection_3)
 
     
 (defn jm_setVelocityWithBigDecimal_3 [this p_magnitudeBasicDecimal p_angle p_otherAngle]
-  (let [ l_magnitudeBasicDecimal (volatile! p_magnitudeBasicDecimal) l_angle (volatile! p_angle) l_otherAngle (volatile! p_otherAngle) l_magnitude (volatile! nil)]
-        (vreset! l_magnitude (JR/invoke @l_magnitudeBasicDecimal :jm_getUnscaled_0))
-        (JR/invoke this :jm_setVelocity_3 @l_magnitude @l_angle @l_otherAngle)))
+  (let [ l_magnitudeBasicDecimal p_magnitudeBasicDecimal l_angle p_angle l_otherAngle p_otherAngle l_magnitude (volatile! nil)]
+        (vreset! l_magnitude (JR/invoke l_magnitudeBasicDecimal :jm_getUnscaled_0))
+        (JR/invoke this :jm_setVelocity_3 @l_magnitude l_angle l_otherAngle)))
 (JR/signature 'BasicVelocityProperties :jm_setVelocityWithBigDecimal_3 "Lorg/allbinary/logic/math/BasicDecimal;Lorg/allbinary/math/Angle;Lorg/allbinary/math/Angle;" 'jm_setVelocityWithBigDecimal_3)
 
     
 (defn jm_addVelocityWithBigDecimal_3 [this p_magnitudeBasicDecimal p_angle p_otherAngle]
-  (let [ l_magnitudeBasicDecimal (volatile! p_magnitudeBasicDecimal) l_angle (volatile! p_angle) l_otherAngle (volatile! p_otherAngle) l_magnitude (volatile! nil)]
-        (vreset! l_magnitude (JR/invoke @l_magnitudeBasicDecimal :jm_getUnscaled_0))
-        (JR/invoke this :jm_addVelocity_3 @l_magnitude @l_angle @l_otherAngle)))
+  (let [ l_magnitudeBasicDecimal p_magnitudeBasicDecimal l_angle p_angle l_otherAngle p_otherAngle l_magnitude (volatile! nil)]
+        (vreset! l_magnitude (JR/invoke l_magnitudeBasicDecimal :jm_getUnscaled_0))
+        (JR/invoke this :jm_addVelocity_3 @l_magnitude l_angle l_otherAngle)))
 (JR/signature 'BasicVelocityProperties :jm_addVelocityWithBigDecimal_3 "Lorg/allbinary/logic/math/BasicDecimal;Lorg/allbinary/math/Angle;Lorg/allbinary/math/Angle;" 'jm_addVelocityWithBigDecimal_3)
 
     
 (defn jm_setVelocity_3 [this p_magnitude p_angle p_otherAngle]
-  (let [ l_magnitude (volatile! p_magnitude) l_angle (volatile! p_angle) l_otherAngle (volatile! p_otherAngle)]
-        (JR/invoke this :jm_setVelocityi_3 @l_magnitude (JR/invoke @l_angle :jm_getValue_0) (JR/invoke @l_otherAngle :jm_getValue_0))))
+  (let [ l_magnitude p_magnitude l_angle p_angle l_otherAngle p_otherAngle]
+        (JR/invoke this :jm_setVelocityi_3 l_magnitude (JR/invoke l_angle :jm_getValue_0) (JR/invoke l_otherAngle :jm_getValue_0))))
 (JR/signature 'BasicVelocityProperties :jm_setVelocity_3 "JLorg/allbinary/math/Angle;Lorg/allbinary/math/Angle;" 'jm_setVelocity_3)
 
     
 (defn jm_addVelocity_3 [this p_magnitude p_angle p_otherAngle]
-  (let [ l_magnitude (volatile! p_magnitude) l_angle (volatile! p_angle) l_otherAngle (volatile! p_otherAngle)]
-        (JR/invoke this :jm_addVelocityi_3 @l_magnitude (JR/invoke @l_angle :jm_getValue_0) (JR/invoke @l_otherAngle :jm_getValue_0))))
+  (let [ l_magnitude p_magnitude l_angle p_angle l_otherAngle p_otherAngle]
+        (JR/invoke this :jm_addVelocityi_3 l_magnitude (JR/invoke l_angle :jm_getValue_0) (JR/invoke l_otherAngle :jm_getValue_0))))
 (JR/signature 'BasicVelocityProperties :jm_addVelocity_3 "JLorg/allbinary/math/Angle;Lorg/allbinary/math/Angle;" 'jm_addVelocity_3)
 
     
 (defn jm_setVelocityi_3 [this p_magnitude p_angle p_otherAngle]
-  (let [ l_magnitude (volatile! p_magnitude) l_angle (volatile! p_angle) l_otherAngle (volatile! p_otherAngle) l_xVector (volatile! nil) l_yVector (volatile! nil) l_zVector (volatile! nil)]
-        (vreset! l_xVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateX_2 @l_magnitude @l_angle) (JR/invoke (JR/fget this :velocityXBasicDecimal) :jm_getScaledFactorValue_0)))
-        (vreset! l_yVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateY_2 @l_magnitude @l_angle) (JR/invoke (JR/fget this :velocityYBasicDecimal) :jm_getScaledFactorValue_0)))
-        (vreset! l_zVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateZ_2 @l_magnitude @l_otherAngle) (JR/invoke (JR/fget this :velocityZBasicDecimal) :jm_getScaledFactorValue_0)))
+  (let [ l_magnitude p_magnitude l_angle p_angle l_otherAngle p_otherAngle l_xVector (volatile! nil) l_yVector (volatile! nil) l_zVector (volatile! nil)]
+        (vreset! l_xVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateX_2 l_magnitude l_angle) (JR/invoke (JR/fget this :velocityXBasicDecimal) :jm_getScaledFactorValue_0)))
+        (vreset! l_yVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateY_2 l_magnitude l_angle) (JR/invoke (JR/fget this :velocityYBasicDecimal) :jm_getScaledFactorValue_0)))
+        (vreset! l_zVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateZ_2 l_magnitude l_otherAngle) (JR/invoke (JR/fget this :velocityZBasicDecimal) :jm_getScaledFactorValue_0)))
         (JR/invoke (JR/fget this :velocityXBasicDecimal) :jm_setlong_1 @l_xVector)
         (JR/invoke (JR/fget this :velocityYBasicDecimal) :jm_setlong_1 @l_yVector)
         (JR/invoke (JR/fget this :velocityZBasicDecimal) :jm_setlong_1 @l_zVector)))
@@ -143,10 +143,10 @@
 
     
 (defn jm_addVelocityi_3 [this p_magnitude p_angle p_otherAngle]
-  (let [ l_magnitude (volatile! p_magnitude) l_angle (volatile! p_angle) l_otherAngle (volatile! p_otherAngle) l_xVector (volatile! nil) l_yVector (volatile! nil) l_zVector (volatile! nil)]
-        (vreset! l_xVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateX_2 @l_magnitude @l_angle) (JR/invoke (JR/fget this :velocityXBasicDecimal) :jm_getScaledFactorValue_0)))
-        (vreset! l_yVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateY_2 @l_magnitude @l_angle) (JR/invoke (JR/fget this :velocityYBasicDecimal) :jm_getScaledFactorValue_0)))
-        (vreset! l_zVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateZ_2 @l_magnitude @l_otherAngle) (JR/invoke (JR/fget this :velocityZBasicDecimal) :jm_getScaledFactorValue_0)))
+  (let [ l_magnitude p_magnitude l_angle p_angle l_otherAngle p_otherAngle l_xVector (volatile! nil) l_yVector (volatile! nil) l_zVector (volatile! nil)]
+        (vreset! l_xVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateX_2 l_magnitude l_angle) (JR/invoke (JR/fget this :velocityXBasicDecimal) :jm_getScaledFactorValue_0)))
+        (vreset! l_yVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateY_2 l_magnitude l_angle) (JR/invoke (JR/fget this :velocityYBasicDecimal) :jm_getScaledFactorValue_0)))
+        (vreset! l_zVector (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateZ_2 l_magnitude l_otherAngle) (JR/invoke (JR/fget this :velocityZBasicDecimal) :jm_getScaledFactorValue_0)))
         (JR/invoke (JR/fget this :velocityXBasicDecimal) :jm_addlong_1 @l_xVector)
         (JR/invoke (JR/fget this :velocityYBasicDecimal) :jm_addlong_1 @l_yVector)
         (JR/invoke (JR/fget this :velocityZBasicDecimal) :jm_addlong_1 @l_zVector)))

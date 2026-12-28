@@ -40,8 +40,8 @@
 
     
 (defn jinit_1 [this p_userHashMap]
-  (let [ l_userHashMap (volatile! p_userHashMap)]
-        (User/jinit_1 this @l_userHashMap) (jinitfields this))
+  (let [ l_userHashMap p_userHashMap]
+        (User/jinit_1 this l_userHashMap) (jinitfields this))
   this)
 
 (defn jnew_1 [p_userHashMap ]
@@ -49,15 +49,15 @@
 
     
 (defn jm_validateSession_1 [this p_weblisketSession]
-  (let [ l_weblisketSession (volatile! p_weblisketSession)]
-        (JR/invoke-super 'User this :jm_validateSession_1 @l_weblisketSession)
-        (JR/invoke this :jm_updateSession_1 @l_weblisketSession)))
+  (let [ l_weblisketSession p_weblisketSession]
+        (JR/invoke-super 'User this :jm_validateSession_1 l_weblisketSession)
+        (JR/invoke this :jm_updateSession_1 l_weblisketSession)))
 (JR/signature 'WizardWebStoreAdminUser :jm_validateSession_1 "Lorg/allbinary/logic/communication/http/request/session/WeblisketSessionInterface;" 'jm_validateSession_1)
 
     
 (defn jm_updateSession_1 [this p_weblisketSession]
-  (let [ l_weblisketSession (volatile! p_weblisketSession)]
-        (JR/invoke @l_weblisketSession :jm_setStoreName_1 (JR/invoke this :jm_getPermissions_0))))
+  (let [ l_weblisketSession p_weblisketSession]
+        (JR/invoke l_weblisketSession :jm_setStoreName_1 (JR/invoke this :jm_getPermissions_0))))
 (JR/signature 'WizardWebStoreAdminUser :jm_updateSession_1 "Lorg/allbinary/logic/communication/http/request/session/WeblisketSessionInterface;" 'jm_updateSession_1)
 
 

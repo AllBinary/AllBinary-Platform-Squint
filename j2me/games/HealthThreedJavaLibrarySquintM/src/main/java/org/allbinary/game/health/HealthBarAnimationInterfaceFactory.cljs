@@ -41,25 +41,25 @@
 
     
 (defn jm_getInstanceByLocation_2 [this p_layerInterface p_location]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_location (volatile! p_location)]
-        (HealthBarThreedAnimation/jnew_2 @l_layerInterface @l_location)))
+  (let [ l_layerInterface p_layerInterface l_location p_location]
+        (HealthBarThreedAnimation/jnew_2 l_layerInterface l_location)))
 (JR/signature 'HealthBarAnimationInterfaceFactory :jm_getInstanceByLocation_2 "Lorg/allbinary/layer/AllBinaryLayer;I" 'jm_getInstanceByLocation_2)
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         nil))
 (JR/signature 'HealthBarAnimationInterfaceFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface)]
+  (let [ l_animationInterface p_animationInterface]
         nil))
 (JR/signature 'HealthBarAnimationInterfaceFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'HealthBarAnimationInterfaceFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

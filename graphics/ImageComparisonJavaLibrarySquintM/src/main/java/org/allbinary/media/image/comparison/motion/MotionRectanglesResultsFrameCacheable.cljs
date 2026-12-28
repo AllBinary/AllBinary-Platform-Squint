@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_motionRectangles p_frame]
-  (let [ l_motionRectangles (volatile! p_motionRectangles) l_frame (volatile! p_frame)]
+  (let [ l_motionRectangles p_motionRectangles l_frame p_frame]
     nil (jinitfields this)
-        (JR/fset this :frame @l_frame)
-        (JR/invoke this :jm_setMotionRectangles_1 @l_motionRectangles))
+        (JR/fset this :frame l_frame)
+        (JR/invoke this :jm_setMotionRectangles_1 l_motionRectangles))
   this)
 
 (defn jnew_2 [p_motionRectangles p_frame ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setMotionRectangles_1 [this p_motionRectangles]
-  (let [ l_motionRectangles (volatile! p_motionRectangles)]
-        (JR/fset this :motionRectangles @l_motionRectangles)))
+  (let [ l_motionRectangles p_motionRectangles]
+        (JR/fset this :motionRectangles l_motionRectangles)))
 (JR/signature 'MotionRectanglesResultsFrameCacheable :jm_setMotionRectangles_1 "Lorg/allbinary/media/image/comparison/motion/MotionRectangles;" 'jm_setMotionRectangles_1)
 
     

@@ -63,10 +63,10 @@
 
     
 (defn jinit_7 [this p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase]
-  (let [ l_from (volatile! p_from) l_to (volatile! p_to) l_subject (volatile! p_subject) l_server (volatile! p_server) l_textBody (volatile! p_textBody) l_htmlAttachment (volatile! p_htmlAttachment) l_contentBase (volatile! p_contentBase)]
+  (let [ l_from p_from l_to p_to l_subject p_subject l_server p_server l_textBody p_textBody l_htmlAttachment p_htmlAttachment l_contentBase p_contentBase]
     nil (jinitfields this)
         (JR/fset this :isDebug false)
-        (JR/invoke this :jm_init_7 @l_from @l_to @l_subject @l_server @l_textBody @l_htmlAttachment @l_contentBase))
+        (JR/invoke this :jm_init_7 l_from l_to l_subject l_server l_textBody l_htmlAttachment l_contentBase))
   this)
 
 (defn jnew_7 [p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase ]
@@ -74,10 +74,10 @@
 
     
 (defn jinit_8 [this p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase p_isDebug]
-  (let [ l_from (volatile! p_from) l_to (volatile! p_to) l_subject (volatile! p_subject) l_server (volatile! p_server) l_textBody (volatile! p_textBody) l_htmlAttachment (volatile! p_htmlAttachment) l_contentBase (volatile! p_contentBase) l_isDebug (volatile! p_isDebug)]
+  (let [ l_from p_from l_to p_to l_subject p_subject l_server p_server l_textBody p_textBody l_htmlAttachment p_htmlAttachment l_contentBase p_contentBase l_isDebug p_isDebug]
     nil (jinitfields this)
-        (JR/fset this :isDebug @l_isDebug)
-        (JR/invoke this :jm_init_7 @l_from @l_to @l_subject @l_server @l_textBody @l_htmlAttachment @l_contentBase))
+        (JR/fset this :isDebug l_isDebug)
+        (JR/invoke this :jm_init_7 l_from l_to l_subject l_server l_textBody l_htmlAttachment l_contentBase))
   this)
 
 (defn jnew_8 [p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase p_isDebug ]
@@ -85,21 +85,21 @@
 
     
 (defn jm_init_7 [this p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase]
-  (let [ l_from (volatile! p_from) l_to (volatile! p_to) l_subject (volatile! p_subject) l_server (volatile! p_server) l_textBody (volatile! p_textBody) l_htmlAttachment (volatile! p_htmlAttachment) l_contentBase (volatile! p_contentBase) l_stringValidationUtil (volatile! nil) l_mimeBodyParts (volatile! nil) l_internetHeaders (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_from p_from l_to p_to l_subject p_subject l_server p_server l_textBody p_textBody l_htmlAttachment p_htmlAttachment l_contentBase p_contentBase l_stringValidationUtil (volatile! nil) l_mimeBodyParts (volatile! nil) l_internetHeaders (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
-            (vreset! l_mimeBodyParts (JR/anew "Object" 1 (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_htmlAttachment)) 2 1)))
+            (vreset! l_mimeBodyParts (JR/anew "Object" 1 (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 l_htmlAttachment)) 2 1)))
             (JR/aset* @l_mimeBodyParts 0 (JR/jvm-new javax.mail.internet.MimeBodyPart))
-            (JR/invoke (JR/aget* @l_mimeBodyParts 0) :jm_setText_1 @l_textBody)
-            (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_htmlAttachment))
+            (JR/invoke (JR/aget* @l_mimeBodyParts 0) :jm_setText_1 l_textBody)
+            (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 l_htmlAttachment))
                 (do
                 (vreset! l_internetHeaders (JR/jvm-new javax.mail.internet.InternetHeaders))
                 (JR/invoke @l_internetHeaders :jm_addHeader_2 "Content-Type" "text/html")
-                (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_contentBase))
+                (if (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 l_contentBase))
                     (do
-                    (JR/invoke @l_internetHeaders :jm_addHeader_2 "Content-Base" @l_contentBase)))
-                (JR/aset* @l_mimeBodyParts 1 (JR/jvm-new javax.mail.internet.MimeBodyPart @l_internetHeaders (JR/invoke @l_htmlAttachment :jm_getBytes_0)))))
-            (JR/invoke this :jm_init_8 @l_server nil (JR/afrom "Object" 1 [(JR/jvm-new javax.mail.internet.InternetAddress @l_from)]) (JR/afrom "Object" 1 [(JR/jvm-new javax.mail.internet.InternetAddress @l_to)]) nil nil @l_subject @l_mimeBodyParts))
+                    (JR/invoke @l_internetHeaders :jm_addHeader_2 "Content-Base" l_contentBase)))
+                (JR/aset* @l_mimeBodyParts 1 (JR/jvm-new javax.mail.internet.MimeBodyPart @l_internetHeaders (JR/invoke l_htmlAttachment :jm_getBytes_0)))))
+            (JR/invoke this :jm_init_8 l_server nil (JR/afrom "Object" 1 [(JR/jvm-new javax.mail.internet.InternetAddress l_from)]) (JR/afrom "Object" 1 [(JR/jvm-new javax.mail.internet.InternetAddress l_to)]) nil nil l_subject @l_mimeBodyParts))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGINGERROR))
@@ -111,9 +111,9 @@
 
     
 (defn jm_init_8 [this p_server p_authenticator p_addresses_from p_addresses_to p_addresses_cc p_addresses_bcc p_subject p_mimeBodyParts]
-  (let [ l_server (volatile! p_server) l_authenticator (volatile! p_authenticator) l_addresses_from (volatile! p_addresses_from) l_addresses_to (volatile! p_addresses_to) l_addresses_cc (volatile! p_addresses_cc) l_addresses_bcc (volatile! p_addresses_bcc) l_subject (volatile! p_subject) l_mimeBodyParts (volatile! p_mimeBodyParts) l_hostName (volatile! nil) l_e (volatile! nil) l_session (volatile! nil) l_printStream (volatile! nil) l_mimeMultipart (volatile! nil) l_i (volatile! nil)]
+  (let [ l_server p_server l_authenticator p_authenticator l_addresses_from p_addresses_from l_addresses_to p_addresses_to l_addresses_cc p_addresses_cc l_addresses_bcc p_addresses_bcc l_subject p_subject l_mimeBodyParts p_mimeBodyParts l_hostName (volatile! nil) l_e (volatile! nil) l_session (volatile! nil) l_printStream (volatile! nil) l_mimeMultipart (volatile! nil) l_i (volatile! nil)]
         (JR/fset this :properties (JR/jvm-new java.util.Properties))
-        (JR/invoke (JR/fget this :properties) :jm_put_2 (Email/jstatic_SMTP_HOST) @l_server)
+        (JR/invoke (JR/fget this :properties) :jm_put_2 (Email/jstatic_SMTP_HOST) l_server)
         (try (do
             (vreset! l_hostName (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
             (if (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_hostName)
@@ -131,7 +131,7 @@
         (if (JR/fget this :isDebug)
             (do
             (JR/invoke (JR/fget this :properties) :jm_put_2 (Email/jstatic_DEBUG) "true")))
-        (vreset! l_session (javax.mail.Session/getInstance (JR/fget this :properties) @l_authenticator))
+        (vreset! l_session (javax.mail.Session/getInstance (JR/fget this :properties) l_authenticator))
         (if (JR/fget this :isDebug)
             (do
             (JR/invoke @l_session :jm_setDebug_1 true)
@@ -139,15 +139,15 @@
             (vreset! l_printStream (JR/jvm-new java.io.PrintStream (JR/fget this :bs)))
             (JR/invoke @l_session :jm_setDebugOut_1 @l_printStream)))
         (JR/fset this :msg (JR/jvm-new javax.mail.internet.MimeMessage @l_session))
-        (JR/invoke (JR/fget this :msg) :jm_addFrom_1 @l_addresses_from)
-        (JR/invoke (JR/fget this :msg) :jm_setRecipients_2 javax.mail.Message$RecipientType/TO @l_addresses_to)
-        (JR/invoke (JR/fget this :msg) :jm_setRecipients_2 javax.mail.Message$RecipientType/CC @l_addresses_cc)
-        (JR/invoke (JR/fget this :msg) :jm_setRecipients_2 javax.mail.Message$RecipientType/BCC @l_addresses_bcc)
-        (JR/invoke (JR/fget this :msg) :jm_setSubject_1 @l_subject)
+        (JR/invoke (JR/fget this :msg) :jm_addFrom_1 l_addresses_from)
+        (JR/invoke (JR/fget this :msg) :jm_setRecipients_2 javax.mail.Message$RecipientType/TO l_addresses_to)
+        (JR/invoke (JR/fget this :msg) :jm_setRecipients_2 javax.mail.Message$RecipientType/CC l_addresses_cc)
+        (JR/invoke (JR/fget this :msg) :jm_setRecipients_2 javax.mail.Message$RecipientType/BCC l_addresses_bcc)
+        (JR/invoke (JR/fget this :msg) :jm_setSubject_1 l_subject)
         (vreset! l_mimeMultipart (JR/jvm-new javax.mail.internet.MimeMultipart))
         (do (vreset! l_i 0)
-            (JR/jfor false false (< @l_i (JR/alen @l_mimeBodyParts)) (do (JR/vinc l_i 1 :int false))
-            (JR/invoke @l_mimeMultipart :jm_addBodyPart_1 (JR/aget* @l_mimeBodyParts @l_i))))
+            (JR/jfor false false (< @l_i (JR/alen l_mimeBodyParts)) (do (JR/vinc l_i 1 :int false))
+            (JR/invoke @l_mimeMultipart :jm_addBodyPart_1 (JR/aget* l_mimeBodyParts @l_i))))
         (JR/invoke (JR/fget this :msg) :jm_setContent_1 @l_mimeMultipart)))
 (JR/signature 'Email :jm_init_8 "Ljava/lang/String;Ljavax/mail/Authenticator;[Ljavax/mail/internet/InternetAddress;[Ljavax/mail/internet/InternetAddress;[Ljavax/mail/internet/InternetAddress;[Ljavax/mail/internet/InternetAddress;Ljava/lang/String;[Ljavax/mail/internet/MimeBodyPart;" 'jm_init_8)
 
@@ -218,8 +218,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'EmailData "NAME") (JR/invoke this :jm_toHashMap_0)))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'EmailData "NAME") (JR/invoke this :jm_toHashMap_0)))
         @l_node))
 (JR/signature 'Email :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

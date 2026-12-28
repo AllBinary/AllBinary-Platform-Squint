@@ -47,8 +47,8 @@
 
     
 (defn jm_addCommands_1 [this p_canvas]
-  (let [ l_canvas (volatile! p_canvas)]
-        (JR/invoke (JR/scall 'MultiPlayerGameFeatureFactory :jm_getInstance_0) :jm_addCommands_1 @l_canvas)))
+  (let [ l_canvas p_canvas]
+        (JR/invoke (JR/scall 'MultiPlayerGameFeatureFactory :jm_getInstance_0) :jm_addCommands_1 l_canvas)))
 (JR/signature 'PostGameCommandFactory :jm_addCommands_1 "Ljavax/microedition/lcdui/Canvas;" 'jm_addCommands_1)
 
 

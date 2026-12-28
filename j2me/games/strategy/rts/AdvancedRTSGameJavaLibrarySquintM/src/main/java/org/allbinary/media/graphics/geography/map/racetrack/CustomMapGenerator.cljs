@@ -36,11 +36,11 @@
 
     
 (defn jinit_1 [this p_raceTrackGeographicMap]
-  (let [ l_raceTrackGeographicMap (volatile! p_raceTrackGeographicMap) l_mapArray (volatile! nil) l_size2 (volatile! nil)]
+  (let [ l_raceTrackGeographicMap p_raceTrackGeographicMap l_mapArray (volatile! nil) l_size2 (volatile! nil)]
     (CustomMapGeneratorBase/jinit_0 this) (jinitfields this)
-        (JR/fset this :raceTrackGeographicMap @l_raceTrackGeographicMap)
+        (JR/fset this :raceTrackGeographicMap l_raceTrackGeographicMap)
         (JR/fset this :geographicMapCellTypeFactory (JR/invoke (JR/fget this :raceTrackGeographicMap) :jm_getGeographicMapCellTypeFactory_0))
-        (vreset! l_mapArray (JR/invoke (JR/invoke @l_raceTrackGeographicMap :jm_getRaceTrackData_0) :jm_getMapArray_0))
+        (vreset! l_mapArray (JR/invoke (JR/invoke l_raceTrackGeographicMap :jm_getRaceTrackData_0) :jm_getMapArray_0))
         (vreset! l_size2 (JR/alen (JR/aget* @l_mapArray 0)))
         (JR/fset this :customMapArray (JR/anew "INT" 2 (JR/alen @l_mapArray) @l_size2))
         (if (or (not (== (JR/alen @l_mapArray) (JR/alen (JR/fget this :customMapArray)))) (not (== (JR/alen (JR/aget* @l_mapArray 0)) (JR/alen (JR/aget* (JR/fget this :customMapArray) 0)))))
@@ -64,10 +64,10 @@
 
     
 (defn jm_getCustomType_3 [this p_column p_row p_currentType]
-  (let [ l_column (volatile! p_column) l_row (volatile! p_row) l_currentType (volatile! p_currentType) l_emptyType (volatile! nil) l_geographicMapCellPositionFactory (volatile! nil) l_cellPosition (volatile! nil) l_layer (volatile! nil) l_rtsLayer (volatile! nil)](JR/method
+  (let [ l_column p_column l_row p_row l_currentType p_currentType l_emptyType (volatile! nil) l_geographicMapCellPositionFactory (volatile! nil) l_cellPosition (volatile! nil) l_layer (volatile! nil) l_rtsLayer (volatile! nil)](JR/method
         (vreset! l_emptyType (JR/invoke (JR/fget this :geographicMapCellTypeFactory) :jm_getEmptyType_0))
         (vreset! l_geographicMapCellPositionFactory (JR/invoke (JR/fget this :raceTrackGeographicMap) :jm_getGeographicMapCellPositionFactory_0))
-        (vreset! l_cellPosition (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 @l_column @l_row))
+        (vreset! l_cellPosition (JR/invoke @l_geographicMapCellPositionFactory :jm_getAt_2 l_column l_row))
         (if (JR/invoke (JR/fget this :dropCellPositionHistory) :jm_isCellPositionWithDrop_1 @l_cellPosition)
             (do
             (vreset! l_layer (JR/invoke (JR/fget this :dropCellPositionHistory) :jm_getLayerInterface_1 @l_cellPosition))
@@ -78,7 +78,7 @@
             (if (not (== (JR/invoke @l_rtsLayer :jm_getType_0) (JR/scall 'WaypointLayer :jm_getStaticType_0)))
                 (do
                 (JR/jreturn @l_emptyType)))))
-        @l_currentType)))
+        l_currentType)))
 (JR/signature 'CustomMapGenerator :jm_getCustomType_3 "III" 'jm_getCustomType_3)
 
     

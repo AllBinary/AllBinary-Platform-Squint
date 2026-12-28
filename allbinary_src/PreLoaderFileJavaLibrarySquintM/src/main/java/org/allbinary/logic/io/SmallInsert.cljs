@@ -37,10 +37,10 @@
 
     
 (defn jinit_1 [this p_fileName]
-  (let [ l_fileName (volatile! p_fileName)]
+  (let [ l_fileName p_fileName]
     nil (jinitfields this)
-        (JR/fset this :fileName @l_fileName)
-        (JR/fset this :string (JR/invoke (JR/scall 'AbFileSystem :jm_getInstance_0) :jm_readAsString_1 @l_fileName)))
+        (JR/fset this :fileName l_fileName)
+        (JR/fset this :string (JR/invoke (JR/scall 'AbFileSystem :jm_getInstance_0) :jm_readAsString_1 l_fileName)))
   this)
 
 (defn jnew_1 [p_fileName ]
@@ -48,11 +48,11 @@
 
     
 (defn jm_atBeginning_1 [this p_text]
-  (let [ l_text (volatile! p_text) l_idFile (volatile! nil) l_idOutData (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_text p_text l_idFile (volatile! nil) l_idOutData (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_idFile (JR/jvm-new java.io.FileOutputStream (JR/fget this :fileName)))
             (vreset! l_idOutData (JR/jvm-new java.io.DataOutputStream @l_idFile))
-            (JR/invoke @l_idOutData :jm_writeBytes_1 (str (JR/s @l_text) (JR/s (JR/fget this :string))))
+            (JR/invoke @l_idOutData :jm_writeBytes_1 (str (JR/s l_text) (JR/s (JR/fget this :string))))
             (JR/jreturn true))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -64,19 +64,19 @@
 
     
 (defn jm_after_2 [this p_text p_after]
-  (let [ l_text (volatile! p_text) l_after (volatile! p_after) l_index (volatile! nil) l_start (volatile! nil) l_end (volatile! nil) l_idFile (volatile! nil) l_idOutData (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_text p_text l_after p_after l_index (volatile! nil) l_start (volatile! nil) l_end (volatile! nil) l_idFile (volatile! nil) l_idOutData (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_index (JR/invoke (JR/fget this :string) :jm_indexOf_1 @l_after))
+            (vreset! l_index (JR/invoke (JR/fget this :string) :jm_indexOf_1 l_after))
             (if (< @l_index 0)
                 (do
-                (JR/println* (str (JR/s (str (JR/s (str (JR/s "No such start: ") (JR/s @l_after))) (JR/s " in: "))) (JR/s (JR/fget this :string))))
+                (JR/println* (str (JR/s (str (JR/s (str (JR/s "No such start: ") (JR/s l_after))) (JR/s " in: "))) (JR/s (JR/fget this :string))))
                 (JR/jreturn false)))
-            (vreset! l_index (int (JR/unchecked-add @l_index (JR/slength @l_after))))
+            (vreset! l_index (int (JR/unchecked-add @l_index (JR/slength l_after))))
             (vreset! l_start (JR/invoke (JR/fget this :string) :jm_substring_2 0 @l_index))
             (vreset! l_end (JR/invoke (JR/fget this :string) :jm_substring_2 (int (JR/unchecked-add @l_index 1)) (JR/slength (JR/fget this :string))))
             (vreset! l_idFile (JR/jvm-new java.io.FileOutputStream (JR/fget this :fileName)))
             (vreset! l_idOutData (JR/jvm-new java.io.DataOutputStream @l_idFile))
-            (JR/invoke @l_idOutData :jm_writeBytes_1 (str (JR/s (str (JR/s @l_start) (JR/s @l_text))) (JR/s @l_end)))
+            (JR/invoke @l_idOutData :jm_writeBytes_1 (str (JR/s (str (JR/s @l_start) (JR/s l_text))) (JR/s @l_end)))
             (JR/invoke @l_idOutData :jm_close_0)
             (JR/invoke @l_idFile :jm_close_0)
             (JR/jreturn true))
@@ -90,11 +90,11 @@
 
     
 (defn jm_atEnd_1 [this p_text]
-  (let [ l_text (volatile! p_text) l_idFile (volatile! nil) l_idOutData (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_text p_text l_idFile (volatile! nil) l_idOutData (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_idFile (JR/jvm-new java.io.FileOutputStream (JR/fget this :fileName)))
             (vreset! l_idOutData (JR/jvm-new java.io.DataOutputStream @l_idFile))
-            (JR/invoke @l_idOutData :jm_writeBytes_1 (str (JR/s (JR/fget this :string)) (JR/s @l_text)))
+            (JR/invoke @l_idOutData :jm_writeBytes_1 (str (JR/s (JR/fget this :string)) (JR/s l_text)))
             (JR/jreturn true))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

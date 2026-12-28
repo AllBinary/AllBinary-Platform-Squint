@@ -57,9 +57,9 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/fset this :inputPersistance (InputPersistance/jnew_1 @l_name)))
+        (JR/fset this :inputPersistance (InputPersistance/jnew_1 l_name)))
   this)
 
 (defn jnew_1 [p_name ]
@@ -82,41 +82,41 @@
 
     
 (defn jm_setDefault_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
+  (let [ l_abeClientInformation p_abeClientInformation]
         (JR/invoke (JR/invoke this :jm_getInputMapping_0) :jm_removeAll_0)
         (JR/invoke (JR/invoke this :jm_getInputMapping_0) :jm_addMapping_1 (JR/invoke this :jm_getDefault_0))
-        (JR/invoke this :jm_save_1 @l_abeClientInformation)))
+        (JR/invoke this :jm_save_1 l_abeClientInformation)))
 (JR/signature 'PersistentInputMapping :jm_setDefault_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_setDefault_1)
 
     
 (defn jm_update_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
-        (JR/invoke (JR/fget this :inputPersistance) :jm_deleteAll_1 @l_abeClientInformation)
-        (JR/invoke this :jm_save_1 @l_abeClientInformation)))
+  (let [ l_abeClientInformation p_abeClientInformation]
+        (JR/invoke (JR/fget this :inputPersistance) :jm_deleteAll_1 l_abeClientInformation)
+        (JR/invoke this :jm_save_1 l_abeClientInformation)))
 (JR/signature 'PersistentInputMapping :jm_update_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_update_1)
 
     
 (defn jm_save_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
-        (JR/invoke (JR/fget this :inputPersistance) :jm_save_2 @l_abeClientInformation (JR/invoke (JR/invoke this :jm_getInputMapping_0) :jm_getHashtable_0))
+  (let [ l_abeClientInformation p_abeClientInformation]
+        (JR/invoke (JR/fget this :inputPersistance) :jm_save_2 l_abeClientInformation (JR/invoke (JR/invoke this :jm_getInputMapping_0) :jm_getHashtable_0))
         (JR/invoke (JR/fget this :inputMappingEvent) :jm_setInputToGameKeyMapping_1 (JR/invoke this :jm_getInputMapping_0))
-        (if (some? (JR/invoke this :jm_getInputMappingEventListenerInterface_0))
+        (if (some? (PersistentInputMapping/jm_getInputMappingEventListenerInterface_0 this))
             (do
-            (JR/invoke (JR/invoke this :jm_getInputMappingEventListenerInterface_0) :jm_onInputMappingEvent_1 (JR/fget this :inputMappingEvent))))))
+            (JR/invoke (PersistentInputMapping/jm_getInputMappingEventListenerInterface_0 this) :jm_onInputMappingEvent_1 (JR/fget this :inputMappingEvent))))))
 (JR/signature 'PersistentInputMapping :jm_save_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_save_1)
 
     
 (defn jm_init_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_e (volatile! nil) l_list (volatile! nil) l_totalMappedTo (volatile! nil) l_size (volatile! nil) l_hashtable (volatile! nil) l_enumeration (volatile! nil) l_mappedToInput (volatile! nil) l_gameActionInput (volatile! nil) l_index (volatile! nil) l_stringBuffer (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_e (volatile! nil) l_list (volatile! nil) l_totalMappedTo (volatile! nil) l_size (volatile! nil) l_hashtable (volatile! nil) l_enumeration (volatile! nil) l_mappedToInput (volatile! nil) l_gameActionInput (volatile! nil) l_index (volatile! nil) l_stringBuffer (volatile! nil)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :INIT))
         (try (do
-            (JR/invoke (JR/fget this :inputPersistance) :jm_loadAll_1 @l_abeClientInformation))
+            (JR/invoke (JR/fget this :inputPersistance) :jm_loadAll_1 l_abeClientInformation))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_putOE_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :INIT) @l_e)
-            (JR/invoke (JR/fget this :inputPersistance) :jm_deleteRecoreStore_1 @l_abeClientInformation)
-            (JR/invoke this :jm_setDefault_1 @l_abeClientInformation)
-            (JR/invoke (JR/fget this :inputPersistance) :jm_loadAll_1 @l_abeClientInformation)) :else (throw jt)))))
+            (JR/invoke (JR/fget this :inputPersistance) :jm_deleteRecoreStore_1 l_abeClientInformation)
+            (JR/invoke this :jm_setDefault_1 l_abeClientInformation)
+            (JR/invoke (JR/fget this :inputPersistance) :jm_loadAll_1 l_abeClientInformation)) :else (throw jt)))))
         (vreset! l_list (JR/invoke (JR/fget this :inputPersistance) :jm_getList_0))
         (vreset! l_totalMappedTo 0)
         (vreset! l_size (JR/invoke @l_list :jm_size_0))
@@ -143,8 +143,8 @@
 
     
 (defn jm_setInputMappingEventListenerInterface_1 [this p_inputMappingEventListenerInterface]
-  (let [ l_inputMappingEventListenerInterface (volatile! p_inputMappingEventListenerInterface)]
-        (JR/fset this :inputMappingEventListenerInterface @l_inputMappingEventListenerInterface)))
+  (let [ l_inputMappingEventListenerInterface p_inputMappingEventListenerInterface]
+        (JR/fset this :inputMappingEventListenerInterface l_inputMappingEventListenerInterface)))
 (JR/signature 'PersistentInputMapping :jm_setInputMappingEventListenerInterface_1 "Lorg/allbinary/game/input/mapping/event/InputMappingEventListenerInterface;" 'jm_setInputMappingEventListenerInterface_1)
 
     
@@ -159,13 +159,13 @@
 
     
 (defn jm_isDelete_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
+  (let [ l_input p_input]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'PersistentInputMapping :jm_isDelete_1 "Lorg/allbinary/game/input/Input;" 'jm_isDelete_1)
 
     
 (defn jm_isSystemInput_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
+  (let [ l_input p_input]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'PersistentInputMapping :jm_isSystemInput_1 "Lorg/allbinary/game/input/Input;" 'jm_isSystemInput_1)
 

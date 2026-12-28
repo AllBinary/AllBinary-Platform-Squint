@@ -38,9 +38,9 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_httpTransformInfoInterface (volatile! nil) l_weblisketSession (volatile! nil) l_stringBuffer (volatile! nil) l_abPath (volatile! nil) l_fileName (volatile! nil) l_stringValidationUtil (volatile! nil) l_transformInfoHttpStoreInterface (volatile! nil) l_outputMappingHashMap (volatile! nil) l_replace (volatile! nil) l_tempOutput (volatile! nil)]
+  (let [ l_transformInfoInterface p_transformInfoInterface l_httpTransformInfoInterface (volatile! nil) l_weblisketSession (volatile! nil) l_stringBuffer (volatile! nil) l_abPath (volatile! nil) l_fileName (volatile! nil) l_stringValidationUtil (volatile! nil) l_transformInfoHttpStoreInterface (volatile! nil) l_outputMappingHashMap (volatile! nil) l_replace (volatile! nil) l_tempOutput (volatile! nil)]
     (TransformInfoObjectConfigGenerator/jinit_0 this) (jinitfields this)
-        (vreset! l_httpTransformInfoInterface @l_transformInfoInterface)
+        (vreset! l_httpTransformInfoInterface l_transformInfoInterface)
         (vreset! l_weblisketSession (WeblisketSession/jnew_2 (JR/invoke @l_httpTransformInfoInterface :jm_getPropertiesHashMap_0) (JR/invoke @l_httpTransformInfoInterface :jm_getPageContext_0)))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'URLGLOBALS :jm_getWebappPath_0))
@@ -51,8 +51,8 @@
         (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
         (if (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 @l_fileName)
             (do
-            (vreset! l_transformInfoHttpStoreInterface @l_transformInfoInterface)
-            (vreset! l_fileName (JR/invoke (JR/invoke @l_transformInfoInterface :jm_getName_0) :jm_substring_1 (int (JR/unchecked-add (JR/invoke (JR/invoke @l_transformInfoHttpStoreInterface :jm_getStoreName_0) :jm_length_0) 1))))
+            (vreset! l_transformInfoHttpStoreInterface l_transformInfoInterface)
+            (vreset! l_fileName (JR/invoke (JR/invoke l_transformInfoInterface :jm_getName_0) :jm_substring_1 (int (JR/unchecked-add (JR/invoke (JR/invoke @l_transformInfoHttpStoreInterface :jm_getStoreName_0) :jm_length_0) 1))))
             (vreset! l_outputMappingHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
             (JR/invoke @l_outputMappingHashMap :jm_put_2 (JR/fget (JR/scall 'TransformInfosData :jm_getInstance_0) :PREVIEW) "Preview")
             (JR/invoke @l_outputMappingHashMap :jm_put_2 (JR/fget (JR/scall 'TransformInfosData :jm_getInstance_0) :SMALL_PREVIEW) "SmallPreview")
@@ -87,7 +87,7 @@
 
     
 (defn jm_process_1 [this p_input]
-  (let [ l_input (volatile! p_input) l_inputStream (volatile! nil)]
+  (let [ l_input p_input l_inputStream (volatile! nil)]
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Processing" this (JR/fget (JR/fget this :commonStrings) :PROCESS))))
@@ -96,7 +96,7 @@
             (JR/invoke (JR/fget this :file) :jm_createNewFile_0)))
         (if (JR/invoke (JR/fget this :file) :jm_exists_0)
             (do
-            (vreset! l_inputStream (JR/jvm-new java.io.ByteArrayInputStream (JR/invoke @l_input :jm_getBytes_0)))
+            (vreset! l_inputStream (JR/jvm-new java.io.ByteArrayInputStream (JR/invoke l_input :jm_getBytes_0)))
             (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_write_2 @l_inputStream (JR/fget this :file)))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Could Not Create: ") (JR/s (JR/to-string-of (JR/fget this :fileAbPath))))))))

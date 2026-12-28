@@ -41,16 +41,16 @@
 
     
 (defn jm_set_1 [this p_simpleWeaponProperties]
-  (let [ l_simpleWeaponProperties (volatile! p_simpleWeaponProperties)]
-        (JR/invoke this :jm_setDamage_1 (JR/invoke @l_simpleWeaponProperties :jm_getDamage_0))
-        (JR/invoke this :jm_setDissipation_1 (JR/invoke @l_simpleWeaponProperties :jm_getDissipation_0))
-        (JR/invoke this :jm_setRange_1 (JR/invoke @l_simpleWeaponProperties :jm_getRange_0))))
+  (let [ l_simpleWeaponProperties p_simpleWeaponProperties]
+        (JR/invoke this :jm_setDamage_1 (JR/invoke l_simpleWeaponProperties :jm_getDamage_0))
+        (JR/invoke this :jm_setDissipation_1 (JR/invoke l_simpleWeaponProperties :jm_getDissipation_0))
+        (JR/invoke this :jm_setRange_1 (JR/invoke l_simpleWeaponProperties :jm_getRange_0))))
 (JR/signature 'SimpleWeaponProperties :jm_set_1 "Lorg/allbinary/game/combat/weapon/SimpleWeaponProperties;" 'jm_set_1)
 
     
 (defn jm_setDamage_1 [this p_damage]
-  (let [ l_damage (volatile! p_damage)]
-        (JR/fset this :damage @l_damage)))
+  (let [ l_damage p_damage]
+        (JR/fset this :damage l_damage)))
 (JR/signature 'SimpleWeaponProperties :jm_setDamage_1 "I" 'jm_setDamage_1)
 
     
@@ -60,8 +60,8 @@
 
     
 (defn jm_setDissipation_1 [this p_dissipation]
-  (let [ l_dissipation (volatile! p_dissipation)]
-        (JR/fset this :dissipation @l_dissipation)))
+  (let [ l_dissipation p_dissipation]
+        (JR/fset this :dissipation l_dissipation)))
 (JR/signature 'SimpleWeaponProperties :jm_setDissipation_1 "S" 'jm_setDissipation_1)
 
     
@@ -76,8 +76,8 @@
 
     
 (defn jm_setRange_1 [this p_range]
-  (let [ l_range (volatile! p_range)]
-        (JR/fset this :range @l_range)))
+  (let [ l_range p_range]
+        (JR/fset this :range l_range)))
 (JR/signature 'SimpleWeaponProperties :jm_setRange_1 "I" 'jm_setRange_1)
 
 

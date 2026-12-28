@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_runnable]
-  (let [ l_runnable (volatile! p_runnable)]
+  (let [ l_runnable p_runnable]
     nil (jinitfields this)
-        (JR/fset this :runnable @l_runnable))
+        (JR/fset this :runnable l_runnable))
   this)
 
 (defn jnew_1 [p_runnable ]

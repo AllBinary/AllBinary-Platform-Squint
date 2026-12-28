@@ -42,7 +42,7 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
     (Validation/jinit_0 this) (jinitfields this)
         nil)
   this)
@@ -56,7 +56,7 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     (Validation/jinit_0 this) (jinitfields this)
         nil)
   this)
@@ -78,19 +78,19 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'ThemesValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_size (volatile! nil) l_themeDomNodeInterface (volatile! nil) l_i (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/fget (JR/scall 'ThemesData :jm_getInstance_0) :NAME)))
+  (let [ l_document p_document l_node (volatile! nil) l_size (volatile! nil) l_themeDomNodeInterface (volatile! nil) l_i (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/fget (JR/scall 'ThemesData :jm_getInstance_0) :NAME)))
         (vreset! l_size (JR/invoke (JR/fget this :themeVector) :jm_size_0))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i @l_size) (do (JR/vinc l_i 1 :int false))
             (vreset! l_themeDomNodeInterface (JR/invoke (JR/fget this :themeVector) :jm_get_1 @l_i))
-            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_themeDomNodeInterface :jm_toXmlNode_1 @l_document))))
+            (JR/invoke @l_node :jm_appendChild_1 (JR/invoke @l_themeDomNodeInterface :jm_toXmlNode_1 l_document))))
         @l_node))
 (JR/signature 'ThemesValidation :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

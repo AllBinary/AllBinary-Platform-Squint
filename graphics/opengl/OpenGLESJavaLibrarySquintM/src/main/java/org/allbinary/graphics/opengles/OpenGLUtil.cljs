@@ -59,7 +59,7 @@
 
     
 (defn jm_onSurfaceCreated_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl) l_e (volatile! nil)]
+  (let [ l_gl p_gl l_e (volatile! nil)]
         (try (do
             (if (not (JR/fget this :created))
                 (do
@@ -72,10 +72,10 @@
 
     
 (defn jm_onSurfaceCreated_2 [this p_gl p_loadTextures]
-  (let [ l_gl (volatile! p_gl) l_loadTextures (volatile! p_loadTextures) l_e (volatile! nil)]
+  (let [ l_gl p_gl l_loadTextures p_loadTextures l_e (volatile! nil)]
         (try (do
-            (JR/invoke @l_loadTextures :jm_load_1 @l_gl)
-            (JR/invoke (JR/scall 'OpenGLLogUtil :jm_getInstance_0) :jm_logError_1 @l_gl))
+            (JR/invoke l_loadTextures :jm_load_1 l_gl)
+            (JR/invoke (JR/scall 'OpenGLLogUtil :jm_getInstance_0) :jm_logError_1 l_gl))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :renderStrings) :ON_SURFACE_CREATED) @l_e)) :else (throw jt)))))))
@@ -83,29 +83,29 @@
 
     
 (defn jm_onSurfaceChanged_2 [this p_gl p_graphics]
-  (let [ l_gl (volatile! p_gl) l_graphics (volatile! p_graphics) l_progressCanvas (volatile! nil)]
+  (let [ l_gl p_gl l_graphics p_graphics l_progressCanvas (volatile! nil)]
         (if (not (JR/fget this :surfaceCreatedAndInitialized))
             (do
-            (JR/invoke @l_graphics :jm_init_0)
+            (JR/invoke l_graphics :jm_init_0)
             (JR/fset this :surfaceCreatedAndInitialized true)))
-        (JR/invoke @l_graphics :jm_update_0)
+        (JR/invoke l_graphics :jm_update_0)
         (vreset! l_progressCanvas (JR/scall 'ProgressCanvasFactory :jm_getInstance_0))
-        (JR/invoke @l_progressCanvas :jm_update_1 @l_graphics)
-        (JR/invoke (JR/scall 'OpenGLImageCacheFactory :jm_getInstance_0) :jm_update_1 @l_gl)
-        (JR/invoke this :jm_processRunnables_0)
-        (JR/invoke this :jm_set_1 @l_gl)))
+        (JR/invoke @l_progressCanvas :jm_update_1 l_graphics)
+        (JR/invoke (JR/scall 'OpenGLImageCacheFactory :jm_getInstance_0) :jm_update_1 l_gl)
+        (OpenGLUtil/jm_processRunnables_0 this)
+        (OpenGLUtil/jm_set_1 this l_gl)))
 (JR/signature 'OpenGLUtil :jm_onSurfaceChanged_2 "Ljavax/microedition/khronos/opengles/GL10;Lorg/allbinary/device/OpenGLESGraphics;" 'jm_onSurfaceChanged_2)
 
     
 (defn jm_addImage_1 [this p_image]
-  (let [ l_image (volatile! p_image) l_encapsulateImage (volatile! nil)](JR/method
-        (vreset! l_encapsulateImage (JR/invoke (JR/fget this :preResourceImageUtil) :jm_encapsulate_1 @l_image))
-        (if (not (JR/eq @l_encapsulateImage @l_image))
+  (let [ l_image p_image l_encapsulateImage (volatile! nil)](JR/method
+        (vreset! l_encapsulateImage (JR/invoke (JR/fget this :preResourceImageUtil) :jm_encapsulate_1 l_image))
+        (if (not (JR/eq @l_encapsulateImage l_image))
             (do
             (JR/locking (JR/fget this :anyType)
                 (JR/invoke (JR/fget this :list) :jm_add_1 @l_encapsulateImage))
             (JR/jreturn @l_encapsulateImage)))
-        @l_image)))
+        l_image)))
 (JR/signature 'OpenGLUtil :jm_addImage_1 "Ljavax/microedition/lcdui/Image;" 'jm_addImage_1)
 
     
@@ -116,11 +116,11 @@
 
     
 (defn jm_addRunnable_1 [this p_runnable]
-  (let [ l_runnable (volatile! p_runnable)]
+  (let [ l_runnable p_runnable]
         (JR/locking (JR/fget this :lockObject)
-            (if (not (JR/invoke (JR/fget this :runnableList) :jm_contains_1 @l_runnable))
+            (if (not (JR/invoke (JR/fget this :runnableList) :jm_contains_1 l_runnable))
                 (do
-                (JR/invoke (JR/fget this :runnableList) :jm_add_1 @l_runnable)
+                (JR/invoke (JR/fget this :runnableList) :jm_add_1 l_runnable)
                 (JR/invoke (JR/fget this :displayInfoSingleton) :jm_add_1 (JR/fget (JR/fget this :canvasStrings) :SCALED_IMAGES)))))))
 (JR/signature 'OpenGLUtil :jm_addRunnable_1 "Ljava/lang/Runnable;" 'jm_addRunnable_1)
 
@@ -138,13 +138,13 @@
 
     
 (defn jm_set_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl) l_size (volatile! nil) l_image (volatile! nil) l_index2 (volatile! nil)]
+  (let [ l_gl p_gl l_size (volatile! nil) l_image (volatile! nil) l_index2 (volatile! nil)]
         (vreset! l_size (JR/invoke (JR/fget this :list) :jm_size_0))
         (vreset! l_image nil)
         (do (vreset! l_index2 0)
             (JR/jfor false false (< @l_index2 @l_size) (do (JR/vinc l_index2 1 :int false))
             (vreset! l_image (JR/invoke (JR/fget this :list) :jm_get_1 @l_index2))
-            (JR/invoke @l_image :jm_set_1 @l_gl)))))
+            (JR/invoke @l_image :jm_set_1 l_gl)))))
 (JR/signature 'OpenGLUtil :jm_set_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_set_1)
 
 

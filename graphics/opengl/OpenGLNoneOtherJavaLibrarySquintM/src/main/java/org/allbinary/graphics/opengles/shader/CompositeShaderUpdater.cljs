@@ -42,7 +42,7 @@
 
     
 (defn jinit_4 [this p_uniformBlockArray p_uniformArray p_attributeArray p_attributeHandleArray]
-  (let [ l_uniformBlockArray (volatile! p_uniformBlockArray) l_uniformArray (volatile! p_uniformArray) l_attributeArray (volatile! p_attributeArray) l_attributeHandleArray (volatile! p_attributeHandleArray)]
+  (let [ l_uniformBlockArray p_uniformBlockArray l_uniformArray p_uniformArray l_attributeArray p_attributeArray l_attributeHandleArray p_attributeHandleArray]
     (ShaderUpdater/jinit_0 this) (jinitfields this)
         nil)
   this)
@@ -52,13 +52,13 @@
 
     
 (defn jm_onSurfaceCreated_3 [this p_gl p_eglConfig p_programHandle]
-  (let [ l_gl (volatile! p_gl) l_eglConfig (volatile! p_eglConfig) l_programHandle (volatile! p_programHandle)]
+  (let [ l_gl p_gl l_eglConfig p_eglConfig l_programHandle p_programHandle]
         nil))
 (JR/signature 'CompositeShaderUpdater :jm_onSurfaceCreated_3 "Ljavax/microedition/khronos/opengles/GL10;Ljavax/microedition/khronos/egl/EGLConfig;I" 'jm_onSurfaceCreated_3)
 
     
 (defn jm_onSurfaceDestroyed_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
+  (let [ l_gl p_gl]
         nil))
 (JR/signature 'CompositeShaderUpdater :jm_onSurfaceDestroyed_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_onSurfaceDestroyed_1)
 

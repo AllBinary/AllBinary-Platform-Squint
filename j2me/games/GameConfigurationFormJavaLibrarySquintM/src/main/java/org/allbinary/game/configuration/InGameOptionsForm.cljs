@@ -43,13 +43,13 @@
 
     
 (defn jinit_4 [this p_commandListener p_title p_backgrounBasicColor p_foregroundBasicColor]
-  (let [ l_commandListener (volatile! p_commandListener) l_title (volatile! p_title) l_backgrounBasicColor (volatile! p_backgrounBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor) l_gameFeatureFormUtil (volatile! nil)]
-        (CommandForm/jinit_4 this @l_commandListener @l_title @l_backgrounBasicColor @l_foregroundBasicColor) (jinitfields this)
+  (let [ l_commandListener p_commandListener l_title p_title l_backgrounBasicColor p_backgrounBasicColor l_foregroundBasicColor p_foregroundBasicColor l_gameFeatureFormUtil (volatile! nil)]
+        (CommandForm/jinit_4 this l_commandListener l_title l_backgrounBasicColor l_foregroundBasicColor) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
         (vreset! l_gameFeatureFormUtil (JR/scall 'GameFeatureFormUtil :jm_getInstance_0))
         (JR/invoke @l_gameFeatureFormUtil :jm_addChoiceGroup_3 this (JR/invoke (JR/scall 'InGameFeatureChoiceGroups :jm_getExclusiveInstance_0) :jm_get_0) (JR/sget 'Choice "EXCLUSIVE"))
         (JR/invoke @l_gameFeatureFormUtil :jm_addChoiceGroup_3 this (JR/invoke (JR/scall 'InGameFeatureChoiceGroups :jm_getMultipleInstance_0) :jm_get_0) (JR/sget 'Choice "MULTIPLE"))
-        (JR/invoke this :jm_initCommands_1 @l_commandListener))
+        (JR/invoke this :jm_initCommands_1 l_commandListener))
   this)
 
 (defn jnew_4 [p_commandListener p_title p_backgrounBasicColor p_foregroundBasicColor ]
@@ -57,11 +57,11 @@
 
     
 (defn jm_initCommands_1 [this p_cmdListener]
-  (let [ l_cmdListener (volatile! p_cmdListener)]
+  (let [ l_cmdListener p_cmdListener]
         (JR/invoke this :jm_removeAllCommands_0)
         (JR/invoke this :jm_addCommand_1 (JR/fget (JR/scall 'GameCommandsFactory :jm_getInstance_0) :CLOSE_AND_SHOW_GAME_CANVAS))
         (JR/invoke this :jm_addCommand_1 (InGameOptionsForm/jstatic_DEFAULT))
-        (JR/invoke this :jm_setCommandListener_1 @l_cmdListener)))
+        (JR/invoke this :jm_setCommandListener_1 l_cmdListener)))
 (JR/signature 'InGameOptionsForm :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
 

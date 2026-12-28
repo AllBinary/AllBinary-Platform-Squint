@@ -38,9 +38,9 @@
 
     
 (defn jinit_4 [this p_gameKeyEventList p_playerInputId p_gameCanvas p_rectangle]
-  (let [ l_gameKeyEventList (volatile! p_gameKeyEventList) l_playerInputId (volatile! p_playerInputId) l_gameCanvas (volatile! p_gameCanvas) l_rectangle (volatile! p_rectangle)]
-        (BasicMenuInputProcessor/jinit_3 this @l_gameKeyEventList @l_playerInputId @l_gameCanvas) (jinitfields this)
-        (JR/fset this :rectangle @l_rectangle))
+  (let [ l_gameKeyEventList p_gameKeyEventList l_playerInputId p_playerInputId l_gameCanvas p_gameCanvas l_rectangle p_rectangle]
+        (BasicMenuInputProcessor/jinit_3 this l_gameKeyEventList l_playerInputId l_gameCanvas) (jinitfields this)
+        (JR/fset this :rectangle l_rectangle))
   this)
 
 (defn jnew_4 [p_gameKeyEventList p_playerInputId p_gameCanvas p_rectangle ]
@@ -48,14 +48,14 @@
 
     
 (defn jm_init_1 [this p_rectangle]
-  (let [ l_rectangle (volatile! p_rectangle)]
-        (JR/fset this :rectangle @l_rectangle)))
+  (let [ l_rectangle p_rectangle]
+        (JR/fset this :rectangle l_rectangle)))
 (JR/signature 'PopupMenuInputProcessor :jm_init_1 "Lorg/allbinary/graphics/Rectangle;" 'jm_init_1)
 
     
 (defn jm_processInput_1 [this p_key]
-  (let [ l_key (volatile! p_key) l_gameCanvas (volatile! nil)](JR/method
-        (if (== @l_key (JR/sget 'Canvas "KEY_STAR"))
+  (let [ l_key p_key l_gameCanvas (volatile! nil)](JR/method
+        (if (== l_key (JR/sget 'Canvas "KEY_STAR"))
             (do
             (vreset! l_gameCanvas (JR/invoke this :jm_getCanvas_0))
             (JR/invoke @l_gameCanvas :jm_toggleMenu_0)
@@ -105,16 +105,16 @@
 
     
 (defn jm_processMotionInput_1 [this p_motionGestureEvent]
-  (let [ l_motionGestureEvent (volatile! p_motionGestureEvent) l_touchMotionGestureFactory (volatile! nil) l_motionGestureInput (volatile! nil) l_point (volatile! nil) l_rectPoint (volatile! nil) l_gameCanvas (volatile! nil)](JR/method
-        (if (nil? @l_motionGestureEvent)
+  (let [ l_motionGestureEvent p_motionGestureEvent l_touchMotionGestureFactory (volatile! nil) l_motionGestureInput (volatile! nil) l_point (volatile! nil) l_rectPoint (volatile! nil) l_gameCanvas (volatile! nil)](JR/method
+        (if (nil? l_motionGestureEvent)
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Exception: Bug" this (JR/fget (JR/fget this :gameInputStrings) :PROCESS_MOTION_INPUT))
             (JR/jreturn)))
         (vreset! l_touchMotionGestureFactory (JR/scall 'TouchMotionGestureFactory :jm_getInstance_0))
-        (vreset! l_motionGestureInput (JR/invoke @l_motionGestureEvent :jm_getMotionGesture_0))
+        (vreset! l_motionGestureInput (JR/invoke l_motionGestureEvent :jm_getMotionGesture_0))
         (if (JR/eq @l_motionGestureInput (JR/fget @l_touchMotionGestureFactory :RELEASED))
             (do
-            (vreset! l_point (JR/invoke @l_motionGestureEvent :jm_getCurrentPoint_0))
+            (vreset! l_point (JR/invoke l_motionGestureEvent :jm_getCurrentPoint_0))
             (vreset! l_rectPoint (JR/invoke (JR/fget this :rectangle) :jm_getPoint_0))
             (if (JR/invoke (JR/fget this :rectangleCollisionUtil) :jm_isInside_6 (JR/invoke @l_rectPoint :jm_getX_0) (JR/invoke @l_rectPoint :jm_getY_0) (int (JR/unchecked-add (JR/invoke (JR/fget this :rectangle) :jm_getMaxX_0) 20)) (JR/invoke (JR/fget this :rectangle) :jm_getMaxY_0) (JR/invoke @l_point :jm_getX_0) (JR/invoke @l_point :jm_getY_0))
                 (do

@@ -45,9 +45,9 @@
 
     
 (defn jm_getCenterPoint_1 [p_rectangle]
-  (let [this nil l_rectangle (volatile! p_rectangle) l_x (volatile! nil) l_y (volatile! nil)]
-        (vreset! l_x (JR/add (double (JR/c2i (JR/invoke @l_rectangle :jm_getX_0))) (/ (double (double (JR/c2i (JR/invoke @l_rectangle :jm_getWidth_0)))) (PointHelper/jstatic_two))))
-        (vreset! l_y (JR/add (double (JR/c2i (JR/invoke @l_rectangle :jm_getY_0))) (/ (double (double (JR/c2i (JR/invoke @l_rectangle :jm_getHeight_0)))) (PointHelper/jstatic_two))))
+  (let [this nil l_rectangle p_rectangle l_x (volatile! nil) l_y (volatile! nil)]
+        (vreset! l_x (JR/add (double (JR/c2i (JR/invoke l_rectangle :jm_getX_0))) (/ (double (double (JR/c2i (JR/invoke l_rectangle :jm_getWidth_0)))) (PointHelper/jstatic_two))))
+        (vreset! l_y (JR/add (double (JR/c2i (JR/invoke l_rectangle :jm_getY_0))) (/ (double (double (JR/c2i (JR/invoke l_rectangle :jm_getHeight_0)))) (PointHelper/jstatic_two))))
         (JR/scall 'PointFactory :jm_getInstance_2 (JR/d2i @l_x) (JR/d2i @l_y))))
 
 

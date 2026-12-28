@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_userEmailEventConfigurationInterface]
-  (let [ l_userEmailEventConfigurationInterface (volatile! p_userEmailEventConfigurationInterface)]
+  (let [ l_userEmailEventConfigurationInterface p_userEmailEventConfigurationInterface]
     nil (jinitfields this)
-        (JR/fset this :userEmailEventConfigurationInterface @l_userEmailEventConfigurationInterface))
+        (JR/fset this :userEmailEventConfigurationInterface l_userEmailEventConfigurationInterface))
   this)
 
 (defn jnew_1 [p_userEmailEventConfigurationInterface ]

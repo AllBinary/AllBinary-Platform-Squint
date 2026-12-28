@@ -47,7 +47,7 @@
 
     
 (defn jm_addCommands_1 [this p_canvas]
-  (let [ l_canvas (volatile! p_canvas)]
+  (let [ l_canvas p_canvas]
         nil))
 (JR/signature 'PostGameCommandFactory :jm_addCommands_1 "Ljavax/microedition/lcdui/Canvas;" 'jm_addCommands_1)
 

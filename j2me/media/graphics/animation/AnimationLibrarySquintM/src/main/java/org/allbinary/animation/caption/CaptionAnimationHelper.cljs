@@ -38,9 +38,9 @@
 
     
 (defn jinit_5 [this p_captionAnimation p_captionDx p_captionDy p_dx p_dy]
-  (let [ l_captionAnimation (volatile! p_captionAnimation) l_captionDx (volatile! p_captionDx) l_captionDy (volatile! p_captionDy) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
+  (let [ l_captionAnimation p_captionAnimation l_captionDx p_captionDx l_captionDy p_captionDy l_dx p_dx l_dy p_dy]
     (CaptionAnimationHelperBase/jinit_0 this) (jinitfields this)
-        (JR/fset this :captionAnimation (CaptionAnimation/jnew_6 @l_captionAnimation (JR/fget this :textAnimation) @l_captionDx @l_captionDy @l_dx @l_dy)))
+        (JR/fset this :captionAnimation (CaptionAnimation/jnew_6 l_captionAnimation (JR/fget this :textAnimation) l_captionDx l_captionDy l_dx l_dy)))
   this)
 
 (defn jnew_5 [p_captionAnimation p_captionDx p_captionDy p_dx p_dy ]
@@ -64,17 +64,17 @@
 
     
 (defn jm_update_2 [this p_message p_basicColor]
-  (let [ l_message (volatile! p_message) l_basicColor (volatile! p_basicColor)]
-        (JR/invoke (JR/fget this :textAnimation) :jm_setBasicColorP_1 @l_basicColor)
-        (JR/invoke (JR/fget this :textAnimation) :jm_setText_1 @l_message)
+  (let [ l_message p_message l_basicColor p_basicColor]
+        (JR/invoke (JR/fget this :textAnimation) :jm_setBasicColorP_1 l_basicColor)
+        (JR/invoke (JR/fget this :textAnimation) :jm_setText_1 l_message)
         (JR/fset this :animation (JR/fget this :captionAnimation))
         (JR/invoke (JR/fget this :timeHelper) :jm_setStartTimeTNT_0)))
 (JR/signature 'CaptionAnimationHelper :jm_update_2 "Ljava/lang/String;Lorg/allbinary/graphics/color/BasicColor;" 'jm_update_2)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/fget this :animation) :jm_paintXY_3 @l_graphics @l_x @l_y)))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke (JR/fget this :animation) :jm_paintXY_3 l_graphics l_x l_y)))
 (JR/signature 'CaptionAnimationHelper :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

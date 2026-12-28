@@ -31,10 +31,12 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :INITFILENAME nil)
   (JR/fdefault this :ABOUT nil)
   (JR/fdefault this :PRIVACY_POLICY nil)
   (JR/fdefault this :OFFICIAL_ALLBINARY_SERVICES_SERVER nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :INITFILENAME "licenseinitdata.dat")
     (JR/fset this :ABOUT "about")
     (JR/fset this :PRIVACY_POLICY "privacy_policy")
@@ -48,8 +50,9 @@
 
     
 (defn jm_setFilePath_1 [this p_filePath]
-  (JR/locking this (let [ l_filePath (volatile! p_filePath)]
-        nil)))
+  (let [ l_filePath p_filePath]
+        (JR/locking (JR/fget this :lockObject)
+            nil)))
 (JR/signature 'LicenseInitInfoUtil :jm_setFilePath_1 "Ljava/lang/String;" 'jm_setFilePath_1)
 
     
@@ -64,22 +67,25 @@
 
     
 (defn jm_write_1 [this p_initData]
-  (JR/locking this (let [ l_initData (volatile! p_initData)]
-        nil)))
+  (let [ l_initData p_initData]
+        (JR/locking (JR/fget this :lockObject)
+            nil)))
 (JR/signature 'LicenseInitInfoUtil :jm_write_1 "Lorg/allbinary/business/init/LicenseInitInfo;" 'jm_write_1)
 
     
 (defn jm_read_0 [this]
-  (JR/locking this (let []
-        (JR/invoke this :jm_readAgain_1 0))))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn (JR/invoke this :jm_readAgain_1 0))))))
 
     
 (defn jm_readAgain_1 [this p_initializeCounter]
-  (JR/locking this (let [ l_initializeCounter (volatile! p_initializeCounter) l_licenseInitInfo (volatile! nil)]
-        (vreset! l_licenseInitInfo (LicenseInitInfo/jnew_0))
-        (JR/invoke @l_licenseInitInfo :jm_clearServers_0)
-        (JR/invoke @l_licenseInitInfo :jm_addServer_1 (JR/fget this :OFFICIAL_ALLBINARY_SERVICES_SERVER))
-        @l_licenseInitInfo)))
+  (let [ l_initializeCounter p_initializeCounter l_licenseInitInfo (volatile! nil)](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (vreset! l_licenseInitInfo (LicenseInitInfo/jnew_0))
+            (JR/invoke @l_licenseInitInfo :jm_clearServers_0)
+            (JR/invoke @l_licenseInitInfo :jm_addServer_1 (JR/fget this :OFFICIAL_ALLBINARY_SERVICES_SERVER))
+            (JR/jreturn @l_licenseInitInfo)))))
 (JR/signature 'LicenseInitInfoUtil :jm_readAgain_1 "I" 'jm_readAgain_1)
 
 

@@ -36,8 +36,8 @@
 
     
 (defn jinit_4 [this p_aRole p_a_int_RoleId p_aSessionTimeout p_aSessionInactivityTimeout]
-  (let [ l_aRole (volatile! p_aRole) l_a_int_RoleId (volatile! p_a_int_RoleId) l_aSessionTimeout (volatile! p_aSessionTimeout) l_aSessionInactivityTimeout (volatile! p_aSessionInactivityTimeout)]
-        (jinit_5 this @l_aRole @l_aRole @l_a_int_RoleId @l_aSessionTimeout @l_aSessionInactivityTimeout))
+  (let [ l_aRole p_aRole l_a_int_RoleId p_a_int_RoleId l_aSessionTimeout p_aSessionTimeout l_aSessionInactivityTimeout p_aSessionInactivityTimeout]
+        (jinit_5 this l_aRole l_aRole l_a_int_RoleId l_aSessionTimeout l_aSessionInactivityTimeout))
   this)
 
 (defn jnew_4 [p_aRole p_a_int_RoleId p_aSessionTimeout p_aSessionInactivityTimeout ]
@@ -45,13 +45,13 @@
 
     
 (defn jinit_5 [this p_aRole p_aDisplayValue p_a_int_RoleId p_aSessionTimeout p_aSessionInactivityTimeout]
-  (let [ l_aRole (volatile! p_aRole) l_aDisplayValue (volatile! p_aDisplayValue) l_a_int_RoleId (volatile! p_a_int_RoleId) l_aSessionTimeout (volatile! p_aSessionTimeout) l_aSessionInactivityTimeout (volatile! p_aSessionInactivityTimeout)]
+  (let [ l_aRole p_aRole l_aDisplayValue p_aDisplayValue l_a_int_RoleId p_a_int_RoleId l_aSessionTimeout p_aSessionTimeout l_aSessionInactivityTimeout p_aSessionInactivityTimeout]
     nil (jinitfields this)
-        (JR/fset this :m_int_RoleId @l_a_int_RoleId)
-        (JR/fset this :role @l_aRole)
-        (JR/fset this :displayValue @l_aDisplayValue)
-        (JR/fset this :sessionTimeout @l_aSessionTimeout)
-        (JR/fset this :sessionInactivityTimeout @l_aSessionInactivityTimeout)
+        (JR/fset this :m_int_RoleId l_a_int_RoleId)
+        (JR/fset this :role l_aRole)
+        (JR/fset this :displayValue l_aDisplayValue)
+        (JR/fset this :sessionTimeout l_aSessionTimeout)
+        (JR/fset this :sessionInactivityTimeout l_aSessionInactivityTimeout)
         (JR/invoke (JR/fget (JR/scall 'BasicUserRoles :jm_getInstance_0) :roleVector) :jm_add_1 this))
   this)
 
@@ -80,8 +80,8 @@
 
     
 (defn jm_equals_1 [this p_basicUserRole]
-  (let [ l_basicUserRole (volatile! p_basicUserRole)](JR/method
-        (if (== (JR/invoke this :jm_getRoleId_0) (JR/invoke @l_basicUserRole :jm_getRoleId_0))
+  (let [ l_basicUserRole p_basicUserRole](JR/method
+        (if (== (BasicUserRole/jm_getRoleId_0 this) (JR/invoke l_basicUserRole :jm_getRoleId_0))
             (do
             (JR/jreturn true)))
         false)))

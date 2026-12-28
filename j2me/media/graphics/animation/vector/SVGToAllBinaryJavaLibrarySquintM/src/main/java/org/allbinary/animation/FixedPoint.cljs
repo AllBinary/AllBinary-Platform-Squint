@@ -37,8 +37,8 @@
 
     
 (defn jm_toFixed_1_oD [this p_val]
-  (let [ l_val (volatile! p_val)]
-        (JR/d2i (* @l_val 65536.0))))
+  (let [ l_val p_val]
+        (JR/d2i (* l_val 65536.0))))
 (JR/signature 'FixedPoint :jm_toFixed_1 "D" 'jm_toFixed_1_oD)
 
 (declare jm_toFixed_1_oD jm_toFixed_1_oF)
@@ -47,26 +47,26 @@
 
     
 (defn jm_toFixed_1_oF [this p_val]
-  (let [ l_val (volatile! p_val)]
-        (JR/d2i (* @l_val 65536.0))))
+  (let [ l_val p_val]
+        (JR/d2i (* l_val 65536.0))))
 (JR/signature 'FixedPoint :jm_toFixed_1 "F" 'jm_toFixed_1_oF)
 
     
 (defn jm_mul_2 [this p_a p_b]
-  (let [ l_a (volatile! p_a) l_b (volatile! p_b)]
-        (JR/i32 (JR/lshr (JR/unchecked-multiply @l_a @l_b) 16))))
+  (let [ l_a p_a l_b p_b]
+        (JR/i32 (JR/lshr (JR/unchecked-multiply l_a l_b) 16))))
 (JR/signature 'FixedPoint :jm_mul_2 "II" 'jm_mul_2)
 
     
 (defn jm_div_2 [this p_a p_b]
-  (let [ l_a (volatile! p_a) l_b (volatile! p_b)]
-        (JR/i32 (JR/ldiv (JR/lshl @l_a 16) @l_b))))
+  (let [ l_a p_a l_b p_b]
+        (JR/i32 (JR/ldiv (JR/lshl l_a 16) l_b))))
 (JR/signature 'FixedPoint :jm_div_2 "II" 'jm_div_2)
 
     
 (defn jm_toInt_1 [this p_fixed]
-  (let [ l_fixed (volatile! p_fixed)]
-        (JR/ishr @l_fixed 16)))
+  (let [ l_fixed p_fixed]
+        (JR/ishr l_fixed 16)))
 (JR/signature 'FixedPoint :jm_toInt_1 "I" 'jm_toInt_1)
 
 

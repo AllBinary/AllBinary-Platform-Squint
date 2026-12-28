@@ -32,9 +32,9 @@
 
     
 (defn jinit_7 [this p_column p_row p_columns p_rows p_width p_height p_geologicalResource]
-  (let [ l_column (volatile! p_column) l_row (volatile! p_row) l_columns (volatile! p_columns) l_rows (volatile! p_rows) l_width (volatile! p_width) l_height (volatile! p_height) l_geologicalResource (volatile! p_geologicalResource)]
-        (GeographicMapCellPosition/jinit_6 this @l_column @l_row @l_columns @l_rows @l_width @l_height) (jinitfields this)
-        (JR/fset this :geologicalResource @l_geologicalResource))
+  (let [ l_column p_column l_row p_row l_columns p_columns l_rows p_rows l_width p_width l_height p_height l_geologicalResource p_geologicalResource]
+        (GeographicMapCellPosition/jinit_6 this l_column l_row l_columns l_rows l_width l_height) (jinitfields this)
+        (JR/fset this :geologicalResource l_geologicalResource))
   this)
 
 (defn jnew_7 [p_column p_row p_columns p_rows p_width p_height p_geologicalResource ]

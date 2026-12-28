@@ -45,10 +45,10 @@
 
     
 (defn jinit_2 [this p_pageContext p_weblisketSession]
-  (let [ l_pageContext (volatile! p_pageContext) l_weblisketSession (volatile! p_weblisketSession) l_contentType (volatile! nil) l_contentTypeNode (volatile! nil) l_languageTypeNode (volatile! nil) l_localTypeNode (volatile! nil) l_e (volatile! nil)]
+  (let [ l_pageContext p_pageContext l_weblisketSession p_weblisketSession l_contentType (volatile! nil) l_contentTypeNode (volatile! nil) l_languageTypeNode (volatile! nil) l_localTypeNode (volatile! nil) l_e (volatile! nil)]
     nil (jinitfields this)
         (try (do
-            (vreset! l_contentType (JR/invoke (JR/scall 'AcceptableResponseGenerator :jm_getInstance_0) :jm_get_1 (JR/invoke @l_pageContext :jm_getRequest_0)))
+            (vreset! l_contentType (JR/invoke (JR/scall 'AcceptableResponseGenerator :jm_getInstance_0) :jm_get_1 (JR/invoke l_pageContext :jm_getRequest_0)))
             (JR/fset this :document (JR/scall 'DomDocumentHelper :jm_create_0))
             (vreset! l_contentTypeNode (JR/invoke (JR/fget this :document) :jm_createElement_1 @l_contentType))
             (vreset! l_languageTypeNode (JR/invoke (JR/fget this :document) :jm_createElement_1 (TransformHttpRequestDocument/jstatic_language)))
@@ -73,10 +73,10 @@
 
     
 (defn jinit_1 [this p_searchRequest]
-  (let [ l_searchRequest (volatile! p_searchRequest) l_contentType (volatile! nil) l_contentTypeNode (volatile! nil) l_languageTypeNode (volatile! nil) l_localTypeNode (volatile! nil) l_e (volatile! nil)]
+  (let [ l_searchRequest p_searchRequest l_contentType (volatile! nil) l_contentTypeNode (volatile! nil) l_languageTypeNode (volatile! nil) l_localTypeNode (volatile! nil) l_e (volatile! nil)]
     nil (jinitfields this)
         (try (do
-            (vreset! l_contentType (JR/invoke @l_searchRequest :jm_getContentType_0))
+            (vreset! l_contentType (JR/invoke l_searchRequest :jm_getContentType_0))
             (JR/fset this :document (JR/scall 'DomDocumentHelper :jm_create_0))
             (vreset! l_contentTypeNode (JR/invoke (JR/fget this :document) :jm_createElement_1 @l_contentType))
             (vreset! l_languageTypeNode (JR/invoke (JR/fget this :document) :jm_createElement_1 (TransformHttpRequestDocument/jstatic_language)))

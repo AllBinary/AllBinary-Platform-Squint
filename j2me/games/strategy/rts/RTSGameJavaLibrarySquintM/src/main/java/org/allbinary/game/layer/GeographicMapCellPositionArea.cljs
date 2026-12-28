@@ -48,9 +48,9 @@
 
     
 (defn jinit_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
+  (let [ l_layerInterface p_layerInterface]
     (GeographicMapCellPositionAreaBase/jinit_0 this) (jinitfields this)
-        (JR/fset this :layerInterface @l_layerInterface))
+        (JR/fset this :layerInterface l_layerInterface))
   this)
 
 (defn jnew_1 [p_layerInterface ]
@@ -58,9 +58,9 @@
 
     
 (defn jm_update_1 [this p_geographicMapInterface]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface)]
-        (JR/fset this :occupyingGeographicMapCellPositionList (JR/invoke (JR/fget this :layerCoveringCellPositionsUtil) :jm_getAllXY_5 @l_geographicMapInterface (JR/fget this :layerInterface) (JR/invoke (JR/fget this :layerInterface) :jm_getXP_0) (JR/invoke (JR/fget this :layerInterface) :jm_getYP_0) (JR/fget this :reusableOccupyingGeographicMapCellPositionList)))
-        (JR/fset this :surroundingGeographicMapCellPositionList (JR/invoke (JR/fget this :cellPositionsUtil) :jm_getAllSurrounding_3 @l_geographicMapInterface (JR/fget this :occupyingGeographicMapCellPositionList) (JR/fget this :reusableSurroundingGeographicMapCellPositionList)))
+  (let [ l_geographicMapInterface p_geographicMapInterface]
+        (JR/fset this :occupyingGeographicMapCellPositionList (JR/invoke (JR/fget this :layerCoveringCellPositionsUtil) :jm_getAllXY_5 l_geographicMapInterface (JR/fget this :layerInterface) (JR/invoke (JR/fget this :layerInterface) :jm_getXP_0) (JR/invoke (JR/fget this :layerInterface) :jm_getYP_0) (JR/fget this :reusableOccupyingGeographicMapCellPositionList)))
+        (JR/fset this :surroundingGeographicMapCellPositionList (JR/invoke (JR/fget this :cellPositionsUtil) :jm_getAllSurrounding_3 l_geographicMapInterface (JR/fget this :occupyingGeographicMapCellPositionList) (JR/fget this :reusableSurroundingGeographicMapCellPositionList)))
         (JR/invoke (JR/fget this :surroundingCircularIndexUtil) :jm_setSize_1 (JR/invoke (JR/fget this :surroundingGeographicMapCellPositionList) :jm_size_0))))
 (JR/signature 'GeographicMapCellPositionArea :jm_update_1 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_update_1)
 

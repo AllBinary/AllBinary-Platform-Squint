@@ -38,7 +38,7 @@
 
     
 (defn jm_init_1 [this p_gameMidlet]
-  (let [ l_gameMidlet (volatile! p_gameMidlet)]
+  (let [ l_gameMidlet p_gameMidlet]
         nil))
 (JR/signature 'DemoSetup :jm_init_1 "Lorg/allbinary/game/midlet/GameMidlet;" 'jm_init_1)
 

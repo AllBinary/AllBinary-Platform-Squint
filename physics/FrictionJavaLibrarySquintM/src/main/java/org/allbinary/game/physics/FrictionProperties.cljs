@@ -41,8 +41,8 @@
 
     
 (defn jm_friction_2 [this p_velocityProperties p_nominator]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_nominator (volatile! p_nominator)]
-        (JR/invoke (JR/sget 'DragVelocityBehavior "instance") :jm_reduce_3 @l_velocityProperties @l_nominator (JR/scall 'FrictionData :jm_getFrictionDenominator_0))))
+  (let [ l_velocityProperties p_velocityProperties l_nominator p_nominator]
+        (JR/invoke (JR/sget 'DragVelocityBehavior "instance") :jm_reduce_3 l_velocityProperties l_nominator (JR/scall 'FrictionData :jm_getFrictionDenominator_0))))
 (JR/signature 'FrictionProperties :jm_friction_2 "Lorg/allbinary/game/physics/velocity/VelocityProperties;I" 'jm_friction_2)
 
 

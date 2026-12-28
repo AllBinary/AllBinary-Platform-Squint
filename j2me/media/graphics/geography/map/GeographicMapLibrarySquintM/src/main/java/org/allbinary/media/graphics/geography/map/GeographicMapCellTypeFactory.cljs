@@ -51,8 +51,8 @@
 
     
 (defn jm_get_1 [this p_type]
-  (let [ l_type (volatile! p_type)]
-        (JR/aget* (JR/fget this :geographicMapCellTypeArray) @l_type)))
+  (let [ l_type p_type]
+        (JR/aget* (JR/fget this :geographicMapCellTypeArray) l_type)))
 (JR/signature 'GeographicMapCellTypeFactory :jm_get_1 "I" 'jm_get_1)
 
     
@@ -77,7 +77,7 @@
 
     
 (defn jm_isPath_1 [this p_cellType]
-  (let [ l_cellType (volatile! p_cellType)]
+  (let [ l_cellType p_cellType]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'GeographicMapCellTypeFactory :jm_isPath_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellType;" 'jm_isPath_1)
 

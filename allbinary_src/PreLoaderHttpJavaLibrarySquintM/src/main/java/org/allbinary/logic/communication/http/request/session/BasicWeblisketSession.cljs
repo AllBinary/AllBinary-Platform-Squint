@@ -33,10 +33,10 @@
 
     
 (defn jinit_1 [this p_pageContext]
-  (let [ l_pageContext (volatile! p_pageContext) l_request (volatile! nil)]
+  (let [ l_pageContext p_pageContext l_request (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :pageContext @l_pageContext)
-        (vreset! l_request (JR/invoke @l_pageContext :jm_getRequest_0))
+        (JR/fset this :pageContext l_pageContext)
+        (vreset! l_request (JR/invoke l_pageContext :jm_getRequest_0))
         (JR/fset this :session (JR/invoke @l_request :jm_getSession_1 true)))
   this)
 
@@ -45,8 +45,8 @@
 
     
 (defn jm_setRole_1 [this p_aRole]
-  (let [ l_aRole (volatile! p_aRole)]
-        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/to-string-of (JR/sget 'BasicUserRoleData "NAME")) @l_aRole)))
+  (let [ l_aRole p_aRole]
+        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/to-string-of (JR/sget 'BasicUserRoleData "NAME")) l_aRole)))
 (JR/signature 'BasicWeblisketSession :jm_setRole_1 "Lorg/allbinary/business/user/role/BasicUserRole;" 'jm_setRole_1)
 
     
@@ -56,20 +56,20 @@
 
     
 (defn jm_setPassword_1 [this p_password]
-  (let [ l_password (volatile! p_password)]
-        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/sget 'UserData "PASSWORD") @l_password)))
+  (let [ l_password p_password]
+        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/sget 'UserData "PASSWORD") l_password)))
 (JR/signature 'BasicWeblisketSession :jm_setPassword_1 "Ljava/lang/String;" 'jm_setPassword_1)
 
     
 (defn jm_setUserName_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName)]
-        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/sget 'UserData "USERNAME") @l_userName)))
+  (let [ l_userName p_userName]
+        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/sget 'UserData "USERNAME") l_userName)))
 (JR/signature 'BasicWeblisketSession :jm_setUserName_1 "Ljava/lang/String;" 'jm_setUserName_1)
 
     
 (defn jm_setPaymentMethod_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/to-string-of (JR/sget 'PaymentGatewayData "NAME")) @l_value)))
+  (let [ l_value p_value]
+        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/to-string-of (JR/sget 'PaymentGatewayData "NAME")) l_value)))
 (JR/signature 'BasicWeblisketSession :jm_setPaymentMethod_1 "Ljava/lang/String;" 'jm_setPaymentMethod_1)
 
     
@@ -79,20 +79,20 @@
 
     
 (defn jm_setAttempts_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/sget 'WeblisketSessionData "ATTEMPTS") @l_value)))
+  (let [ l_value p_value]
+        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/sget 'WeblisketSessionData "ATTEMPTS") l_value)))
 (JR/signature 'BasicWeblisketSession :jm_setAttempts_1 "Ljava/lang/Integer;" 'jm_setAttempts_1)
 
     
 (defn jm_setTimeout_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/sget 'WeblisketSessionData "TIMEOUT") @l_value)))
+  (let [ l_value p_value]
+        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/sget 'WeblisketSessionData "TIMEOUT") l_value)))
 (JR/signature 'BasicWeblisketSession :jm_setTimeout_1 "Ljava/lang/String;" 'jm_setTimeout_1)
 
     
 (defn jm_setStoreName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) @l_value)))
+  (let [ l_value p_value]
+        (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) l_value)))
 (JR/signature 'BasicWeblisketSession :jm_setStoreName_1 "Ljava/lang/String;" 'jm_setStoreName_1)
 
     
@@ -137,7 +137,7 @@
 
     
 (defn jm_setAuthenticated_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
+  (let [ l_value p_value]
         (JR/invoke (JR/fget this :session) :jm_setAttribute_2 (JR/sget 'WeblisketSessionData "AUTHENTICATED") (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :FALSE_STRING))))
 (JR/signature 'BasicWeblisketSession :jm_setAuthenticated_1 "Z" 'jm_setAuthenticated_1)
 

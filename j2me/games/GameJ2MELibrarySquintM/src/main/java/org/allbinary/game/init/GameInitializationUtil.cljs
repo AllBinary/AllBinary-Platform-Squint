@@ -44,19 +44,19 @@
 
     
 (defn jm_initDemo_3 [this p_abeClientInformation p_canvas p_gameInitializationInterfaceFactoryInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_canvas (volatile! p_canvas) l_gameInitializationInterfaceFactoryInterface (volatile! p_gameInitializationInterfaceFactoryInterface) l_mainFeatureFactory (volatile! nil) l_gameInitializationInterface (volatile! nil) l_features (volatile! nil) l_resourceLoadingLevelFactory (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_canvas p_canvas l_gameInitializationInterfaceFactoryInterface p_gameInitializationInterfaceFactoryInterface l_mainFeatureFactory (volatile! nil) l_gameInitializationInterface (volatile! nil) l_features (volatile! nil) l_resourceLoadingLevelFactory (volatile! nil)]
         (vreset! l_mainFeatureFactory (JR/scall 'MainFeatureFactory :jm_getInstance_0))
         (if (JR/invoke (JR/scall 'ChangedGameFeatureListener :jm_getInstance_0) :jm_isChangedFeature_1 (JR/fget @l_mainFeatureFactory :STATIC))
             (do
-            (vreset! l_gameInitializationInterface (JR/invoke @l_gameInitializationInterfaceFactoryInterface :jm_getInstance_0))
+            (vreset! l_gameInitializationInterface (JR/invoke l_gameInitializationInterfaceFactoryInterface :jm_getInstance_0))
             (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
             (if (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_mainFeatureFactory :LOAD_ALL))
                 (do
-                (JR/invoke this :jm_initGame_3 @l_abeClientInformation @l_canvas @l_gameInitializationInterfaceFactoryInterface))
+                (GameInitializationUtil/jm_initGame_3 this l_abeClientInformation l_canvas l_gameInitializationInterfaceFactoryInterface))
                 (if (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_mainFeatureFactory :LOAD_ONDEMAND))
                 (do
                 (vreset! l_resourceLoadingLevelFactory (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0))
-                (JR/invoke @l_gameInitializationInterface :jm_init_3 @l_abeClientInformation (JR/invoke @l_canvas :jm_getCustomCommandListener_0) (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0))
+                (JR/invoke @l_gameInitializationInterface :jm_init_3 l_abeClientInformation (JR/invoke l_canvas :jm_getCustomCommandListener_0) (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0))
                 (JR/invoke (JR/fget this :EVENT) :jm_setResourceLoadingLevel_1 (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY)))
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception "No Loading Feature Available")))))
@@ -65,12 +65,12 @@
 
     
 (defn jm_initGame_3 [this p_abeClientInformation p_canvas p_gameInitializationInterfaceFactoryInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_canvas (volatile! p_canvas) l_gameInitializationInterfaceFactoryInterface (volatile! p_gameInitializationInterfaceFactoryInterface) l_gameInitializationInterface (volatile! nil) l_resourceLoadingLevelFactory (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_canvas p_canvas l_gameInitializationInterfaceFactoryInterface p_gameInitializationInterfaceFactoryInterface l_gameInitializationInterface (volatile! nil) l_resourceLoadingLevelFactory (volatile! nil)]
         (if (JR/invoke (JR/scall 'ChangedGameFeatureListener :jm_getInstance_0) :jm_isChangedFeature_1 (JR/fget (JR/scall 'MainFeatureFactory :jm_getInstance_0) :STATIC))
             (do
-            (vreset! l_gameInitializationInterface (JR/invoke @l_gameInitializationInterfaceFactoryInterface :jm_getInstance_0))
+            (vreset! l_gameInitializationInterface (JR/invoke l_gameInitializationInterfaceFactoryInterface :jm_getInstance_0))
             (vreset! l_resourceLoadingLevelFactory (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0))
-            (JR/invoke @l_gameInitializationInterface :jm_init_3 @l_abeClientInformation (JR/invoke @l_canvas :jm_getCustomCommandListener_0) (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_ALL) :jm_getLevel_0))
+            (JR/invoke @l_gameInitializationInterface :jm_init_3 l_abeClientInformation (JR/invoke l_canvas :jm_getCustomCommandListener_0) (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_ALL) :jm_getLevel_0))
             (JR/invoke (JR/fget this :EVENT) :jm_setResourceLoadingLevel_1 (JR/fget @l_resourceLoadingLevelFactory :LOAD_ALL))
             (JR/invoke (JR/scall 'GameInitializedEventHandler :jm_getInstance_0) :jm_fireEvent_1 (JR/fget this :EVENT))
             (JR/invoke (JR/scall 'ChangedGameFeatureListener :jm_getInstance_0) :jm_remove_1 (JR/fget (JR/scall 'MainFeatureFactory :jm_getInstance_0) :STATIC))))))

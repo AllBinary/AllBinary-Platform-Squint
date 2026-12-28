@@ -41,21 +41,21 @@
 
     
 (defn jm_getKeyName_1 [p_key]
-  (let [this nil l_key (volatile! p_key) l_commonPhoneStrings (volatile! nil)](JR/method
+  (let [this nil l_key p_key l_commonPhoneStrings (volatile! nil)](JR/method
         (vreset! l_commonPhoneStrings (JR/scall 'CommonPhoneStrings :jm_getInstance_0))
-        (if (JR/eq @l_key (JR/sget 'Canvas "UP"))
+        (if (JR/eq l_key (JR/sget 'Canvas "UP"))
             (do
             (JR/jreturn (JR/fget @l_commonPhoneStrings :UP)))
-            (if (JR/eq @l_key (JR/sget 'Canvas "DOWN"))
+            (if (JR/eq l_key (JR/sget 'Canvas "DOWN"))
             (do
             (JR/jreturn (JR/fget @l_commonPhoneStrings :DOWN)))
-            (if (JR/eq @l_key (JR/sget 'Canvas "RIGHT"))
+            (if (JR/eq l_key (JR/sget 'Canvas "RIGHT"))
             (do
             (JR/jreturn (JR/fget @l_commonPhoneStrings :RIGHT)))
-            (if (JR/eq @l_key (JR/sget 'Canvas "LEFT"))
+            (if (JR/eq l_key (JR/sget 'Canvas "LEFT"))
             (do
             (JR/jreturn (JR/fget @l_commonPhoneStrings :LEFT)))
-            (if (JR/eq @l_key (JR/sget 'Canvas "FIRE"))
+            (if (JR/eq l_key (JR/sget 'Canvas "FIRE"))
             (do
             (JR/jreturn (JR/fget @l_commonPhoneStrings :FIRE))))))))
         "UNKNOWN KEY")))

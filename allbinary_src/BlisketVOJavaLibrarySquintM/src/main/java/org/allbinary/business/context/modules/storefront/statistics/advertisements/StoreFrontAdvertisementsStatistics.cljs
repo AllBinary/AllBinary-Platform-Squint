@@ -31,7 +31,7 @@
 
     
 (defn jinit_1 [this p_storeFrontInterface]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface)]
+  (let [ l_storeFrontInterface p_storeFrontInterface]
     nil (jinitfields this)
         nil)
   this)

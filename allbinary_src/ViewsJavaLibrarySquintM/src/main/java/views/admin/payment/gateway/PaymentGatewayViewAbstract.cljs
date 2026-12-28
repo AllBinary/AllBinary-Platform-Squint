@@ -32,8 +32,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (TransformInfoHttpComposite/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (TransformInfoHttpComposite/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/invoke this :jm_getFormData_1 (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0)))
   this)
 
@@ -42,9 +42,9 @@
 
     
 (defn jm_getFormData_1 [this p_request]
-  (let [ l_request (volatile! p_request) l_storeName (volatile! nil) l_gatewayName (volatile! nil)]
+  (let [ l_request p_request l_storeName (volatile! nil) l_gatewayName (volatile! nil)]
         (vreset! l_storeName (JR/invoke (JR/invoke this :jm_getWeblisketSession_0) :jm_getStoreName_0))
-        (vreset! l_gatewayName (JR/invoke @l_request :jm_getParameter_1 (JR/to-string-of (JR/sget 'PaymentGatewayData "NAME"))))
+        (vreset! l_gatewayName (JR/invoke l_request :jm_getParameter_1 (JR/to-string-of (JR/sget 'PaymentGatewayData "NAME"))))
         (JR/invoke this :jm_setPaymentGatewayPrimaryKey_1 (PaymentGatewayPrimaryKey/jnew_2 @l_storeName @l_gatewayName))))
 (JR/signature 'PaymentGatewayViewAbstract :jm_getFormData_1 "Ljavax/servlet/http/HttpServletRequest;" 'jm_getFormData_1)
 
@@ -55,8 +55,8 @@
 
     
 (defn jm_setPaymentGatewayPrimaryKey_1 [this p_paymentGatewayPrimaryKey]
-  (let [ l_paymentGatewayPrimaryKey (volatile! p_paymentGatewayPrimaryKey)]
-        (JR/fset this :paymentGatewayPrimaryKey @l_paymentGatewayPrimaryKey)))
+  (let [ l_paymentGatewayPrimaryKey p_paymentGatewayPrimaryKey]
+        (JR/fset this :paymentGatewayPrimaryKey l_paymentGatewayPrimaryKey)))
 (JR/signature 'PaymentGatewayViewAbstract :jm_setPaymentGatewayPrimaryKey_1 "Lorg/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayPrimaryKey;" 'jm_setPaymentGatewayPrimaryKey_1)
 
 

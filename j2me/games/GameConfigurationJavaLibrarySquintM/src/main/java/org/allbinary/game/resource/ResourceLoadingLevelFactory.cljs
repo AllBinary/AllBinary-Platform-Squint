@@ -61,13 +61,13 @@
 
     
 (defn jm_getLevelString_1 [this p_level]
-  (let [ l_level (volatile! p_level) l_index (volatile! nil)](JR/method
+  (let [ l_level p_level l_index (volatile! nil)](JR/method
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/alen (JR/fget this :RESOURCE_LOADING_LEVEL_ARRAY))) (do (JR/vinc l_index 1 :int false))
-            (if (== @l_level (JR/invoke (JR/aget* (JR/fget this :RESOURCE_LOADING_LEVEL_ARRAY) @l_index) :jm_getLevel_0))
+            (if (== l_level (JR/invoke (JR/aget* (JR/fget this :RESOURCE_LOADING_LEVEL_ARRAY) @l_index) :jm_getLevel_0))
                 (do
                 (JR/jreturn (JR/invoke (JR/aget* (JR/fget this :RESOURCE_LOADING_LEVEL_ARRAY) @l_index) :jm_getName_0))))))
-        (JR/s @l_level))))
+        (JR/s l_level))))
 (JR/signature 'ResourceLoadingLevelFactory :jm_getLevelString_1 "I" 'jm_getLevelString_1)
 
 

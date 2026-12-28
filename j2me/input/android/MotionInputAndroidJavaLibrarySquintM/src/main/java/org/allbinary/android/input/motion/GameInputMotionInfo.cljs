@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_maxApi p_maxPointers]
-  (let [ l_maxApi (volatile! p_maxApi) l_maxPointers (volatile! p_maxPointers)]
+  (let [ l_maxApi p_maxApi l_maxPointers p_maxPointers]
     nil (jinitfields this)
-        (JR/fset this :MAX_API @l_maxApi)
-        (JR/fset this :MAX_POINTERS @l_maxPointers))
+        (JR/fset this :MAX_API l_maxApi)
+        (JR/fset this :MAX_POINTERS l_maxPointers))
   this)
 
 (defn jnew_2 [p_maxApi p_maxPointers ]

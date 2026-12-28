@@ -69,12 +69,12 @@
 
     
 (defn jm_getPageNameHack_2 [this p_viewName p_storeName]
-  (let [ l_viewName (volatile! p_viewName) l_storeName (volatile! p_storeName) l_SPACE (volatile! nil) l_ONE_EMPTY_STRING_ARRAY (volatile! nil) l_hashMap (volatile! nil) l_replace (volatile! nil) l_rootViewName (volatile! nil)]
+  (let [ l_viewName p_viewName l_storeName p_storeName l_SPACE (volatile! nil) l_ONE_EMPTY_STRING_ARRAY (volatile! nil) l_hashMap (volatile! nil) l_replace (volatile! nil) l_rootViewName (volatile! nil)]
         (vreset! l_SPACE (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
         (vreset! l_ONE_EMPTY_STRING_ARRAY (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :ONE_EMPTY_STRING_ARRAY))
         (vreset! l_hashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_hashMap :jm_put_2 (JR/afrom "String" 1 [(str (JR/s @l_viewName) (JR/s @l_SPACE))]) @l_ONE_EMPTY_STRING_ARRAY)
-        (JR/invoke @l_hashMap :jm_put_2 (JR/afrom "String" 1 [(str (JR/s @l_storeName) (JR/s @l_SPACE))]) @l_ONE_EMPTY_STRING_ARRAY)
+        (JR/invoke @l_hashMap :jm_put_2 (JR/afrom "String" 1 [(str (JR/s l_viewName) (JR/s @l_SPACE))]) @l_ONE_EMPTY_STRING_ARRAY)
+        (JR/invoke @l_hashMap :jm_put_2 (JR/afrom "String" 1 [(str (JR/s l_storeName) (JR/s @l_SPACE))]) @l_ONE_EMPTY_STRING_ARRAY)
         (JR/invoke @l_hashMap :jm_put_2 (JR/afrom "String" 1 [(JR/fget this :CUSTOMIZER_NAME)]) @l_ONE_EMPTY_STRING_ARRAY)
         (JR/invoke @l_hashMap :jm_put_2 (JR/afrom "String" 1 [(JR/fget this :BODY_VIEWNAMEKEY)]) @l_ONE_EMPTY_STRING_ARRAY)
         (JR/invoke @l_hashMap :jm_put_2 (JR/afrom "String" 1 [(JR/fget this :TITLE_VIEWNAMEKEY)]) @l_ONE_EMPTY_STRING_ARRAY)
@@ -84,7 +84,7 @@
         (JR/invoke @l_hashMap :jm_put_2 (JR/afrom "String" 1 [(JR/fget this :GLOBALS_EDIT)]) @l_ONE_EMPTY_STRING_ARRAY)
         (JR/invoke @l_hashMap :jm_put_2 (JR/afrom "String" 1 [(JR/fget this :GLOBALS_UPDATE)]) @l_ONE_EMPTY_STRING_ARRAY)
         (vreset! l_replace nil)
-        (vreset! l_rootViewName (JR/invoke @l_replace :jm_all_1 @l_viewName))
+        (vreset! l_rootViewName (JR/invoke @l_replace :jm_all_1 l_viewName))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "RootViewName for ObjectConfig: ") (JR/s @l_rootViewName)) this "getPageNameHack")))

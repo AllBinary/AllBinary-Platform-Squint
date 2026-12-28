@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_inputAutomationModuleInterfaceArray]
-  (let [ l_inputAutomationModuleInterfaceArray (volatile! p_inputAutomationModuleInterfaceArray)]
+  (let [ l_inputAutomationModuleInterfaceArray p_inputAutomationModuleInterfaceArray]
     nil (jinitfields this)
-        (JR/invoke this :jm_setInputAutomationModuleInterfaceArray_1 @l_inputAutomationModuleInterfaceArray))
+        (JR/invoke this :jm_setInputAutomationModuleInterfaceArray_1 l_inputAutomationModuleInterfaceArray))
   this)
 
 (defn jnew_1 [p_inputAutomationModuleInterfaceArray ]
@@ -47,8 +47,8 @@
 
     
 (defn jm_setInputAutomationModuleInterfaceArray_1 [this p_inputAutomationModuleInterfaceArray]
-  (let [ l_inputAutomationModuleInterfaceArray (volatile! p_inputAutomationModuleInterfaceArray)]
-        (JR/fset this :inputAutomationModuleInterfaceArray @l_inputAutomationModuleInterfaceArray)))
+  (let [ l_inputAutomationModuleInterfaceArray p_inputAutomationModuleInterfaceArray]
+        (JR/fset this :inputAutomationModuleInterfaceArray l_inputAutomationModuleInterfaceArray)))
 (JR/signature 'InputAutomationModuleService :jm_setInputAutomationModuleInterfaceArray_1 "[Lorg/allbinary/input/automation/module/InputAutomationModuleFactoryInterface;" 'jm_setInputAutomationModuleInterfaceArray_1)
 
 

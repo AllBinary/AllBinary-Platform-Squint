@@ -40,14 +40,14 @@
 
     
 (defn jm_getInstance_1 [p_angleIncrement]
-  (let [this nil l_angleIncrement (volatile! p_angleIncrement)]
-        (AngleInfo/jnew_1 (JR/invoke (JR/scall 'AngleIncrementInfoFactory :jm_getInstance_0) :jm_getAt_1 @l_angleIncrement))))
+  (let [this nil l_angleIncrement p_angleIncrement]
+        (AngleInfo/jnew_1 (JR/invoke (JR/scall 'AngleIncrementInfoFactory :jm_getInstance_0) :jm_getAt_1 l_angleIncrement))))
 
     
 (defn jinit_1 [this p_angleIncrementInfo]
-  (let [ l_angleIncrementInfo (volatile! p_angleIncrementInfo)]
+  (let [ l_angleIncrementInfo p_angleIncrementInfo]
     nil (jinitfields this)
-        (JR/fset this :angleIncrementInfo @l_angleIncrementInfo))
+        (JR/fset this :angleIncrementInfo l_angleIncrementInfo))
   this)
 
 (defn jnew_1 [p_angleIncrementInfo ]
@@ -55,8 +55,8 @@
 
     
 (defn jm_adjustAngle_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame) l_newAngle (volatile! nil)]
-        (vreset! l_newAngle (int (JR/unchecked-subtract (JR/imul (JR/invoke (JR/fget this :angleIncrementInfo) :jm_getAngleIncrement_0) @l_frame) 90)))
+  (let [ l_frame p_frame l_newAngle (volatile! nil)]
+        (vreset! l_newAngle (int (JR/unchecked-subtract (JR/imul (JR/invoke (JR/fget this :angleIncrementInfo) :jm_getAngleIncrement_0) l_frame) 90)))
         (JR/invoke this :jm_setAngle_1 (JR/i16 (JR/invoke (JR/fget this :frameUtil) :jm_adjustAngleToFrameAngle_1 @l_newAngle)))))
 (JR/signature 'AngleInfo :jm_adjustAngle_1 "I" 'jm_adjustAngle_1)
 
@@ -67,8 +67,8 @@
 
     
 (defn jm_setAngle_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/fset this :angle @l_angle)))
+  (let [ l_angle p_angle]
+        (JR/fset this :angle l_angle)))
 (JR/signature 'AngleInfo :jm_setAngle_1 "S" 'jm_setAngle_1)
 
     

@@ -66,8 +66,8 @@
 
     
 (defn jm_getImage_1 [this p_resourceId]
-  (let [ l_resourceId (volatile! p_resourceId) l_imageCanBeNull (volatile! nil)](JR/method
-        (vreset! l_imageCanBeNull (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_resourceId))
+  (let [ l_resourceId p_resourceId l_imageCanBeNull (volatile! nil)](JR/method
+        (vreset! l_imageCanBeNull (JR/invoke (JR/fget this :hashtable) :jm_get_1 l_resourceId))
         (if (nil? @l_imageCanBeNull)
             (do
             (JR/jreturn (JR/sget 'NullImage "NULL_IMAGE"))))
@@ -85,12 +85,12 @@
 
     
 (defn jm_getIndexWH_2 [this p_width p_height]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height) l_foundIndex (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)](JR/method
+  (let [ l_width p_width l_height p_height l_foundIndex (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)](JR/method
         (vreset! l_foundIndex (int (JR/unchecked-negate (JR/c2i 1))))
         (vreset! l_size (JR/alen (JR/fget this :widths)))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (if (and (== (JR/aget* (JR/fget this :widths) @l_index) @l_width) (== (JR/aget* (JR/fget this :heights) @l_index) @l_height))
+            (if (and (== (JR/aget* (JR/fget this :widths) @l_index) l_width) (== (JR/aget* (JR/fget this :heights) @l_index) l_height))
                 (do
                 (vreset! l_foundIndex @l_index)
                 (JR/jreturn @l_foundIndex)))))
@@ -99,38 +99,38 @@
 
     
 (defn jm_getFromAvailable_3 [this p_foundIndex p_width p_height]
-  (let [ l_foundIndex (volatile! p_foundIndex) l_width (volatile! p_width) l_height (volatile! p_height) l_list (volatile! nil)](JR/method
-        (if (not (== @l_foundIndex (int (JR/unchecked-negate (JR/c2i 1)))))
+  (let [ l_foundIndex p_foundIndex l_width p_width l_height p_height l_list (volatile! nil)](JR/method
+        (if (not (== l_foundIndex (int (JR/unchecked-negate (JR/c2i 1)))))
             (do
-            (if (> (JR/invoke (JR/aget* (JR/fget this :availableListOfList) @l_foundIndex) :jm_size_0) 0)
+            (if (> (JR/invoke (JR/aget* (JR/fget this :availableListOfList) l_foundIndex) :jm_size_0) 0)
                 (do
-                (vreset! l_list (JR/aget* (JR/fget this :availableListOfList) @l_foundIndex))
+                (vreset! l_list (JR/aget* (JR/fget this :availableListOfList) l_foundIndex))
                 (JR/jreturn (JR/invoke @l_list :jm_removeAt_1 (int (JR/unchecked-subtract (JR/invoke @l_list :jm_size_0) 1))))))))
         (JR/sget 'NullImage "NULL_IMAGE"))))
 (JR/signature 'ImageCacheBase :jm_getFromAvailable_3 "III" 'jm_getFromAvailable_3)
 
     
 (defn jm_get_3 [this p_caller p_width p_height]
-  (let [ l_caller (volatile! p_caller) l_width (volatile! p_width) l_height (volatile! p_height)]
+  (let [ l_caller p_caller l_width p_width l_height p_height]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'ImageCacheBase :jm_get_3 "Ljava/lang/String;II" 'jm_get_3)
 
     
 (defn jm_getWithKey_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'ImageCacheBase :jm_getWithKey_1 "Ljava/lang/Object;" 'jm_getWithKey_1)
 
     
 (defn jm_createImage_3 [this p_caller p_width p_height]
-  (let [ l_caller (volatile! p_caller) l_width (volatile! p_width) l_height (volatile! p_height)]
-        (JR/invoke (JR/fget this :imageFactory) :jm_createImage_3 @l_caller @l_width @l_height)))
+  (let [ l_caller p_caller l_width p_width l_height p_height]
+        (JR/invoke (JR/fget this :imageFactory) :jm_createImage_3 l_caller l_width l_height)))
 (JR/signature 'ImageCacheBase :jm_createImage_3 "Ljava/lang/String;II" 'jm_createImage_3)
 
     
 (defn jm_createImageFromInputStream_2 [this p_key p_inputStream]
-  (let [ l_key (volatile! p_key) l_inputStream (volatile! p_inputStream)]
-        (JR/invoke (JR/fget this :imageFactory) :jm_createImageFromInputStream_2 @l_key @l_inputStream)))
+  (let [ l_key p_key l_inputStream p_inputStream]
+        (JR/invoke (JR/fget this :imageFactory) :jm_createImageFromInputStream_2 l_key l_inputStream)))
 (JR/signature 'ImageCacheBase :jm_createImageFromInputStream_2 "Ljava/lang/Object;Ljava/io/InputStream;" 'jm_createImageFromInputStream_2)
 
     
@@ -161,7 +161,7 @@
 
     
 (defn jm_init_1 [this p_image]
-  (let [ l_image (volatile! p_image)]
+  (let [ l_image p_image]
         nil))
 (JR/signature 'ImageCacheBase :jm_init_1 "Ljavax/microedition/lcdui/Image;" 'jm_init_1)
 

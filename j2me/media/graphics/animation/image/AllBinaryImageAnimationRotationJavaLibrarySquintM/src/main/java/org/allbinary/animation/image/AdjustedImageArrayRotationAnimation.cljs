@@ -34,20 +34,20 @@
 
     
 (defn jm_createAdjustedImageArrayRotationAnimationInfo_2 [p_anyType p_animationBehavior]
-  (let [this nil l_anyType (volatile! p_anyType) l_animationBehavior (volatile! p_animationBehavior) l_imageRotationAnimationInfo (volatile! nil)]
-        (vreset! l_imageRotationAnimationInfo @l_anyType)
-        (AdjustedImageArrayRotationAnimation/jnew_6 (JR/invoke @l_imageRotationAnimationInfo :jm_getImageArray_0) (JR/invoke @l_imageRotationAnimationInfo :jm_getAngleInfoP_0) (JR/invoke @l_imageRotationAnimationInfo :jm_getTotalAngle_0) (JR/invoke @l_imageRotationAnimationInfo :jm_getDx_0) (JR/invoke @l_imageRotationAnimationInfo :jm_getDy_0) @l_animationBehavior)))
+  (let [this nil l_anyType p_anyType l_animationBehavior p_animationBehavior l_imageRotationAnimationInfo (volatile! nil)]
+        (vreset! l_imageRotationAnimationInfo l_anyType)
+        (AdjustedImageArrayRotationAnimation/jnew_6 (JR/invoke @l_imageRotationAnimationInfo :jm_getImageArray_0) (JR/invoke @l_imageRotationAnimationInfo :jm_getAngleInfoP_0) (JR/invoke @l_imageRotationAnimationInfo :jm_getTotalAngle_0) (JR/invoke @l_imageRotationAnimationInfo :jm_getDx_0) (JR/invoke @l_imageRotationAnimationInfo :jm_getDy_0) l_animationBehavior)))
 
     
 (defn jm_createAnimation_4 [p_imageArray p_angleInfo p_totalAngle p_animationBehavior]
-  (let [this nil l_imageArray (volatile! p_imageArray) l_angleInfo (volatile! p_angleInfo) l_totalAngle (volatile! p_totalAngle) l_animationBehavior (volatile! p_animationBehavior)]
-        (AdjustedImageArrayRotationAnimation/jnew_6 @l_imageArray @l_angleInfo @l_totalAngle (int (JR/unchecked-negate (JR/c2i (JR/ishr (JR/invoke (JR/aget* @l_imageArray 0) :jm_getWidth_0) 2)))) (int (JR/unchecked-negate (JR/c2i (JR/ishr (JR/invoke (JR/aget* @l_imageArray 0) :jm_getHeight_0) 2)))) @l_animationBehavior)))
+  (let [this nil l_imageArray p_imageArray l_angleInfo p_angleInfo l_totalAngle p_totalAngle l_animationBehavior p_animationBehavior]
+        (AdjustedImageArrayRotationAnimation/jnew_6 l_imageArray l_angleInfo l_totalAngle (int (JR/unchecked-negate (JR/c2i (JR/ishr (JR/invoke (JR/aget* l_imageArray 0) :jm_getWidth_0) 2)))) (int (JR/unchecked-negate (JR/c2i (JR/ishr (JR/invoke (JR/aget* l_imageArray 0) :jm_getHeight_0) 2)))) l_animationBehavior)))
 
     
 (defn jinit_6 [this p_imageArray p_angleInfo p_totalAngle p_dx p_dy p_animationBehavior]
-  (let [ l_imageArray (volatile! p_imageArray) l_angleInfo (volatile! p_angleInfo) l_totalAngle (volatile! p_totalAngle) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_animationBehavior (volatile! p_animationBehavior)]
-        (ImageArrayRotationAnimation/jinit_4 this @l_imageArray @l_angleInfo @l_totalAngle @l_animationBehavior) (jinitfields this)
-        (JR/invoke this :jm_init_2 @l_dx @l_dy))
+  (let [ l_imageArray p_imageArray l_angleInfo p_angleInfo l_totalAngle p_totalAngle l_dx p_dx l_dy p_dy l_animationBehavior p_animationBehavior]
+        (ImageArrayRotationAnimation/jinit_4 this l_imageArray l_angleInfo l_totalAngle l_animationBehavior) (jinitfields this)
+        (JR/invoke this :jm_init_2 l_dx l_dy))
   this)
 
 (defn jnew_6 [p_imageArray p_angleInfo p_totalAngle p_dx p_dy p_animationBehavior ]
@@ -55,21 +55,21 @@
 
     
 (defn jm_init_2 [this p_dx p_dy]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (JR/invoke this :jm_setDx_1 @l_dx)
-        (JR/invoke this :jm_setDy_1 @l_dy)))
+  (let [ l_dx p_dx l_dy p_dy]
+        (JR/invoke this :jm_setDx_1 l_dx)
+        (JR/invoke this :jm_setDy_1 l_dy)))
 (JR/signature 'AdjustedImageArrayRotationAnimation :jm_init_2 "II" 'jm_init_2)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke-super 'ImageArrayRotationAnimation this :jm_paintXY_3 @l_graphics (int (JR/unchecked-add @l_x (JR/fget this :dx))) (int (JR/unchecked-add @l_y (JR/fget this :dy))))))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke-super 'ImageArrayRotationAnimation this :jm_paintXY_3 l_graphics (int (JR/unchecked-add l_x (JR/fget this :dx))) (int (JR/unchecked-add l_y (JR/fget this :dy))))))
 (JR/signature 'AdjustedImageArrayRotationAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_setDx_1 [this p_dx]
-  (let [ l_dx (volatile! p_dx)]
-        (JR/fset this :dx @l_dx)))
+  (let [ l_dx p_dx]
+        (JR/fset this :dx l_dx)))
 (JR/signature 'AdjustedImageArrayRotationAnimation :jm_setDx_1 "I" 'jm_setDx_1)
 
     
@@ -79,8 +79,8 @@
 
     
 (defn jm_setDy_1 [this p_dy]
-  (let [ l_dy (volatile! p_dy)]
-        (JR/fset this :dy @l_dy)))
+  (let [ l_dy p_dy]
+        (JR/fset this :dy l_dy)))
 (JR/signature 'AdjustedImageArrayRotationAnimation :jm_setDy_1 "I" 'jm_setDy_1)
 
     

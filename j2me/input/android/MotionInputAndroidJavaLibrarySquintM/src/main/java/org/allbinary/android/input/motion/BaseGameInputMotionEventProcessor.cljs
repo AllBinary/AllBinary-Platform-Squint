@@ -45,7 +45,7 @@
 
     
 (defn jm_process_1 [this p_motionEvent]
-  (let [ l_motionEvent (volatile! p_motionEvent)]
+  (let [ l_motionEvent p_motionEvent]
         nil))
 (JR/signature 'BaseGameInputMotionEventProcessor :jm_process_1 "Landroid/view/MotionEvent;" 'jm_process_1)
 

@@ -19,7 +19,7 @@
 
     
 (defn jinit_2 [this p_decryptedExtension p_encryptedExtension]
-  (let [ l_decryptedExtension (volatile! p_decryptedExtension) l_encryptedExtension (volatile! p_encryptedExtension)]
+  (let [ l_decryptedExtension p_decryptedExtension l_encryptedExtension p_encryptedExtension]
     nil (jinitfields this)
         nil)
   this)
@@ -29,13 +29,13 @@
 
     
 (defn jm_get_1 [this p_fileAbPath]
-  (let [ l_fileAbPath (volatile! p_fileAbPath)]
+  (let [ l_fileAbPath p_fileAbPath]
         nil))
 (JR/signature 'CryptFileReader :jm_get_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_get_1)
 
     
 (defn jm_getInputStream_1 [this p_fileAbPath]
-  (let [ l_fileAbPath (volatile! p_fileAbPath)]
+  (let [ l_fileAbPath p_fileAbPath]
         nil))
 (JR/signature 'CryptFileReader :jm_getInputStream_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_getInputStream_1)
 

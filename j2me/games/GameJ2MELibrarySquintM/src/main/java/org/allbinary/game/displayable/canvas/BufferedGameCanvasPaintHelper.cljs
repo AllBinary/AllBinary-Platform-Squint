@@ -47,7 +47,7 @@
 
     
 (defn jinit_1 [this p_gameCanvas]
-  (let [ l_gameCanvas (volatile! p_gameCanvas)]
+  (let [ l_gameCanvas p_gameCanvas]
     (ProcessPaintable/jinit_0 this) (jinitfields this)
         (JR/jthrow (JR/jvm-new java.lang.Exception "No Longer Used")))
   this)
@@ -65,9 +65,9 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         (JR/fset this :previousImage (JR/aget* (JR/fget this :offScreenImage) (JR/invoke (JR/fget this :drawCircularIndexUtil) :jm_getIndex_0)))
-        (JR/invoke @l_graphics :jm_drawImage_4 (JR/fget this :previousImage) 0 0 (JR/fget this :anchor))))
+        (JR/invoke l_graphics :jm_drawImage_4 (JR/fget this :previousImage) 0 0 (JR/fget this :anchor))))
 (JR/signature 'BufferedGameCanvasPaintHelper :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

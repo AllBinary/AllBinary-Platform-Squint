@@ -42,7 +42,7 @@
 
     
 (defn jm_setKeyInputView_1 [this p_keyInputView]
-  (let [ l_keyInputView (volatile! p_keyInputView)]
+  (let [ l_keyInputView p_keyInputView]
         nil))
 (JR/signature 'NullKeyInputViewComposite :jm_setKeyInputView_1 "Landroid/view/View;" 'jm_setKeyInputView_1)
 
@@ -58,7 +58,7 @@
 
     
 (defn jm_runOnUiThread_1 [this p_action]
-  (let [ l_action (volatile! p_action)]
+  (let [ l_action p_action]
         nil))
 (JR/signature 'NullKeyInputViewComposite :jm_runOnUiThread_1 "Ljava/lang/Runnable;" 'jm_runOnUiThread_1)
 

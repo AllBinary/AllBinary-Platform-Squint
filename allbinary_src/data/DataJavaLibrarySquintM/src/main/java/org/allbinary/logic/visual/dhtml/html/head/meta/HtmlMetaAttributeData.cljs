@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_id p_value]
-  (let [ l_id (volatile! p_id) l_value (volatile! p_value)]
+  (let [ l_id p_id l_value p_value]
     nil (jinitfields this)
-        (JR/fset this :name @l_value)
-        (JR/fset this :id @l_id))
+        (JR/fset this :name l_value)
+        (JR/fset this :id l_id))
   this)
 
 (defn jnew_2 [p_id p_value ]
@@ -44,8 +44,8 @@
 
     
 (defn jm_equals_1 [this p_htmlMetaAttributeData]
-  (let [ l_htmlMetaAttributeData (volatile! p_htmlMetaAttributeData)]
-        (if (JR/eq (JR/fget @l_htmlMetaAttributeData :id) (JR/fget this :id))
+  (let [ l_htmlMetaAttributeData p_htmlMetaAttributeData]
+        (if (JR/eq (JR/fget l_htmlMetaAttributeData :id) (JR/fget this :id))
             (do
             true)
             (do

@@ -29,31 +29,31 @@
 
     
 (defn jm_process0_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
+  (let [ l_gl p_gl]
         nil))
 (JR/signature 'ShaderOpenGLProcessor :jm_process0_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_process0_1)
 
     
 (defn jm_process1_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
+  (let [ l_gl p_gl]
         nil))
 (JR/signature 'ShaderOpenGLProcessor :jm_process1_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_process1_1)
 
     
 (defn jm_process_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
+  (let [ l_gl p_gl]
         nil))
 (JR/signature 'ShaderOpenGLProcessor :jm_process_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_process_1)
 
     
 (defn jm_process2_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
+  (let [ l_gl p_gl]
         nil))
 (JR/signature 'ShaderOpenGLProcessor :jm_process2_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_process2_1)
 
     
 (defn jm_process3_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
+  (let [ l_gl p_gl]
         nil))
 (JR/signature 'ShaderOpenGLProcessor :jm_process3_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_process3_1)
 

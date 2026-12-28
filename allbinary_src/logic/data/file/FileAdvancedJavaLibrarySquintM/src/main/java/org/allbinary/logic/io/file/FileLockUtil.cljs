@@ -52,18 +52,18 @@
 
     
 (defn jm_getAll_2 [this p_vector p_isReturnOnFailure]
-  (let [ l_vector (volatile! p_vector) l_isReturnOnFailure (volatile! p_isReturnOnFailure) l_fileLockVector (volatile! nil) l_size (volatile! nil) l_file (volatile! nil) l_fileLock (volatile! nil) l_index (volatile! nil)](JR/method
+  (let [ l_vector p_vector l_isReturnOnFailure p_isReturnOnFailure l_fileLockVector (volatile! nil) l_size (volatile! nil) l_file (volatile! nil) l_fileLock (volatile! nil) l_index (volatile! nil)](JR/method
         (vreset! l_fileLockVector (BasicArrayListD/jnew_0))
-        (vreset! l_size (JR/invoke @l_vector :jm_size_0))
+        (vreset! l_size (JR/invoke l_vector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_file (JR/invoke @l_vector :jm_get_1 @l_index))
+            (vreset! l_file (JR/invoke l_vector :jm_get_1 @l_index))
             (vreset! l_fileLock (JR/invoke this :jm_getLock_1 @l_file))
             (if (some? @l_fileLock)
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "File Lock Obtained: ") (JR/s (JR/invoke @l_file :jm_getAbsolutePath_0))) this "getAll")
                 (JR/invoke @l_fileLockVector :jm_add_1 @l_fileLock))
-                (if @l_isReturnOnFailure
+                (if l_isReturnOnFailure
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Total Locks Obtained: ") (JR/s (JR/invoke @l_fileLockVector :jm_size_0))) this "getAll")
                 (JR/jreturn @l_fileLockVector))))))
@@ -73,15 +73,15 @@
 
     
 (defn jm_getAllPossible_1 [this p_vector]
-  (let [ l_vector (volatile! p_vector)]
-        (JR/invoke this :jm_getAll_2 @l_vector false)))
+  (let [ l_vector p_vector]
+        (JR/invoke this :jm_getAll_2 l_vector false)))
 (JR/signature 'FileLockUtil :jm_getAllPossible_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_getAllPossible_1)
 
     
 (defn jm_getAllOrNone_1 [this p_vector]
-  (let [ l_vector (volatile! p_vector) l_fileLockVector (volatile! nil)]
-        (vreset! l_fileLockVector (JR/invoke this :jm_getAll_2 @l_vector true))
-        (if (not (== (JR/invoke @l_vector :jm_size_0) (JR/invoke @l_fileLockVector :jm_size_0)))
+  (let [ l_vector p_vector l_fileLockVector (volatile! nil)]
+        (vreset! l_fileLockVector (JR/invoke this :jm_getAll_2 l_vector true))
+        (if (not (== (JR/invoke l_vector :jm_size_0) (JR/invoke @l_fileLockVector :jm_size_0)))
             (do
             (BasicArrayListD/jnew_0))
             (do
@@ -90,9 +90,9 @@
 
     
 (defn jm_getLock_1_oLorg_allbinary_logic_io_file_AbFile_ [this p_file]
-  (let [ l_file (volatile! p_file) l_e (volatile! nil)](JR/method
+  (let [ l_file p_file l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (JR/invoke this :jm_getLock_1 (JR/scall 'AbFileOutputStream :jm_createFromAbFileAppend_2 @l_file true))))
+            (JR/jreturn (JR/invoke this :jm_getLock_1 (JR/scall 'AbFileOutputStream :jm_createFromAbFileAppend_2 l_file true))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Exception returns null" this "getLock" @l_e)
@@ -107,9 +107,9 @@
 
     
 (defn jm_getLock_1_oLorg_allbinary_logic_io_AbFileOutputStream_ [this p_fileOutputStream]
-  (let [ l_fileOutputStream (volatile! p_fileOutputStream) l_fileLock (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_fileOutputStream p_fileOutputStream l_fileLock (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_fileLock (JR/invoke this :jm_getLock_1 (JR/invoke @l_fileOutputStream :jm_getChannel_0)))
+            (vreset! l_fileLock (JR/invoke this :jm_getLock_1 (JR/invoke l_fileOutputStream :jm_getChannel_0)))
             (JR/jreturn @l_fileLock))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -117,14 +117,14 @@
             (JR/jreturn nil)) :else (throw jt))))
             (finally
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Finally - Closing FileOutputStream" this "getLock")
-            (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_close_1 @l_fileOutputStream))))))
+            (JR/invoke (JR/scall 'StreamUtil :jm_getInstance_0) :jm_close_1 l_fileOutputStream))))))
 (JR/signature 'FileLockUtil :jm_getLock_1 "Lorg/allbinary/logic/io/AbFileOutputStream;" 'jm_getLock_1_oLorg_allbinary_logic_io_AbFileOutputStream_)
 
     
 (defn jm_getLock_1_oLjava_nio_channels_FileChannel_ [this p_fileChannel]
-  (let [ l_fileChannel (volatile! p_fileChannel) l_fileLock (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_fileChannel p_fileChannel l_fileLock (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_fileLock (JR/invoke @l_fileChannel :jm_tryLock_0))
+            (vreset! l_fileLock (JR/invoke l_fileChannel :jm_tryLock_0))
             (JR/jreturn @l_fileLock))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -132,7 +132,7 @@
             (JR/jreturn nil)) :else (throw jt))))
             (finally
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Finally - Closing FileChannel" this "getLock")
-            (JR/invoke @l_fileChannel :jm_close_0))))))
+            (JR/invoke l_fileChannel :jm_close_0))))))
 (JR/signature 'FileLockUtil :jm_getLock_1 "Ljava/nio/channels/FileChannel;" 'jm_getLock_1_oLjava_nio_channels_FileChannel_)
 
 

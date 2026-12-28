@@ -50,8 +50,8 @@
 
     
 (defn jm_getLayerInterface_1 [this p_geographicMapCellPosition]
-  (let [ l_geographicMapCellPosition (volatile! p_geographicMapCellPosition)]
-        (JR/invoke (JR/scall 'DropCellPositionHistory :jm_getInstance_0) :jm_getLayerInterface_1 @l_geographicMapCellPosition)))
+  (let [ l_geographicMapCellPosition p_geographicMapCellPosition]
+        (JR/invoke (JR/scall 'DropCellPositionHistory :jm_getInstance_0) :jm_getLayerInterface_1 l_geographicMapCellPosition)))
 (JR/signature 'RTSGameLayerPositionFinder :jm_getLayerInterface_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getLayerInterface_1)
 
 

@@ -41,10 +41,10 @@
 
     
 (defn jm_getInstanceWeaponLayer_8 [this p_sourceLayerInterface p_x p_y p_z p_angle p_otherAngle p_weaponProperties p_scoreable]
-  (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z) l_angle (volatile! p_angle) l_otherAngle (volatile! p_otherAngle) l_weaponProperties (volatile! p_weaponProperties) l_scoreable (volatile! p_scoreable) l_weaponLayer (volatile! nil)]
+  (let [ l_sourceLayerInterface p_sourceLayerInterface l_x p_x l_y p_y l_z p_z l_angle p_angle l_otherAngle p_otherAngle l_weaponProperties p_weaponProperties l_scoreable p_scoreable l_weaponLayer (volatile! nil)]
         (vreset! l_weaponLayer (JR/invoke-super 'AllBinaryLayerCircularPool this :jm_getNextInstance_0))
-        (JR/invoke @l_weaponLayer :jm_initXYZ_3 @l_x @l_y @l_z)
-        (JR/invoke @l_weaponLayer :jm_init_5 @l_sourceLayerInterface @l_angle @l_otherAngle @l_weaponProperties @l_scoreable)
+        (JR/invoke @l_weaponLayer :jm_initXYZ_3 l_x l_y l_z)
+        (JR/invoke @l_weaponLayer :jm_init_5 l_sourceLayerInterface l_angle l_otherAngle l_weaponProperties l_scoreable)
         @l_weaponLayer))
 (JR/signature 'WeaponLayerCircularPool :jm_getInstanceWeaponLayer_8 "Lorg/allbinary/layer/AllBinaryLayer;IIIIILorg/allbinary/game/combat/weapon/WeaponProperties;Lorg/allbinary/game/score/ScoreableInterface;" 'jm_getInstanceWeaponLayer_8)
 

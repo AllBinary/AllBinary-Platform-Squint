@@ -54,15 +54,15 @@
 
     
 (defn jm_getInstance_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_httpTransformInfoInterface (volatile! nil) l_pageContext (volatile! nil) l_httpServletRequest (volatile! nil) l_command (volatile! nil) l_propertiesHashMap (volatile! nil) l_weblisketSession (volatile! nil) l_storeFrontInterface (volatile! nil) l_order (volatile! nil) l_orderId (volatile! nil) l_orderHistoryEntityInterface (volatile! nil) l_orderReview (volatile! nil) l_orderPaymentInfo (volatile! nil) l_paymentTransactionInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_transformInfoInterface p_transformInfoInterface l_httpTransformInfoInterface (volatile! nil) l_pageContext (volatile! nil) l_httpServletRequest (volatile! nil) l_command (volatile! nil) l_propertiesHashMap (volatile! nil) l_weblisketSession (volatile! nil) l_storeFrontInterface (volatile! nil) l_order (volatile! nil) l_orderId (volatile! nil) l_orderHistoryEntityInterface (volatile! nil) l_orderReview (volatile! nil) l_orderPaymentInfo (volatile! nil) l_paymentTransactionInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_httpTransformInfoInterface @l_transformInfoInterface)
+            (vreset! l_httpTransformInfoInterface l_transformInfoInterface)
             (vreset! l_pageContext (JR/invoke @l_httpTransformInfoInterface :jm_getPageContext_0))
             (vreset! l_httpServletRequest (JR/invoke @l_pageContext :jm_getRequest_0))
             (vreset! l_command (JR/invoke @l_httpServletRequest :jm_getParameter_1 (JR/sget 'GLOBALS2 "ADMINCOMMAND")))
             (if (and (some? @l_command) (== (JR/invoke @l_command :jm_compareTo_1 (JR/sget 'GLOBALS2 "AUTHORIZEFORMEVALBODYONERROR")) 0))
                 (do
-                (JR/jreturn (JR/invoke this :jm_generateFromTestData_1 @l_transformInfoInterface)))
+                (JR/jreturn (PaymentTransactionInterfaceRequestFactory/jm_generateFromTestData_1 this l_transformInfoInterface)))
                 (do
                 (vreset! l_propertiesHashMap (JR/invoke @l_httpTransformInfoInterface :jm_getPropertiesHashMap_0))
                 (vreset! l_weblisketSession (WeblisketSession/jnew_2 @l_propertiesHashMap @l_pageContext))
@@ -90,9 +90,9 @@
 
     
 (defn jm_generateFromTestData_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_httpTransformInfoInterface (volatile! nil) l_propertiesHashMap (volatile! nil) l_pageContext (volatile! nil) l_weblisketSession (volatile! nil) l_storeFrontInterface (volatile! nil) l_httpServletRequest (volatile! nil) l_gatewayName (volatile! nil) l_transactionType (volatile! nil) l_tenderType (volatile! nil) l_payment (volatile! nil) l_orderReview (volatile! nil) l_orderId (volatile! nil) l_account (volatile! nil) l_expirationDate (volatile! nil) l_checkNumber (volatile! nil) l_driversLicense (volatile! nil) l_magneticInkCheckReader (volatile! nil) l_aba (volatile! nil) l_accountType (volatile! nil) l_name (volatile! nil) l_street (volatile! nil) l_city (volatile! nil) l_state (volatile! nil) l_zip (volatile! nil) l_streetAddress (volatile! nil) l_email (volatile! nil) l_amount (volatile! nil) l_paymentTransactionInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_transformInfoInterface p_transformInfoInterface l_httpTransformInfoInterface (volatile! nil) l_propertiesHashMap (volatile! nil) l_pageContext (volatile! nil) l_weblisketSession (volatile! nil) l_storeFrontInterface (volatile! nil) l_httpServletRequest (volatile! nil) l_gatewayName (volatile! nil) l_transactionType (volatile! nil) l_tenderType (volatile! nil) l_payment (volatile! nil) l_orderReview (volatile! nil) l_orderId (volatile! nil) l_account (volatile! nil) l_expirationDate (volatile! nil) l_checkNumber (volatile! nil) l_driversLicense (volatile! nil) l_magneticInkCheckReader (volatile! nil) l_aba (volatile! nil) l_accountType (volatile! nil) l_name (volatile! nil) l_street (volatile! nil) l_city (volatile! nil) l_state (volatile! nil) l_zip (volatile! nil) l_streetAddress (volatile! nil) l_email (volatile! nil) l_amount (volatile! nil) l_paymentTransactionInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_httpTransformInfoInterface @l_transformInfoInterface)
+            (vreset! l_httpTransformInfoInterface l_transformInfoInterface)
             (vreset! l_propertiesHashMap (JR/invoke @l_httpTransformInfoInterface :jm_getPropertiesHashMap_0))
             (vreset! l_pageContext (JR/invoke @l_httpTransformInfoInterface :jm_getPageContext_0))
             (vreset! l_weblisketSession (WeblisketSession/jnew_2 @l_propertiesHashMap @l_pageContext))

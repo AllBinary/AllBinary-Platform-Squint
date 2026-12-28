@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_roadFriction p_groundFriction]
-  (let [ l_roadFriction (volatile! p_roadFriction) l_groundFriction (volatile! p_groundFriction)]
+  (let [ l_roadFriction p_roadFriction l_groundFriction p_groundFriction]
     nil (jinitfields this)
-        (JR/fset this :ROAD_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) @l_roadFriction)))
-        (JR/fset this :GROUND_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) @l_groundFriction))))
+        (JR/fset this :ROAD_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) l_roadFriction)))
+        (JR/fset this :GROUND_FRICTION_NOMINATOR (int (JR/unchecked-subtract (JR/scall 'FrictionData :jm_getFrictionDenominator_0) l_groundFriction))))
   this)
 
 (defn jnew_2 [p_roadFriction p_groundFriction ]

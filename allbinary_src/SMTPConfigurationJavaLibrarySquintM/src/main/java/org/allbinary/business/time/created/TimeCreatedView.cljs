@@ -32,9 +32,9 @@
 
     
 (defn jinit_1_oLorg_allbinary_business_time_created_TimeCreated_ [this p_timeCreated]
-  (let [ l_timeCreated (volatile! p_timeCreated)]
+  (let [ l_timeCreated p_timeCreated]
     nil (jinitfields this)
-        (JR/invoke this :jm_setTimeCreated_1 @l_timeCreated))
+        (JR/invoke this :jm_setTimeCreated_1 l_timeCreated))
   this)
 
 (declare jinit_1_oLorg_allbinary_business_time_created_TimeCreated_ jinit_1_oLorg_w3c_dom_Node_)
@@ -46,15 +46,15 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
     nil (jinitfields this)
-        (JR/invoke this :jm_setTimeCreated_1 (TimeCreated/jnew_1 (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_node))))
+        (JR/invoke this :jm_setTimeCreated_1 (TimeCreated/jnew_1 (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 l_node))))
   this)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/scall 'ModDomHelper :jm_createTextNode_3 @l_document (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED) (JR/to-string-of (JR/invoke this :jm_getTimeCreated_0)))))
+  (let [ l_document p_document]
+        (JR/scall 'ModDomHelper :jm_createTextNode_3 l_document (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED) (JR/to-string-of (JR/invoke this :jm_getTimeCreated_0)))))
 (JR/signature 'TimeCreatedView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     
@@ -64,8 +64,8 @@
 
     
 (defn jm_setTimeCreated_1 [this p_timeCreated]
-  (let [ l_timeCreated (volatile! p_timeCreated)]
-        (JR/fset this :timeCreated @l_timeCreated)))
+  (let [ l_timeCreated p_timeCreated]
+        (JR/fset this :timeCreated l_timeCreated)))
 (JR/signature 'TimeCreatedView :jm_setTimeCreated_1 "Lorg/allbinary/business/time/created/TimeCreated;" 'jm_setTimeCreated_1)
 
 

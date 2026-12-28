@@ -29,12 +29,12 @@
 
     
 (defn jm_encode_1 [p_value]
-  (let [this nil l_value (volatile! p_value)]
+  (let [this nil l_value p_value]
         nil))
 
     
 (defn jm_decode_1 [p_value]
-  (let [this nil l_value (volatile! p_value)]
+  (let [this nil l_value p_value]
         nil))
 
 

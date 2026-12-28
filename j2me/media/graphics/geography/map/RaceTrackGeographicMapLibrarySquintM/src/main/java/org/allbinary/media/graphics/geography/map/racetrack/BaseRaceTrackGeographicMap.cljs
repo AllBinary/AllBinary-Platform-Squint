@@ -36,11 +36,11 @@
 
     
 (defn jinit_7 [this p_raceTrackInfo p_raceTrackData p_tiledLayer p_miniGeographicMap p_geographicMapCellPositionFactoryInterface p_geographicMapCellPositionBaseFactory p_geographicMapCellTypeFactory]
-  (let [ l_raceTrackInfo (volatile! p_raceTrackInfo) l_raceTrackData (volatile! p_raceTrackData) l_tiledLayer (volatile! p_tiledLayer) l_miniGeographicMap (volatile! p_miniGeographicMap) l_geographicMapCellPositionFactoryInterface (volatile! p_geographicMapCellPositionFactoryInterface) l_geographicMapCellPositionBaseFactory (volatile! p_geographicMapCellPositionBaseFactory) l_geographicMapCellTypeFactory (volatile! p_geographicMapCellTypeFactory) l_miniTiledLayer (volatile! nil) l_error (volatile! nil) l_commonStrings (volatile! nil)]
-        (BasicGeographicMap/jinit_9 this (JR/invoke @l_raceTrackInfo :jm_getId_0) (JR/invoke @l_raceTrackInfo :jm_getName_0) (JR/invoke @l_raceTrackData :jm_getCellTypeIdToGeographicMapCellTypeArray_0) @l_tiledLayer (JR/invoke @l_raceTrackInfo :jm_getForegroundBasicColor_0) (JR/invoke @l_raceTrackInfo :jm_getBackgroundBasicColor_0) @l_geographicMapCellPositionFactoryInterface @l_geographicMapCellPositionBaseFactory @l_geographicMapCellTypeFactory) (jinitfields this)
-        (JR/fset this :raceTrackInfo @l_raceTrackInfo)
-        (JR/fset this :raceTrackData @l_raceTrackData)
-        (JR/fset this :miniGeographicMap @l_miniGeographicMap)
+  (let [ l_raceTrackInfo p_raceTrackInfo l_raceTrackData p_raceTrackData l_tiledLayer p_tiledLayer l_miniGeographicMap p_miniGeographicMap l_geographicMapCellPositionFactoryInterface p_geographicMapCellPositionFactoryInterface l_geographicMapCellPositionBaseFactory p_geographicMapCellPositionBaseFactory l_geographicMapCellTypeFactory p_geographicMapCellTypeFactory l_miniTiledLayer (volatile! nil) l_error (volatile! nil) l_commonStrings (volatile! nil)]
+        (BasicGeographicMap/jinit_9 this (JR/invoke l_raceTrackInfo :jm_getId_0) (JR/invoke l_raceTrackInfo :jm_getName_0) (JR/invoke l_raceTrackData :jm_getCellTypeIdToGeographicMapCellTypeArray_0) l_tiledLayer (JR/invoke l_raceTrackInfo :jm_getForegroundBasicColor_0) (JR/invoke l_raceTrackInfo :jm_getBackgroundBasicColor_0) l_geographicMapCellPositionFactoryInterface l_geographicMapCellPositionBaseFactory l_geographicMapCellTypeFactory) (jinitfields this)
+        (JR/fset this :raceTrackInfo l_raceTrackInfo)
+        (JR/fset this :raceTrackData l_raceTrackData)
+        (JR/fset this :miniGeographicMap l_miniGeographicMap)
         (vreset! l_miniTiledLayer (JR/invoke (JR/fget this :miniGeographicMap) :jm_getAllBinaryTiledLayer_0))
         (if (not (== (JR/invoke @l_miniTiledLayer :jm_getColumns_0) (JR/invoke (JR/invoke this :jm_getGeographicMapCellPositionFactory_0) :jm_getColumns_0)))
             (do
@@ -66,14 +66,14 @@
 
     
 (defn jm_setRaceTrackInfo_1 [this p_aRaceTrackInfo]
-  (let [ l_aRaceTrackInfo (volatile! p_aRaceTrackInfo)]
-        (JR/fset this :raceTrackInfo @l_aRaceTrackInfo)))
+  (let [ l_aRaceTrackInfo p_aRaceTrackInfo]
+        (JR/fset this :raceTrackInfo l_aRaceTrackInfo)))
 (JR/signature 'BaseRaceTrackGeographicMap :jm_setRaceTrackInfo_1 "Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo;" 'jm_setRaceTrackInfo_1)
 
     
 (defn jm_setMiniBasicGeographicMap_1 [this p_miniBasicGeographicMap]
-  (let [ l_miniBasicGeographicMap (volatile! p_miniBasicGeographicMap)]
-        (JR/fset this :miniGeographicMap @l_miniBasicGeographicMap)))
+  (let [ l_miniBasicGeographicMap p_miniBasicGeographicMap]
+        (JR/fset this :miniGeographicMap l_miniBasicGeographicMap)))
 (JR/signature 'BaseRaceTrackGeographicMap :jm_setMiniBasicGeographicMap_1 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_setMiniBasicGeographicMap_1)
 
     
@@ -88,8 +88,8 @@
 
     
 (defn jm_setRaceTrackData_1 [this p_raceTrackData]
-  (let [ l_raceTrackData (volatile! p_raceTrackData)]
-        (JR/fset this :raceTrackData @l_raceTrackData)))
+  (let [ l_raceTrackData p_raceTrackData]
+        (JR/fset this :raceTrackData l_raceTrackData)))
 (JR/signature 'BaseRaceTrackGeographicMap :jm_setRaceTrackData_1 "Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackData;" 'jm_setRaceTrackData_1)
 
     
@@ -114,14 +114,14 @@
 
     
 (defn jm_getCellTypeFromMapCellTypeInt_1 [this p_cellTypeId]
-  (let [ l_cellTypeId (volatile! p_cellTypeId)]
-        (JR/invoke-super 'BasicGeographicMap this :jm_getCellTypeFromMapCellTypeInt_1 @l_cellTypeId)))
+  (let [ l_cellTypeId p_cellTypeId]
+        (JR/invoke-super 'BasicGeographicMap this :jm_getCellTypeFromMapCellTypeInt_1 l_cellTypeId)))
 (JR/signature 'BaseRaceTrackGeographicMap :jm_getCellTypeFromMapCellTypeInt_1 "I" 'jm_getCellTypeFromMapCellTypeInt_1)
 
     
 (defn jm_getCellTypeAt_1 [this p_cellPosition]
-  (let [ l_cellPosition (volatile! p_cellPosition)]
-        (JR/invoke-super 'BasicGeographicMap this :jm_getCellTypeAt_1 @l_cellPosition)))
+  (let [ l_cellPosition p_cellPosition]
+        (JR/invoke-super 'BasicGeographicMap this :jm_getCellTypeAt_1 l_cellPosition)))
 (JR/signature 'BaseRaceTrackGeographicMap :jm_getCellTypeAt_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getCellTypeAt_1)
 
     

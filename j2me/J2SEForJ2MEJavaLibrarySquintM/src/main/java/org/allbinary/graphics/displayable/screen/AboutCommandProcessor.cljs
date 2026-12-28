@@ -47,8 +47,8 @@
 
     
 (defn jm_process_3 [this p_midletCommandListener p_command p_canvas]
-  (let [ l_midletCommandListener (volatile! p_midletCommandListener) l_command (volatile! p_command) l_canvas (volatile! p_canvas)]
-        (JR/invoke @l_midletCommandListener :jm_commandAction_2 @l_command @l_canvas)))
+  (let [ l_midletCommandListener p_midletCommandListener l_command p_command l_canvas p_canvas]
+        (JR/invoke l_midletCommandListener :jm_commandAction_2 l_command l_canvas)))
 (JR/signature 'AboutCommandProcessor :jm_process_3 "Ljavax/microedition/lcdui/CommandListener;Ljavax/microedition/lcdui/Command;Ljavax/microedition/lcdui/Canvas;" 'jm_process_3)
 
 

@@ -34,9 +34,9 @@
 
     
 (defn jinit_1_oLorg_allbinary_business_user_commerce_money_Money_ [this p_money]
-  (let [ l_money (volatile! p_money)]
+  (let [ l_money p_money]
     nil (jinitfields this)
-        (JR/fset this :units (long (JR/invoke @l_money :jm_getUnits_0))))
+        (JR/fset this :units (long (JR/invoke l_money :jm_getUnits_0))))
   this)
 
 (declare jinit_1_oLorg_allbinary_business_user_commerce_money_Money_ jinit_1_oLjava_lang_String_ jinit_1_oJ)
@@ -58,18 +58,18 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_usDollarStr]
-  (let [ l_usDollarStr (volatile! p_usDollarStr)]
+  (let [ l_usDollarStr p_usDollarStr]
     nil (jinitfields this)
-        (if (and (some? @l_usDollarStr) (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isNumber_1 @l_usDollarStr))
+        (if (and (some? l_usDollarStr) (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isNumber_1 l_usDollarStr))
             (do
-            (JR/fset this :units (long (JR/invoke this :jm_convertUsdToUnits_1 @l_usDollarStr))))))
+            (JR/fset this :units (long (Money/jm_convertUsdToUnits_1 this l_usDollarStr))))))
   this)
 
     
 (defn jinit_1_oJ [this p_units]
-  (let [ l_units (volatile! p_units)]
+  (let [ l_units p_units]
     nil (jinitfields this)
-        (JR/fset this :units (long @l_units)))
+        (JR/fset this :units (long l_units)))
   this)
 
     
@@ -83,8 +83,8 @@
 
     
 (defn jm_add_1_oLorg_allbinary_business_user_commerce_money_Money_ [this p_moreMoney]
-  (let [ l_moreMoney (volatile! p_moreMoney)]
-        (JR/invoke this :jm_add_1 (JR/to-string-of @l_moreMoney))))
+  (let [ l_moreMoney p_moreMoney]
+        (JR/invoke this :jm_add_1 (JR/to-string-of l_moreMoney))))
 (JR/signature 'Money :jm_add_1 "Lorg/allbinary/business/user/commerce/money/Money;" 'jm_add_1_oLorg_allbinary_business_user_commerce_money_Money_)
 
 (declare jm_add_1_oLorg_allbinary_business_user_commerce_money_Money_ jm_add_1_oLjava_lang_String_)
@@ -93,20 +93,20 @@
 
     
 (defn jm_add_1_oLjava_lang_String_ [this p_usDollarStr]
-  (let [ l_usDollarStr (volatile! p_usDollarStr)]
-        (JR/fset this :units (long (JR/unchecked-add (JR/invoke (JR/fget this :units) :jm_longValue_0) (JR/invoke this :jm_convertUsdToUnits_1 @l_usDollarStr))))))
+  (let [ l_usDollarStr p_usDollarStr]
+        (JR/fset this :units (long (JR/unchecked-add (JR/invoke (JR/fget this :units) :jm_longValue_0) (Money/jm_convertUsdToUnits_1 this l_usDollarStr))))))
 (JR/signature 'Money :jm_add_1 "Ljava/lang/String;" 'jm_add_1_oLjava_lang_String_)
 
     
 (defn jm_subtract_1 [this p_usDollarStr]
-  (let [ l_usDollarStr (volatile! p_usDollarStr)]
-        (JR/fset this :units (long (JR/unchecked-subtract (JR/invoke (JR/fget this :units) :jm_longValue_0) (JR/invoke this :jm_convertUsdToUnits_1 @l_usDollarStr))))))
+  (let [ l_usDollarStr p_usDollarStr]
+        (JR/fset this :units (long (JR/unchecked-subtract (JR/invoke (JR/fget this :units) :jm_longValue_0) (Money/jm_convertUsdToUnits_1 this l_usDollarStr))))))
 (JR/signature 'Money :jm_subtract_1 "Ljava/lang/String;" 'jm_subtract_1)
 
     
 (defn jm_multiply_1_oLjava_lang_Float_ [this p_multiplier]
-  (let [ l_multiplier (volatile! p_multiplier)]
-        (JR/fset this :units (long (JR/invoke (double (* (JR/f32 (JR/invoke (JR/fget this :units) :jm_longValue_0)) (JR/invoke @l_multiplier :jm_floatValue_0))) :jm_longValue_0)))))
+  (let [ l_multiplier p_multiplier]
+        (JR/fset this :units (long (JR/invoke (double (* (JR/f32 (JR/invoke (JR/fget this :units) :jm_longValue_0)) (JR/invoke l_multiplier :jm_floatValue_0))) :jm_longValue_0)))))
 (JR/signature 'Money :jm_multiply_1 "Ljava/lang/Float;" 'jm_multiply_1_oLjava_lang_Float_)
 
 (declare jm_multiply_1_oLjava_lang_Float_ jm_multiply_1_oI)
@@ -115,15 +115,15 @@
 
     
 (defn jm_multiply_1_oI [this p_multiplier]
-  (let [ l_multiplier (volatile! p_multiplier)]
-        (JR/fset this :units (long (JR/unchecked-multiply (JR/invoke (JR/fget this :units) :jm_longValue_0) @l_multiplier)))))
+  (let [ l_multiplier p_multiplier]
+        (JR/fset this :units (long (JR/unchecked-multiply (JR/invoke (JR/fget this :units) :jm_longValue_0) l_multiplier)))))
 (JR/signature 'Money :jm_multiply_1 "I" 'jm_multiply_1_oI)
 
     
 (defn jm_convertUnitsTo_1 [this p_currency]
-  (let [ l_currency (volatile! p_currency) l_stringBuffer (volatile! nil) l_dollar (volatile! nil) l_cents (volatile! nil)]
+  (let [ l_currency p_currency l_stringBuffer (volatile! nil) l_dollar (volatile! nil) l_cents (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (if (== (JR/invoke @l_currency :jm_compareTo_1 (JR/fget this :DEFAULT_CURRENCY)) 0)
+        (if (== (JR/invoke l_currency :jm_compareTo_1 (JR/fget this :DEFAULT_CURRENCY)) 0)
             (do
             (vreset! l_dollar (JR/ldiv (JR/invoke (JR/fget this :units) :jm_longValue_0) 100))
             (vreset! l_cents (JR/unchecked-subtract (JR/invoke (JR/fget this :units) :jm_longValue_0) (JR/unchecked-multiply @l_dollar 100)))
@@ -138,19 +138,19 @@
 
     
 (defn jm_convertUsdToUnits_1 [this p_usDollarStr]
-  (let [ l_usDollarStr (volatile! p_usDollarStr) l_localUnit (volatile! nil) l_index (volatile! nil) l_stringUtil (volatile! nil) l_dollarStr (volatile! nil) l_centsStr (volatile! nil)]
+  (let [ l_usDollarStr p_usDollarStr l_localUnit (volatile! nil) l_index (volatile! nil) l_stringUtil (volatile! nil) l_dollarStr (volatile! nil) l_centsStr (volatile! nil)]
         (vreset! l_localUnit 0)
-        (vreset! l_index (JR/invoke @l_usDollarStr :jm_indexOf_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :EXTENSION_SEP)))
+        (vreset! l_index (JR/invoke l_usDollarStr :jm_indexOf_1 (JR/fget (JR/scall 'AbPathData :jm_getInstance_0) :EXTENSION_SEP)))
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (vreset! l_dollarStr (JR/fget @l_stringUtil :EMPTY_STRING))
         (vreset! l_centsStr (JR/fget @l_stringUtil :EMPTY_STRING))
         (if (< @l_index 1)
             (do
-            (vreset! l_dollarStr (JR/new-string @l_usDollarStr))
+            (vreset! l_dollarStr (JR/new-string l_usDollarStr))
             (vreset! l_centsStr "00"))
             (do
-            (vreset! l_dollarStr (JR/new-string (JR/invoke @l_usDollarStr :jm_substring_2 0 @l_index)))
-            (vreset! l_centsStr (JR/new-string (JR/invoke @l_usDollarStr :jm_substring_1 (int (JR/unchecked-add @l_index 1)))))))
+            (vreset! l_dollarStr (JR/new-string (JR/invoke l_usDollarStr :jm_substring_2 0 @l_index)))
+            (vreset! l_centsStr (JR/new-string (JR/invoke l_usDollarStr :jm_substring_1 (int (JR/unchecked-add @l_index 1)))))))
         (vreset! l_localUnit (JR/invoke (long (JR/unchecked-multiply (JR/invoke (long @l_dollarStr) :jm_longValue_0) 100)) :jm_longValue_0))
         (vreset! l_localUnit (JR/unchecked-add @l_localUnit (JR/invoke (long @l_centsStr) :jm_longValue_0)))
         @l_localUnit))
@@ -169,7 +169,7 @@
     
 (defn jm_toString_0 [this]
   (let []
-        (JR/new-string (JR/invoke this :jm_convertUnitsTo_1 (JR/fget this :DEFAULT_CURRENCY)))))
+        (JR/new-string (Money/jm_convertUnitsTo_1 this (JR/fget this :DEFAULT_CURRENCY)))))
 
 
 

@@ -52,16 +52,16 @@
 
     
 (defn jm_getInstance_3 [this p_abeClientInformation p_hashMap p_pageContext]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_className (volatile! nil) l_params (volatile! nil) l_classes (volatile! nil) l_anyType (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_hashMap p_hashMap l_pageContext p_pageContext l_className (volatile! nil) l_params (volatile! nil) l_classes (volatile! nil) l_anyType (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_className (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
+            (vreset! l_className (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DynamicObjectData "NAME")))
             (vreset! l_params (JR/anew "Object" 1 2))
             (vreset! l_classes (JR/anew "Object" 1 2))
-            (JR/aset* @l_classes 0 (JR/class-name @l_hashMap))
-            (JR/aset* @l_classes 1 (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getClass_2 @l_abeClientInformation "javax.servlet.jsp.PageContext"))
-            (JR/aset* @l_params 0 @l_hashMap)
-            (JR/aset* @l_params 1 @l_pageContext)
-            (vreset! l_anyType (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 @l_abeClientInformation @l_className @l_classes @l_params))
+            (JR/aset* @l_classes 0 (JR/class-name l_hashMap))
+            (JR/aset* @l_classes 1 (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getClass_2 l_abeClientInformation "javax.servlet.jsp.PageContext"))
+            (JR/aset* @l_params 0 l_hashMap)
+            (JR/aset* @l_params 1 l_pageContext)
+            (vreset! l_anyType (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 l_abeClientInformation @l_className @l_classes @l_params))
             (JR/jreturn (WorkFlowWrapper/jnew_1 @l_anyType)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'LicensingException) (do (vreset! l_e je)
@@ -80,12 +80,12 @@
 
     
 (defn jm_getInstance_2 [this p_abeClientInformation p_className]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_className (volatile! p_className) l_stringUtil (volatile! nil) l_anyType (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_className p_className l_stringUtil (volatile! nil) l_anyType (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
-            (if (and (some? @l_className) (not (== (JR/invoke @l_className :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0)))
+            (if (and (some? l_className) (not (== (JR/invoke l_className :jm_compareTo_1 (JR/fget @l_stringUtil :EMPTY_STRING)) 0)))
                 (do
-                (vreset! l_anyType (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 @l_abeClientInformation @l_className nil nil))
+                (vreset! l_anyType (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 l_abeClientInformation l_className nil nil))
                 (JR/jreturn (WorkFlowWrapper/jnew_1 @l_anyType)))
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception "No WorkFlow ClassName")))))

@@ -64,11 +64,11 @@
 
     
 (defn jm_create_1_oLjava_io_InputStream_ [p_inputStream]
-  (let [this nil l_inputStream (volatile! p_inputStream) l_factory (volatile! nil) l_builder (volatile! nil) l_document (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_inputStream p_inputStream l_factory (volatile! nil) l_builder (volatile! nil) l_document (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_factory (javax.xml.parsers.DocumentBuilderFactory/newInstance))
             (vreset! l_builder (JR/invoke @l_factory :jm_newDocumentBuilder_0))
-            (vreset! l_document (JR/invoke @l_builder :jm_parse_1 @l_inputStream))
+            (vreset! l_document (JR/invoke @l_builder :jm_parse_1 l_inputStream))
             (JR/jreturn @l_document))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -80,11 +80,11 @@
 
     
 (defn jm_create_1_oLjava_lang_String_ [p_xmlString]
-  (let [this nil l_xmlString (volatile! p_xmlString) l_factory (volatile! nil) l_builder (volatile! nil) l_document (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_xmlString p_xmlString l_factory (volatile! nil) l_builder (volatile! nil) l_document (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_factory (javax.xml.parsers.DocumentBuilderFactory/newInstance))
             (vreset! l_builder (JR/invoke @l_factory :jm_newDocumentBuilder_0))
-            (vreset! l_document (JR/invoke @l_builder :jm_parse_1 (JR/jvm-new java.io.StringBufferInputStream @l_xmlString)))
+            (vreset! l_document (JR/invoke @l_builder :jm_parse_1 (JR/jvm-new java.io.StringBufferInputStream l_xmlString)))
             (JR/jreturn @l_document))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

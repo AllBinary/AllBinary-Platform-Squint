@@ -47,7 +47,7 @@
 
     
 (defn jm_getComponent_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
+  (let [ l_index p_index]
         (JR/scall 'NoHardwareComponent :jm_getInstance_0)))
 (JR/signature 'NoHardware :jm_getComponent_1 "I" 'jm_getComponent_1)
 
@@ -58,13 +58,13 @@
 
     
 (defn jm_compareTo_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         true))
 (JR/signature 'NoHardware :jm_compareTo_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_compareTo_1)
 
     
 (defn jm_difference_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         (JR/fget (JR/scall 'StdUtil :jm_getInstance_0) :NULL_TABLE)))
 (JR/signature 'NoHardware :jm_difference_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_difference_1)
 

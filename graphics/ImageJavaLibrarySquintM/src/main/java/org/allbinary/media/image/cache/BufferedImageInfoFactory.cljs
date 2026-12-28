@@ -45,16 +45,16 @@
 
     
 (defn jm_getInstance_3 [p_width p_height p_type]
-  (let [this nil l_width (volatile! p_width) l_height (volatile! p_height) l_type (volatile! p_type) l_stringbuffer (volatile! nil) l_key (volatile! nil) l_bufferedImageInfo (volatile! nil)]
+  (let [this nil l_width p_width l_height p_height l_type p_type l_stringbuffer (volatile! nil) l_key (volatile! nil) l_bufferedImageInfo (volatile! nil)]
         (vreset! l_stringbuffer (StringMaker/jnew_0))
-        (JR/invoke @l_stringbuffer :jm_appendint_1 @l_width)
-        (JR/invoke @l_stringbuffer :jm_appendint_1 @l_height)
-        (JR/invoke @l_stringbuffer :jm_appendint_1 @l_type)
+        (JR/invoke @l_stringbuffer :jm_appendint_1 l_width)
+        (JR/invoke @l_stringbuffer :jm_appendint_1 l_height)
+        (JR/invoke @l_stringbuffer :jm_appendint_1 l_type)
         (vreset! l_key (JR/to-string-of @l_stringbuffer))
         (vreset! l_bufferedImageInfo (JR/invoke (BufferedImageInfoFactory/jstatic_hashMap) :jm_get_1 @l_key))
         (if (nil? @l_bufferedImageInfo)
             (do
-            (vreset! l_bufferedImageInfo (BufferedImageInfo/jnew_3 @l_width @l_height @l_type))
+            (vreset! l_bufferedImageInfo (BufferedImageInfo/jnew_3 l_width l_height l_type))
             (JR/invoke (BufferedImageInfoFactory/jstatic_hashMap) :jm_put_2 @l_key @l_bufferedImageInfo)))
         @l_bufferedImageInfo))
 

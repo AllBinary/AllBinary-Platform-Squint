@@ -61,8 +61,8 @@
 
     
 (defn jm_isSubmission_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget (JR/fget this :gameKeyFactory) :FIRE))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget (JR/fget this :gameKeyFactory) :FIRE))
             (do
             (JR/jreturn true)))
         false)))
@@ -70,8 +70,8 @@
 
     
 (defn jm_isDelete_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget (JR/fget this :gameKeyFactory) :GAME_D))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget (JR/fget this :gameKeyFactory) :GAME_D))
             (do
             (JR/jreturn true)))
         false)))
@@ -79,14 +79,14 @@
 
     
 (defn jm_isBackSpace_1 [this p_input]
-  (let [ l_input (volatile! p_input)]
+  (let [ l_input p_input]
         false))
 (JR/signature 'J2MEKeyFactory :jm_isBackSpace_1 "Lorg/allbinary/game/input/Input;" 'jm_isBackSpace_1)
 
     
 (defn jm_isUp_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget (JR/fget this :gameKeyFactory) :UP))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget (JR/fget this :gameKeyFactory) :UP))
             (do
             (JR/jreturn true)))
         false)))
@@ -94,8 +94,8 @@
 
     
 (defn jm_isDown_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget (JR/fget this :gameKeyFactory) :DOWN))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget (JR/fget this :gameKeyFactory) :DOWN))
             (do
             (JR/jreturn true)))
         false)))
@@ -103,8 +103,8 @@
 
     
 (defn jm_isLeft_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget (JR/fget this :gameKeyFactory) :LEFT))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget (JR/fget this :gameKeyFactory) :LEFT))
             (do
             (JR/jreturn true)))
         false)))
@@ -112,8 +112,8 @@
 
     
 (defn jm_isRight_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget (JR/fget this :gameKeyFactory) :RIGHT))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget (JR/fget this :gameKeyFactory) :RIGHT))
             (do
             (JR/jreturn true)))
         false)))
@@ -121,8 +121,8 @@
 
     
 (defn jm_isEnter_1 [this p_input]
-  (let [ l_input (volatile! p_input)](JR/method
-        (if (JR/eq @l_input (JR/fget (JR/fget this :gameKeyFactory) :FIRE))
+  (let [ l_input p_input](JR/method
+        (if (JR/eq l_input (JR/fget (JR/fget this :gameKeyFactory) :FIRE))
             (do
             (JR/jreturn true)))
         false)))

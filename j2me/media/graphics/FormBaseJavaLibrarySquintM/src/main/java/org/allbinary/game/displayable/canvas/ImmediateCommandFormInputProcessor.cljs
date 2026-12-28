@@ -34,9 +34,9 @@
 
     
 (defn jinit_4 [this p_gameKeyEventList p_playerInputId p_gameCommandCanvas p_form]
-  (let [ l_gameKeyEventList (volatile! p_gameKeyEventList) l_playerInputId (volatile! p_playerInputId) l_gameCommandCanvas (volatile! p_gameCommandCanvas) l_form (volatile! p_form)]
-        (CommandFormInputProcessor/jinit_4 this @l_gameKeyEventList @l_playerInputId @l_gameCommandCanvas @l_form) (jinitfields this)
-        (JR/fset this :gameCommandCanvas @l_gameCommandCanvas))
+  (let [ l_gameKeyEventList p_gameKeyEventList l_playerInputId p_playerInputId l_gameCommandCanvas p_gameCommandCanvas l_form p_form]
+        (CommandFormInputProcessor/jinit_4 this l_gameKeyEventList l_playerInputId l_gameCommandCanvas l_form) (jinitfields this)
+        (JR/fset this :gameCommandCanvas l_gameCommandCanvas))
   this)
 
 (defn jnew_4 [p_gameKeyEventList p_playerInputId p_gameCommandCanvas p_form ]
@@ -44,51 +44,54 @@
 
     
 (defn jm_onPressGameKeyEvent_1 [this p_gameKeyEvent]
-  (JR/locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent) l_e (volatile! nil)]
-        (try (do
-            (JR/invoke-super 'CommandFormInputProcessor this :jm_onPressGameKeyEvent_1 @l_gameKeyEvent)
-            (if (JR/invoke (JR/fget this :timeHelper) :jm_isTimeTNT_0)
-                (do
-                (JR/invoke this :jm_processInputList_0)
-                (JR/invoke (JR/fget (JR/fget this :gameCommandCanvas) :repaintBehavior) :jm_onChangeRepaint_1 (JR/invoke this :jm_getCanvas_0)))))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :gameInputStrings) :ON_PRESS_GAME_KEY) @l_e)) :else (throw jt))))))))
+  (let [ l_gameKeyEvent p_gameKeyEvent l_e (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (try (do
+                (JR/invoke-super 'CommandFormInputProcessor this :jm_onPressGameKeyEvent_1 l_gameKeyEvent)
+                (if (JR/invoke (JR/fget this :timeHelper) :jm_isTimeTNT_0)
+                    (do
+                    (JR/invoke this :jm_processInputList_0)
+                    (JR/invoke (JR/fget (JR/fget this :gameCommandCanvas) :repaintBehavior) :jm_onChangeRepaint_1 (JR/invoke this :jm_getCanvas_0)))))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :gameInputStrings) :ON_PRESS_GAME_KEY) @l_e)) :else (throw jt))))))))
 (JR/signature 'ImmediateCommandFormInputProcessor :jm_onPressGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onPressGameKeyEvent_1)
 
     
 (defn jm_onDownGameKeyEvent_1 [this p_gameKeyEvent]
-  (JR/locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent) l_e (volatile! nil)]
-        (try (do
-            (JR/invoke-super 'CommandFormInputProcessor this :jm_onDownGameKeyEvent_1 @l_gameKeyEvent)
-            (if (JR/invoke (JR/fget this :timeHelper) :jm_isTimeTNT_0)
-                (do
-                (JR/invoke this :jm_processInputList_0)
-                (JR/invoke (JR/fget (JR/fget this :gameCommandCanvas) :repaintBehavior) :jm_onChangeRepaint_1 (JR/invoke this :jm_getCanvas_0)))))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :gameInputStrings) :ON_DOWN_GAME_KEY) @l_e)) :else (throw jt))))))))
+  (let [ l_gameKeyEvent p_gameKeyEvent l_e (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (try (do
+                (JR/invoke-super 'CommandFormInputProcessor this :jm_onDownGameKeyEvent_1 l_gameKeyEvent)
+                (if (JR/invoke (JR/fget this :timeHelper) :jm_isTimeTNT_0)
+                    (do
+                    (JR/invoke this :jm_processInputList_0)
+                    (JR/invoke (JR/fget (JR/fget this :gameCommandCanvas) :repaintBehavior) :jm_onChangeRepaint_1 (JR/invoke this :jm_getCanvas_0)))))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :gameInputStrings) :ON_DOWN_GAME_KEY) @l_e)) :else (throw jt))))))))
 (JR/signature 'ImmediateCommandFormInputProcessor :jm_onDownGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onDownGameKeyEvent_1)
 
     
 (defn jm_onUpGameKeyEvent_1 [this p_gameKeyEvent]
-  (JR/locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent) l_e (volatile! nil)]
-        (try (do
-            (JR/invoke-super 'CommandFormInputProcessor this :jm_onUpGameKeyEvent_1 @l_gameKeyEvent)
-            (if (JR/invoke (JR/fget this :timeHelper) :jm_isTimeTNT_0)
-                (do
-                (JR/invoke this :jm_processInputList_0)
-                (JR/invoke (JR/fget (JR/fget this :gameCommandCanvas) :repaintBehavior) :jm_onChangeRepaint_1 (JR/invoke this :jm_getCanvas_0)))))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :gameInputStrings) :ON_UP_GAME_KEY) @l_e)) :else (throw jt))))))))
+  (let [ l_gameKeyEvent p_gameKeyEvent l_e (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (try (do
+                (JR/invoke-super 'CommandFormInputProcessor this :jm_onUpGameKeyEvent_1 l_gameKeyEvent)
+                (if (JR/invoke (JR/fget this :timeHelper) :jm_isTimeTNT_0)
+                    (do
+                    (JR/invoke this :jm_processInputList_0)
+                    (JR/invoke (JR/fget (JR/fget this :gameCommandCanvas) :repaintBehavior) :jm_onChangeRepaint_1 (JR/invoke this :jm_getCanvas_0)))))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :gameInputStrings) :ON_UP_GAME_KEY) @l_e)) :else (throw jt))))))))
 (JR/signature 'ImmediateCommandFormInputProcessor :jm_onUpGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_onUpGameKeyEvent_1)
 
     
 (defn jm_onMotionGestureEvent_1 [this p_motionGestureEvent]
-  (let [ l_motionGestureEvent (volatile! p_motionGestureEvent) l_e (volatile! nil)]
+  (let [ l_motionGestureEvent p_motionGestureEvent l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'CommandFormInputProcessor this :jm_onMotionGestureEvent_1 @l_motionGestureEvent)
+            (JR/invoke-super 'CommandFormInputProcessor this :jm_onMotionGestureEvent_1 l_motionGestureEvent)
             (if (JR/invoke (JR/fget this :timeHelper) :jm_isTimeTNT_0)
                 (do
                 (JR/invoke this :jm_processInputList_0)

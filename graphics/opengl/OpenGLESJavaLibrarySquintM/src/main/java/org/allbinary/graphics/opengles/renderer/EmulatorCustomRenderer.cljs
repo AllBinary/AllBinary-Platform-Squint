@@ -44,7 +44,7 @@
 
     
 (defn jm_onSurfaceCreated_2 [this p_gl p_eglConfig]
-  (let [ l_gl (volatile! p_gl) l_eglConfig (volatile! p_eglConfig) l_initEmulatorFactory (volatile! nil) l_WAIT_FOR_EMULATOR (volatile! nil) l_e (volatile! nil)]
+  (let [ l_gl p_gl l_eglConfig p_eglConfig l_initEmulatorFactory (volatile! nil) l_WAIT_FOR_EMULATOR (volatile! nil) l_e (volatile! nil)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :renderStrings) :ON_SURFACE_CREATED))
         (vreset! l_initEmulatorFactory (JR/scall 'InitEmulatorFactory :jm_getInstance_0))
         (if (not (JR/invoke @l_initEmulatorFactory :jm_isInitEmulator_0))

@@ -39,21 +39,21 @@
 
     
 (defn jm_createFactoryBase_5 [p_image p_sequenceArray p_width p_height p_animationBehaviorFactory]
-  (let [this nil l_image (volatile! p_image) l_sequenceArray (volatile! p_sequenceArray) l_width (volatile! p_width) l_height (volatile! p_height) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (BaseImageAnimationFactory/jnew_7 @l_image @l_sequenceArray @l_width @l_height 0 0 @l_animationBehaviorFactory)))
+  (let [this nil l_image p_image l_sequenceArray p_sequenceArray l_width p_width l_height p_height l_animationBehaviorFactory p_animationBehaviorFactory]
+        (BaseImageAnimationFactory/jnew_7 l_image l_sequenceArray l_width l_height 0 0 l_animationBehaviorFactory)))
 
     
 (defn jinit_7 [this p_image p_sequenceArray p_width p_height p_dx p_dy p_animationBehaviorFactory]
-  (let [ l_image (volatile! p_image) l_sequenceArray (volatile! p_sequenceArray) l_width (volatile! p_width) l_height (volatile! p_height) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
+  (let [ l_image p_image l_sequenceArray p_sequenceArray l_width p_width l_height p_height l_dx p_dx l_dy p_dy l_animationBehaviorFactory p_animationBehaviorFactory]
     nil (jinitfields this)
         (JR/fset this :animationFactoryInitializationVisitor (AnimationFactoryInitializationVisitor/jnew_0))
-        (JR/fset this :image @l_image)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :width @l_width)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :height @l_height)
-        (JR/fset this :animationBehaviorFactory @l_animationBehaviorFactory)
-        (JR/fset this :sequenceArray @l_sequenceArray)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx @l_dx)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy @l_dy))
+        (JR/fset this :image l_image)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :width l_width)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :height l_height)
+        (JR/fset this :animationBehaviorFactory l_animationBehaviorFactory)
+        (JR/fset this :sequenceArray l_sequenceArray)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx l_dx)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy l_dy))
   this)
 
 (defn jnew_7 [p_image p_sequenceArray p_width p_height p_dx p_dy p_animationBehaviorFactory ]
@@ -61,8 +61,8 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
-        (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 @l_instanceId)))
+  (let [ l_instanceId p_instanceId]
+        (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 l_instanceId)))
 (JR/signature 'BaseImageAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
@@ -77,8 +77,8 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
-        (JR/fset this :scaleProperties @l_scaleProperties)
+  (let [ l_scaleProperties p_scaleProperties]
+        (JR/fset this :scaleProperties l_scaleProperties)
         (if (JR/fget (JR/fget this :scaleProperties) :shouldScale)
             (do
             (JR/fset (JR/fget this :scaleProperties) :scaleWidth (JR/d2i (* (JR/f32 (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width)) (JR/fget (JR/fget this :scaleProperties) :scaleX))))

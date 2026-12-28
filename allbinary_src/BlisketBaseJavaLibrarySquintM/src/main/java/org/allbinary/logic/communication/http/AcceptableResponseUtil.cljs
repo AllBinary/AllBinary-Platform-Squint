@@ -54,14 +54,14 @@
     
     
 (defn jm_get_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :candidateVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :candidateVector) :jm_get_1 l_index)))
 (JR/signature 'AcceptableResponseUtil :jm_get_1 "I" 'jm_get_1)
 
     
 (defn jm_getTagName_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :tagNameVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :tagNameVector) :jm_get_1 l_index)))
 (JR/signature 'AcceptableResponseUtil :jm_getTagName_1 "I" 'jm_getTagName_1)
 
     

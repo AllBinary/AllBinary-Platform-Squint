@@ -52,15 +52,15 @@
 
     
 (defn jm_init_1 [this p_combatGameCanvas]
-  (let [ l_combatGameCanvas (volatile! p_combatGameCanvas)]
-        (JR/invoke (JR/fget this :EVENT_POOL) :jm_initAllBinaryEventCircularPool_1 (DestroyEventFactory/jnew_1 @l_combatGameCanvas))))
+  (let [ l_combatGameCanvas p_combatGameCanvas]
+        (JR/invoke (JR/fget this :EVENT_POOL) :jm_initAllBinaryEventCircularPool_1 (DestroyEventFactory/jnew_1 l_combatGameCanvas))))
 (JR/signature 'DestroyEventCircularStaticPool :jm_init_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_init_1)
 
     
 (defn jm_getInstanceForLayer_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface) l_destroyedEvent (volatile! nil)]
+  (let [ l_layerInterface p_layerInterface l_destroyedEvent (volatile! nil)]
         (vreset! l_destroyedEvent (JR/invoke (JR/fget this :EVENT_POOL) :jm_getNextInstance_0))
-        (JR/invoke @l_destroyedEvent :jm_setLayerInterfaceForCircularStaticPool_1 @l_layerInterface)
+        (JR/invoke @l_destroyedEvent :jm_setLayerInterfaceForCircularStaticPool_1 l_layerInterface)
         @l_destroyedEvent))
 (JR/signature 'DestroyEventCircularStaticPool :jm_getInstanceForLayer_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_getInstanceForLayer_1)
 

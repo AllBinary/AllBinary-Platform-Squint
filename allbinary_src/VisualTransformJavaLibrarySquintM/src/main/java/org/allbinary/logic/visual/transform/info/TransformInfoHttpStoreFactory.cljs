@@ -50,8 +50,8 @@
 
     
 (defn jm_getInstance_3 [this p_databaseHashMap p_propertiesHashMap p_pageContext]
-  (let [ l_databaseHashMap (volatile! p_databaseHashMap) l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext)]
-        (TransformInfoHttpStore/jnew_3 @l_databaseHashMap @l_propertiesHashMap @l_pageContext)))
+  (let [ l_databaseHashMap p_databaseHashMap l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext]
+        (TransformInfoHttpStore/jnew_3 l_databaseHashMap l_propertiesHashMap l_pageContext)))
 (JR/signature 'TransformInfoHttpStoreFactory :jm_getInstance_3 "Ljava/util/HashMap;Ljava/util/HashMap;Ljavax/servlet/jsp/PageContext;" 'jm_getInstance_3)
 
 

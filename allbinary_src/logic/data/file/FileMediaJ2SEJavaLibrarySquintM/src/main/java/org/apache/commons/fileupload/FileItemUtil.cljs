@@ -39,8 +39,8 @@
 
     
 (defn jm_getString_1_oAB [this p_byteArray]
-  (let [ l_byteArray (volatile! p_byteArray)]
-        (JR/new-string @l_byteArray (JR/fget this :DEFAULT_CHARSET))))
+  (let [ l_byteArray p_byteArray]
+        (JR/new-string l_byteArray (JR/fget this :DEFAULT_CHARSET))))
 (JR/signature 'FileItemUtil :jm_getString_1 "[B" 'jm_getString_1_oAB)
 
 (declare jm_getString_1_oAB jm_getString_1_oLorg_apache_commons_fileupload_FileItemStream_)
@@ -49,28 +49,28 @@
 
     
 (defn jm_getString_1_oLorg_apache_commons_fileupload_FileItemStream_ [this p_fileItem]
-  (let [ l_fileItem (volatile! p_fileItem)]
-        (JR/new-string (JR/invoke this :jm_getBytes_1 @l_fileItem) (JR/fget this :DEFAULT_CHARSET))))
+  (let [ l_fileItem p_fileItem]
+        (JR/new-string (JR/invoke this :jm_getBytes_1 l_fileItem) (JR/fget this :DEFAULT_CHARSET))))
 (JR/signature 'FileItemUtil :jm_getString_1 "Lorg/apache/commons/fileupload/FileItemStream;" 'jm_getString_1_oLorg_apache_commons_fileupload_FileItemStream_)
 
     
 (defn jm_getBytes_1 [this p_fileItem]
-  (let [ l_fileItem (volatile! p_fileItem) l_streamUtil (volatile! nil) l_inputStream (volatile! nil) l_outputStream (volatile! nil) l_stringBuffer (volatile! nil)](JR/method
+  (let [ l_fileItem p_fileItem l_streamUtil (volatile! nil) l_inputStream (volatile! nil) l_outputStream (volatile! nil) l_stringBuffer (volatile! nil)](JR/method
         (vreset! l_streamUtil (JR/scall 'StreamUtil :jm_getInstance_0))
         (vreset! l_inputStream nil)
         (vreset! l_outputStream nil)
         (try (do
-            (vreset! l_inputStream (JR/invoke @l_fileItem :jm_openStream_0))
+            (vreset! l_inputStream (JR/invoke l_fileItem :jm_openStream_0))
             (vreset! l_outputStream (JR/jvm-new java.io.ByteArrayOutputStream))
-            (if (JR/invoke @l_fileItem :jm_isFormField_0)
+            (if (JR/invoke l_fileItem :jm_isFormField_0)
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "FileItemStream FieldName: ") (JR/s (JR/invoke @l_fileItem :jm_getFieldName_0))) this "write()"))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "FileItemStream FieldName: ") (JR/s (JR/invoke l_fileItem :jm_getFieldName_0))) this "write()"))
                 (do
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "Uploaded File FieldName: ")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_fileItem :jm_getFieldName_0))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_fileItem :jm_getFieldName_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 " name = ")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_fileItem :jm_getName_0))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_fileItem :jm_getName_0))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "write()")))
             (vreset! l_outputStream (JR/invoke @l_streamUtil :jm_get_3 @l_inputStream @l_outputStream (JR/anew "BYTE" 1 16384)))
             (JR/jreturn (JR/invoke @l_outputStream :jm_toByteArray_0)))
@@ -81,8 +81,8 @@
 
     
 (defn jm_write_2 [this p_fileItem p_file]
-  (let [ l_fileItem (volatile! p_fileItem) l_file (volatile! p_file)]
-        (JR/invoke @l_fileItem :jm_write_1 (JR/scall 'AbFileNativeUtil :jm_get_1 @l_file))))
+  (let [ l_fileItem p_fileItem l_file p_file]
+        (JR/invoke l_fileItem :jm_write_1 (JR/scall 'AbFileNativeUtil :jm_get_1 l_file))))
 (JR/signature 'FileItemUtil :jm_write_2 "Lorg/apache/commons/fileupload/FileItem;Lorg/allbinary/logic/io/file/AbFile;" 'jm_write_2)
 
 

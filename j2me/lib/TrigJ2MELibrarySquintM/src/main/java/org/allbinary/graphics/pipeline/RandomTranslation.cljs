@@ -38,11 +38,11 @@
 
     
 (defn jm_getInstance_2 [p_vector p_howMuch]
-  (let [this nil l_vector (volatile! p_vector) l_howMuch (volatile! p_howMuch) l_myRandomFactory (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_graphicsPipe (volatile! nil)]
+  (let [this nil l_vector p_vector l_howMuch p_howMuch l_myRandomFactory (volatile! nil) l_x (volatile! nil) l_y (volatile! nil) l_graphicsPipe (volatile! nil)]
         (vreset! l_myRandomFactory (JR/scall 'MyRandomFactory :jm_getInstance_0))
-        (vreset! l_x (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_myRandomFactory :jm_getNextInt_1 @l_howMuch)))))
-        (vreset! l_y (JR/invoke @l_myRandomFactory :jm_getNextInt_1 @l_howMuch))
-        (vreset! l_graphicsPipe (BasicGraphicsPipeline/jnew_1 @l_vector))
+        (vreset! l_x (int (JR/unchecked-negate (JR/c2i (JR/invoke @l_myRandomFactory :jm_getNextInt_1 l_howMuch)))))
+        (vreset! l_y (JR/invoke @l_myRandomFactory :jm_getNextInt_1 l_howMuch))
+        (vreset! l_graphicsPipe (BasicGraphicsPipeline/jnew_1 l_vector))
         (JR/invoke @l_graphicsPipe :jm_createMatrix_0)
         (JR/invoke @l_graphicsPipe :jm_translate_2 @l_x @l_y)
         (JR/invoke @l_graphicsPipe :jm_getMatrix_0)))

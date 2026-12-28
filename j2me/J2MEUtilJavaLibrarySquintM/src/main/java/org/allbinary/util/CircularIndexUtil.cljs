@@ -41,10 +41,10 @@
 
     
 (defn jinit_2 [this p_index p_size]
-  (let [ l_index (volatile! p_index) l_size (volatile! p_size)]
+  (let [ l_index p_index l_size p_size]
     nil (jinitfields this)
-        (JR/invoke this :jm_setSize_1 @l_size)
-        (JR/invoke this :jm_setIndex_1 @l_index))
+        (JR/invoke this :jm_setSize_1 l_size)
+        (JR/invoke this :jm_setIndex_1 l_index))
   this)
 
 (defn jnew_2 [p_index p_size ]
@@ -72,11 +72,11 @@
 
     
 (defn jm_setIndex_1 [this p_index]
-  (let [ l_index (volatile! p_index)](JR/method
-        (if (> @l_index (JR/fget this :lastIndex))
+  (let [ l_index p_index](JR/method
+        (if (> l_index (JR/fget this :lastIndex))
             (do
             (JR/jreturn)))
-        (JR/fset this :index @l_index))))
+        (JR/fset this :index l_index))))
 (JR/signature 'CircularIndexUtil :jm_setIndex_1 "I" 'jm_setIndex_1)
 
     
@@ -86,19 +86,19 @@
 
     
 (defn jm_createInstance_1 [p_max]
-  (let [this nil l_max (volatile! p_max)]
-        (CircularIndexUtil/jnew_2 0 @l_max)))
+  (let [this nil l_max p_max]
+        (CircularIndexUtil/jnew_2 0 l_max)))
 
     
 (defn jm_createInstanceAt_2 [p_index p_max]
-  (let [this nil l_index (volatile! p_index) l_max (volatile! p_max)]
-        (CircularIndexUtil/jnew_2 @l_index @l_max)))
+  (let [this nil l_index p_index l_max p_max]
+        (CircularIndexUtil/jnew_2 l_index l_max)))
 
     
 (defn jm_setSize_1 [this p_size]
-  (let [ l_size (volatile! p_size)]
-        (JR/fset this :size @l_size)
-        (JR/fset this :lastIndex (int (JR/unchecked-subtract @l_size 1)))
+  (let [ l_size p_size]
+        (JR/fset this :size l_size)
+        (JR/fset this :lastIndex (int (JR/unchecked-subtract l_size 1)))
         (JR/fset this :index 0)))
 (JR/signature 'CircularIndexUtil :jm_setSize_1 "I" 'jm_setSize_1)
 

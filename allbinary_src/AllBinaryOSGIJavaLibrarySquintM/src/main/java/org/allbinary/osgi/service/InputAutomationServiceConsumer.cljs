@@ -40,11 +40,11 @@
 
     
 (defn jinit_3 [this p_registryName p_bundleContext p_osgiServiceVisitorInterface]
-  (let [ l_registryName (volatile! p_registryName) l_bundleContext (volatile! p_bundleContext) l_osgiServiceVisitorInterface (volatile! p_osgiServiceVisitorInterface)]
+  (let [ l_registryName p_registryName l_bundleContext p_bundleContext l_osgiServiceVisitorInterface p_osgiServiceVisitorInterface]
     nil (jinitfields this)
-        (JR/invoke this :jm_setRegistryName_1 @l_registryName)
-        (JR/invoke this :jm_setBundleContext_1 @l_bundleContext)
-        (JR/invoke this :jm_setOsgiServiceVisitorInterface_1 @l_osgiServiceVisitorInterface))
+        (JR/invoke this :jm_setRegistryName_1 l_registryName)
+        (JR/invoke this :jm_setBundleContext_1 l_bundleContext)
+        (JR/invoke this :jm_setOsgiServiceVisitorInterface_1 l_osgiServiceVisitorInterface))
   this)
 
 (defn jnew_3 [p_registryName p_bundleContext p_osgiServiceVisitorInterface ]
@@ -54,7 +54,7 @@
 (defn jm_process_0 [this]
   (let [ l_vector (volatile! nil) l_size (volatile! nil) l_osgiServiceInterface (volatile! nil) l_index (volatile! nil)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
-        (vreset! l_vector (JR/invoke (JR/fget this :osgiServiceUtil) :jm_getServicesObjectVector_2 (JR/invoke this :jm_getBundleContext_0) (JR/invoke this :jm_getServiceReferences_0)))
+        (vreset! l_vector (JR/invoke (JR/fget this :osgiServiceUtil) :jm_getServicesObjectVector_2 (JR/invoke this :jm_getBundleContext_0) (InputAutomationServiceConsumer/jm_getServiceReferences_0 this)))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s "Processing ") (JR/s (JR/invoke @l_vector :jm_size_0)))) (JR/s " Services")) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
         (vreset! l_size (JR/invoke @l_vector :jm_size_0))
         (vreset! l_osgiServiceInterface nil)
@@ -77,8 +77,8 @@
 
     
 (defn jm_setBundleContext_1 [this p_aBundleContext]
-  (let [ l_aBundleContext (volatile! p_aBundleContext)]
-        (JR/fset this :bundleContext @l_aBundleContext)))
+  (let [ l_aBundleContext p_aBundleContext]
+        (JR/fset this :bundleContext l_aBundleContext)))
 (JR/signature 'InputAutomationServiceConsumer :jm_setBundleContext_1 "Lorg/osgi/framework/BundleContext;" 'jm_setBundleContext_1)
 
     
@@ -88,8 +88,8 @@
 
     
 (defn jm_setRegistryName_1 [this p_registryName]
-  (let [ l_registryName (volatile! p_registryName)]
-        (JR/fset this :registryName @l_registryName)))
+  (let [ l_registryName p_registryName]
+        (JR/fset this :registryName l_registryName)))
 (JR/signature 'InputAutomationServiceConsumer :jm_setRegistryName_1 "Ljava/lang/String;" 'jm_setRegistryName_1)
 
     
@@ -99,8 +99,8 @@
 
     
 (defn jm_setOsgiServiceVisitorInterface_1 [this p_osgiServiceVisitorInterface]
-  (let [ l_osgiServiceVisitorInterface (volatile! p_osgiServiceVisitorInterface)]
-        (JR/fset this :osgiServiceVisitorInterface @l_osgiServiceVisitorInterface)))
+  (let [ l_osgiServiceVisitorInterface p_osgiServiceVisitorInterface]
+        (JR/fset this :osgiServiceVisitorInterface l_osgiServiceVisitorInterface)))
 (JR/signature 'InputAutomationServiceConsumer :jm_setOsgiServiceVisitorInterface_1 "Lorg/allbinary/osgi/OSGIServiceVisitorInterface;" 'jm_setOsgiServiceVisitorInterface_1)
 
 

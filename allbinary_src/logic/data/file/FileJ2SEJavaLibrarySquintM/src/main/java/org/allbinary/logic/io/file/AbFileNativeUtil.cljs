@@ -38,8 +38,8 @@
 
     
 (defn jm_get_1 [p_file]
-  (let [this nil l_file (volatile! p_file)]
-        (JR/invoke @l_file :jm_getFile_0)))
+  (let [this nil l_file p_file]
+        (JR/invoke l_file :jm_getFile_0)))
 
 
 

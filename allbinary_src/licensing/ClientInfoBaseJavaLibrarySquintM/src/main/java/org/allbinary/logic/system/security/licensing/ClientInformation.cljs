@@ -46,12 +46,12 @@
 
     
 (defn jinit_4 [this p_name p_version p_specialName p_shortName]
-  (let [ l_name (volatile! p_name) l_version (volatile! p_version) l_specialName (volatile! p_specialName) l_shortName (volatile! p_shortName)]
+  (let [ l_name p_name l_version p_version l_specialName p_specialName l_shortName p_shortName]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :version @l_version)
-        (JR/fset this :specialName @l_specialName)
-        (JR/fset this :shortName (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_shortName) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :UNDERSCORE)) :jm_append_1 @l_version)))
+        (JR/fset this :name l_name)
+        (JR/fset this :version l_version)
+        (JR/fset this :specialName l_specialName)
+        (JR/fset this :shortName (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 l_shortName) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :UNDERSCORE)) :jm_append_1 l_version)))
         (JR/invoke this :jm_init_0))
   this)
 
@@ -95,8 +95,8 @@
 
     
 (defn jm_getLicenseServer_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/aget* (JR/fget (JR/fget this :licenseServers) :objectArray) @l_index)))
+  (let [ l_index p_index]
+        (JR/aget* (JR/fget (JR/fget this :licenseServers) :objectArray) l_index)))
 (JR/signature 'ClientInformation :jm_getLicenseServer_1 "I" 'jm_getLicenseServer_1)
 
     
@@ -125,8 +125,8 @@
 
     
 (defn jm_isSameId_1 [this p_alicenseId]
-  (let [ l_alicenseId (volatile! p_alicenseId)]
-        (if (== (JR/invoke (JR/fget this :tsUtil) :jm_compareTo_2 (JR/invoke this :jm_getLicenseId_0) @l_alicenseId) 0)
+  (let [ l_alicenseId p_alicenseId]
+        (if (== (JR/invoke (JR/fget this :tsUtil) :jm_compareTo_2 (JR/invoke this :jm_getLicenseId_0) l_alicenseId) 0)
             (do
             true)
             (do
@@ -135,15 +135,15 @@
 
     
 (defn jm_isLargerOrDifferentServerList_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_size (volatile! nil) l_currentSize (volatile! nil) l_newServerName (volatile! nil) l_nextOldServerName (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)](JR/method
-        (vreset! l_size (int (JR/unchecked-subtract (JR/invoke @l_list :jm_size_0) 1)))
+  (let [ l_list p_list l_size (volatile! nil) l_currentSize (volatile! nil) l_newServerName (volatile! nil) l_nextOldServerName (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)](JR/method
+        (vreset! l_size (int (JR/unchecked-subtract (JR/invoke l_list :jm_size_0) 1)))
         (vreset! l_currentSize (int (JR/unchecked-subtract (JR/invoke (JR/fget this :licenseServers) :jm_size_0) 1)))
         (if (> @l_size @l_currentSize)
             (do
             (JR/jreturn true)))
         (do (vreset! l_index @l_size)
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
-            (vreset! l_newServerName (JR/aget* (JR/fget @l_list :objectArray) @l_index))
+            (vreset! l_newServerName (JR/aget* (JR/fget l_list :objectArray) @l_index))
             (do (vreset! l_index2 @l_currentSize)
                 (JR/jfor false false (>= @l_index2 0) (do (JR/vinc l_index2 -1 :int false))
                 (vreset! l_nextOldServerName (JR/aget* (JR/fget (JR/fget this :licenseServers) :objectArray) @l_index))
@@ -155,8 +155,8 @@
 
     
 (defn jm_setHardSale_1 [this p_hardSale]
-  (let [ l_hardSale (volatile! p_hardSale)]
-        (JR/fset this :hardSale @l_hardSale)))
+  (let [ l_hardSale p_hardSale]
+        (JR/fset this :hardSale l_hardSale)))
 (JR/signature 'ClientInformation :jm_setHardSale_1 "Z" 'jm_setHardSale_1)
 
     
@@ -166,20 +166,20 @@
 
     
 (defn jm_setOperatingSystemInterface_1 [this p_operatingSystemInterface]
-  (let [ l_operatingSystemInterface (volatile! p_operatingSystemInterface)]
-        (JR/fset this :operatingSystemInterface @l_operatingSystemInterface)))
+  (let [ l_operatingSystemInterface p_operatingSystemInterface]
+        (JR/fset this :operatingSystemInterface l_operatingSystemInterface)))
 (JR/signature 'ClientInformation :jm_setOperatingSystemInterface_1 "Lorg/allbinary/logic/system/os/GenericOperatingSystem;" 'jm_setOperatingSystemInterface_1)
 
     
 (defn jm_setLicenseId_1 [this p_licenseId]
-  (let [ l_licenseId (volatile! p_licenseId)]
-        (JR/fset this :licenseId @l_licenseId)))
+  (let [ l_licenseId p_licenseId]
+        (JR/fset this :licenseId l_licenseId)))
 (JR/signature 'ClientInformation :jm_setLicenseId_1 "Ljava/lang/String;" 'jm_setLicenseId_1)
 
     
 (defn jm_setLicenseServers_1 [this p_licenseServers]
-  (let [ l_licenseServers (volatile! p_licenseServers)]
-        (JR/fset this :licenseServers @l_licenseServers)))
+  (let [ l_licenseServers p_licenseServers]
+        (JR/fset this :licenseServers l_licenseServers)))
 (JR/signature 'ClientInformation :jm_setLicenseServers_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setLicenseServers_1)
 
     

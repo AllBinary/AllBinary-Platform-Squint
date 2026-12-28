@@ -53,16 +53,16 @@
 
     
 (defn jm_getProduct_3 [this p_abeClientInformation p_searchRequest p_product]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_searchRequest (volatile! p_searchRequest) l_product (volatile! p_product) l_inventoryEntityInterface (volatile! nil) l_itemInterface (volatile! nil) l_viewDocumentInterface (volatile! nil) l_success (volatile! nil) l_outputStr (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_searchRequest p_searchRequest l_product p_product l_inventoryEntityInterface (volatile! nil) l_itemInterface (volatile! nil) l_viewDocumentInterface (volatile! nil) l_success (volatile! nil) l_outputStr (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_inventoryEntityInterface (JR/invoke (JR/scall 'InventoryEntityFactory :jm_getInstance_0) :jm_getInventoryEntityInstance_0))
-            (vreset! l_itemInterface (JR/invoke @l_inventoryEntityInterface :jm_getItem_1 @l_product))
+            (vreset! l_itemInterface (JR/invoke @l_inventoryEntityInterface :jm_getItem_1 l_product))
             (if (some? @l_itemInterface)
                 (do
-                (vreset! l_viewDocumentInterface (JR/scall 'TransformStoreDocumentFactory :jm_getInstance_1 @l_searchRequest))
+                (vreset! l_viewDocumentInterface (JR/scall 'TransformStoreDocumentFactory :jm_getInstance_1 l_searchRequest))
                 (JR/invoke (JR/invoke @l_viewDocumentInterface :jm_getBaseNode_0) :jm_appendChild_1 (JR/invoke (BasicItemView/jnew_2 @l_itemInterface (BasicArrayListD/jnew_0)) :jm_toXmlNode_1 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0)))
                 (vreset! l_success (JR/scall 'XmlDocumentHelper :jm_toString_1 (JR/invoke @l_viewDocumentInterface :jm_getDoc_0)))
-                (vreset! l_outputStr (JR/invoke (StoreTransformer/jnew_2 @l_abeClientInformation (TransformInfoHttpSearch/jnew_1 @l_searchRequest)) :jm_translate_1 @l_success))
+                (vreset! l_outputStr (JR/invoke (StoreTransformer/jnew_2 l_abeClientInformation (TransformInfoHttpSearch/jnew_1 l_searchRequest)) :jm_translate_1 @l_success))
                 (JR/jreturn @l_outputStr))
                 (do
                 (JR/jreturn (JR/fget this :ITEM_NOT_FOUND)))))

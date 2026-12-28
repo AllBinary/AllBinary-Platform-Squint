@@ -48,7 +48,7 @@
 
     
 (defn jm_getCustomType_3 [this p_column p_row p_currentType]
-  (let [ l_column (volatile! p_column) l_row (volatile! p_row) l_currentType (volatile! p_currentType)]
+  (let [ l_column p_column l_row p_row l_currentType p_currentType]
         (int (JR/unchecked-negate (JR/c2i 1)))))
 (JR/signature 'CustomMapGeneratorBase :jm_getCustomType_3 "III" 'jm_getCustomType_3)
 

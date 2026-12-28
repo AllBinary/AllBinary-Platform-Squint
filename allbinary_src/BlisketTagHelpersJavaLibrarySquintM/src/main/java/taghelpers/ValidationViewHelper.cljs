@@ -34,8 +34,8 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
-        (ViewHelper/jinit_2 this @l_hashMap @l_pageContext) (jinitfields this)
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
+        (ViewHelper/jinit_2 this l_hashMap l_pageContext) (jinitfields this)
         (JR/fset this :viewInterface (JR/invoke this :jm_getViewObject_0))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPER))
             (do
@@ -86,9 +86,9 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (JR/invoke (JR/fget this :viewInterface) :jm_toValidationInfoNode_1 @l_document)))
+            (JR/jreturn (JR/invoke (JR/fget this :viewInterface) :jm_toValidationInfoNode_1 l_document)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLTAGSERROR))

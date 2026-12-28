@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_ownershipPaintableInterface p_menuPaintableInterface]
-  (let [ l_ownershipPaintableInterface (volatile! p_ownershipPaintableInterface) l_menuPaintableInterface (volatile! p_menuPaintableInterface)]
+  (let [ l_ownershipPaintableInterface p_ownershipPaintableInterface l_menuPaintableInterface p_menuPaintableInterface]
     (Paintable/jinit_0 this) (jinitfields this)
-        (JR/fset this :ownershipPaintableInterface @l_ownershipPaintableInterface)
-        (JR/fset this :menuPaintableInterface @l_menuPaintableInterface))
+        (JR/fset this :ownershipPaintableInterface l_ownershipPaintableInterface)
+        (JR/fset this :menuPaintableInterface l_menuPaintableInterface))
   this)
 
 (defn jnew_2 [p_ownershipPaintableInterface p_menuPaintableInterface ]
@@ -44,9 +44,9 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :menuPaintableInterface) :jm_paint_1 @l_graphics)
-        (JR/invoke (JR/fget this :ownershipPaintableInterface) :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :menuPaintableInterface) :jm_paint_1 l_graphics)
+        (JR/invoke (JR/fget this :ownershipPaintableInterface) :jm_paint_1 l_graphics)))
 (JR/signature 'MainGameDemoStatePaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     

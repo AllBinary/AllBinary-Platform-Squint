@@ -38,11 +38,11 @@
 
     
 (defn jinit_3 [this p_name p_fieldName p_byteArray]
-  (let [ l_name (volatile! p_name) l_fieldName (volatile! p_fieldName) l_byteArray (volatile! p_byteArray)]
+  (let [ l_name p_name l_fieldName p_fieldName l_byteArray p_byteArray]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :fieldName @l_fieldName)
-        (JR/fset this :byteArray @l_byteArray))
+        (JR/fset this :name l_name)
+        (JR/fset this :fieldName l_fieldName)
+        (JR/fset this :byteArray l_byteArray))
   this)
 
 (defn jnew_3 [p_name p_fieldName p_byteArray ]
@@ -80,8 +80,8 @@
 
     
 (defn jm_getString_1 [this p_encoding]
-  (let [ l_encoding (volatile! p_encoding)]
-        (JR/new-string (JR/fget this :byteArray) @l_encoding)))
+  (let [ l_encoding p_encoding]
+        (JR/new-string (JR/fget this :byteArray) l_encoding)))
 (JR/signature 'AbFileItem :jm_getString_1 "Ljava/lang/String;" 'jm_getString_1)
 
     
@@ -98,7 +98,7 @@
 
     
 (defn jm_write_1_oLjava_io_File_ [this p_file]
-  (let [ l_file (volatile! p_file)]
+  (let [ l_file p_file]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'AbFileItem :jm_write_1 "Ljava/io/File;" 'jm_write_1_oLjava_io_File_)
 
@@ -108,7 +108,7 @@
 
     
 (defn jm_write_1_oLorg_allbinary_logic_io_file_AbFile_ [this p_file]
-  (let [ l_file (volatile! p_file)]
+  (let [ l_file p_file]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'AbFileItem :jm_write_1 "Lorg/allbinary/logic/io/file/AbFile;" 'jm_write_1_oLorg_allbinary_logic_io_file_AbFile_)
 
@@ -124,8 +124,8 @@
 
     
 (defn jm_setFieldName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :fieldName @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :fieldName l_name)))
 (JR/signature 'AbFileItem :jm_setFieldName_1 "Ljava/lang/String;" 'jm_setFieldName_1)
 
     
@@ -139,7 +139,7 @@
 
     
 (defn jm_setFormField_1 [this p_state]
-  (let [ l_state (volatile! p_state)]
+  (let [ l_state p_state]
         nil))
 (JR/signature 'AbFileItem :jm_setFormField_1 "Z" 'jm_setFormField_1)
 
@@ -155,7 +155,7 @@
 
     
 (defn jm_setHeaders_1 [this p_fih]
-  (let [ l_fih (volatile! p_fih)]
+  (let [ l_fih p_fih]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'AbFileItem :jm_setHeaders_1 "Lorg/apache/commons/fileupload/FileItemHeaders;" 'jm_setHeaders_1)
 

@@ -43,9 +43,9 @@
 
     
 (defn jm_getInstance_2_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_ [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_e (volatile! nil)](JR/method
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (AuthenticationRequestHelper/jnew_2 @l_hashMap @l_pageContext)))
+            (JR/jreturn (AuthenticationRequestHelper/jnew_2 l_hashMap l_pageContext)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))
@@ -60,9 +60,9 @@
 
     
 (defn jm_getInstance_2_oLjava_util_HashMap_Ljavax_servlet_http_HttpServletRequest_ [this p_hashMap p_httpServletRequest]
-  (let [ l_hashMap (volatile! p_hashMap) l_httpServletRequest (volatile! p_httpServletRequest) l_e (volatile! nil)](JR/method
+  (let [ l_hashMap p_hashMap l_httpServletRequest p_httpServletRequest l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (AuthenticationRequestHelper/jnew_2 @l_hashMap @l_httpServletRequest)))
+            (JR/jreturn (AuthenticationRequestHelper/jnew_2 l_hashMap l_httpServletRequest)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))

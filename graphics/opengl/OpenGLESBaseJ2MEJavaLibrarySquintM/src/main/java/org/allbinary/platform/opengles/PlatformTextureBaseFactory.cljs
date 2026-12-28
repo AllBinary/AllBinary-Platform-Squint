@@ -44,7 +44,7 @@
 
     
 (defn jm_load_6 [this p_gl p_target p_level p_image p_border p_flip]
-  (let [ l_gl (volatile! p_gl) l_target (volatile! p_target) l_level (volatile! p_level) l_image (volatile! p_image) l_border (volatile! p_border) l_flip (volatile! p_flip)]
+  (let [ l_gl p_gl l_target p_target l_level p_level l_image p_image l_border p_border l_flip p_flip]
         nil))
 (JR/signature 'PlatformTextureBaseFactory :jm_load_6 "Ljavax/microedition/khronos/opengles/GL10;IILjavax/microedition/lcdui/Image;IZ" 'jm_load_6)
 

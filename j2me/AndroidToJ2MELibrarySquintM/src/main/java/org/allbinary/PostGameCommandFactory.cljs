@@ -47,13 +47,13 @@
 
     
 (defn jm_addCommands_1 [this p_canvas]
-  (let [ l_canvas (volatile! p_canvas) l_operatingSystemInterface (volatile! nil) l_gameCommandsFactory (volatile! nil)]
+  (let [ l_canvas p_canvas l_operatingSystemInterface (volatile! nil) l_gameCommandsFactory (volatile! nil)]
         (vreset! l_operatingSystemInterface (JR/invoke (JR/scall 'OperatingSystemFactory :jm_getInstance_0) :jm_getOperatingSystemInstance_0))
         (vreset! l_gameCommandsFactory (JR/scall 'GameCommandsFactory :jm_getInstance_0))
         (if (not (JR/invoke @l_operatingSystemInterface :jm_isOverScan_0))
             (do
-            (JR/invoke @l_canvas :jm_addCommand_1 (JR/fget @l_gameCommandsFactory :TOGGLE_KEYBOARD))))
-        (JR/invoke (JR/scall 'MultiPlayerGameFeatureFactory :jm_getInstance_0) :jm_addCommands_1 @l_canvas)))
+            (JR/invoke l_canvas :jm_addCommand_1 (JR/fget @l_gameCommandsFactory :TOGGLE_KEYBOARD))))
+        (JR/invoke (JR/scall 'MultiPlayerGameFeatureFactory :jm_getInstance_0) :jm_addCommands_1 l_canvas)))
 (JR/signature 'PostGameCommandFactory :jm_addCommands_1 "Lorg/allbinary/graphics/displayable/MyCanvas;" 'jm_addCommands_1)
 
 

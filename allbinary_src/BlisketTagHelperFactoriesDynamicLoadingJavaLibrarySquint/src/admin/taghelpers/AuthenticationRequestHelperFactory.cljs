@@ -49,8 +49,8 @@
 
     
 (defn jm_getInstance_2_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_ [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
-        (JR/scall 'HelperFactory :jm_getInstance_4 (AuthenticationRequestHelperFactory/jstatic_FACTORYNAME) (AuthenticationRequestHelperFactory/jstatic_CLASSNAME) @l_hashMap @l_pageContext)))
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
+        (JR/scall 'HelperFactory :jm_getInstance_4 (AuthenticationRequestHelperFactory/jstatic_FACTORYNAME) (AuthenticationRequestHelperFactory/jstatic_CLASSNAME) l_hashMap l_pageContext)))
 (JR/signature 'AuthenticationRequestHelperFactory :jm_getInstance_2 "Ljava/util/HashMap;Ljavax/servlet/jsp/PageContext;" 'jm_getInstance_2_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_)
 
 (declare jm_getInstance_2_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_ jm_getInstance_2_oLjava_util_HashMap_Ljavax_servlet_http_HttpServletRequest_)
@@ -59,8 +59,8 @@
 
     
 (defn jm_getInstance_2_oLjava_util_HashMap_Ljavax_servlet_http_HttpServletRequest_ [this p_hashMap p_httpServletRequest]
-  (let [ l_hashMap (volatile! p_hashMap) l_httpServletRequest (volatile! p_httpServletRequest)]
-        (JR/scall 'HelperFactory :jm_getInstance_4 (AuthenticationRequestHelperFactory/jstatic_FACTORYNAME) (AuthenticationRequestHelperFactory/jstatic_CLASSNAME) @l_hashMap @l_httpServletRequest)))
+  (let [ l_hashMap p_hashMap l_httpServletRequest p_httpServletRequest]
+        (JR/scall 'HelperFactory :jm_getInstance_4 (AuthenticationRequestHelperFactory/jstatic_FACTORYNAME) (AuthenticationRequestHelperFactory/jstatic_CLASSNAME) l_hashMap l_httpServletRequest)))
 (JR/signature 'AuthenticationRequestHelperFactory :jm_getInstance_2 "Ljava/util/HashMap;Ljavax/servlet/http/HttpServletRequest;" 'jm_getInstance_2_oLjava_util_HashMap_Ljavax_servlet_http_HttpServletRequest_)
 
 

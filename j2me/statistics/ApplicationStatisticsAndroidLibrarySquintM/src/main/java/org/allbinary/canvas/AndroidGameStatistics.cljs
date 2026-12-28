@@ -53,9 +53,9 @@
 
     
 (defn jm_initView_1 [this p_view]
-  (let [ l_view (volatile! p_view)]
+  (let [ l_view p_view]
         (JR/invoke-super 'BaseGameStatistics this :jm_init_0)
-        (JR/fset this :view (ViewWrapper/jnew_1 @l_view))
+        (JR/fset this :view (ViewWrapper/jnew_1 l_view))
         (JR/fset this :totalOnDraws 0)))
 (JR/signature 'AndroidGameStatistics :jm_initView_1 "Landroid/view/View;" 'jm_initView_1)
 

@@ -48,22 +48,22 @@
 
     
 (defn jinit_11 [this p_captionImage p_spriteMovieImage p_soundInterface p_frameWidth p_frameHeight p_captionDx p_captionDy p_dx p_dy p_time p_animationBehaviorFactory]
-  (let [ l_captionImage (volatile! p_captionImage) l_spriteMovieImage (volatile! p_spriteMovieImage) l_soundInterface (volatile! p_soundInterface) l_frameWidth (volatile! p_frameWidth) l_frameHeight (volatile! p_frameHeight) l_captionDx (volatile! p_captionDx) l_captionDy (volatile! p_captionDy) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_time (volatile! p_time) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
+  (let [ l_captionImage p_captionImage l_spriteMovieImage p_spriteMovieImage l_soundInterface p_soundInterface l_frameWidth p_frameWidth l_frameHeight p_frameHeight l_captionDx p_captionDx l_captionDy p_captionDy l_dx p_dx l_dy p_dy l_time p_time l_animationBehaviorFactory p_animationBehaviorFactory]
     nil (jinitfields this)
-        (if (JR/eq @l_animationBehaviorFactory (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0))
+        (if (JR/eq l_animationBehaviorFactory (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0))
             (do
             (JR/scall 'ForcedLogUtil :jm_log_2 "Using default AnimationBehaviorFactory with IndexedAnimationFactory" this)))
-        (JR/fset this :captionImage @l_captionImage)
-        (JR/fset this :spriteMovieImage @l_spriteMovieImage)
-        (JR/fset this :frameWidth @l_frameWidth)
-        (JR/fset this :frameHeight @l_frameHeight)
-        (JR/fset this :captionDx @l_captionDx)
-        (JR/fset this :captionDy @l_captionDy)
-        (JR/fset this :dx @l_dx)
-        (JR/fset this :dy @l_dy)
-        (JR/fset this :time @l_time)
-        (JR/fset this :soundInterface @l_soundInterface)
-        (JR/fset this :animationBehaviorFactory @l_animationBehaviorFactory))
+        (JR/fset this :captionImage l_captionImage)
+        (JR/fset this :spriteMovieImage l_spriteMovieImage)
+        (JR/fset this :frameWidth l_frameWidth)
+        (JR/fset this :frameHeight l_frameHeight)
+        (JR/fset this :captionDx l_captionDx)
+        (JR/fset this :captionDy l_captionDy)
+        (JR/fset this :dx l_dx)
+        (JR/fset this :dy l_dy)
+        (JR/fset this :time l_time)
+        (JR/fset this :soundInterface l_soundInterface)
+        (JR/fset this :animationBehaviorFactory l_animationBehaviorFactory))
   this)
 
 (defn jnew_11 [p_captionImage p_spriteMovieImage p_soundInterface p_frameWidth p_frameHeight p_captionDx p_captionDy p_dx p_dy p_time p_animationBehaviorFactory ]
@@ -71,7 +71,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_scaledImage (volatile! nil) l_animationInterface (volatile! nil) l_sprite (volatile! nil) l_movieIndexedAnimationInterface (volatile! nil) l_player (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_scaledImage (volatile! nil) l_animationInterface (volatile! nil) l_sprite (volatile! nil) l_movieIndexedAnimationInterface (volatile! nil) l_player (volatile! nil)]
         (vreset! l_scaledImage (JR/invoke (JR/fget this :animationFactoryImageScaleUtil) :jm_createImage_5 (JR/fget this :captionImage) (JR/invoke (JR/fget this :captionImage) :jm_getWidth_0) (JR/invoke (JR/fget this :captionImage) :jm_getHeight_0) (JR/fget (JR/fget this :scaleProperties) :scaleWidth) (JR/fget (JR/fget this :scaleProperties) :scaleHeight)))
         (vreset! l_animationInterface (ImageAnimation/jnew_2 @l_scaledImage (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0)))
         (vreset! l_sprite (JR/invoke (JR/fget this :animationFactorySpriteScaleUtil) :jm_createImage_5 (JR/fget this :spriteMovieImage) (JR/fget this :frameWidth) (JR/fget this :frameHeight) (JR/fget (JR/fget this :scaleProperties) :scaleWidth) (JR/fget (JR/fget this :scaleProperties) :scaleHeight)))
@@ -85,8 +85,8 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
-        (JR/fset this :scaleProperties @l_scaleProperties)))
+  (let [ l_scaleProperties p_scaleProperties]
+        (JR/fset this :scaleProperties l_scaleProperties)))
 (JR/signature 'ImageCaptionIndexedAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 
 

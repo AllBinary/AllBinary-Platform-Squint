@@ -34,9 +34,9 @@
 
     
 (defn jinit_5 [this p_image p_basicColorArray p_width p_height p_animationBehaviorFactory]
-  (let [ l_image (volatile! p_image) l_basicColorArray (volatile! p_basicColorArray) l_width (volatile! p_width) l_height (volatile! p_height) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (BaseImageAnimationFactory/jinit_7 this @l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) @l_width @l_height 0 0 @l_animationBehaviorFactory) (jinitfields this)
-        (JR/fset this :basicColorArray @l_basicColorArray))
+  (let [ l_image p_image l_basicColorArray p_basicColorArray l_width p_width l_height p_height l_animationBehaviorFactory p_animationBehaviorFactory]
+        (BaseImageAnimationFactory/jinit_7 this l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) l_width l_height 0 0 l_animationBehaviorFactory) (jinitfields this)
+        (JR/fset this :basicColorArray l_basicColorArray))
   this)
 
 (defn jnew_5 [p_image p_basicColorArray p_width p_height p_animationBehaviorFactory ]
@@ -44,14 +44,14 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_sprite (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_sprite (volatile! nil)]
         (vreset! l_sprite (JR/invoke (JR/fget this :animationFactorySpriteScaleUtil) :jm_createImage_5 (JR/invoke this :jm_getImage_0) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :height) (JR/fget (JR/fget this :scaleProperties) :scaleWidth) (JR/fget (JR/fget this :scaleProperties) :scaleHeight)))
         (SpriteIndexedAnimation/jnew_4 @l_sprite (JR/invoke this :jm_getImage_0) (JR/fget this :basicColorArray) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
 (JR/signature 'ColorCompositeSpriteIndexedAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface)]
+  (let [ l_animationInterface p_animationInterface]
         (JR/invoke this :jm_getInstance_1 0)))
 (JR/signature 'ColorCompositeSpriteIndexedAnimationFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 

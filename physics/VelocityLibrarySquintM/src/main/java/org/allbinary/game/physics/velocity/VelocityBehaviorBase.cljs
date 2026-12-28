@@ -38,19 +38,19 @@
 
     
 (defn jm_reduce_3 [this p_velocityProperties p_nominator p_denominator]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_nominator (volatile! p_nominator) l_denominator (volatile! p_denominator)]
+  (let [ l_velocityProperties p_velocityProperties l_nominator p_nominator l_denominator p_denominator]
         nil))
 (JR/signature 'VelocityBehaviorBase :jm_reduce_3 "Lorg/allbinary/game/physics/velocity/BasicVelocityProperties;II" 'jm_reduce_3)
 
     
 (defn jm_reduceX_3 [this p_velocityProperties p_nominator p_denominator]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_nominator (volatile! p_nominator) l_denominator (volatile! p_denominator)]
+  (let [ l_velocityProperties p_velocityProperties l_nominator p_nominator l_denominator p_denominator]
         nil))
 (JR/signature 'VelocityBehaviorBase :jm_reduceX_3 "Lorg/allbinary/game/physics/velocity/BasicVelocityProperties;II" 'jm_reduceX_3)
 
     
 (defn jm_reduceY_3 [this p_velocityProperties p_nominator p_denominator]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_nominator (volatile! p_nominator) l_denominator (volatile! p_denominator)]
+  (let [ l_velocityProperties p_velocityProperties l_nominator p_nominator l_denominator p_denominator]
         nil))
 (JR/signature 'VelocityBehaviorBase :jm_reduceY_3 "Lorg/allbinary/game/physics/velocity/BasicVelocityProperties;II" 'jm_reduceY_3)
 

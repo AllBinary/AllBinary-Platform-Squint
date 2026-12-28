@@ -57,20 +57,20 @@
 
     
 (defn jm_process_1 [this p_motionEvent]
-  (let [ l_motionEvent (volatile! p_motionEvent) l_x (volatile! nil) l_y (volatile! nil) l_action (volatile! nil) l_e (volatile! nil)]
+  (let [ l_motionEvent p_motionEvent l_x (volatile! nil) l_y (volatile! nil) l_action (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_x (JR/i32 (JR/invoke @l_motionEvent :jm_getX_0)))
-            (vreset! l_y (JR/i32 (JR/invoke @l_motionEvent :jm_getY_0)))
-            (vreset! l_action (JR/invoke @l_motionEvent :jm_getAction_0))
+            (vreset! l_x (JR/i32 (JR/invoke l_motionEvent :jm_getX_0)))
+            (vreset! l_y (JR/i32 (JR/invoke l_motionEvent :jm_getY_0)))
+            (vreset! l_action (JR/invoke l_motionEvent :jm_getAction_0))
             (if (JR/eq @l_action (JR/sget 'MotionEvent "ACTION_DOWN"))
                 (do
-                (JR/invoke (JR/fget this :motionRecognizer) :jm_processStartMotionEvent_4 @l_x @l_y (JR/invoke @l_motionEvent :jm_getDeviceId_0) 0))
+                (JR/invoke (JR/fget this :motionRecognizer) :jm_processStartMotionEvent_4 @l_x @l_y (JR/invoke l_motionEvent :jm_getDeviceId_0) 0))
                 (if (or (JR/eq @l_action (JR/sget 'MotionEvent "ACTION_UP")) (JR/eq @l_action (JR/sget 'MotionEvent "ACTION_CANCEL")))
                 (do
-                (JR/invoke (JR/fget this :motionRecognizer) :jm_processEndMotionEvent_4 @l_x @l_y (JR/invoke @l_motionEvent :jm_getDeviceId_0) 0))
+                (JR/invoke (JR/fget this :motionRecognizer) :jm_processEndMotionEvent_4 @l_x @l_y (JR/invoke l_motionEvent :jm_getDeviceId_0) 0))
                 (if (JR/eq @l_action (JR/sget 'MotionEvent "ACTION_MOVE"))
                 (do
-                (JR/invoke (JR/fget this :motionRecognizer) :jm_processDraggedMotionEvent_4 @l_x @l_y (JR/invoke @l_motionEvent :jm_getDeviceId_0) 0))))))
+                (JR/invoke (JR/fget this :motionRecognizer) :jm_processDraggedMotionEvent_4 @l_x @l_y (JR/invoke l_motionEvent :jm_getDeviceId_0) 0))))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :PROCESS) @l_e)) :else (throw jt)))))))

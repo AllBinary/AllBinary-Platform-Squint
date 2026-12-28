@@ -36,9 +36,9 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (ModifyTable/jinit_0 this) (jinitfields this)
-        (JR/fset this :workFlowInterface (JR/invoke (JR/scall 'NewWorkFlowFactory :jm_getInstance_0) :jm_getInstance_3 (JR/fget this :abeClientInformation) @l_hashMap @l_pageContext)))
+        (JR/fset this :workFlowInterface (JR/invoke (JR/scall 'NewWorkFlowFactory :jm_getInstance_0) :jm_getInstance_3 (JR/fget this :abeClientInformation) l_hashMap l_pageContext)))
   this)
 
 (defn jnew_2 [p_hashMap p_pageContext ]

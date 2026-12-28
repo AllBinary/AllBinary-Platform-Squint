@@ -39,19 +39,19 @@
 
     
 (defn jm_createHud_3 [p_maxlevel p_location p_direction]
-  (let [this nil l_maxlevel (volatile! p_maxlevel) l_location (volatile! p_location) l_direction (volatile! p_direction)]
-        (LevelHudWidget/jnew_3 @l_maxlevel @l_location @l_direction)))
+  (let [this nil l_maxlevel p_maxlevel l_location p_location l_direction p_direction]
+        (LevelHudWidget/jnew_3 l_maxlevel l_location l_direction)))
 
     
 (defn jinit_3 [this p_maxlevel p_location p_direction]
-  (let [ l_maxlevel (volatile! p_maxlevel) l_location (volatile! p_location) l_direction (volatile! p_direction) l_LEVEL (volatile! nil)]
-        (BasicHud/jinit_4 this @l_location @l_direction 2 (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :GREY)) (jinitfields this)
+  (let [ l_maxlevel p_maxlevel l_location p_location l_direction p_direction l_LEVEL (volatile! nil)]
+        (BasicHud/jinit_4 this l_location l_direction 2 (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :GREY)) (jinitfields this)
         (JR/fset this :primitiveLongUtil (JR/scall 'PrimitiveLongUtil :jm_createPowerOfTen_1 1000))
         (vreset! l_LEVEL "Lv ")
         (JR/fset this :levelString (JR/invoke @l_LEVEL :jm_toCharArray_0))
-        (JR/fset this :maxlevel @l_maxlevel)
-        (JR/fset this :level @l_maxlevel)
-        (JR/invoke this :jm_update_0)
+        (JR/fset this :maxlevel l_maxlevel)
+        (JR/fset this :level l_maxlevel)
+        (LevelHudWidget/jm_update_0 this)
         (JR/fset this :updateMaxHeight 14))
   this)
 
@@ -60,11 +60,11 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :updateMaxWidth (JR/imul (JR/invoke @l_font :jm_getSize_0) 4))
         (JR/fset this :offset (int (JR/unchecked-add (JR/invoke @l_font :jm_charsWidth_3 (JR/fget this :levelString) 0 (JR/alen (JR/fget this :levelString))) (JR/invoke @l_font :jm_getSize_0))))
-        (JR/invoke-super 'BasicHud this :jm_updateMeasurement_1 @l_graphics)))
+        (JR/invoke-super 'BasicHud this :jm_updateMeasurement_1 l_graphics)))
 (JR/signature 'LevelHudWidget :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
@@ -75,16 +75,16 @@
 
     
 (defn jm_setLevel_1 [this p_level]
-  (let [ l_level (volatile! p_level)]
-        (JR/fset this :level @l_level)
-        (JR/invoke this :jm_update_0)))
+  (let [ l_level p_level]
+        (JR/fset this :level l_level)
+        (LevelHudWidget/jm_update_0 this)))
 (JR/signature 'LevelHudWidget :jm_setLevel_1 "I" 'jm_setLevel_1)
 
     
 (defn jm_nextLevel_0 [this]
   (let []
         (JR/finc this :level 1 :int false)
-        (JR/invoke this :jm_update_0)))
+        (LevelHudWidget/jm_update_0 this)))
 
     
 (defn jm_previousLevel_0 [this]
@@ -93,7 +93,7 @@
         (if (< (JR/fget this :level) 0)
             (do
             (JR/fset this :level 0)))
-        (JR/invoke this :jm_update_0)))
+        (LevelHudWidget/jm_update_0 this)))
 
     
 (defn jm_isComplete_0 [this]
@@ -106,13 +106,13 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke-super 'BasicHud this :jm_paintDX_8 @l_graphics (JR/fget this :levelString) 0 (JR/alen (JR/fget this :levelString)) (JR/fget this :levelNumberCharArray) 0 (JR/fget this :levelNumberTotalDigits) (JR/fget this :offset))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke-super 'BasicHud this :jm_paintDX_8 l_graphics (JR/fget this :levelString) 0 (JR/alen (JR/fget this :levelString)) (JR/fget this :levelNumberCharArray) 0 (JR/fget this :levelNumberTotalDigits) (JR/fget this :offset))))
 (JR/signature 'LevelHudWidget :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'LevelHudWidget :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 

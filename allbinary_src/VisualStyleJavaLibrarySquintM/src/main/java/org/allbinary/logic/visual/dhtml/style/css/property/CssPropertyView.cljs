@@ -34,9 +34,9 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/fset this :cssProperty (CssProperty/jnew_1 @l_name)))
+        (JR/fset this :cssProperty (CssProperty/jnew_1 l_name)))
   this)
 
 (declare jinit_1_oLjava_lang_String_ jinit_1_oLorg_w3c_dom_Node_ jinit_1_oLorg_allbinary_logic_visual_dhtml_style_css_property_CssProperty_)
@@ -48,16 +48,16 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node)]
+  (let [ l_node p_node]
     nil (jinitfields this)
-        (JR/fset this :cssProperty (CssProperty/jnew_1 @l_node)))
+        (JR/fset this :cssProperty (CssProperty/jnew_1 l_node)))
   this)
 
     
 (defn jinit_1_oLorg_allbinary_logic_visual_dhtml_style_css_property_CssProperty_ [this p_cssProperty]
-  (let [ l_cssProperty (volatile! p_cssProperty)]
+  (let [ l_cssProperty p_cssProperty]
     nil (jinitfields this)
-        (JR/fset this :cssProperty @l_cssProperty))
+        (JR/fset this :cssProperty l_cssProperty))
   this)
 
     
@@ -67,8 +67,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/invoke (JR/fget this :cssProperty) :jm_toXmlNode_1 @l_document)))
+  (let [ l_document p_document]
+        (JR/invoke (JR/fget this :cssProperty) :jm_toXmlNode_1 l_document)))
 (JR/signature 'CssPropertyView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
 

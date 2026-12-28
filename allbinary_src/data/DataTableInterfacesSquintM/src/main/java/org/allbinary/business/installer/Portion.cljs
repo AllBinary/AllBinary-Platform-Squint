@@ -33,10 +33,10 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
-        (JR/fset this :current (JR/invoke @l_hashMap :jm_get_1 "current"))
-        (JR/fset this :total (JR/invoke @l_hashMap :jm_get_1 "total")))
+        (JR/fset this :current (JR/invoke l_hashMap :jm_get_1 "current"))
+        (JR/fset this :total (JR/invoke l_hashMap :jm_get_1 "total")))
   this)
 
 (defn jnew_1 [p_hashMap ]

@@ -37,12 +37,12 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (Table/jinit_0 this) (jinitfields this)
-        (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0))
-        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_pageContext))
-        (JR/fset this :portion (Portion/jnew_1 @l_hashMap))
-        (JR/invoke this :jm_getFormData_0))
+        (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0))
+        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 l_hashMap l_pageContext))
+        (JR/fset this :portion (Portion/jnew_1 l_hashMap))
+        (PaymentHelper/jm_getFormData_0 this))
   this)
 
 (defn jnew_2 [p_hashMap p_pageContext ]

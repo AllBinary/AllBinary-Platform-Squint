@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_categoryInterface]
-  (let [ l_categoryInterface (volatile! p_categoryInterface)]
-        (CategoryView/jinit_1 this @l_categoryInterface) (jinitfields this))
+  (let [ l_categoryInterface p_categoryInterface]
+        (CategoryView/jinit_1 this l_categoryInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_categoryInterface ]
@@ -57,7 +57,7 @@
 
     
 (defn jm_setTransformDocumentInterface_1 [this p_viewDocumentInterface]
-  (let [ l_viewDocumentInterface (volatile! p_viewDocumentInterface)]
+  (let [ l_viewDocumentInterface p_viewDocumentInterface]
         nil))
 (JR/signature 'CategoryComponent :jm_setTransformDocumentInterface_1 "Lorg/allbinary/logic/visual/transform/data/TransformDocumentInterface;" 'jm_setTransformDocumentInterface_1)
 

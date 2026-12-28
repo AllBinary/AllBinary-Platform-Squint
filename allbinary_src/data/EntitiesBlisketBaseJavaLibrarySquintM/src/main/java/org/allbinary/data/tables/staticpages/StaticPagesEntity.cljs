@@ -47,9 +47,9 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values) l_e (volatile! nil)]
+  (let [ l_values p_values l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)
+            (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget this :INSERT)))))
@@ -62,18 +62,18 @@
 
     
 (defn jm_getFile_2 [this p_store p_keywords]
-  (let [ l_store (volatile! p_store) l_keywords (volatile! p_keywords) l_whereHashMap (volatile! nil) l_file (volatile! nil)]
+  (let [ l_store p_store l_keywords p_keywords l_whereHashMap (volatile! nil) l_file (volatile! nil)]
         (vreset! l_whereHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_whereHashMap :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) @l_store)
-        (JR/invoke @l_whereHashMap :jm_put_2 (JR/fget (JR/fget this :basicItemData) :KEYWORDS) @l_keywords)
+        (JR/invoke @l_whereHashMap :jm_put_2 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) l_store)
+        (JR/invoke @l_whereHashMap :jm_put_2 (JR/fget (JR/fget this :basicItemData) :KEYWORDS) l_keywords)
         (vreset! l_file (JR/invoke-super 'AbSqlBean this :jm_getField_2 @l_whereHashMap (JR/sget 'SearchData "PAGE")))
         @l_file))
 (JR/signature 'StaticPagesEntity :jm_getFile_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_getFile_2)
 
     
 (defn jm_delete_1 [this p_keywords]
-  (let [ l_keywords (volatile! p_keywords)]
-        (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/fget this :basicItemData) :KEYWORDS) @l_keywords)))
+  (let [ l_keywords p_keywords]
+        (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/fget this :basicItemData) :KEYWORDS) l_keywords)))
 (JR/signature 'StaticPagesEntity :jm_delete_1 "Ljava/lang/String;" 'jm_delete_1)
 
     
@@ -84,8 +84,8 @@
 
     
 (defn jm_update_1 [this p_updatedValues]
-  (let [ l_updatedValues (volatile! p_updatedValues)]
-        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/fget this :basicItemData) :KEYWORDS) (JR/invoke @l_updatedValues :jm_get_1 (JR/fget (JR/fget this :basicItemData) :KEYWORDS)) @l_updatedValues)))
+  (let [ l_updatedValues p_updatedValues]
+        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/fget this :basicItemData) :KEYWORDS) (JR/invoke l_updatedValues :jm_get_1 (JR/fget (JR/fget this :basicItemData) :KEYWORDS)) l_updatedValues)))
 (JR/signature 'StaticPagesEntity :jm_update_1 "Ljava/util/HashMap;" 'jm_update_1)
 
     
@@ -98,7 +98,7 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (StaticPagesEntity/jm_createTableStatement_0 this))))
 
 
 

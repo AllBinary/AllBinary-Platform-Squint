@@ -30,8 +30,8 @@
 
     
 (defn jinit_10 [this p_remoteInfo p_parentLayer p_groupInterface p_rootName p_name p_animationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface p_rectangle p_x p_y]
-  (let [ l_remoteInfo (volatile! p_remoteInfo) l_parentLayer (volatile! p_parentLayer) l_groupInterface (volatile! p_groupInterface) l_rootName (volatile! p_rootName) l_name (volatile! p_name) l_animationInterfaceFactoryInterface (volatile! p_animationInterfaceFactoryInterface) l_proceduralAnimationInterfaceFactoryInterface (volatile! p_proceduralAnimationInterfaceFactoryInterface) l_rectangle (volatile! p_rectangle) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (WaypointLayer/jinit_10 this @l_remoteInfo @l_parentLayer @l_groupInterface @l_rootName @l_name @l_animationInterfaceFactoryInterface @l_proceduralAnimationInterfaceFactoryInterface @l_rectangle @l_x @l_y) (jinitfields this))
+  (let [ l_remoteInfo p_remoteInfo l_parentLayer p_parentLayer l_groupInterface p_groupInterface l_rootName p_rootName l_name p_name l_animationInterfaceFactoryInterface p_animationInterfaceFactoryInterface l_proceduralAnimationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface l_rectangle p_rectangle l_x p_x l_y p_y]
+        (WaypointLayer/jinit_10 this l_remoteInfo l_parentLayer l_groupInterface l_rootName l_name l_animationInterfaceFactoryInterface l_proceduralAnimationInterfaceFactoryInterface l_rectangle l_x l_y) (jinitfields this))
   this)
 
 (defn jnew_10 [p_remoteInfo p_parentLayer p_groupInterface p_rootName p_name p_animationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface p_rectangle p_x p_y ]

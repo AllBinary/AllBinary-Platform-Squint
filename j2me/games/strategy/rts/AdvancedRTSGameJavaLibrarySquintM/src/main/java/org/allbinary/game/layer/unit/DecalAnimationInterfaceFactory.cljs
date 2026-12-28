@@ -47,11 +47,11 @@
 
     
 (defn jm_getAnimationFactory_2 [this p_basicGameResources p_basicColor]
-  (let [ l_basicGameResources (volatile! p_basicGameResources) l_basicColor (volatile! p_basicColor) l_animationInterfaceFactoryInterface (volatile! nil)]
+  (let [ l_basicGameResources p_basicGameResources l_basicColor p_basicColor l_animationInterfaceFactoryInterface (volatile! nil)]
         (vreset! l_animationInterfaceFactoryInterface nil)
-        (if (JR/eq @l_basicColor (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :RED))
+        (if (JR/eq l_basicColor (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :RED))
             (do
-            (vreset! l_animationInterfaceFactoryInterface (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget @l_basicGameResources :RESOURCE))))
+            (vreset! l_animationInterfaceFactoryInterface (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget l_basicGameResources :RESOURCE))))
             (do
             (vreset! l_animationInterfaceFactoryInterface (JR/scall 'NullRotationAnimationFactory :jm_getFactoryInstance_0))))
         @l_animationInterfaceFactoryInterface))

@@ -53,10 +53,10 @@
 
     
 (defn jm_start_1 [this p_bundleContext]
-  (let [ l_bundleContext (volatile! p_bundleContext) l_e (volatile! nil)]
+  (let [ l_bundleContext p_bundleContext l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :START))
-            (InputAutomationBundleActivator/jstatic_set_bundleContext @l_bundleContext)
+            (InputAutomationBundleActivator/jstatic_set_bundleContext l_bundleContext)
             (InputAutomationBundleActivator/jstatic_set_moduleManagementThread (JR/jvm-new java.lang.Thread (InputAutomationNewBundleRunnable/jnew_1 this)))
             (JR/invoke (InputAutomationBundleActivator/jstatic_moduleManagementThread) :jm_start_0)
             (JR/scall 'InputAutomationJFrame :jm_create_1 this))
@@ -80,7 +80,7 @@
 
     
 (defn jm_stop_1 [this p_context]
-  (let [ l_context (volatile! p_context)]
+  (let [ l_context p_context]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "stop")
         (if (some? (JR/scall 'InputAutomationJFrame :jm_getInstance_0))
             (do

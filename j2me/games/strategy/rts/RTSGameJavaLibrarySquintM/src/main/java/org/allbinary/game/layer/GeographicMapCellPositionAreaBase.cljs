@@ -57,7 +57,7 @@
 
     
 (defn jm_update_1 [this p_geographicMapInterface]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface)]
+  (let [ l_geographicMapInterface p_geographicMapInterface]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'GeographicMapCellPositionAreaBase :jm_update_1 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_update_1)
 

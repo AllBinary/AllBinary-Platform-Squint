@@ -35,12 +35,12 @@
 
     
 (defn jinit_1 [this p_storeFrontInterface]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface)]
+  (let [ l_storeFrontInterface p_storeFrontInterface]
     nil (jinitfields this)
-        (JR/fset this :storeFrontAdvertisementsStatisticsInterface (StoreFrontAdvertisementsStatistics/jnew_1 @l_storeFrontInterface))
-        (JR/fset this :storeFrontUsersStatisticsInterface (StoreFrontUsersStatistics/jnew_1 @l_storeFrontInterface))
-        (JR/fset this :storeFrontInventoryStatisticsInterface (StoreFrontInventoryStatistics/jnew_1 @l_storeFrontInterface))
-        (JR/fset this :storeFrontOrderHistoryStatisticsInterface (StoreFrontOrdersHistoryStatistics/jnew_1 @l_storeFrontInterface)))
+        (JR/fset this :storeFrontAdvertisementsStatisticsInterface (StoreFrontAdvertisementsStatistics/jnew_1 l_storeFrontInterface))
+        (JR/fset this :storeFrontUsersStatisticsInterface (StoreFrontUsersStatistics/jnew_1 l_storeFrontInterface))
+        (JR/fset this :storeFrontInventoryStatisticsInterface (StoreFrontInventoryStatistics/jnew_1 l_storeFrontInterface))
+        (JR/fset this :storeFrontOrderHistoryStatisticsInterface (StoreFrontOrdersHistoryStatistics/jnew_1 l_storeFrontInterface)))
   this)
 
 (defn jnew_1 [p_storeFrontInterface ]

@@ -42,10 +42,10 @@
 
     
 (defn jinit_2 [this p_before p_after]
-  (let [ l_before (volatile! p_before) l_after (volatile! p_after)]
+  (let [ l_before p_before l_after p_after]
     (HtmlTag/jinit_0 this) (jinitfields this)
-        (JR/fset this :before (JR/new-string @l_before))
-        (JR/fset this :after (JR/new-string @l_after))
+        (JR/fset this :before (JR/new-string l_before))
+        (JR/fset this :after (JR/new-string l_after))
         (JR/fset this :htmlCellsVector (BasicArrayListD/jnew_0)))
   this)
 
@@ -54,8 +54,8 @@
 
     
 (defn jm_addCell_1 [this p_htmlCell]
-  (let [ l_htmlCell (volatile! p_htmlCell)]
-        (JR/invoke (JR/fget this :htmlCellsVector) :jm_add_1 @l_htmlCell)
+  (let [ l_htmlCell p_htmlCell]
+        (JR/invoke (JR/fget this :htmlCellsVector) :jm_add_1 l_htmlCell)
         (JR/finc this :numberOfColumns 1 :int false)))
 (JR/signature 'HtmlRow :jm_addCell_1 "Lorg/allbinary/logic/visual/dhtml/html/table/HtmlCell;" 'jm_addCell_1)
 

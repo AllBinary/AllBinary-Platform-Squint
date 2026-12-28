@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_imageCache]
-  (let [ l_imageCache (volatile! p_imageCache)]
+  (let [ l_imageCache p_imageCache]
     (BaseImageLoadingProcessor/jinit_0 this) (jinitfields this)
-        (JR/fset this :runnable (ConcurrentImageLoadingProcessor_ImageCacheRunnable/jnew_1 this @l_imageCache)))
+        (JR/fset this :runnable (ConcurrentImageLoadingProcessor_ImageCacheRunnable/jnew_1 this l_imageCache)))
   this)
 
 (defn jnew_1 [p_imageCache ]
@@ -69,9 +69,9 @@
 
         
 (defn jinit_1 [this p_imageCache]
-  (let [ l_imageCache (volatile! p_imageCache)]
+  (let [ l_imageCache p_imageCache]
     (ABRunnable/jinit_0 this) (jinitfields this)
-            (JR/fset this :imageCache @l_imageCache))
+            (JR/fset this :imageCache l_imageCache))
   this)
 
 (defn jnew_1 [jouter p_imageCache ]

@@ -63,9 +63,9 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_commonButtons (volatile! nil) l_font (volatile! nil)]
+  (let [ l_graphics p_graphics l_commonButtons (volatile! nil) l_font (volatile! nil)]
         (vreset! l_commonButtons (JR/scall 'CommonButtons :jm_getInstance_0))
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/invoke this :jm_setHeight_1 (JR/add (JR/fget @l_commonButtons :STANDARD_BUTTON_SIZE) (JR/invoke @l_font :jm_getHeight_0)))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
 (JR/signature 'SelectionHudPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
@@ -99,8 +99,8 @@
 
     
 (defn jm_setAnimationInterface_1 [this p_animationInterface]
-  (let [ l_animationInterface (volatile! p_animationInterface)]
-        (JR/fset this :animationInterface @l_animationInterface)))
+  (let [ l_animationInterface p_animationInterface]
+        (JR/fset this :animationInterface l_animationInterface)))
 (JR/signature 'SelectionHudPaintable :jm_setAnimationInterface_1 "Lorg/allbinary/animation/Animation;" 'jm_setAnimationInterface_1)
 
     
@@ -110,8 +110,8 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'SelectionHudPaintable :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
@@ -121,9 +121,9 @@
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/fset this :basicColor @l_basicColor)
-        (JR/invoke this :jm_setColor_1 (JR/invoke @l_basicColor :jm_intValue_0))))
+  (let [ l_basicColor p_basicColor]
+        (JR/fset this :basicColor l_basicColor)
+        (JR/invoke this :jm_setColor_1 (JR/invoke l_basicColor :jm_intValue_0))))
 (JR/signature 'SelectionHudPaintable :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
@@ -133,8 +133,8 @@
 
     
 (defn jm_setColor_1 [this p_color]
-  (let [ l_color (volatile! p_color)]
-        (JR/fset this :color @l_color)))
+  (let [ l_color p_color]
+        (JR/fset this :color l_color)))
 (JR/signature 'SelectionHudPaintable :jm_setColor_1 "I" 'jm_setColor_1)
 
     
@@ -149,8 +149,8 @@
 
     
 (defn jm_setHeight_1 [this p_height]
-  (let [ l_height (volatile! p_height)]
-        (JR/fset this :height @l_height)))
+  (let [ l_height p_height]
+        (JR/fset this :height l_height)))
 (JR/signature 'SelectionHudPaintable :jm_setHeight_1 "I" 'jm_setHeight_1)
 
     
@@ -165,12 +165,12 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/fget this :backgroundColor))
-        (JR/invoke @l_graphics :jm_drawRect_4 (JR/invoke this :jm_getX_0) (JR/fget this :y) (JR/invoke this :jm_getWidth_0) (JR/invoke this :jm_getHeight_0))
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke this :jm_getColor_0))
-        (JR/invoke @l_graphics :jm_drawString_4 (JR/invoke this :jm_getName_0) (JR/fget this :textX) (JR/fget this :y) 0)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
+        (JR/invoke l_graphics :jm_setColor_1 (JR/fget this :backgroundColor))
+        (JR/invoke l_graphics :jm_drawRect_4 (JR/invoke this :jm_getX_0) (JR/fget this :y) (JR/invoke this :jm_getWidth_0) (JR/invoke this :jm_getHeight_0))
+        (JR/invoke l_graphics :jm_setColor_1 (JR/invoke this :jm_getColor_0))
+        (JR/invoke l_graphics :jm_drawString_4 (JR/invoke this :jm_getName_0) (JR/fget this :textX) (JR/fget this :y) 0)))
 (JR/signature 'SelectionHudPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

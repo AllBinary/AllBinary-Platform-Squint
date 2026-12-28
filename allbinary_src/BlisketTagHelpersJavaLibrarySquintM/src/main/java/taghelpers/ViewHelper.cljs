@@ -40,9 +40,9 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     nil (jinitfields this)
-        (JR/fset this :componentInterface (JR/invoke (JR/scall 'TransformFactory :jm_getInstance_0) :jm_getInstance_3 (JR/fget this :abeClientInformation) @l_hashMap @l_pageContext)))
+        (JR/fset this :componentInterface (JR/invoke (JR/scall 'TransformFactory :jm_getInstance_0) :jm_getInstance_3 (JR/fget this :abeClientInformation) l_hashMap l_pageContext)))
   this)
 
 (defn jnew_2 [p_hashMap p_pageContext ]
@@ -106,7 +106,7 @@
 
     
 (defn jm_setTransformDocumentInterface_1 [this p_viewDocumentInterface]
-  (let [ l_viewDocumentInterface (volatile! p_viewDocumentInterface)]
+  (let [ l_viewDocumentInterface p_viewDocumentInterface]
         nil))
 (JR/signature 'ViewHelper :jm_setTransformDocumentInterface_1 "Lorg/allbinary/logic/visual/transform/data/TransformDocumentInterface;" 'jm_setTransformDocumentInterface_1)
 

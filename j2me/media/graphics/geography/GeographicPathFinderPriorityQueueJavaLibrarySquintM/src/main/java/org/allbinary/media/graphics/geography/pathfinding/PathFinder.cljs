@@ -52,11 +52,11 @@
 
     
 (defn jm_init_1 [this p_geographicMapInterface]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_tiledLayer (volatile! nil) l_basicGeographicMapCellPositionFactory (volatile! nil) l_node (volatile! nil) l_sizeX (volatile! nil) l_sizeY (volatile! nil) l_geographicMapCellType (volatile! nil) l_raceTrackGeographicMapCellType (volatile! nil) l_row (volatile! nil) l_column (volatile! nil)]
-        (JR/fset this :geographicMapInterface @l_geographicMapInterface)
-        (vreset! l_tiledLayer (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
+  (let [ l_geographicMapInterface p_geographicMapInterface l_tiledLayer (volatile! nil) l_basicGeographicMapCellPositionFactory (volatile! nil) l_node (volatile! nil) l_sizeX (volatile! nil) l_sizeY (volatile! nil) l_geographicMapCellType (volatile! nil) l_raceTrackGeographicMapCellType (volatile! nil) l_row (volatile! nil) l_column (volatile! nil)]
+        (JR/fset this :geographicMapInterface l_geographicMapInterface)
+        (vreset! l_tiledLayer (JR/invoke l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
         (JR/fset this :costArray (JR/anew "Object" 2 (JR/invoke @l_tiledLayer :jm_getColumns_0) (JR/invoke @l_tiledLayer :jm_getRows_0)))
-        (vreset! l_basicGeographicMapCellPositionFactory (JR/invoke @l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0))
+        (vreset! l_basicGeographicMapCellPositionFactory (JR/invoke l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0))
         (vreset! l_node nil)
         (vreset! l_sizeX (JR/alen (JR/fget this :costArray)))
         (vreset! l_sizeY (JR/alen (JR/aget* (JR/fget this :costArray) 0)))
@@ -64,7 +64,7 @@
             (JR/jfor false false (< @l_column @l_sizeX) (do (JR/vinc l_column 1 :int false))
             (do (vreset! l_row 0)
                 (JR/jfor false false (< @l_row @l_sizeY) (do (JR/vinc l_row 1 :int false))
-                (vreset! l_geographicMapCellType (JR/invoke @l_geographicMapInterface :jm_getCellTypeAt_1 (JR/invoke @l_basicGeographicMapCellPositionFactory :jm_getAt_2 @l_column @l_row)))
+                (vreset! l_geographicMapCellType (JR/invoke l_geographicMapInterface :jm_getCellTypeAt_1 (JR/invoke @l_basicGeographicMapCellPositionFactory :jm_getAt_2 @l_column @l_row)))
                 (vreset! l_raceTrackGeographicMapCellType @l_geographicMapCellType)
                 (vreset! l_node (PathFindingNodeCost/jnew_3 (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT) (JR/invoke @l_basicGeographicMapCellPositionFactory :jm_getAt_2 @l_column @l_row) (PathFindingNodeCostInfo/jnew_2 (JR/invoke @l_raceTrackGeographicMapCellType :jm_getTravelCost_0) (int (JR/unchecked-negate (JR/c2i 1))))))
                 (JR/aset* (JR/aget* (JR/fget this :costArray) @l_column) @l_row @l_node)))))))
@@ -72,9 +72,9 @@
 
     
 (defn jm_searchTotalPath_3 [this p_startPathFindingNodeList p_endPathFindingNodeList p_totalPaths]
-  (let [ l_startPathFindingNodeList (volatile! p_startPathFindingNodeList) l_endPathFindingNodeList (volatile! p_endPathFindingNodeList) l_totalPaths (volatile! p_totalPaths) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_startPathFindingNodeList p_startPathFindingNodeList l_endPathFindingNodeList p_endPathFindingNodeList l_totalPaths p_totalPaths l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (JR/invoke this :jm_search_2 (JR/invoke @l_startPathFindingNodeList :jm_get_1 0) (JR/invoke @l_endPathFindingNodeList :jm_get_1 0))))
+            (JR/jreturn (JR/invoke this :jm_search_2 (JR/invoke l_startPathFindingNodeList :jm_get_1 0) (JR/invoke l_endPathFindingNodeList :jm_get_1 0))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -84,23 +84,23 @@
 
     
 (defn jm_searchTotalPathN_4 [this p_startPathFindingNodeList p_endPathFindingNodeList p_totalPaths p_multipassState]
-  (let [ l_startPathFindingNodeList (volatile! p_startPathFindingNodeList) l_endPathFindingNodeList (volatile! p_endPathFindingNodeList) l_totalPaths (volatile! p_totalPaths) l_multipassState (volatile! p_multipassState)](JR/method
-        (if (== (JR/fget @l_multipassState :step) 0)
+  (let [ l_startPathFindingNodeList p_startPathFindingNodeList l_endPathFindingNodeList p_endPathFindingNodeList l_totalPaths p_totalPaths l_multipassState p_multipassState](JR/method
+        (if (== (JR/fget l_multipassState :step) 0)
             (do
-            (JR/finc @l_multipassState :step 1 :int false))
-            (if (== (JR/fget @l_multipassState :step) 1)
+            (JR/finc l_multipassState :step 1 :int false))
+            (if (== (JR/fget l_multipassState :step) 1)
             (do
-            (JR/invoke this :jm_searchStart_3 (JR/invoke @l_startPathFindingNodeList :jm_get_1 0) (JR/invoke @l_endPathFindingNodeList :jm_get_1 0) @l_multipassState))
-            (if (== (JR/fget @l_multipassState :step) 2)
+            (JR/invoke this :jm_searchStart_3 (JR/invoke l_startPathFindingNodeList :jm_get_1 0) (JR/invoke l_endPathFindingNodeList :jm_get_1 0) l_multipassState))
+            (if (== (JR/fget l_multipassState :step) 2)
             (do
-            (JR/jreturn (JR/invoke this :jm_searchN_3 (JR/invoke @l_startPathFindingNodeList :jm_get_1 0) (JR/invoke @l_endPathFindingNodeList :jm_get_1 0) @l_multipassState))))))
+            (JR/jreturn (JR/invoke this :jm_searchN_3 (JR/invoke l_startPathFindingNodeList :jm_get_1 0) (JR/invoke l_endPathFindingNodeList :jm_get_1 0) l_multipassState))))))
         (JR/invoke (JR/fget this :basicArrayListUtil) :jm_getImmutableInstance_0))))
 (JR/signature 'PathFinder :jm_searchTotalPathN_4 "Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/util/BasicArrayList;ILorg/allbinary/media/graphics/geography/pathfinding/MultipassState;" 'jm_searchTotalPathN_4)
 
     
 (defn jm_search_2 [this p_startPathFindingNode p_endPathFindingNode]
-  (let [ l_startPathFindingNode (volatile! p_startPathFindingNode) l_endPathFindingNode (volatile! p_endPathFindingNode) l_list (volatile! nil) l_pathList (volatile! nil)]
-        (vreset! l_list (JR/invoke this :jm_findPath_2 (JR/fget @l_startPathFindingNode :geographicMapCellPosition) (JR/fget @l_endPathFindingNode :geographicMapCellPosition)))
+  (let [ l_startPathFindingNode p_startPathFindingNode l_endPathFindingNode p_endPathFindingNode l_list (volatile! nil) l_pathList (volatile! nil)]
+        (vreset! l_list (JR/invoke this :jm_findPath_2 (JR/fget l_startPathFindingNode :geographicMapCellPosition) (JR/fget l_endPathFindingNode :geographicMapCellPosition)))
         (vreset! l_pathList (BasicArrayListD/jnew_0))
         (JR/invoke @l_pathList :jm_add_1 @l_list)
         @l_pathList))
@@ -108,33 +108,33 @@
 
     
 (defn jm_searchStart_3 [this p_startPathFindingNode p_endPathFindingNode p_multipassState]
-  (let [ l_startPathFindingNode (volatile! p_startPathFindingNode) l_endPathFindingNode (volatile! p_endPathFindingNode) l_multipassState (volatile! p_multipassState)]
-        (JR/invoke this :jm_findPathStart_3 (JR/fget @l_startPathFindingNode :geographicMapCellPosition) (JR/fget @l_endPathFindingNode :geographicMapCellPosition) @l_multipassState)))
+  (let [ l_startPathFindingNode p_startPathFindingNode l_endPathFindingNode p_endPathFindingNode l_multipassState p_multipassState]
+        (JR/invoke this :jm_findPathStart_3 (JR/fget l_startPathFindingNode :geographicMapCellPosition) (JR/fget l_endPathFindingNode :geographicMapCellPosition) l_multipassState)))
 (JR/signature 'PathFinder :jm_searchStart_3 "Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingNode;Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingNode;Lorg/allbinary/media/graphics/geography/pathfinding/MultipassState;" 'jm_searchStart_3)
 
     
 (defn jm_searchN_3 [this p_startPathFindingNode p_endPathFindingNode p_multipassState]
-  (let [ l_startPathFindingNode (volatile! p_startPathFindingNode) l_endPathFindingNode (volatile! p_endPathFindingNode) l_multipassState (volatile! p_multipassState) l_list (volatile! nil) l_pathList (volatile! nil)](JR/method
-        (vreset! l_list (JR/invoke this :jm_findPathEnd_3 (JR/fget @l_startPathFindingNode :geographicMapCellPosition) (JR/fget @l_endPathFindingNode :geographicMapCellPosition) @l_multipassState))
+  (let [ l_startPathFindingNode p_startPathFindingNode l_endPathFindingNode p_endPathFindingNode l_multipassState p_multipassState l_list (volatile! nil) l_pathList (volatile! nil)](JR/method
+        (vreset! l_list (JR/invoke this :jm_findPathEnd_3 (JR/fget l_startPathFindingNode :geographicMapCellPosition) (JR/fget l_endPathFindingNode :geographicMapCellPosition) l_multipassState))
         (if (nil? @l_list)
             (do
             (JR/jreturn (JR/invoke (JR/fget this :basicArrayListUtil) :jm_getImmutableInstance_0))))
         (vreset! l_pathList (BasicArrayListD/jnew_0))
         (JR/invoke @l_pathList :jm_add_1 @l_list)
-        (JR/fset @l_multipassState :iteration 0)
-        (JR/fset @l_multipassState :step 0)
+        (JR/fset l_multipassState :iteration 0)
+        (JR/fset l_multipassState :step 0)
         @l_pathList)))
 (JR/signature 'PathFinder :jm_searchN_3 "Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingNode;Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingNode;Lorg/allbinary/media/graphics/geography/pathfinding/MultipassState;" 'jm_searchN_3)
 
     
 (defn jm_findPath_2 [this p_start p_target]
-  (let [ l_start (volatile! p_start) l_target (volatile! p_target) l_discoveryCalculation (volatile! nil) l_node (volatile! nil) l_targetColumn (volatile! nil) l_targetRow (volatile! nil) l_sizeX (volatile! nil) l_sizeY (volatile! nil) l_row (volatile! nil) l_column (volatile! nil) l_startNode (volatile! nil) l_geographicMapInterface (volatile! nil) l_basicGeographicMapCellPositionFactory (volatile! nil) l_allBinaryTiledLayer (volatile! nil) l_targetNode (volatile! nil) l_current (volatile! nil) l_neighbor (volatile! nil) l_neighborInfo (volatile! nil) l_calculatedCost (volatile! nil)](JR/method
+  (let [ l_start p_start l_target p_target l_discoveryCalculation (volatile! nil) l_node (volatile! nil) l_targetColumn (volatile! nil) l_targetRow (volatile! nil) l_sizeX (volatile! nil) l_sizeY (volatile! nil) l_row (volatile! nil) l_column (volatile! nil) l_startNode (volatile! nil) l_geographicMapInterface (volatile! nil) l_basicGeographicMapCellPositionFactory (volatile! nil) l_allBinaryTiledLayer (volatile! nil) l_targetNode (volatile! nil) l_current (volatile! nil) l_neighbor (volatile! nil) l_neighborInfo (volatile! nil) l_calculatedCost (volatile! nil)](JR/method
         (JR/invoke (JR/fget this :openPriorityQueue) :jm_clear_0)
         (JR/invoke (JR/fget this :closedSet) :jm_clear_0)
         (vreset! l_discoveryCalculation 0)
         (vreset! l_node nil)
-        (vreset! l_targetColumn (JR/invoke @l_target :jm_getColumn_0))
-        (vreset! l_targetRow (JR/invoke @l_target :jm_getRow_0))
+        (vreset! l_targetColumn (JR/invoke l_target :jm_getColumn_0))
+        (vreset! l_targetRow (JR/invoke l_target :jm_getRow_0))
         (vreset! l_sizeX (JR/alen (JR/fget this :costArray)))
         (vreset! l_sizeY (JR/alen (JR/aget* (JR/fget this :costArray) 0)))
         (do (vreset! l_column 0)
@@ -145,19 +145,19 @@
                 (vreset! l_node (JR/aget* (JR/aget* (JR/fget this :costArray) @l_column) @l_row))
                 (JR/fset (JR/fget @l_node :pathFindingNodeCostInfoP) :totalCostP 0)
                 (JR/fset (JR/fget @l_node :pathFindingNodeCostInfoP) :costToEndP @l_discoveryCalculation)))))
-        (vreset! l_startNode (JR/aget* (JR/aget* (JR/fget this :costArray) (JR/invoke @l_start :jm_getColumn_0)) (JR/invoke @l_start :jm_getRow_0)))
+        (vreset! l_startNode (JR/aget* (JR/aget* (JR/fget this :costArray) (JR/invoke l_start :jm_getColumn_0)) (JR/invoke l_start :jm_getRow_0)))
         (JR/invoke (JR/fget this :openPriorityQueue) :jm_add_1 @l_startNode)
         (vreset! l_geographicMapInterface (JR/fget this :geographicMapInterface))
         (vreset! l_basicGeographicMapCellPositionFactory (JR/invoke @l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0))
         (vreset! l_allBinaryTiledLayer (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
-        (vreset! l_targetNode (JR/aget* (JR/aget* (JR/fget this :costArray) (JR/invoke @l_target :jm_getColumn_0)) (JR/invoke @l_target :jm_getRow_0)))
+        (vreset! l_targetNode (JR/aget* (JR/aget* (JR/fget this :costArray) (JR/invoke l_target :jm_getColumn_0)) (JR/invoke l_target :jm_getRow_0)))
         (vreset! l_current nil)
         (JR/jdo false false (not (JR/invoke (JR/fget this :openPriorityQueue) :jm_isEmpty_0))
             (vreset! l_current (JR/invoke (JR/fget this :openPriorityQueue) :jm_poll_0))
             (JR/invoke (JR/fget this :closedSet) :jm_add_1 @l_current)
             (if (JR/invoke @l_current :jm_equals_1 @l_targetNode)
                 (do
-                (JR/jreturn (JR/invoke this :jm_extractPath_2 @l_start @l_current))))
+                (JR/jreturn (PathFinder/jm_extractPath_2 this l_start @l_current))))
             (vreset! l_neighbor nil)
             (vreset! l_neighborInfo nil)
             (vreset! l_calculatedCost 0)
@@ -187,13 +187,13 @@
 
     
 (defn jm_findPathStart_3 [this p_start p_target p_multipassState]
-  (let [ l_start (volatile! p_start) l_target (volatile! p_target) l_multipassState (volatile! p_multipassState) l_discoveryCalculation (volatile! nil) l_node (volatile! nil) l_targetColumn (volatile! nil) l_targetRow (volatile! nil) l_sizeX (volatile! nil) l_sizeY (volatile! nil) l_row (volatile! nil) l_column (volatile! nil) l_startNode (volatile! nil)]
+  (let [ l_start p_start l_target p_target l_multipassState p_multipassState l_discoveryCalculation (volatile! nil) l_node (volatile! nil) l_targetColumn (volatile! nil) l_targetRow (volatile! nil) l_sizeX (volatile! nil) l_sizeY (volatile! nil) l_row (volatile! nil) l_column (volatile! nil) l_startNode (volatile! nil)]
         (JR/invoke (JR/fget this :openPriorityQueue) :jm_clear_0)
         (JR/invoke (JR/fget this :closedSet) :jm_clear_0)
         (vreset! l_discoveryCalculation 0)
         (vreset! l_node nil)
-        (vreset! l_targetColumn (JR/invoke @l_target :jm_getColumn_0))
-        (vreset! l_targetRow (JR/invoke @l_target :jm_getRow_0))
+        (vreset! l_targetColumn (JR/invoke l_target :jm_getColumn_0))
+        (vreset! l_targetRow (JR/invoke l_target :jm_getRow_0))
         (vreset! l_sizeX (JR/alen (JR/fget this :costArray)))
         (vreset! l_sizeY (JR/alen (JR/aget* (JR/fget this :costArray) 0)))
         (do (vreset! l_column 0)
@@ -204,18 +204,18 @@
                 (vreset! l_node (JR/aget* (JR/aget* (JR/fget this :costArray) @l_column) @l_row))
                 (JR/fset (JR/fget @l_node :pathFindingNodeCostInfoP) :totalCostP 0)
                 (JR/fset (JR/fget @l_node :pathFindingNodeCostInfoP) :costToEndP @l_discoveryCalculation)))))
-        (vreset! l_startNode (JR/aget* (JR/aget* (JR/fget this :costArray) (JR/invoke @l_start :jm_getColumn_0)) (JR/invoke @l_start :jm_getRow_0)))
+        (vreset! l_startNode (JR/aget* (JR/aget* (JR/fget this :costArray) (JR/invoke l_start :jm_getColumn_0)) (JR/invoke l_start :jm_getRow_0)))
         (JR/invoke (JR/fget this :openPriorityQueue) :jm_add_1 @l_startNode)
-        (JR/finc @l_multipassState :step 1 :int false)))
+        (JR/finc l_multipassState :step 1 :int false)))
 (JR/signature 'PathFinder :jm_findPathStart_3 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;Lorg/allbinary/media/graphics/geography/pathfinding/MultipassState;" 'jm_findPathStart_3)
 
     
 (defn jm_findPathEnd_3 [this p_start p_target p_multipassState]
-  (let [ l_start (volatile! p_start) l_target (volatile! p_target) l_multipassState (volatile! p_multipassState) l_geographicMapInterface (volatile! nil) l_basicGeographicMapCellPositionFactory (volatile! nil) l_allBinaryTiledLayer (volatile! nil) l_targetNode (volatile! nil) l_current (volatile! nil) l_total (volatile! nil) l_neighbor (volatile! nil) l_neighborInfo (volatile! nil) l_calculatedCost (volatile! nil) l_row (volatile! nil) l_column (volatile! nil)](JR/method
+  (let [ l_start p_start l_target p_target l_multipassState p_multipassState l_geographicMapInterface (volatile! nil) l_basicGeographicMapCellPositionFactory (volatile! nil) l_allBinaryTiledLayer (volatile! nil) l_targetNode (volatile! nil) l_current (volatile! nil) l_total (volatile! nil) l_neighbor (volatile! nil) l_neighborInfo (volatile! nil) l_calculatedCost (volatile! nil) l_row (volatile! nil) l_column (volatile! nil)](JR/method
         (vreset! l_geographicMapInterface (JR/fget this :geographicMapInterface))
         (vreset! l_basicGeographicMapCellPositionFactory (JR/invoke @l_geographicMapInterface :jm_getGeographicMapCellPositionFactory_0))
         (vreset! l_allBinaryTiledLayer (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
-        (vreset! l_targetNode (JR/aget* (JR/aget* (JR/fget this :costArray) (JR/invoke @l_target :jm_getColumn_0)) (JR/invoke @l_target :jm_getRow_0)))
+        (vreset! l_targetNode (JR/aget* (JR/aget* (JR/fget this :costArray) (JR/invoke l_target :jm_getColumn_0)) (JR/invoke l_target :jm_getRow_0)))
         (vreset! l_current nil)
         (vreset! l_total 0)
         (JR/jdo false false (not (JR/invoke (JR/fget this :openPriorityQueue) :jm_isEmpty_0))
@@ -223,7 +223,7 @@
             (JR/invoke (JR/fget this :closedSet) :jm_add_1 @l_current)
             (if (JR/invoke @l_current :jm_equals_1 @l_targetNode)
                 (do
-                (JR/jreturn (JR/invoke this :jm_extractPath_2 @l_start @l_current))))
+                (JR/jreturn (PathFinder/jm_extractPath_2 this l_start @l_current))))
             (vreset! l_neighbor nil)
             (vreset! l_neighborInfo nil)
             (vreset! l_calculatedCost 0)
@@ -257,12 +257,12 @@
 
     
 (defn jm_extractPath_2 [this p_start p_current]
-  (let [ l_start (volatile! p_start) l_current (volatile! p_current) l_path (volatile! nil)]
+  (let [ l_start p_start l_current (volatile! p_current) l_path (volatile! nil)]
         (vreset! l_path (BasicArrayListD/jnew_0))
         (JR/jwhile false false (not (JR/eq (JR/fget @l_current :parent) (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT)))
             (JR/invoke @l_path :jm_add_1 (JR/fget @l_current :geographicMapCellPosition))
             (vreset! l_current (JR/fget @l_current :parent)))
-        (JR/invoke @l_path :jm_add_1 @l_start)
+        (JR/invoke @l_path :jm_add_1 l_start)
         (JR/invoke (JR/fget this :basicArrayListUtil) :jm_reverse_1 @l_path)
         @l_path))
 (JR/signature 'PathFinder :jm_extractPath_2 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCost;" 'jm_extractPath_2)

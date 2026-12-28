@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_moneyGraphic]
-  (let [ l_moneyGraphic (volatile! p_moneyGraphic)]
+  (let [ l_moneyGraphic p_moneyGraphic]
     (Capital/jinit_0 this) (jinitfields this)
-        (JR/fset this :capitalGraphic @l_moneyGraphic))
+        (JR/fset this :capitalGraphic l_moneyGraphic))
   this)
 
 (defn jnew_1 [p_moneyGraphic ]
@@ -42,9 +42,9 @@
 
     
 (defn jm_removeMoney_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
-        (JR/invoke-super 'Capital this :jm_removeMoney_1 @l_points)
-        (JR/invoke (JR/fget this :capitalGraphic) :jm_reduce_1 @l_points)))
+  (let [ l_points p_points]
+        (JR/invoke-super 'Capital this :jm_removeMoney_1 l_points)
+        (JR/invoke (JR/fget this :capitalGraphic) :jm_reduce_1 l_points)))
 (JR/signature 'HudCapital :jm_removeMoney_1 "I" 'jm_removeMoney_1)
 
     
@@ -54,9 +54,9 @@
 
     
 (defn jm_addMoney_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
-        (JR/invoke-super 'Capital this :jm_addMoney_1 @l_points)
-        (JR/invoke (JR/fget this :capitalGraphic) :jm_add_1 @l_points)))
+  (let [ l_points p_points]
+        (JR/invoke-super 'Capital this :jm_addMoney_1 l_points)
+        (JR/invoke (JR/fget this :capitalGraphic) :jm_add_1 l_points)))
 (JR/signature 'HudCapital :jm_addMoney_1 "I" 'jm_addMoney_1)
 
 

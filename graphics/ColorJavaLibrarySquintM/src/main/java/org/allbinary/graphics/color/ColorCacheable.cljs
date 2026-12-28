@@ -33,10 +33,10 @@
 
     
 (defn jinit_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
     nil (jinitfields this)
-        (JR/fset this :key @l_key)
-        (JR/fset this :color (JR/jvm-new java.awt.Color (JR/invoke @l_key :jm_intValue_0))))
+        (JR/fset this :key l_key)
+        (JR/fset this :color (JR/jvm-new java.awt.Color (JR/invoke l_key :jm_intValue_0))))
   this)
 
 (defn jnew_1 [p_key ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setColor_1 [this p_color]
-  (let [ l_color (volatile! p_color)]
-        (JR/fset this :color @l_color)))
+  (let [ l_color p_color]
+        (JR/fset this :color l_color)))
 (JR/signature 'ColorCacheable :jm_setColor_1 "Ljava/awt/Color;" 'jm_setColor_1)
 
 

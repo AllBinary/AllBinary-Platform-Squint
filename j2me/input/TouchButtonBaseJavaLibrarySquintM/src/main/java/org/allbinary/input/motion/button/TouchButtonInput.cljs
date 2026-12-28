@@ -39,8 +39,8 @@
 
     
 (defn jinit_2 [this p_id p_name]
-  (let [ l_id (volatile! p_id) l_name (volatile! p_name) l_inputFactory (volatile! nil)]
-        (Input/jinit_2 this @l_id @l_name) (jinitfields this)
+  (let [ l_id p_id l_name p_name l_inputFactory (volatile! nil)]
+        (Input/jinit_2 this l_id l_name) (jinitfields this)
         (vreset! l_inputFactory (JR/scall 'InputFactory :jm_getInstance_0))
         (JR/invoke @l_inputFactory :jm_add_2 (JR/invoke this :jm_getId_0) this))
   this)
@@ -50,9 +50,9 @@
 
     
 (defn jm_update_1 [this p_inputToGameKeyMapping]
-  (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping) l_gameKey (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+  (let [ l_inputToGameKeyMapping p_inputToGameKeyMapping l_gameKey (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (vreset! l_gameKey (JR/invoke @l_inputToGameKeyMapping :jm_getInstance_1 (JR/invoke this :jm_getId_0)))
+            (vreset! l_gameKey (JR/invoke l_inputToGameKeyMapping :jm_getInstance_1 (JR/invoke this :jm_getId_0)))
             (JR/fset this :gameKeyEvent (JR/invoke (JR/fget this :gameKeyEventFactory) :jm_getInstanceForInput_2 this @l_gameKey)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

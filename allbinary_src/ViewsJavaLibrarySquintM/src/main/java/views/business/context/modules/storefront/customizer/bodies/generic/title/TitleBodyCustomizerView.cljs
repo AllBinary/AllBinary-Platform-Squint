@@ -38,8 +38,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -53,12 +53,12 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_pageName (volatile! nil)]
+  (let [ l_document p_document l_pageName (volatile! nil)]
         (vreset! l_pageName (JR/invoke (JR/scall 'TransformTemplateCustomizerUtil :jm_getInstance_0) :jm_getPageNameHack_2 (JR/invoke (JR/invoke this :jm_getTransformInfoInterface_0) :jm_getName_0) (JR/invoke (JR/invoke this :jm_getWeblisketSession_0) :jm_getStoreName_0)))
         (if (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_pageName)
             (do
             (vreset! l_pageName (TitleBodyCustomizerView/jstatic_NAME))))
-        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/scall 'PageData :jm_getInstance_0) :NAME) @l_pageName)))
+        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/scall 'PageData :jm_getInstance_0) :NAME) @l_pageName)))
 (JR/signature 'TitleBodyCustomizerView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     

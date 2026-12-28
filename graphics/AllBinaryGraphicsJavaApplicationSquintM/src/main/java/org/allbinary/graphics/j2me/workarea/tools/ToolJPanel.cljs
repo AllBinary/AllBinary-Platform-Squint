@@ -51,7 +51,7 @@
 (defn jinit_0 [this]
   (let []
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0))
+        (ToolJPanel/jm_initComponents_0 this))
   this)
 
 (defn jnew_0 []
@@ -81,99 +81,99 @@
         (JR/invoke this :jm_setLayout_1 (JR/jvm-new java.awt.GridLayout 17 1))
         (JR/invoke (JR/fget this :lineJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :lineJButton) :jm_setText_1 (JR/scall 'LinesGraphicItem :jm_getStaticName_0))
-        (JR/invoke (JR/fget this :lineJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mouseClicked_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_lineJButtonMouseClicked_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :lineJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mouseClicked_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_lineJButtonMouseClicked_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :lineJButton))
         (JR/invoke (JR/fget this :rectJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :rectJButton) :jm_setText_1 "Rect")
-        (JR/invoke (JR/fget this :rectJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mouseClicked_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_rectJButtonMouseClicked_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :rectJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mouseClicked_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_rectJButtonMouseClicked_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :rectJButton))
         (JR/invoke (JR/fget this :arcJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :arcJButton) :jm_setText_1 "Arc")
-        (JR/invoke (JR/fget this :arcJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_arcJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :arcJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_arcJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :arcJButton))
         (JR/invoke (JR/fget this :stringJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :stringJButton) :jm_setText_1 "String")
-        (JR/invoke (JR/fget this :stringJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_stringJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :stringJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_stringJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :stringJButton))
         (JR/invoke (JR/fget this :charJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :charJButton) :jm_setText_1 "Char")
-        (JR/invoke (JR/fget this :charJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_charJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :charJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_charJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :charJButton))
         (JR/invoke (JR/fget this :roundRectJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :roundRectJButton) :jm_setText_1 "Round Rect")
-        (JR/invoke (JR/fget this :roundRectJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_roundRectJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :roundRectJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_roundRectJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :roundRectJButton))
         (JR/invoke (JR/fget this :imageJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :imageJButton) :jm_setText_1 "Image")
-        (JR/invoke (JR/fget this :imageJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_imageJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :imageJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_imageJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :imageJButton))
         (JR/invoke (JR/fget this :fillArcJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :fillArcJButton) :jm_setText_1 "Fill Arc")
-        (JR/invoke (JR/fget this :fillArcJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_fillArcJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :fillArcJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_fillArcJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :fillArcJButton))
         (JR/invoke (JR/fget this :fillRectJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :fillRectJButton) :jm_setText_1 "Fill Rect")
-        (JR/invoke (JR/fget this :fillRectJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_fillRectJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :fillRectJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_fillRectJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :fillRectJButton))
         (JR/invoke (JR/fget this :fillRoundRectJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :fillRoundRectJButton) :jm_setText_1 "Fill Rnd Rect")
-        (JR/invoke (JR/fget this :fillRoundRectJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_fillRoundRectJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :fillRoundRectJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_fillRoundRectJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :fillRoundRectJButton))
         (JR/invoke (JR/fget this :dottedLineJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :dottedLineJButton) :jm_setText_1 "Dot Line")
-        (JR/invoke (JR/fget this :dottedLineJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_dottedLineJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :dottedLineJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_dottedLineJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :dottedLineJButton))
         (JR/invoke (JR/fget this :dottedRectButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :dottedRectButton) :jm_setText_1 "Dot Rect")
-        (JR/invoke (JR/fget this :dottedRectButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_dottedRectButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :dottedRectButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_dottedRectButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :dottedRectButton))
         (JR/invoke (JR/fget this :dottedArcJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :dottedArcJButton) :jm_setText_1 "Dot Arc")
-        (JR/invoke (JR/fget this :dottedArcJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_dottedArcJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :dottedArcJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_dottedArcJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :dottedArcJButton))
         (JR/invoke (JR/fget this :dottedFillRectJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :dottedFillRectJButton) :jm_setText_1 "Dot Fill Rect")
-        (JR/invoke (JR/fget this :dottedFillRectJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_dottedFillRectJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :dottedFillRectJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_dottedFillRectJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :dottedFillRectJButton))
         (JR/invoke (JR/fget this :dottedFillArcJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :dottedFillArcJButton) :jm_setText_1 "Dot Fill Arc")
-        (JR/invoke (JR/fget this :dottedFillArcJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_dottedFillArcJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :dottedFillArcJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_dottedFillArcJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :dottedFillArcJButton))
         (JR/invoke (JR/fget this :dottedFillRountRectJButton) :jm_setFont_1 (JR/jvm-new java.awt.Font "Dialog" 0 10))
         (JR/invoke (JR/fget this :dottedFillRountRectJButton) :jm_setText_1 "Dot Fill Rnd Rect")
-        (JR/invoke (JR/fget this :dottedFillRountRectJButton) :jm_addMouseListener_1 (let [] (JR/anon java.awt.event.MouseAdapter this {
-            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_dottedFillRountRectJButtonMousePressed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :dottedFillRountRectJButton) :jm_addMouseListener_1 (let [ jthis (JR/anon java.awt.event.MouseAdapter this {
+            :jm_mousePressed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_dottedFillRountRectJButtonMousePressed_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_add_1 (JR/fget this :dottedFillRountRectJButton))
         (JR/invoke (JR/fget this :colorJPanel) :jm_setLayout_1 (JR/jvm-new java.awt.GridLayout 1 1))
         (JR/invoke (JR/fget this :colorJPanel) :jm_add_1 (JR/fget this :colorJList))
@@ -181,97 +181,97 @@
 
     
 (defn jm_dottedFillRountRectJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :dottedFillRountRectJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_dottedFillRountRectJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_dottedFillRountRectJButtonMousePressed_1)
 
     
 (defn jm_dottedFillArcJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :dottedFillArcJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_dottedFillArcJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_dottedFillArcJButtonMousePressed_1)
 
     
 (defn jm_dottedFillRectJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :dottedFillRectJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_dottedFillRectJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_dottedFillRectJButtonMousePressed_1)
 
     
 (defn jm_dottedArcJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :dottedArcJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_dottedArcJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_dottedArcJButtonMousePressed_1)
 
     
 (defn jm_dottedRectButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :dottedRectButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_dottedRectButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_dottedRectButtonMousePressed_1)
 
     
 (defn jm_dottedLineJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :dottedLineJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_dottedLineJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_dottedLineJButtonMousePressed_1)
 
     
 (defn jm_fillRoundRectJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :fillRoundRectJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_fillRoundRectJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_fillRoundRectJButtonMousePressed_1)
 
     
 (defn jm_fillRectJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :fillRectJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_fillRectJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_fillRectJButtonMousePressed_1)
 
     
 (defn jm_fillArcJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :fillArcJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_fillArcJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_fillArcJButtonMousePressed_1)
 
     
 (defn jm_imageJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :imageJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_imageJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_imageJButtonMousePressed_1)
 
     
 (defn jm_roundRectJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :roundRectJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_roundRectJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_roundRectJButtonMousePressed_1)
 
     
 (defn jm_charJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :charJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_charJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_charJButtonMousePressed_1)
 
     
 (defn jm_stringJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :stringJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_stringJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_stringJButtonMousePressed_1)
 
     
 (defn jm_arcJButtonMousePressed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :arcJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_arcJButtonMousePressed_1 "Ljava/awt/event/MouseEvent;" 'jm_arcJButtonMousePressed_1)
 
     
 (defn jm_rectJButtonMouseClicked_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :rectJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_rectJButtonMouseClicked_1 "Ljava/awt/event/MouseEvent;" 'jm_rectJButtonMouseClicked_1)
 
     
 (defn jm_lineJButtonMouseClicked_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/scall 'ToolFactory :jm_getInstance_0) :jm_setSelectedTool_1 (JR/invoke (JR/fget this :lineJButton) :jm_getText_0))))
 (JR/signature 'ToolJPanel :jm_lineJButtonMouseClicked_1 "Ljava/awt/event/MouseEvent;" 'jm_lineJButtonMouseClicked_1)
 

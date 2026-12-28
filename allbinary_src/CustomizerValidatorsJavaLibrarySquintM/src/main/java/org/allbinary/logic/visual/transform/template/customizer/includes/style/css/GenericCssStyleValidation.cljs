@@ -43,9 +43,9 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Document_ [this p_document]
-  (let [ l_document (volatile! p_document) l_nodeList (volatile! nil)]
+  (let [ l_document p_document l_nodeList (volatile! nil)]
     (Validation/jinit_0 this) (jinitfields this)
-        (vreset! l_nodeList (JR/invoke @l_document :jm_getElementsByTagName_1 (JR/fget (JR/scall 'StylesData :jm_getInstance_0) :NAME))))
+        (vreset! l_nodeList (JR/invoke l_document :jm_getElementsByTagName_1 (JR/fget (JR/scall 'StylesData :jm_getInstance_0) :NAME))))
   this)
 
 (declare jinit_1_oLorg_w3c_dom_Document_ jinit_1_oLjava_util_HashMap_)
@@ -57,14 +57,14 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     (Validation/jinit_0 this) (jinitfields this)
-        (JR/invoke this :jm_getFormData_1 @l_hashMap))
+        (JR/invoke this :jm_getFormData_1 l_hashMap))
   this)
 
     
 (defn jm_getFormData_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
         nil))
 (JR/signature 'GenericCssStyleValidation :jm_getFormData_1 "Ljava/util/HashMap;" 'jm_getFormData_1)
 
@@ -107,14 +107,14 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'GenericCssStyleValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/scall 'BodyData :jm_getInstance_0) :NAME) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/scall 'BodyData :jm_getInstance_0) :NAME) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
         @l_node))
 (JR/signature 'GenericCssStyleValidation :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

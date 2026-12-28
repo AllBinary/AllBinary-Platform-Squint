@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource)]
+  (let [ l_resource p_resource]
     nil (jinitfields this)
-        (JR/fset this :resource @l_resource))
+        (JR/fset this :resource l_resource))
   this)
 
 (defn jnew_1 [p_resource ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setPlayerP_1 [this p_player]
-  (let [ l_player (volatile! p_player)]
-        (JR/fset this :player @l_player)))
+  (let [ l_player p_player]
+        (JR/fset this :player l_player)))
 (JR/signature 'Sound :jm_setPlayerP_1 "Ljavax/microedition/media/Player;" 'jm_setPlayerP_1)
 
     

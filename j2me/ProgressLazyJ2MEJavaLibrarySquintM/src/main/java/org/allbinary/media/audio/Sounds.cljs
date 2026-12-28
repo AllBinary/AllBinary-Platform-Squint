@@ -38,9 +38,9 @@
 
     
 (defn jinit_1 [this p_soundsFactoryInterface]
-  (let [ l_soundsFactoryInterface (volatile! p_soundsFactoryInterface)]
+  (let [ l_soundsFactoryInterface p_soundsFactoryInterface]
     nil (jinitfields this)
-        (JR/fset this :soundsFactoryInterface @l_soundsFactoryInterface))
+        (JR/fset this :soundsFactoryInterface l_soundsFactoryInterface))
   this)
 
 (defn jnew_1 [p_soundsFactoryInterface ]

@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_imageComparisonResult p_frame]
-  (let [ l_imageComparisonResult (volatile! p_imageComparisonResult) l_frame (volatile! p_frame)]
+  (let [ l_imageComparisonResult p_imageComparisonResult l_frame p_frame]
     nil (jinitfields this)
-        (JR/invoke this :jm_setImageComparisonResult_1 @l_imageComparisonResult)
-        (JR/fset this :frame @l_frame))
+        (JR/invoke this :jm_setImageComparisonResult_1 l_imageComparisonResult)
+        (JR/fset this :frame l_frame))
   this)
 
 (defn jnew_2 [p_imageComparisonResult p_frame ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setFrame_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
-        (JR/fset this :frame @l_frame)))
+  (let [ l_frame p_frame]
+        (JR/fset this :frame l_frame)))
 (JR/signature 'ImageComparisonResultFrameCacheable :jm_setFrame_1 "Ljava/lang/Long;" 'jm_setFrame_1)
 
     
@@ -65,8 +65,8 @@
 
     
 (defn jm_setImageComparisonResult_1 [this p_imageComparisonResult]
-  (let [ l_imageComparisonResult (volatile! p_imageComparisonResult)]
-        (JR/fset this :imageComparisonResult @l_imageComparisonResult)))
+  (let [ l_imageComparisonResult p_imageComparisonResult]
+        (JR/fset this :imageComparisonResult l_imageComparisonResult)))
 (JR/signature 'ImageComparisonResultFrameCacheable :jm_setImageComparisonResult_1 "Lorg/allbinary/media/image/comparison/ImageComparisonResult;" 'jm_setImageComparisonResult_1)
 
     

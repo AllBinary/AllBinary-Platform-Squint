@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (ImageArrayRotationAnimationCacheable/jnew_2 @l_key (JR/scall 'AnimationBehavior :jm_getInstance_0))))
+  (let [ l_key p_key]
+        (ImageArrayRotationAnimationCacheable/jnew_2 l_key (JR/scall 'AnimationBehavior :jm_getInstance_0))))
 (JR/signature 'ImageArrayRotationAnimationCacheableInterfaceFactory :jm_getInstance_1 "Ljava/lang/Object;" 'jm_getInstance_1)
 
 

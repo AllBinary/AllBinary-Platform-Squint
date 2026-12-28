@@ -47,9 +47,9 @@
 
     
 (defn jm_getResourceAsStream_1 [this p_resource]
-  (let [ l_resource (volatile! p_resource) l_resourceUtil (volatile! nil) l_inputStream (volatile! nil)]
+  (let [ l_resource p_resource l_resourceUtil (volatile! nil) l_inputStream (volatile! nil)]
         (vreset! l_resourceUtil (JR/scall 'ResourceUtil :jm_getInstance_0))
-        (vreset! l_inputStream (JR/invoke @l_resourceUtil :jm_getResourceAsStream_1 @l_resource))
+        (vreset! l_inputStream (JR/invoke @l_resourceUtil :jm_getResourceAsStream_1 l_resource))
         @l_inputStream))
 (JR/signature 'PlatformAssetManager :jm_getResourceAsStream_1 "Ljava/lang/String;" 'jm_getResourceAsStream_1)
 

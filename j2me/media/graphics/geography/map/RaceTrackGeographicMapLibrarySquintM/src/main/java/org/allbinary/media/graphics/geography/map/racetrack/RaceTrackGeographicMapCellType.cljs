@@ -33,10 +33,10 @@
 
     
 (defn jinit_4 [this p_name p_type p_travelCost p_reset]
-  (let [ l_name (volatile! p_name) l_type (volatile! p_type) l_travelCost (volatile! p_travelCost) l_reset (volatile! p_reset)]
-        (GeographicMapCellType/jinit_2 this @l_type @l_reset) (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :travelCost @l_travelCost))
+  (let [ l_name p_name l_type p_type l_travelCost p_travelCost l_reset p_reset]
+        (GeographicMapCellType/jinit_2 this l_type l_reset) (jinitfields this)
+        (JR/fset this :name l_name)
+        (JR/fset this :travelCost l_travelCost))
   this)
 
 (defn jnew_4 [p_name p_type p_travelCost p_reset ]

@@ -52,16 +52,16 @@
 
     
 (defn jm_decrypt_2 [this p_inputStream p_key]
-  (let [ l_inputStream (volatile! p_inputStream) l_key (volatile! p_key) l_outputStream (volatile! nil) l_abCrypt (volatile! nil)](JR/method
+  (let [ l_inputStream p_inputStream l_key p_key l_outputStream (volatile! nil) l_abCrypt (volatile! nil)](JR/method
         (vreset! l_outputStream nil)
         (try (do
-            (vreset! l_outputStream (JR/invoke (JR/fget this :streamUtil) :jm_get_3 @l_inputStream (JR/jvm-new java.io.ByteArrayOutputStream) (JR/anew "BYTE" 1 16384)))
+            (vreset! l_outputStream (JR/invoke (JR/fget this :streamUtil) :jm_get_3 l_inputStream (JR/jvm-new java.io.ByteArrayOutputStream) (JR/anew "BYTE" 1 16384)))
             (vreset! l_abCrypt (AbCrypt/jnew_1 (JR/fget (JR/scall 'KeySpecFactory :jm_getInstance_0) :DESEDE)))
-            (JR/invoke @l_abCrypt :jm_init_1 @l_key)
+            (JR/invoke @l_abCrypt :jm_init_1 l_key)
             (JR/jreturn (JR/invoke @l_abCrypt :jm_decrypt_1 (JR/invoke @l_outputStream :jm_toByteArray_0))))
             (finally
             (JR/invoke (JR/fget this :streamUtil) :jm_close_1 @l_outputStream)
-            (JR/invoke (JR/fget this :streamUtil) :jm_close_1 @l_inputStream))))))
+            (JR/invoke (JR/fget this :streamUtil) :jm_close_1 l_inputStream))))))
 (JR/signature 'AbCryptUtil :jm_decrypt_2 "Ljava/io/InputStream;Ljava/lang/String;" 'jm_decrypt_2)
 
 

@@ -51,8 +51,8 @@
 
     
 (defn jm_process_2 [this p_velocityProperties p_customGravity]
-  (let [ l_velocityProperties (volatile! p_velocityProperties) l_customGravity (volatile! p_customGravity)]
-        (JR/invoke (JR/invoke @l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_addint_1 @l_customGravity)))
+  (let [ l_velocityProperties p_velocityProperties l_customGravity p_customGravity]
+        (JR/invoke (JR/invoke l_velocityProperties :jm_getVelocityYBasicDecimalP_0) :jm_addint_1 l_customGravity)))
 (JR/signature 'GravityUtil :jm_process_2 "Lorg/allbinary/game/physics/velocity/BasicVelocityProperties;I" 'jm_process_2)
 
 

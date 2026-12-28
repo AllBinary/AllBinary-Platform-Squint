@@ -48,7 +48,7 @@
 
     
 (defn jm_add_1 [this p_string]
-  (let [ l_string (volatile! p_string)]
+  (let [ l_string p_string]
         nil))
 (JR/signature 'GameStatisticsFactory :jm_add_1 "Ljava/lang/String;" 'jm_add_1)
 

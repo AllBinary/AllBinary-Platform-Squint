@@ -54,13 +54,13 @@
 
     
 (defn jinit_5 [this p_gameType p_gameMode p_playerType p_highestLevel p_currentLevel]
-  (let [ l_gameType (volatile! p_gameType) l_gameMode (volatile! p_gameMode) l_playerType (volatile! p_playerType) l_highestLevel (volatile! p_highestLevel) l_currentLevel (volatile! p_currentLevel)]
+  (let [ l_gameType p_gameType l_gameMode p_gameMode l_playerType p_playerType l_highestLevel p_highestLevel l_currentLevel p_currentLevel]
     nil (jinitfields this)
-        (JR/fset this :gameType @l_gameType)
-        (JR/fset this :gameMode @l_gameMode)
-        (JR/invoke this :jm_setHighestLevel_1 @l_highestLevel)
-        (JR/fset this :currentLevel @l_currentLevel)
-        (JR/fset this :playerType @l_playerType))
+        (JR/fset this :gameType l_gameType)
+        (JR/fset this :gameMode l_gameMode)
+        (JR/invoke this :jm_setHighestLevel_1 l_highestLevel)
+        (JR/fset this :currentLevel l_currentLevel)
+        (JR/fset this :playerType l_playerType))
   this)
 
 (defn jnew_5 [p_gameType p_gameMode p_playerType p_highestLevel p_currentLevel ]
@@ -88,8 +88,8 @@
 
     
 (defn jm_setHighestLevel_1 [this p_highestLevel]
-  (let [ l_highestLevel (volatile! p_highestLevel)]
-        (JR/fset this :highestLevel @l_highestLevel)))
+  (let [ l_highestLevel p_highestLevel]
+        (JR/fset this :highestLevel l_highestLevel)))
 (JR/signature 'GameInfo :jm_setHighestLevel_1 "I" 'jm_setHighestLevel_1)
 
     
@@ -99,8 +99,8 @@
 
     
 (defn jm_setCurrentLevel_1 [this p_currentLevel]
-  (let [ l_currentLevel (volatile! p_currentLevel)]
-        (JR/fset this :currentLevel @l_currentLevel)
+  (let [ l_currentLevel p_currentLevel]
+        (JR/fset this :currentLevel l_currentLevel)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :NEW_LEVEL)) :jm_appendint_1 (JR/invoke this :jm_getCurrentLevel_0))) this (JR/fget this :SET_CURRENT_LEVEL))))
 (JR/signature 'GameInfo :jm_setCurrentLevel_1 "I" 'jm_setCurrentLevel_1)
 

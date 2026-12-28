@@ -52,12 +52,12 @@
 
     
 (defn jm_getInstance_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_commonStrings (volatile! nil) l_nodeList (volatile! nil) l_stylesNode (volatile! nil) l_styleNodeList (volatile! nil) l_styleNode (volatile! nil) l_cssElementStyleNodeList (volatile! nil) l_styleNodesIndex (volatile! nil) l_index (volatile! nil)](JR/method
+  (let [ l_document p_document l_commonStrings (volatile! nil) l_nodeList (volatile! nil) l_stylesNode (volatile! nil) l_styleNodeList (volatile! nil) l_styleNode (volatile! nil) l_cssElementStyleNodeList (volatile! nil) l_styleNodesIndex (volatile! nil) l_index (volatile! nil)](JR/method
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-        (vreset! l_nodeList (JR/invoke @l_document :jm_getElementsByTagName_1 (JR/fget (JR/scall 'StylesData :jm_getInstance_0) :NAME)))
+        (vreset! l_nodeList (JR/invoke l_document :jm_getElementsByTagName_1 (JR/fget (JR/scall 'StylesData :jm_getInstance_0) :NAME)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Style Present: ") (JR/s (JR/scall 'XmlDocumentHelper :jm_toString_1 @l_document))) this (JR/fget @l_commonStrings :GET_INSTANCE))))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Style Present: ") (JR/s (JR/scall 'XmlDocumentHelper :jm_toString_1 l_document))) this (JR/fget @l_commonStrings :GET_INSTANCE))))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Styles Present: ") (JR/s (JR/invoke @l_nodeList :jm_getLength_0))) this (JR/fget @l_commonStrings :GET_INSTANCE))))
@@ -84,8 +84,8 @@
 
     
 (defn jm_getInstance_1 [p_hashMap]
-  (let [this nil l_hashMap (volatile! p_hashMap) l_stylesDocument (volatile! nil)]
-        (vreset! l_stylesDocument (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'NameSpaceRequestParamData "DOCUMENT")))
+  (let [this nil l_hashMap p_hashMap l_stylesDocument (volatile! nil)]
+        (vreset! l_stylesDocument (JR/invoke l_hashMap :jm_get_1 (JR/sget 'NameSpaceRequestParamData "DOCUMENT")))
         (JR/invoke (StylesValidationFactory/jm_getInstance_0) :jm_getInstance_1 @l_stylesDocument)))
 
 

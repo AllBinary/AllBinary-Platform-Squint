@@ -38,19 +38,19 @@
 
     
 (defn jm_glTexEnvix_4 [this p_gl p_target p_pname p_param]
-  (let [ l_gl (volatile! p_gl) l_target (volatile! p_target) l_pname (volatile! p_pname) l_param (volatile! p_param)]
+  (let [ l_gl p_gl l_target p_target l_pname p_pname l_param p_param]
         nil))
 (JR/signature 'OpenGLVUtilBase :jm_glTexEnvix_4 "Ljavax/microedition/khronos/opengles/GL10;III" 'jm_glTexEnvix_4)
 
     
 (defn jm_glTexParameterix_4 [this p_gl p_target p_pname p_param]
-  (let [ l_gl (volatile! p_gl) l_target (volatile! p_target) l_pname (volatile! p_pname) l_param (volatile! p_param)]
+  (let [ l_gl p_gl l_target p_target l_pname p_pname l_param p_param]
         nil))
 (JR/signature 'OpenGLVUtilBase :jm_glTexParameterix_4 "Ljavax/microedition/khronos/opengles/GL10;III" 'jm_glTexParameterix_4)
 
     
 (defn jm_glGenerateMipmap_4 [this p_gl p_textureId p_target p_generateMipMap]
-  (let [ l_gl (volatile! p_gl) l_textureId (volatile! p_textureId) l_target (volatile! p_target) l_generateMipMap (volatile! p_generateMipMap)]
+  (let [ l_gl p_gl l_textureId p_textureId l_target p_target l_generateMipMap p_generateMipMap]
         nil))
 (JR/signature 'OpenGLVUtilBase :jm_glGenerateMipmap_4 "Ljavax/microedition/khronos/opengles/GL10;IIZ" 'jm_glGenerateMipmap_4)
 

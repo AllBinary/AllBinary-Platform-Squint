@@ -37,10 +37,10 @@
 
     
 (defn jinit_2_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_ [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (TagHelper/jinit_0 this) (jinitfields this)
-        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_pageContext))
-        (JR/fset this :request (JR/invoke @l_pageContext :jm_getRequest_0)))
+        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 l_hashMap l_pageContext))
+        (JR/fset this :request (JR/invoke l_pageContext :jm_getRequest_0)))
   this)
 
 (declare jinit_2_oLjava_util_HashMap_Ljavax_servlet_jsp_PageContext_ jinit_2_oLjava_util_HashMap_Ljavax_servlet_http_HttpServletRequest_)
@@ -52,10 +52,10 @@
 
     
 (defn jinit_2_oLjava_util_HashMap_Ljavax_servlet_http_HttpServletRequest_ [this p_hashMap p_httpServletRequest]
-  (let [ l_hashMap (volatile! p_hashMap) l_httpServletRequest (volatile! p_httpServletRequest)]
+  (let [ l_hashMap p_hashMap l_httpServletRequest p_httpServletRequest]
     (TagHelper/jinit_0 this) (jinitfields this)
-        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_httpServletRequest))
-        (JR/fset this :request @l_httpServletRequest))
+        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 l_hashMap l_httpServletRequest))
+        (JR/fset this :request l_httpServletRequest))
   this)
 
     
@@ -91,7 +91,7 @@
                         (do
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Requested Email Is Not In User Profile" this "newPassword()")))
                     (JR/jreturn false)))))
-            (vreset! l_newPassword (JR/invoke this :jm_generateNewPassword_0))
+            (vreset! l_newPassword (AuthenticationRequestHelper/jm_generateNewPassword_0 this))
             (JR/invoke @l_userInterface :jm_setPassword_1 @l_newPassword)
             (vreset! l_newPasswordHashMap (JR/invoke @l_userInterface :jm_toPasswordHashMap_0))
             (JR/invoke (JR/scall 'UserEntityFactory :jm_getInstance_0) :jm_update_2 @l_userName @l_newPasswordHashMap)
@@ -157,17 +157,17 @@
 
     
 (defn jm_isRoleValid_3 [this p_userName p_password p_roles]
-  (let [ l_userName (volatile! p_userName) l_password (volatile! p_password) l_roles (volatile! p_roles) l_userEntityInterface (volatile! nil) l_userInterface (volatile! nil) l_basicUserRoleArray (volatile! nil) l_size (volatile! nil) l_nextRole (volatile! nil) l_index (volatile! nil) l_stringBuffer (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_userName p_userName l_password p_password l_roles p_roles l_userEntityInterface (volatile! nil) l_userInterface (volatile! nil) l_basicUserRoleArray (volatile! nil) l_size (volatile! nil) l_nextRole (volatile! nil) l_index (volatile! nil) l_stringBuffer (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_userEntityInterface (JR/scall 'UserEntityFactory :jm_getInstance_0))
-            (vreset! l_userInterface (JR/invoke @l_userEntityInterface :jm_getUser_1 @l_userName))
+            (vreset! l_userInterface (JR/invoke @l_userEntityInterface :jm_getUser_1 l_userName))
             (if (nil? (JR/invoke @l_userInterface :jm_getRole_0))
                 (do
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPER))
                     (do
-                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s "Role is null: ") (JR/s (JR/invoke @l_userInterface :jm_getRole_0)))) (JR/s " Valid Roles: "))) (JR/s (JR/to-string-of @l_roles))) this "isRoleValid()")))
+                    (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (str (JR/s (str (JR/s "Role is null: ") (JR/s (JR/invoke @l_userInterface :jm_getRole_0)))) (JR/s " Valid Roles: "))) (JR/s (JR/to-string-of l_roles))) this "isRoleValid()")))
                 (JR/jreturn false)))
-            (vreset! l_basicUserRoleArray (JR/invoke @l_roles :jm_toArray_0))
+            (vreset! l_basicUserRoleArray (JR/invoke l_roles :jm_toArray_0))
             (vreset! l_size (JR/alen @l_basicUserRoleArray))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
@@ -184,7 +184,7 @@
                 (JR/invoke @l_stringBuffer :jm_append_1 "Role is not valid: ")
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of (JR/invoke @l_userInterface :jm_getRole_0)))
                 (JR/invoke @l_stringBuffer :jm_append_1 " Valid Roles: ")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of @l_roles))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of l_roles))
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "isRoleValid()")))
             (JR/jreturn false))
             (catch :default jt (let [je (JR/caught jt)] (cond

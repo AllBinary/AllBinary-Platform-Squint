@@ -51,17 +51,17 @@
 
     
 (defn jm_getInstanceList_2 [this p_vector p_howMuch]
-  (let [ l_vector (volatile! p_vector) l_howMuch (volatile! p_howMuch) l_graphicsPipe (volatile! nil)]
-        (vreset! l_graphicsPipe (BasicGraphicsPipeline/jnew_1 @l_vector))
+  (let [ l_vector p_vector l_howMuch p_howMuch l_graphicsPipe (volatile! nil)]
+        (vreset! l_graphicsPipe (BasicGraphicsPipeline/jnew_1 l_vector))
         (JR/invoke @l_graphicsPipe :jm_createMatrix_0)
-        (JR/invoke @l_graphicsPipe :jm_rotateToAngle_1 (JR/invoke (JR/fget this :angleFactory) :jm_getAt_1 (JR/invoke this :jm_getNextRandomAngle_1 @l_howMuch)))
+        (JR/invoke @l_graphicsPipe :jm_rotateToAngle_1 (JR/invoke (JR/fget this :angleFactory) :jm_getAt_1 (JR/invoke this :jm_getNextRandomAngle_1 l_howMuch)))
         (JR/invoke @l_graphicsPipe :jm_getMatrix_0)))
 (JR/signature 'RandomRotationFactory :jm_getInstanceList_2 "Lorg/allbinary/util/BasicArrayList;I" 'jm_getInstanceList_2)
 
     
 (defn jm_getNextRandomAngle_1 [this p_howMuch]
-  (let [ l_howMuch (volatile! p_howMuch)]
-        (JR/invoke (JR/fget this :myRandomFactory) :jm_getNextInt_1 (JR/imul @l_howMuch 10))))
+  (let [ l_howMuch p_howMuch]
+        (JR/invoke (JR/fget this :myRandomFactory) :jm_getNextInt_1 (JR/imul l_howMuch 10))))
 (JR/signature 'RandomRotationFactory :jm_getNextRandomAngle_1 "I" 'jm_getNextRandomAngle_1)
 
 

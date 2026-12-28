@@ -50,11 +50,11 @@
 
     
 (defn jinit_1 [this p_imageProcessorInput]
-  (let [ l_imageProcessorInput (volatile! p_imageProcessorInput)]
+  (let [ l_imageProcessorInput p_imageProcessorInput]
         (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Starting" this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_initComponents_0)
-        (JR/fset this :imageProcessorInput @l_imageProcessorInput))
+        (MirrorImageJPanel/jm_initComponents_0 this)
+        (JR/fset this :imageProcessorInput l_imageProcessorInput))
   this)
 
 (defn jnew_1 [p_imageProcessorInput ]
@@ -63,7 +63,7 @@
     
 (defn jm_process_0 [this]
   (let []
-        (JR/invoke (let [] (JR/anon java.lang.Thread this {
+        (JR/invoke (let [ jthis (JR/anon java.lang.Thread this {
             :jm_run_0 (fn [jthis] (let [ l_logUtil (volatile! nil) l_imageProcessorInput (volatile! nil) l_bufferedImageArray (volatile! nil) l_file (volatile! nil) l_filePath (volatile! nil) l_extensionIndex (volatile! nil) l_isWritten (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
                 (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
                 (try (do
@@ -88,18 +88,18 @@
                         (JR/invoke (JR/invoke (JR/enclosing jthis 'MirrorImageJPanel) :jm_getParent_0) :jm_repaint_0))))
                     (catch :default jt (let [je (JR/caught jt)] (cond
                         (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-                    (JR/invoke @l_logUtil :jm_put_4 (JR/fget (JR/fget jthis :commonStrings) :EXCEPTION) jthis (JR/fget (JR/fget jthis :commonStrings) :RUN) @l_e)) :else (throw jt)))))))} [])) :jm_start_0)))
+                    (JR/invoke @l_logUtil :jm_put_4 (JR/fget (JR/fget jthis :commonStrings) :EXCEPTION) jthis (JR/fget (JR/fget jthis :commonStrings) :RUN) @l_e)) :else (throw jt)))))))} [])] jthis) :jm_start_0)))
 
     
 (defn jm_initComponents_0 [this]
   (let [ l_jPanel1Layout (volatile! nil) l_jPanel2Layout (volatile! nil) l_jPanel3Layout (volatile! nil) l_layout (volatile! nil)]
         (JR/fset this :jLayeredPane1 (JR/jvm-new javax.swing.JLayeredPane))
         (JR/fset this :buttonGroup (JR/jvm-new javax.swing.ButtonGroup))
-        (JR/fset this :jPanel1 (let [] (JR/anon javax.swing.JPanel this {
-            :jm_paint_1 (fn [jthis p_graphics] (let [ l_graphics (volatile! p_graphics)]
+        (JR/fset this :jPanel1 (let [ jthis (JR/anon javax.swing.JPanel this {
+            :jm_paint_1 (fn [jthis p_graphics] (let [ l_graphics p_graphics]
                 (if (some? (JR/fget (JR/enclosing jthis 'MirrorImageJPanel) :result))
                     (do
-                    (JR/invoke @l_graphics :jm_drawImage_6 (JR/fget (JR/enclosing jthis 'MirrorImageJPanel) :result) 0 0 (JR/invoke (JR/fget (JR/enclosing jthis 'MirrorImageJPanel) :result) :jm_getWidth_1 nil) (JR/invoke (JR/fget (JR/enclosing jthis 'MirrorImageJPanel) :result) :jm_getHeight_1 nil) nil)))))} [])))
+                    (JR/invoke l_graphics :jm_drawImage_6 (JR/fget (JR/enclosing jthis 'MirrorImageJPanel) :result) 0 0 (JR/invoke (JR/fget (JR/enclosing jthis 'MirrorImageJPanel) :result) :jm_getWidth_1 nil) (JR/invoke (JR/fget (JR/enclosing jthis 'MirrorImageJPanel) :result) :jm_getHeight_1 nil) nil)))))} [])] jthis))
         (JR/fset this :jPanel2 (JR/jvm-new javax.swing.JPanel))
         (JR/fset this :horizontalJCheckBox (JR/jvm-new javax.swing.JCheckBox))
         (JR/fset this :verticleJCheckBox (JR/jvm-new javax.swing.JCheckBox))
@@ -108,47 +108,47 @@
         (JR/fset this :writeOverOriginalJRadioButton (JR/jvm-new javax.swing.JRadioButton))
         (JR/fset this :jPanel3 (JR/jvm-new javax.swing.JPanel))
         (JR/fset this :jLabel2 (JR/jvm-new javax.swing.JLabel))
-        (vreset! l_jPanel1Layout (JR/new-converted "org.jdesktop.layout.GroupLayout" (JR/fget this :jPanel1)))
+        (vreset! l_jPanel1Layout (GroupLayout/jnew_1 (JR/fget this :jPanel1)))
         (JR/invoke (JR/fget this :jPanel1) :jm_setLayout_1 @l_jPanel1Layout)
-        (JR/invoke @l_jPanel1Layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_3 0 522 java.lang.Short/MAX_VALUE))
-        (JR/invoke @l_jPanel1Layout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_3 0 230 java.lang.Short/MAX_VALUE))
+        (JR/invoke @l_jPanel1Layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_3 0 522 java.lang.Short/MAX_VALUE))
+        (JR/invoke @l_jPanel1Layout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_jPanel1Layout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_3 0 230 java.lang.Short/MAX_VALUE))
         (JR/invoke (JR/fget this :horizontalJCheckBox) :jm_setSelected_1 true)
         (JR/invoke (JR/fget this :horizontalJCheckBox) :jm_setText_1 "Horizontal")
         (JR/invoke (JR/fget this :horizontalJCheckBox) :jm_setEnabled_1 false)
         (JR/invoke (JR/fget this :verticleJCheckBox) :jm_setText_1 "Verticle")
         (JR/invoke (JR/fget this :verticleJCheckBox) :jm_setEnabled_1 false)
         (JR/invoke (JR/fget this :generateJButton) :jm_setText_1 "Generate")
-        (JR/invoke (JR/fget this :generateJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_generateJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :generateJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_generateJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :renameJRadioButton) :jm_setText_1 "Save As filename_mirror")
-        (JR/invoke (JR/fget this :renameJRadioButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_renameJRadioButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :renameJRadioButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_renameJRadioButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :writeOverOriginalJRadioButton) :jm_setText_1 "Write Over Original")
-        (vreset! l_jPanel2Layout (JR/new-converted "org.jdesktop.layout.GroupLayout" (JR/fget this :jPanel2)))
+        (vreset! l_jPanel2Layout (GroupLayout/jnew_1 (JR/fget this :jPanel2)))
         (JR/invoke (JR/fget this :jPanel2) :jm_setLayout_1 @l_jPanel2Layout)
-        (JR/invoke @l_jPanel2Layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createSequentialGroup_0) :jm_addContainerGap_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") java.lang.Short/MAX_VALUE) :jm_add_1 (JR/fget this :verticleJCheckBox)) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "UNRELATED")) :jm_add_1 (JR/fget this :horizontalJCheckBox)) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED")) :jm_add_1 (JR/fget this :writeOverOriginalJRadioButton)) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "UNRELATED")) :jm_add_1 (JR/fget this :renameJRadioButton)) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED")) :jm_add_1 (JR/fget this :generateJButton)) :jm_add_3 37 37 37)))
-        (JR/invoke @l_jPanel2Layout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createSequentialGroup_0) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "BASELINE")) :jm_add_1 (JR/fget this :horizontalJCheckBox)) :jm_add_1 (JR/fget this :verticleJCheckBox)) :jm_add_1 (JR/fget this :writeOverOriginalJRadioButton)) :jm_add_1 (JR/fget this :renameJRadioButton)) :jm_add_1 (JR/fget this :generateJButton))) :jm_addContainerGap_0)))
+        (JR/invoke @l_jPanel2Layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createSequentialGroup_0) :jm_addContainerGap_2 (JR/sget 'GroupLayout "DEFAULT_SIZE") java.lang.Short/MAX_VALUE) :jm_add_1 (JR/fget this :verticleJCheckBox)) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "UNRELATED")) :jm_add_1 (JR/fget this :horizontalJCheckBox)) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "RELATED")) :jm_add_1 (JR/fget this :writeOverOriginalJRadioButton)) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "UNRELATED")) :jm_add_1 (JR/fget this :renameJRadioButton)) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "RELATED")) :jm_add_1 (JR/fget this :generateJButton)) :jm_add_3 37 37 37)))
+        (JR/invoke @l_jPanel2Layout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createSequentialGroup_0) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_jPanel2Layout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "BASELINE")) :jm_add_1 (JR/fget this :horizontalJCheckBox)) :jm_add_1 (JR/fget this :verticleJCheckBox)) :jm_add_1 (JR/fget this :writeOverOriginalJRadioButton)) :jm_add_1 (JR/fget this :renameJRadioButton)) :jm_add_1 (JR/fget this :generateJButton))) :jm_addContainerGap_0)))
         (JR/invoke (JR/fget this :jLabel2) :jm_setText_1 "Results:")
-        (vreset! l_jPanel3Layout (JR/new-converted "org.jdesktop.layout.GroupLayout" (JR/fget this :jPanel3)))
+        (vreset! l_jPanel3Layout (GroupLayout/jnew_1 (JR/fget this :jPanel3)))
         (JR/invoke (JR/fget this :jPanel3) :jm_setLayout_1 @l_jPanel3Layout)
-        (JR/invoke @l_jPanel3Layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_jPanel3Layout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_jPanel3Layout :jm_createSequentialGroup_0) :jm_add_1 (JR/fget this :jLabel2)) :jm_addContainerGap_2 433 java.lang.Short/MAX_VALUE)))
-        (JR/invoke @l_jPanel3Layout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_jPanel3Layout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/fget this :jLabel2)))
-        (vreset! l_layout (JR/new-converted "org.jdesktop.layout.GroupLayout" this))
+        (JR/invoke @l_jPanel3Layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_jPanel3Layout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_jPanel3Layout :jm_createSequentialGroup_0) :jm_add_1 (JR/fget this :jLabel2)) :jm_addContainerGap_2 433 java.lang.Short/MAX_VALUE)))
+        (JR/invoke @l_jPanel3Layout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_jPanel3Layout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/fget this :jLabel2)))
+        (vreset! l_layout (GroupLayout/jnew_1 this))
         (JR/invoke this :jm_setLayout_1 @l_layout)
-        (JR/invoke @l_layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "TRAILING") (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createSequentialGroup_0) :jm_addContainerGap_0) :jm_add_4 (JR/fget this :jPanel3) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") java.lang.Short/MAX_VALUE) :jm_addContainerGap_0)) :jm_add_4 (JR/fget this :jPanel1) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") java.lang.Short/MAX_VALUE) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createSequentialGroup_0) :jm_add_4 (JR/fget this :jPanel2) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") java.lang.Short/MAX_VALUE) :jm_addContainerGap_2 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") java.lang.Short/MAX_VALUE)))
-        (JR/invoke @l_layout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_layout :jm_createParallelGroup_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createSequentialGroup_0) :jm_add_4 (JR/fget this :jPanel2) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE") 25 (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE")) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED")) :jm_add_4 (JR/fget this :jPanel3) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "PREFERRED_SIZE")) :jm_addPreferredGap_1 (JR/sget (JR/converted-symbol "org.jdesktop.layout.LayoutStyle") "RELATED")) :jm_add_4 (JR/fget this :jPanel1) (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") (JR/sget (JR/converted-symbol "org.jdesktop.layout.GroupLayout") "DEFAULT_SIZE") java.lang.Short/MAX_VALUE)))))
+        (JR/invoke @l_layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_2 (JR/sget 'GroupLayout "TRAILING") (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createSequentialGroup_0) :jm_addContainerGap_0) :jm_add_4 (JR/fget this :jPanel3) (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") java.lang.Short/MAX_VALUE) :jm_addContainerGap_0)) :jm_add_4 (JR/fget this :jPanel1) (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") java.lang.Short/MAX_VALUE) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createSequentialGroup_0) :jm_add_4 (JR/fget this :jPanel2) (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") java.lang.Short/MAX_VALUE) :jm_addContainerGap_2 (JR/sget 'GroupLayout "DEFAULT_SIZE") java.lang.Short/MAX_VALUE)))
+        (JR/invoke @l_layout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_layout :jm_createParallelGroup_1 (JR/sget 'GroupLayout "LEADING")) :jm_add_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createSequentialGroup_0) :jm_add_4 (JR/fget this :jPanel2) (JR/sget 'GroupLayout "PREFERRED_SIZE") 25 (JR/sget 'GroupLayout "PREFERRED_SIZE")) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "RELATED")) :jm_add_4 (JR/fget this :jPanel3) (JR/sget 'GroupLayout "PREFERRED_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "PREFERRED_SIZE")) :jm_addPreferredGap_1 (JR/sget 'LayoutStyle "RELATED")) :jm_add_4 (JR/fget this :jPanel1) (JR/sget 'GroupLayout "DEFAULT_SIZE") (JR/sget 'GroupLayout "DEFAULT_SIZE") java.lang.Short/MAX_VALUE)))))
 
     
 (defn jm_generateJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke this :jm_process_0)))
 (JR/signature 'MirrorImageJPanel :jm_generateJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_generateJButtonActionPerformed_1)
 
     
 (defn jm_renameJRadioButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         nil))
 (JR/signature 'MirrorImageJPanel :jm_renameJRadioButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_renameJRadioButtonActionPerformed_1)
 
@@ -159,8 +159,8 @@
 
     
 (defn jm_setImageProcessorInput_1 [this p_imageProcessorInput]
-  (let [ l_imageProcessorInput (volatile! p_imageProcessorInput)]
-        (JR/fset this :imageProcessorInput @l_imageProcessorInput)))
+  (let [ l_imageProcessorInput p_imageProcessorInput]
+        (JR/fset this :imageProcessorInput l_imageProcessorInput)))
 (JR/signature 'MirrorImageJPanel :jm_setImageProcessorInput_1 "Lorg/allbinary/media/image/ImageProcessorInput;" 'jm_setImageProcessorInput_1)
 
 

@@ -43,15 +43,15 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_stringUtil (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_stringUtil (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
-        (JR/fset this :httpUserAgent (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :HTTP_USER_AGENT))))
-        (JR/fset this :remoteAddress (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REMOTE_ADDRESS))))
-        (JR/fset this :remoteHost (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REMOTE_HOST))))
-        (JR/fset this :remoteHostByAddr (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REMOTE_HOST_BY_ADDRESS))))
-        (JR/fset this :remotePort (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REMOTE_PORT))))
-        (JR/fset this :requestedFilePath (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REQUEST_FILE_PATH)))))
+        (JR/fset this :httpUserAgent (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :HTTP_USER_AGENT))))
+        (JR/fset this :remoteAddress (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REMOTE_ADDRESS))))
+        (JR/fset this :remoteHost (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REMOTE_HOST))))
+        (JR/fset this :remoteHostByAddr (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REMOTE_HOST_BY_ADDRESS))))
+        (JR/fset this :remotePort (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REMOTE_PORT))))
+        (JR/fset this :requestedFilePath (JR/invoke @l_stringUtil :jm_getNonNull_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/fget this :abeHttpRequestInfoData) :REQUEST_FILE_PATH)))))
   this)
 
 (declare jinit_1_oLjava_util_HashMap_ jinit_1_oLjavax_servlet_http_HttpServletRequest_)
@@ -63,22 +63,22 @@
 
     
 (defn jinit_1_oLjavax_servlet_http_HttpServletRequest_ [this p_httpServletRequest]
-  (let [ l_httpServletRequest (volatile! p_httpServletRequest) l_stringUtil (volatile! nil) l_enumuration (volatile! nil) l_key (volatile! nil) l_value (volatile! nil)]
+  (let [ l_httpServletRequest p_httpServletRequest l_stringUtil (volatile! nil) l_enumuration (volatile! nil) l_key (volatile! nil) l_value (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (JR/fset this :httpUserAgent (JR/fget @l_stringUtil :EMPTY_STRING))
-        (vreset! l_enumuration (JR/invoke @l_httpServletRequest :jm_getHeaderNames_0))
+        (vreset! l_enumuration (JR/invoke l_httpServletRequest :jm_getHeaderNames_0))
         (JR/jwhile false false (JR/invoke @l_enumuration :jm_hasMoreElements_0)
             (vreset! l_key (JR/invoke @l_enumuration :jm_nextElement_0))
-            (vreset! l_value (JR/invoke @l_httpServletRequest :jm_getHeader_1 @l_key))
+            (vreset! l_value (JR/invoke l_httpServletRequest :jm_getHeader_1 @l_key))
             (if (>= (JR/invoke @l_key :jm_indexOf_1 "user") 0)
                 (do
                 (JR/fset this :httpUserAgent (str (JR/s (str (JR/s (str (JR/s "key: ") (JR/s @l_key))) (JR/s " value: "))) (JR/s @l_value))))))
         (JR/fset this :remoteHostByAddr (JR/fget @l_stringUtil :EMPTY_STRING))
-        (JR/fset this :remoteAddress (JR/invoke @l_httpServletRequest :jm_getRemoteAddr_0))
-        (JR/fset this :remoteHost (JR/invoke @l_httpServletRequest :jm_getRemoteHost_0))
-        (JR/fset this :requestedFilePath (JR/invoke @l_httpServletRequest :jm_getServletPath_0))
-        (JR/fset this :remotePort (JR/s (JR/invoke @l_httpServletRequest :jm_getRemotePort_0))))
+        (JR/fset this :remoteAddress (JR/invoke l_httpServletRequest :jm_getRemoteAddr_0))
+        (JR/fset this :remoteHost (JR/invoke l_httpServletRequest :jm_getRemoteHost_0))
+        (JR/fset this :requestedFilePath (JR/invoke l_httpServletRequest :jm_getServletPath_0))
+        (JR/fset this :remotePort (JR/s (JR/invoke l_httpServletRequest :jm_getRemotePort_0))))
   this)
 
     

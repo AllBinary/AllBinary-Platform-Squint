@@ -33,9 +33,9 @@
 
     
 (defn jinit_2 [this p_animationInterfaceArray p_animationBehavior]
-  (let [ l_animationInterfaceArray (volatile! p_animationInterfaceArray) l_animationBehavior (volatile! p_animationBehavior)]
-        (IndexedAnimation/jinit_1 this @l_animationBehavior) (jinitfields this)
-        (JR/fset this :animationInterfaceArray @l_animationInterfaceArray)
+  (let [ l_animationInterfaceArray p_animationInterfaceArray l_animationBehavior p_animationBehavior]
+        (IndexedAnimation/jinit_1 this l_animationBehavior) (jinitfields this)
+        (JR/fset this :animationInterfaceArray l_animationInterfaceArray)
         (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/alen (JR/fget this :animationInterfaceArray)))))
   this)
 
@@ -44,9 +44,9 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_indexedAnimation (volatile! nil)]
+  (let [ l_index p_index l_indexedAnimation (volatile! nil)]
         (vreset! l_indexedAnimation (JR/aget* (JR/fget this :animationInterfaceArray) (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)))
-        (JR/invoke @l_indexedAnimation :jm_setFrame_1 @l_index)))
+        (JR/invoke @l_indexedAnimation :jm_setFrame_1 l_index)))
 (JR/signature 'CompoundIndexedAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
@@ -69,7 +69,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'CompoundIndexedAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
@@ -85,14 +85,14 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)) :jm_paintXY_3 @l_graphics @l_x @l_y)))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)) :jm_paintXY_3 l_graphics l_x l_y)))
 (JR/signature 'CompoundIndexedAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paintThreedXYZ_4 [this p_graphics p_x p_y p_z]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
-        (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)) :jm_paintThreedXYZ_4 @l_graphics @l_x @l_y @l_z)))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_z p_z]
+        (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)) :jm_paintThreedXYZ_4 l_graphics l_x l_y l_z)))
 (JR/signature 'CompoundIndexedAnimation :jm_paintThreedXYZ_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintThreedXYZ_4)
 
     
@@ -116,9 +116,9 @@
 
     
 (defn jm_setAnimation_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_frame (volatile! nil)]
+  (let [ l_index p_index l_frame (volatile! nil)]
         (vreset! l_frame (JR/invoke this :jm_getFrame_0))
-        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)
+        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 l_index)
         (JR/invoke this :jm_setFrame_1 @l_frame)))
 (JR/signature 'CompoundIndexedAnimation :jm_setAnimation_1 "I" 'jm_setAnimation_1)
 
@@ -129,16 +129,16 @@
 
     
 (defn jm_setAnimationInterfaceArray_1 [this p_animationInterfaceArray]
-  (let [ l_animationInterfaceArray (volatile! p_animationInterfaceArray)]
-        (JR/fset this :animationInterfaceArray @l_animationInterfaceArray)))
+  (let [ l_animationInterfaceArray p_animationInterfaceArray]
+        (JR/fset this :animationInterfaceArray l_animationInterfaceArray)))
 (JR/signature 'CompoundIndexedAnimation :jm_setAnimationInterfaceArray_1 "[Lorg/allbinary/animation/Animation;" 'jm_setAnimationInterfaceArray_1)
 
     
 (defn jm_set_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl) l_index (volatile! nil)]
+  (let [ l_gl p_gl l_index (volatile! nil)]
         (do (vreset! l_index (JR/alen (JR/fget this :animationInterfaceArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_set_1 @l_gl)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_set_1 l_gl)))))
 (JR/signature 'CompoundIndexedAnimation :jm_set_1 "Ljavax/microedition/khronos/opengles/GL;" 'jm_set_1)
 
 

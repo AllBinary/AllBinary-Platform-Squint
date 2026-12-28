@@ -37,14 +37,14 @@
 
     
 (defn jinit_3 [this p_image p_sequenceArray p_animationBehavior]
-  (let [ l_image (volatile! p_image) l_sequenceArray (volatile! p_sequenceArray) l_animationBehavior (volatile! p_animationBehavior)]
-        (ImageAnimation/jinit_2 this @l_image @l_animationBehavior) (jinitfields this)
+  (let [ l_image p_image l_sequenceArray p_sequenceArray l_animationBehavior p_animationBehavior]
+        (ImageAnimation/jinit_2 this l_image l_animationBehavior) (jinitfields this)
         (JR/fset this :startX 0)
         (JR/fset this :startY 0)
         (JR/fset this :drawWidth (JR/invoke (JR/invoke this :jm_getImage_0) :jm_getWidth_0))
         (JR/fset this :drawHeight (JR/invoke (JR/invoke this :jm_getImage_0) :jm_getHeight_0))
         (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/fget this :drawHeight)))
-        (JR/fset this :sequenceArray @l_sequenceArray))
+        (JR/fset this :sequenceArray l_sequenceArray))
   this)
 
 (defn jnew_3 [p_image p_sequenceArray p_animationBehavior ]
@@ -62,8 +62,8 @@
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 l_index)))
 (JR/signature 'ImageSegmentAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
@@ -78,8 +78,8 @@
 
     
 (defn jm_setSequence_1 [this p_sequenceArray]
-  (let [ l_sequenceArray (volatile! p_sequenceArray)]
-        (JR/fset this :sequenceArray @l_sequenceArray)))
+  (let [ l_sequenceArray p_sequenceArray]
+        (JR/fset this :sequenceArray l_sequenceArray)))
 (JR/signature 'ImageSegmentAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
     
@@ -89,7 +89,7 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
         nil))
 (JR/signature 'ImageSegmentAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
@@ -100,8 +100,8 @@
 
     
 (defn jm_setStartX_1 [this p_startX]
-  (let [ l_startX (volatile! p_startX)]
-        (JR/fset this :startX @l_startX)))
+  (let [ l_startX p_startX]
+        (JR/fset this :startX l_startX)))
 (JR/signature 'ImageSegmentAnimation :jm_setStartX_1 "I" 'jm_setStartX_1)
 
     
@@ -111,8 +111,8 @@
 
     
 (defn jm_setStartY_1 [this p_startY]
-  (let [ l_startY (volatile! p_startY)]
-        (JR/fset this :startY @l_startY)))
+  (let [ l_startY p_startY]
+        (JR/fset this :startY l_startY)))
 (JR/signature 'ImageSegmentAnimation :jm_setStartY_1 "I" 'jm_setStartY_1)
 
     
@@ -122,8 +122,8 @@
 
     
 (defn jm_setDrawWidth_1 [this p_drawWidth]
-  (let [ l_drawWidth (volatile! p_drawWidth)]
-        (JR/fset this :drawWidth @l_drawWidth)))
+  (let [ l_drawWidth p_drawWidth]
+        (JR/fset this :drawWidth l_drawWidth)))
 (JR/signature 'ImageSegmentAnimation :jm_setDrawWidth_1 "I" 'jm_setDrawWidth_1)
 
     
@@ -133,8 +133,8 @@
 
     
 (defn jm_setDrawHeight_1 [this p_drawHeight]
-  (let [ l_drawHeight (volatile! p_drawHeight)]
-        (JR/fset this :drawHeight @l_drawHeight)))
+  (let [ l_drawHeight p_drawHeight]
+        (JR/fset this :drawHeight l_drawHeight)))
 (JR/signature 'ImageSegmentAnimation :jm_setDrawHeight_1 "I" 'jm_setDrawHeight_1)
 
 

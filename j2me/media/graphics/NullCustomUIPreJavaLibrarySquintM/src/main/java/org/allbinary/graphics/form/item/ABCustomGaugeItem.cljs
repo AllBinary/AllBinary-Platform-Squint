@@ -23,8 +23,8 @@
 
     
 (defn jinit_5 [this p_label p_maxValue p_initialValue p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_label (volatile! p_label) l_maxValue (volatile! p_maxValue) l_initialValue (volatile! p_initialValue) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
-        (ABCustomItem/jinit_3 this @l_label @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this))
+  (let [ l_label p_label l_maxValue p_maxValue l_initialValue p_initialValue l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor]
+        (ABCustomItem/jinit_3 this l_label l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this))
   this)
 
 (defn jnew_5 [p_label p_maxValue p_initialValue p_backgroundBasicColor p_foregroundBasicColor ]

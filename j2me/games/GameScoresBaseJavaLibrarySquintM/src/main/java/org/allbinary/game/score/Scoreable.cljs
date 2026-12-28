@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
+  (let [ l_points p_points]
     nil (jinitfields this)
-        (JR/fset this :points @l_points))
+        (JR/fset this :points l_points))
   this)
 
 (defn jnew_1 [p_points ]
@@ -46,20 +46,20 @@
 
     
 (defn jm_addPoints_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
-        (JR/fset this :points (int (JR/unchecked-add (JR/fget this :points) @l_points)))))
+  (let [ l_points p_points]
+        (JR/fset this :points (int (JR/unchecked-add (JR/fget this :points) l_points)))))
 (JR/signature 'Scoreable :jm_addPoints_1 "I" 'jm_addPoints_1)
 
     
 (defn jm_removePoints_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
-        (JR/fset this :points (int (JR/unchecked-subtract (JR/fget this :points) @l_points)))))
+  (let [ l_points p_points]
+        (JR/fset this :points (int (JR/unchecked-subtract (JR/fget this :points) l_points)))))
 (JR/signature 'Scoreable :jm_removePoints_1 "I" 'jm_removePoints_1)
 
     
 (defn jm_setPoints_1 [this p_points]
-  (let [ l_points (volatile! p_points)]
-        (JR/fset this :points @l_points)))
+  (let [ l_points p_points]
+        (JR/fset this :points l_points)))
 (JR/signature 'Scoreable :jm_setPoints_1 "I" 'jm_setPoints_1)
 
     

@@ -38,8 +38,8 @@
 
     
 (defn jm_create_1 [this p_raceTrackGeographicMap]
-  (let [ l_raceTrackGeographicMap (volatile! p_raceTrackGeographicMap)]
-        (CustomMapGenerator/jnew_1 @l_raceTrackGeographicMap)))
+  (let [ l_raceTrackGeographicMap p_raceTrackGeographicMap]
+        (CustomMapGenerator/jnew_1 l_raceTrackGeographicMap)))
 (JR/signature 'CustomMapGeneratorFactory :jm_create_1 "Lorg/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap;" 'jm_create_1)
 
 

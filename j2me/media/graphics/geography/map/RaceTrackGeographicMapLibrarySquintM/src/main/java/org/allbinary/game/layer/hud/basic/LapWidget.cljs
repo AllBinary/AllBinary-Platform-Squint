@@ -37,8 +37,8 @@
 
     
 (defn jinit_3 [this p_location p_direction p_basicColor]
-  (let [ l_location (volatile! p_location) l_direction (volatile! p_direction) l_basicColor (volatile! p_basicColor)]
-        (BasicHud/jinit_4 this @l_location @l_direction 2 @l_basicColor) (jinitfields this)
+  (let [ l_location p_location l_direction p_direction l_basicColor p_basicColor]
+        (BasicHud/jinit_4 this l_location l_direction 2 l_basicColor) (jinitfields this)
         (JR/fset this :updateMaxHeight 15)
         (JR/fset this :updateMaxWidth 40))
   this)
@@ -48,20 +48,20 @@
 
     
 (defn jm_update_1 [this p_lapInfo]
-  (let [ l_lapInfo (volatile! p_lapInfo) l_stringBuffer (volatile! nil)]
+  (let [ l_lapInfo p_lapInfo l_stringBuffer (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :LAP_STR))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke @l_lapInfo :jm_getCurrentLap_0))
+        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke l_lapInfo :jm_getCurrentLap_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :OF_STR))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke @l_lapInfo :jm_getTotalLaps_0))
+        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke l_lapInfo :jm_getTotalLaps_0))
         (JR/fset this :string (JR/to-string-of @l_stringBuffer))))
 (JR/signature 'LapWidget :jm_update_1 "Lorg/allbinary/game/layer/hud/LapInfo;" 'jm_update_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke-super 'BasicHud this :jm_paintString_2 @l_graphics (JR/fget this :string))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke-super 'BasicHud this :jm_paintString_2 l_graphics (JR/fget this :string))))
 (JR/signature 'LapWidget :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 

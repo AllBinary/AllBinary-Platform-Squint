@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (DownloadableInventoryItemView/jinit_2 this @l_transformInfoInterface (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (DownloadableInventoryItemView/jinit_2 this l_transformInfoInterface (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) (jinitfields this)
         (JR/fset this :itemInterface (BasicItem/jnew_0))
         (JR/fset this :downloadableItem (DownloadableItem/jnew_1 (JR/invoke (JR/fget this :itemInterface) :jm_getId_0))))
   this)
@@ -56,7 +56,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'NewValidationView :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

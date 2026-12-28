@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_resourcePerMapCellType]
-  (let [ l_resourcePerMapCellType (volatile! p_resourcePerMapCellType)]
+  (let [ l_resourcePerMapCellType p_resourcePerMapCellType]
     nil (jinitfields this)
-        (JR/fset this :resourcePerMapCellType @l_resourcePerMapCellType))
+        (JR/fset this :resourcePerMapCellType l_resourcePerMapCellType))
   this)
 
 (defn jnew_1 [p_resourcePerMapCellType ]
@@ -42,10 +42,10 @@
 
     
 (defn jm_getInstance_7 [this p_geographicMapInterface p_i_column p_i_row p_columns p_rows p_width p_height]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface) l_i_column (volatile! p_i_column) l_i_row (volatile! p_i_row) l_columns (volatile! p_columns) l_rows (volatile! p_rows) l_width (volatile! p_width) l_height (volatile! p_height) l_tiledLayer (volatile! nil) l_resources (volatile! nil)]
-        (vreset! l_tiledLayer (JR/invoke @l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
-        (vreset! l_resources (int (JR/unchecked-add (JR/aget* (JR/fget this :resourcePerMapCellType) (JR/invoke @l_tiledLayer :jm_getCell_2 @l_i_column @l_i_row)) (JR/invoke (JR/scall 'MyRandomFactory :jm_getInstance_0) :jm_getAbsoluteNextInt_1 1000))))
-        (GeologicalGeographicMapCellPosition/jnew_7 @l_i_column @l_i_row @l_columns @l_rows @l_width @l_height (GeologicalResource/jnew_1 @l_resources))))
+  (let [ l_geographicMapInterface p_geographicMapInterface l_i_column p_i_column l_i_row p_i_row l_columns p_columns l_rows p_rows l_width p_width l_height p_height l_tiledLayer (volatile! nil) l_resources (volatile! nil)]
+        (vreset! l_tiledLayer (JR/invoke l_geographicMapInterface :jm_getAllBinaryTiledLayer_0))
+        (vreset! l_resources (int (JR/unchecked-add (JR/aget* (JR/fget this :resourcePerMapCellType) (JR/invoke @l_tiledLayer :jm_getCell_2 l_i_column l_i_row)) (JR/invoke (JR/scall 'MyRandomFactory :jm_getInstance_0) :jm_getAbsoluteNextInt_1 1000))))
+        (GeologicalGeographicMapCellPosition/jnew_7 l_i_column l_i_row l_columns l_rows l_width l_height (GeologicalResource/jnew_1 @l_resources))))
 (JR/signature 'GeologicalGeographicMapCellPositionFactory :jm_getInstance_7 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;IIIIII" 'jm_getInstance_7)
 
 

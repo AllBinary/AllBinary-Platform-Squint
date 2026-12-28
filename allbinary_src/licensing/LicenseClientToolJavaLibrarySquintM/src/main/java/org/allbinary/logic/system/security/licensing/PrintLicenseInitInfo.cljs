@@ -35,7 +35,7 @@
 
     
 (defn jinit_1 [this p_options]
-  (let [ l_options (volatile! p_options)]
+  (let [ l_options p_options]
     nil (jinitfields this)
         (JR/invoke (JR/scall 'LicenseInitInfoUtil :jm_getInstance_0) :jm_setFilePath_1 (str (JR/s (PrintLicenseInitInfo/jstatic_PATH)) (JR/s (JR/fget (JR/scall 'PATH_GLOBALS :jm_getInstance_0) :INIT_PATH)))))
   this)
@@ -72,8 +72,8 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_initInfo (volatile! nil)]
-        (vreset! l_initInfo (PrintLicenseInitInfo/jnew_1 @l_args))
+  (let [this nil l_args p_args l_initInfo (volatile! nil)]
+        (vreset! l_initInfo (PrintLicenseInitInfo/jnew_1 l_args))
         (JR/invoke @l_initInfo :jm_printInitInfo_0)))
 
 

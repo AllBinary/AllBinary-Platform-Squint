@@ -41,8 +41,8 @@
 
     
 (defn jm_getInstance_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (ColorCacheable/jnew_1 @l_key)))
+  (let [ l_key p_key]
+        (ColorCacheable/jnew_1 l_key)))
 (JR/signature 'ColorCacheableFactory :jm_getInstance_1 "Ljava/lang/Object;" 'jm_getInstance_1)
 
 

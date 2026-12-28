@@ -57,10 +57,10 @@
 
     
 (defn jm_start_1 [this p_context]
-  (let [ l_context (volatile! p_context) l_e (volatile! nil)]
+  (let [ l_context p_context l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "start")
-            (AllBinaryPreloaderActivator/jstatic_set_context @l_context)
+            (AllBinaryPreloaderActivator/jstatic_set_context l_context)
             (JR/invoke this :jm_registerAsService_0))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -81,7 +81,7 @@
 
     
 (defn jm_stop_1 [this p_context]
-  (let [ l_context (volatile! p_context)]
+  (let [ l_context p_context]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "stop")))
 (JR/signature 'AllBinaryPreloaderActivator :jm_stop_1 "Lorg/osgi/framework/BundleContext;" 'jm_stop_1)
 

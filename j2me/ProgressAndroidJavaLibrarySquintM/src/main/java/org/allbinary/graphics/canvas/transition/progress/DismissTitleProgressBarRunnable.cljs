@@ -35,8 +35,8 @@
 
     
 (defn jinit_2 [this p_midletActivity p_progressCanvas]
-  (let [ l_midletActivity (volatile! p_midletActivity) l_progressCanvas (volatile! p_progressCanvas)]
-        (ProgressRunnable/jinit_2 this @l_midletActivity @l_progressCanvas) (jinitfields this))
+  (let [ l_midletActivity p_midletActivity l_progressCanvas p_progressCanvas]
+        (ProgressRunnable/jinit_2 this l_midletActivity l_progressCanvas) (jinitfields this))
   this)
 
 (defn jnew_2 [p_midletActivity p_progressCanvas ]

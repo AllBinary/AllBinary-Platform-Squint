@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_basicAnimationInterfaceFactoryInterfaceArray]
-  (let [ l_basicAnimationInterfaceFactoryInterfaceArray (volatile! p_basicAnimationInterfaceFactoryInterfaceArray)]
+  (let [ l_basicAnimationInterfaceFactoryInterfaceArray p_basicAnimationInterfaceFactoryInterfaceArray]
     nil (jinitfields this)
-        (JR/fset this :animationInterfaceFactoryInterfaceArray @l_basicAnimationInterfaceFactoryInterfaceArray))
+        (JR/fset this :animationInterfaceFactoryInterfaceArray l_basicAnimationInterfaceFactoryInterfaceArray))
   this)
 
 (defn jnew_1 [p_basicAnimationInterfaceFactoryInterfaceArray ]
@@ -42,7 +42,7 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0)))
 (JR/signature 'AnimationInterfaceFactoryInterfaceComposite :jm_getInstance_1 "I" 'jm_getInstance_1)
 
@@ -53,7 +53,7 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'AnimationInterfaceFactoryInterfaceComposite :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

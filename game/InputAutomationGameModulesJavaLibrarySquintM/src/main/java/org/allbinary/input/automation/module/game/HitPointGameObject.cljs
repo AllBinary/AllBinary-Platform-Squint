@@ -41,14 +41,14 @@
 
     
 (defn jinit_4 [this p_bufferedImage p_minX p_maxX p_y]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_minX (volatile! p_minX) l_maxX (volatile! p_maxX) l_y (volatile! p_y)]
-        (MeteredGameObject/jinit_4 this @l_bufferedImage @l_minX @l_maxX @l_y) (jinitfields this)
-        (if (< (JR/invoke (JR/aget* (JR/invoke this :jm_getRatios_0) (int (JR/unchecked-subtract (JR/alen @l_bufferedImage) 1))) :jm_doubleValue_0) (double (JR/c2i 1.0)))
+  (let [ l_bufferedImage p_bufferedImage l_minX p_minX l_maxX p_maxX l_y p_y]
+        (MeteredGameObject/jinit_4 this l_bufferedImage l_minX l_maxX l_y) (jinitfields this)
+        (if (< (JR/invoke (JR/aget* (JR/invoke this :jm_getRatios_0) (int (JR/unchecked-subtract (JR/alen l_bufferedImage) 1))) :jm_doubleValue_0) (double (JR/c2i 1.0)))
             (do
             (JR/invoke this :jm_setDamaged_1 true))
             (do
             (JR/invoke this :jm_setDamaged_1 false)))
-        (if (> (JR/invoke (JR/aget* (JR/invoke this :jm_getRatios_0) (int (JR/unchecked-subtract (JR/alen @l_bufferedImage) 1))) :jm_doubleValue_0) (double (JR/c2i 0.25)))
+        (if (> (JR/invoke (JR/aget* (JR/invoke this :jm_getRatios_0) (int (JR/unchecked-subtract (JR/alen l_bufferedImage) 1))) :jm_doubleValue_0) (double (JR/c2i 0.25)))
             (do
             (JR/fset this :closeDeath false))
             (do
@@ -60,8 +60,8 @@
 
     
 (defn jm_isMoreThan_1 [this p_aFloat]
-  (let [ l_aFloat (volatile! p_aFloat)]
-        (if (> (JR/invoke (JR/aget* (JR/invoke this :jm_getRatios_0) (int (JR/unchecked-subtract (JR/alen (JR/invoke this :jm_getRatios_0)) 1))) :jm_doubleValue_0) (double (JR/c2i @l_aFloat)))
+  (let [ l_aFloat p_aFloat]
+        (if (> (JR/invoke (JR/aget* (JR/invoke this :jm_getRatios_0) (int (JR/unchecked-subtract (JR/alen (JR/invoke this :jm_getRatios_0)) 1))) :jm_doubleValue_0) (double (JR/c2i l_aFloat)))
             (do
             true)
             (do
@@ -75,8 +75,8 @@
 
     
 (defn jm_setCloseDeath_1 [this p_closeDeath]
-  (let [ l_closeDeath (volatile! p_closeDeath)]
-        (JR/fset this :closeDeath @l_closeDeath)))
+  (let [ l_closeDeath p_closeDeath]
+        (JR/fset this :closeDeath l_closeDeath)))
 (JR/signature 'HitPointGameObject :jm_setCloseDeath_1 "Z" 'jm_setCloseDeath_1)
 
     
@@ -86,8 +86,8 @@
 
     
 (defn jm_setDamaged_1 [this p_damaged]
-  (let [ l_damaged (volatile! p_damaged)]
-        (JR/fset this :damaged @l_damaged)))
+  (let [ l_damaged p_damaged]
+        (JR/fset this :damaged l_damaged)))
 (JR/signature 'HitPointGameObject :jm_setDamaged_1 "Z" 'jm_setDamaged_1)
 
     

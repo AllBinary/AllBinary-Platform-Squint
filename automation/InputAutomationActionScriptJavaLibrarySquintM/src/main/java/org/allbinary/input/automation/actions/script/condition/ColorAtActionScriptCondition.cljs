@@ -41,10 +41,10 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_childNode (volatile! nil) l_string (volatile! nil) l_locationY (volatile! nil) l_locationX (volatile! nil) l_index (volatile! nil)]
-        (BasicProfileActionScriptCondition/jinit_2 this (ColorAtActionScriptCondition/jstatic_NAME) @l_node) (jinitfields this)
+  (let [ l_node p_node l_actionNode (volatile! nil) l_nodeList (volatile! nil) l_childNode (volatile! nil) l_string (volatile! nil) l_locationY (volatile! nil) l_locationX (volatile! nil) l_index (volatile! nil)]
+        (BasicProfileActionScriptCondition/jinit_2 this (ColorAtActionScriptCondition/jstatic_NAME) l_node) (jinitfields this)
         (JR/fset this :point (JR/jvm-new java.awt.Point 0 0))
-        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'ColorAtActionScriptConditionData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'ColorAtActionScriptConditionData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
         (if (some? @l_actionNode)
             (do
             (vreset! l_nodeList (JR/invoke @l_actionNode :jm_getChildNodes_0))
@@ -85,7 +85,7 @@
                     (JR/invoke (JR/invoke this :jm_getColorRangeInterface_0) :jm_setMaxBlue_1 (JR/s @l_string))))))))))))))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Color At Action Script Condition Node Null"))))
-        (JR/invoke this :jm_init_0))
+        (ColorAtActionScriptCondition/jm_init_0 this))
   this)
 
 (defn jnew_1 [p_node ]
@@ -96,7 +96,7 @@
   (let []
         (BasicProfileActionScriptCondition/jinit_1 this (ColorAtActionScriptCondition/jstatic_NAME)) (jinitfields this)
         (JR/fset this :point (JR/jvm-new java.awt.Point 0 0))
-        (JR/invoke this :jm_init_0))
+        (ColorAtActionScriptCondition/jm_init_0 this))
   this)
 
 (defn jnew_0 []
@@ -114,8 +114,8 @@
 
     
 (defn jm_setPoint_1 [this p_point]
-  (let [ l_point (volatile! p_point)]
-        (JR/fset this :point @l_point)))
+  (let [ l_point p_point]
+        (JR/fset this :point l_point)))
 (JR/signature 'ColorAtActionScriptCondition :jm_setPoint_1 "Ljava/awt/Point;" 'jm_setPoint_1)
 
     
@@ -140,16 +140,16 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptCondition this :jm_toXmlNode_1 @l_document))
-        (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/sget 'ColorAtActionScriptConditionData "NAME") (JR/invoke this :jm_toHashMap_0)))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/invoke-super 'BasicProfileActionScriptCondition this :jm_toXmlNode_1 l_document))
+        (JR/invoke @l_node :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/sget 'ColorAtActionScriptConditionData "NAME") (JR/invoke this :jm_toHashMap_0)))
         @l_node))
 (JR/signature 'ColorAtActionScriptCondition :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     
 (defn jm_shouldProcess_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame) l_capturedBufferedImageCacheable (volatile! nil) l_bufferedImage (volatile! nil) l_automaticCacheInterface (volatile! nil) l_colorInteger (volatile! nil) l_colorCacheable (volatile! nil) l_color (volatile! nil)](JR/method
-        (vreset! l_capturedBufferedImageCacheable (JR/invoke (JR/scall 'CapturedBufferedImagesCacheSingleton :jm_getInstance_0) :jm_get_1 (JR/s @l_frame)))
+  (let [ l_frame p_frame l_capturedBufferedImageCacheable (volatile! nil) l_bufferedImage (volatile! nil) l_automaticCacheInterface (volatile! nil) l_colorInteger (volatile! nil) l_colorCacheable (volatile! nil) l_color (volatile! nil)](JR/method
+        (vreset! l_capturedBufferedImageCacheable (JR/invoke (JR/scall 'CapturedBufferedImagesCacheSingleton :jm_getInstance_0) :jm_get_1 (JR/s l_frame)))
         (vreset! l_bufferedImage (JR/invoke @l_capturedBufferedImageCacheable :jm_getBufferedImage_0))
         (vreset! l_automaticCacheInterface (JR/scall 'ColorCacheFactory :jm_getInstance_0))
         (vreset! l_colorInteger (JR/s (JR/invoke @l_bufferedImage :jm_getRGB_2 (JR/fget (JR/invoke this :jm_getPoint_0) :x) (JR/fget (JR/invoke this :jm_getPoint_0) :y))))
@@ -157,7 +157,7 @@
         (vreset! l_color (JR/invoke @l_colorCacheable :jm_getColor_0))
         (if (JR/invoke (JR/fget this :colorRangeInterface) :jm_isInRange_1 @l_color)
             (do
-            (JR/jreturn (JR/invoke-super 'BasicProfileActionScriptCondition this :jm_shouldProcess_1 @l_frame))))
+            (JR/jreturn (JR/invoke-super 'BasicProfileActionScriptCondition this :jm_shouldProcess_1 l_frame))))
         false)))
 (JR/signature 'ColorAtActionScriptCondition :jm_shouldProcess_1 "J" 'jm_shouldProcess_1)
 
@@ -174,8 +174,8 @@
 
     
 (defn jm_setColorRangeInterface_1 [this p_colorRangeInterface]
-  (let [ l_colorRangeInterface (volatile! p_colorRangeInterface)]
-        (JR/fset this :colorRangeInterface @l_colorRangeInterface)))
+  (let [ l_colorRangeInterface p_colorRangeInterface]
+        (JR/fset this :colorRangeInterface l_colorRangeInterface)))
 (JR/signature 'ColorAtActionScriptCondition :jm_setColorRangeInterface_1 "Lorg/allbinary/media/image/analysis/ColorRangeInterface;" 'jm_setColorRangeInterface_1)
 
 

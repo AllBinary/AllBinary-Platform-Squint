@@ -17,14 +17,18 @@
 
 (JR/register 'ColorChangeEventHandler 'BasicEventHandler '[])
 
+(def jsv_CLASS_LOCK_OBJECT (atom nil))
 (def jsv_eventHandler (atom nil))
 (def jclinit-state (atom 0))
 (declare jclinit)
+(defn jstatic_CLASS_LOCK_OBJECT [] (JR/ensure-init jclinit-state jclinit) @jsv_CLASS_LOCK_OBJECT)
+(defn jstatic_set_CLASS_LOCK_OBJECT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CLASS_LOCK_OBJECT v))
 (defn jstatic_eventHandler [] (JR/ensure-init jclinit-state jclinit) @jsv_eventHandler)
 (defn jstatic_set_eventHandler [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_eventHandler v))
 
 (defn jclinit_p1 []
   (let [this nil]
+    (reset! jsv_CLASS_LOCK_OBJECT (JR/jvm-new java.lang.Object))
     (reset! jsv_eventHandler (ColorChangeEventHandler/jnew_0))
     nil))
 
@@ -45,8 +49,9 @@
 
     
 (defn jm_getInstance_0 []
-  (JR/locking (JR/the-ns 'ColorChangeEventHandler) (let [this nil]
-        (ColorChangeEventHandler/jstatic_eventHandler))))
+  (let [this nil](JR/method
+        (JR/locking (ColorChangeEventHandler/jstatic_CLASS_LOCK_OBJECT)
+            (JR/jreturn (ColorChangeEventHandler/jstatic_eventHandler))))))
 
 
 

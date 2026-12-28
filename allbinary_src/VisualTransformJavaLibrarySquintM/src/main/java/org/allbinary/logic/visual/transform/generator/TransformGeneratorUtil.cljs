@@ -52,12 +52,12 @@
 
     
 (defn jm_generate_3_oLorg_allbinary_logic_system_security_licensing_AbeClientInformationInterface_Lorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_allbinary_logic_visual_transform_info_TransformInfoInterface_ [this p_abeClientInformation p_transformInfoInterface p_ownerTransformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface) l_ownerTransformInfoInterface (volatile! p_ownerTransformInfoInterface) l_componentInterface (volatile! nil) l_result (volatile! nil) l_httpTransformInfoInterface (volatile! nil) l_inputOutputTypeData (volatile! nil) l_e (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface l_ownerTransformInfoInterface p_ownerTransformInfoInterface l_componentInterface (volatile! nil) l_result (volatile! nil) l_httpTransformInfoInterface (volatile! nil) l_inputOutputTypeData (volatile! nil) l_e (volatile! nil)]
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Generating View: ") (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))) this "generate()")))
-            (vreset! l_componentInterface (JR/invoke (JR/scall 'TransformFactory :jm_getInstance_0) :jm_getInstance_3 @l_abeClientInformation (JR/invoke @l_transformInfoInterface :jm_getName_0) @l_ownerTransformInfoInterface))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Generating View: ") (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))) this "generate()")))
+            (vreset! l_componentInterface (JR/invoke (JR/scall 'TransformFactory :jm_getInstance_0) :jm_getInstance_3 l_abeClientInformation (JR/invoke l_transformInfoInterface :jm_getName_0) l_ownerTransformInfoInterface))
             (vreset! l_result (JR/invoke @l_componentInterface :jm_view_0))
             (vreset! l_httpTransformInfoInterface (JR/invoke @l_componentInterface :jm_getTransformInfoInterface_0))
             (vreset! l_inputOutputTypeData (JR/scall 'InputOutputTypeData :jm_getInstance_0))
@@ -81,8 +81,8 @@
 
     
 (defn jm_generate_3_oLorg_allbinary_logic_system_security_licensing_AbeClientInformationInterface_Lorg_allbinary_logic_visual_transform_info_TransformInfoDomNode_Lorg_allbinary_logic_visual_transform_info_TransformInfoInterface_ [this p_abeClientInformation p_transformInfoDomNode p_ownerTransformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoDomNode (volatile! p_transformInfoDomNode) l_ownerTransformInfoInterface (volatile! p_ownerTransformInfoInterface)]
-        (JR/invoke this :jm_generate_3 @l_abeClientInformation (JR/invoke @l_transformInfoDomNode :jm_getTransformInfoInterface_0) @l_ownerTransformInfoInterface)))
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoDomNode p_transformInfoDomNode l_ownerTransformInfoInterface p_ownerTransformInfoInterface]
+        (JR/invoke this :jm_generate_3 l_abeClientInformation (JR/invoke l_transformInfoDomNode :jm_getTransformInfoInterface_0) l_ownerTransformInfoInterface)))
 (JR/signature 'TransformGeneratorUtil :jm_generate_3 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/logic/visual/transform/info/TransformInfoDomNode;Lorg/allbinary/logic/visual/transform/info/TransformInfoInterface;" 'jm_generate_3_oLorg_allbinary_logic_system_security_licensing_AbeClientInformationInterface_Lorg_allbinary_logic_visual_transform_info_TransformInfoDomNode_Lorg_allbinary_logic_visual_transform_info_TransformInfoInterface_)
 
 

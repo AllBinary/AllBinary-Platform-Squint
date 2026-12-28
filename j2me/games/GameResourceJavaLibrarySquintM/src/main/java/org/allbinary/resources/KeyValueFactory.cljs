@@ -49,11 +49,11 @@
 
     
 (defn jm_get_1 [this p_key]
-  (let [ l_key (volatile! p_key)](JR/method
-        (if (not (JR/invoke (JR/fget this :MAP) :jm_containsKey_1 @l_key))
+  (let [ l_key p_key](JR/method
+        (if (not (JR/invoke (JR/fget this :MAP) :jm_containsKey_1 l_key))
             (do
-            (JR/jreturn @l_key)))
-        (JR/invoke (JR/fget this :MAP) :jm_get_1 @l_key))))
+            (JR/jreturn l_key)))
+        (JR/invoke (JR/fget this :MAP) :jm_get_1 l_key))))
 (JR/signature 'KeyValueFactory :jm_get_1 "Ljava/lang/String;" 'jm_get_1)
 
 

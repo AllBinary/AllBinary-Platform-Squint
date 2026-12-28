@@ -32,9 +32,9 @@
 
     
 (defn jinit_2 [this p_propertiesHashMap p_pageContext]
-  (let [ l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_transformInfoInterface (volatile! nil)]
+  (let [ l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_transformInfoInterface (volatile! nil)]
     (TagHelper/jinit_0 this) (jinitfields this)
-        (vreset! l_transformInfoInterface (JR/scall 'TransformInfoHttpFactory :jm_getInstance_2 @l_propertiesHashMap @l_pageContext))
+        (vreset! l_transformInfoInterface (JR/scall 'TransformInfoHttpFactory :jm_getInstance_2 l_propertiesHashMap l_pageContext))
         (JR/fset this :paymentProcessorComponent (PaymentProcessorComponent/jnew_1 @l_transformInfoInterface)))
   this)
 

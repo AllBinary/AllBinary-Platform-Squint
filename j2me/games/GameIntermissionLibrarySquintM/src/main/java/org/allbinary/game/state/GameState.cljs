@@ -32,9 +32,9 @@
 
     
 (defn jinit_2 [this p_name p_state]
-  (let [ l_name (volatile! p_name) l_state (volatile! p_state)]
+  (let [ l_name p_name l_state p_state]
     nil (jinitfields this)
-        (JR/fset this :name @l_name))
+        (JR/fset this :name l_name))
   this)
 
 (defn jnew_2 [p_name p_state ]

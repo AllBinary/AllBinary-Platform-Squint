@@ -54,35 +54,35 @@
 
     
 (defn jm_getInstance_2 [this p_component p_componentData]
-  (let [ l_component (volatile! p_component) l_componentData (volatile! p_componentData) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_component p_component l_componentData p_componentData l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (if (some? @l_component)
+            (if (some? l_component)
                 (do
-                (if (== (JR/invoke @l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :ETHERNET))) 0)
+                (if (== (JR/invoke l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :ETHERNET))) 0)
                     (do
-                    (JR/jreturn (Ethernet/jnew_1 @l_componentData)))
-                    (if (== (JR/invoke @l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :BRIDGE))) 0)
+                    (JR/jreturn (Ethernet/jnew_1 l_componentData)))
+                    (if (== (JR/invoke l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :BRIDGE))) 0)
                     (do
-                    (JR/jreturn (Bridge/jnew_1 @l_componentData)))
-                    (if (== (JR/invoke @l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :IDE))) 0)
+                    (JR/jreturn (Bridge/jnew_1 l_componentData)))
+                    (if (== (JR/invoke l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :IDE))) 0)
                     (do
-                    (JR/jreturn (HardDriveController/jnew_1 @l_componentData)))
-                    (if (== (JR/invoke @l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :MULTIMEDIA))) 0)
+                    (JR/jreturn (HardDriveController/jnew_1 l_componentData)))
+                    (if (== (JR/invoke l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :MULTIMEDIA))) 0)
                     (do
-                    (JR/jreturn (Media/jnew_1 @l_componentData)))
-                    (if (== (JR/invoke @l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :SCSI))) 0)
+                    (JR/jreturn (Media/jnew_1 l_componentData)))
+                    (if (== (JR/invoke l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :SCSI))) 0)
                     (do
-                    (JR/jreturn (HardDriveController/jnew_1 @l_componentData)))
-                    (if (== (JR/invoke @l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :USB))) 0)
+                    (JR/jreturn (HardDriveController/jnew_1 l_componentData)))
+                    (if (== (JR/invoke l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :USB))) 0)
                     (do
-                    (JR/jreturn (Usb/jnew_1 @l_componentData)))
-                    (if (== (JR/invoke @l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :VGA))) 0)
+                    (JR/jreturn (Usb/jnew_1 l_componentData)))
+                    (if (== (JR/invoke l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :VGA))) 0)
                     (do
-                    (JR/jreturn (Video/jnew_1 @l_componentData)))
-                    (if (== (JR/invoke @l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :PCI))) 0)
+                    (JR/jreturn (Video/jnew_1 l_componentData)))
+                    (if (== (JR/invoke l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :PCI))) 0)
                     (do
-                    (JR/jreturn (PCI/jnew_1 @l_componentData)))))))))))))
-            (JR/jreturn (Unknown/jnew_1 @l_componentData)))
+                    (JR/jreturn (PCI/jnew_1 l_componentData)))))))))))))
+            (JR/jreturn (Unknown/jnew_1 l_componentData)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -94,29 +94,29 @@
 
     
 (defn jm_getComponentType_1 [this p_component]
-  (let [ l_component (volatile! p_component)](JR/method
-        (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :ETHERNET))) 0)
+  (let [ l_component p_component](JR/method
+        (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :ETHERNET))) 0)
             (do
             (JR/jreturn (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :ETHERNET))))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :BRIDGE))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :BRIDGE))) 0)
             (do
             (JR/jreturn (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :BRIDGE))))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :IDE))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :IDE))) 0)
             (do
             (JR/jreturn (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :IDE))))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :MULTIMEDIA))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :MULTIMEDIA))) 0)
             (do
             (JR/jreturn (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :MULTIMEDIA))))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :SCSI))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :SCSI))) 0)
             (do
             (JR/jreturn (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :SCSI))))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :USB))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :USB))) 0)
             (do
             (JR/jreturn (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :USB))))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :VGA))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :VGA))) 0)
             (do
             (JR/jreturn (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :VGA))))
-            (if (== (JR/invoke @l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :PCI))) 0)
+            (if (== (JR/invoke l_component :jm_compareTo_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :PCI))) 0)
             (do
             (JR/jreturn (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :PCI))))))))))))
         (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :UNKNOWN)))))

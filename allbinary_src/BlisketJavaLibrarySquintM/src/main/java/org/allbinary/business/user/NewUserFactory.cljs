@@ -46,8 +46,8 @@
 
     
 (defn jm_getInstance_1 [p_transformInfoInterface]
-  (let [this nil l_transformInfoInterface (volatile! p_transformInfoInterface) l_httpTransformInfoInterface (volatile! nil) l_httpServletRequest (volatile! nil) l_hashMap (volatile! nil) l_role (volatile! nil)]
-        (vreset! l_httpTransformInfoInterface @l_transformInfoInterface)
+  (let [this nil l_transformInfoInterface p_transformInfoInterface l_httpTransformInfoInterface (volatile! nil) l_httpServletRequest (volatile! nil) l_hashMap (volatile! nil) l_role (volatile! nil)]
+        (vreset! l_httpTransformInfoInterface l_transformInfoInterface)
         (vreset! l_httpServletRequest (JR/invoke (JR/invoke @l_httpTransformInfoInterface :jm_getPageContext_0) :jm_getRequest_0))
         (vreset! l_hashMap (JR/invoke (RequestParams/jnew_1 @l_httpServletRequest) :jm_toHashMap_0))
         (vreset! l_role (JR/invoke (JR/invoke @l_httpTransformInfoInterface :jm_getPropertiesHashMap_0) :jm_get_1 (JR/to-string-of (JR/sget 'UserRoleData "NAME"))))
@@ -56,11 +56,11 @@
 
     
 (defn jm_getInstance_2 [p_httpServletRequest p_propertiesHashMap]
-  (let [this nil l_httpServletRequest (volatile! p_httpServletRequest) l_propertiesHashMap (volatile! p_propertiesHashMap) l_requestHashMap (volatile! nil) l_roleString (volatile! nil)]
-        (if (some? @l_propertiesHashMap)
+  (let [this nil l_httpServletRequest p_httpServletRequest l_propertiesHashMap p_propertiesHashMap l_requestHashMap (volatile! nil) l_roleString (volatile! nil)]
+        (if (some? l_propertiesHashMap)
             (do
-            (vreset! l_requestHashMap (JR/invoke (RequestParams/jnew_1 @l_httpServletRequest) :jm_toHashMap_0))
-            (vreset! l_roleString (JR/invoke @l_propertiesHashMap :jm_get_1 (JR/to-string-of (JR/sget 'UserRoleData "NAME"))))
+            (vreset! l_requestHashMap (JR/invoke (RequestParams/jnew_1 l_httpServletRequest) :jm_toHashMap_0))
+            (vreset! l_roleString (JR/invoke l_propertiesHashMap :jm_get_1 (JR/to-string-of (JR/sget 'UserRoleData "NAME"))))
             (JR/invoke @l_requestHashMap :jm_put_2 (JR/to-string-of (JR/sget 'UserRoleData "NAME")) @l_roleString)
             (JR/scall 'CreateUserFactory :jm_getInstance_1 @l_requestHashMap))
             (do

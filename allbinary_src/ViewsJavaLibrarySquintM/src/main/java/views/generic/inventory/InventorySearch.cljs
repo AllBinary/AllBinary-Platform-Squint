@@ -38,9 +38,9 @@
 
     
 (defn jinit_1 [this p_searchRequest]
-  (let [ l_searchRequest (volatile! p_searchRequest)]
+  (let [ l_searchRequest p_searchRequest]
         nil (jinitfields this)
-        (JR/fset this :searchRequest @l_searchRequest))
+        (JR/fset this :searchRequest l_searchRequest))
   this)
 
 (defn jnew_1 [p_searchRequest ]
@@ -98,9 +98,9 @@
 
     
 (defn jm_getProduct_1 [this p_product]
-  (let [ l_product (volatile! p_product) l_abeClientInformation (volatile! nil)]
+  (let [ l_product p_product l_abeClientInformation (volatile! nil)]
         (vreset! l_abeClientInformation (JR/scall 'ServiceClientInformationInterfaceFactory :jm_getInstance_0))
-        (JR/invoke (JR/scall 'InventorySearchProductUtil :jm_getInstance_0) :jm_getProduct_3 @l_abeClientInformation (JR/fget this :searchRequest) @l_product)))
+        (JR/invoke (JR/scall 'InventorySearchProductUtil :jm_getInstance_0) :jm_getProduct_3 @l_abeClientInformation (JR/fget this :searchRequest) l_product)))
 (JR/signature 'InventorySearch :jm_getProduct_1 "Ljava/lang/String;" 'jm_getProduct_1)
 
 

@@ -50,15 +50,15 @@
 
     
 (defn jm_createImageWH_2 [this p_width p_height]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height) l_image (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name this) @l_width @l_height))
+  (let [ l_width p_width l_height p_height l_image (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name this) l_width l_height))
         @l_image))
 (JR/signature 'ImageCreationUtil :jm_createImageWH_2 "II" 'jm_createImageWH_2)
 
     
 (defn jm_createImage_4 [this p_width p_height p_maxScaleX p_maxScaleY]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height) l_maxScaleX (volatile! p_maxScaleX) l_maxScaleY (volatile! p_maxScaleY) l_image (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name this) (int (JR/unchecked-add (JR/d2i (* (JR/f32 @l_width) @l_maxScaleX)) 1)) (int (JR/unchecked-add (JR/d2i (* (JR/f32 @l_height) @l_maxScaleY)) 1))))
+  (let [ l_width p_width l_height p_height l_maxScaleX p_maxScaleX l_maxScaleY p_maxScaleY l_image (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name this) (int (JR/unchecked-add (JR/d2i (* (JR/f32 l_width) l_maxScaleX)) 1)) (int (JR/unchecked-add (JR/d2i (* (JR/f32 l_height) l_maxScaleY)) 1))))
         @l_image))
 (JR/signature 'ImageCreationUtil :jm_createImage_4 "IIFF" 'jm_createImage_4)
 

@@ -66,8 +66,8 @@
 
     
 (defn jm_setAvgRed_1 [this p_avgRed]
-  (let [ l_avgRed (volatile! p_avgRed)]
-        (JR/fset this :avgRed @l_avgRed)))
+  (let [ l_avgRed p_avgRed]
+        (JR/fset this :avgRed l_avgRed)))
 (JR/signature 'ColorAverage :jm_setAvgRed_1 "F" 'jm_setAvgRed_1)
 
     
@@ -77,8 +77,8 @@
 
     
 (defn jm_setAvgGreen_1 [this p_avgGreen]
-  (let [ l_avgGreen (volatile! p_avgGreen)]
-        (JR/fset this :avgGreen @l_avgGreen)))
+  (let [ l_avgGreen p_avgGreen]
+        (JR/fset this :avgGreen l_avgGreen)))
 (JR/signature 'ColorAverage :jm_setAvgGreen_1 "F" 'jm_setAvgGreen_1)
 
     
@@ -88,8 +88,8 @@
 
     
 (defn jm_setAvgBlue_1 [this p_avgBlue]
-  (let [ l_avgBlue (volatile! p_avgBlue)]
-        (JR/fset this :avgBlue @l_avgBlue)))
+  (let [ l_avgBlue p_avgBlue]
+        (JR/fset this :avgBlue l_avgBlue)))
 (JR/signature 'ColorAverage :jm_setAvgBlue_1 "F" 'jm_setAvgBlue_1)
 
 

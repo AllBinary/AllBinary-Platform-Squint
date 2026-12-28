@@ -54,70 +54,70 @@
 
     
 (defn jm_addUnit_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/invoke (JR/fget this :unitsList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/invoke (JR/fget this :unitsList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 l_rtsLayer)))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_addUnit_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_addUnit_1)
 
     
 (defn jm_addWaypoint_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/invoke (JR/fget this :waypointsList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/invoke (JR/fget this :waypointsList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 l_rtsLayer)))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_addWaypoint_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_addWaypoint_1)
 
     
 (defn jm_addBase_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/invoke (JR/fget this :baseList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :buildingList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/invoke (JR/fget this :baseList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :buildingList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 l_rtsLayer)))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_addBase_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_addBase_1)
 
     
 (defn jm_addGarrison_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/invoke (JR/fget this :garrisonList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :buildingList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/invoke (JR/fget this :garrisonList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :buildingList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 l_rtsLayer)))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_addGarrison_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_addGarrison_1)
 
     
 (defn jm_addHouse_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/invoke (JR/fget this :houseList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :buildingList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/invoke (JR/fget this :houseList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :buildingList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 l_rtsLayer)))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_addHouse_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_addHouse_1)
 
     
 (defn jm_addLab_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/invoke (JR/fget this :labList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :buildingList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/invoke (JR/fget this :labList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :buildingList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 l_rtsLayer)))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_addLab_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_addLab_1)
 
     
 (defn jm_addFactory_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
-        (JR/invoke (JR/fget this :factoryList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :buildingList) :jm_add_1 @l_rtsLayer)
-        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 @l_rtsLayer)))
+  (let [ l_rtsLayer p_rtsLayer]
+        (JR/invoke (JR/fget this :factoryList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :buildingList) :jm_add_1 l_rtsLayer)
+        (JR/invoke (JR/fget this :rtsLayerList) :jm_add_1 l_rtsLayer)))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_addFactory_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_addFactory_1)
 
     
 (defn jm_removeUnit_1 [this p_gameLayer]
-  (let [ l_gameLayer (volatile! p_gameLayer)]
-        (JR/invoke (JR/fget this :unitsList) :jm_remove_1 @l_gameLayer)
-        (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 @l_gameLayer)))
+  (let [ l_gameLayer p_gameLayer]
+        (JR/invoke (JR/fget this :unitsList) :jm_remove_1 l_gameLayer)
+        (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 l_gameLayer)))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_removeUnit_1 "Lorg/allbinary/game/layer/AllBinaryGameLayer;" 'jm_removeUnit_1)
 
     
 (defn jm_removeWaypoint_1 [this p_gameLayer]
-  (let [ l_gameLayer (volatile! p_gameLayer)]
-        (JR/invoke (JR/fget this :waypointsList) :jm_remove_1 @l_gameLayer)
-        (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 @l_gameLayer)))
+  (let [ l_gameLayer p_gameLayer]
+        (JR/invoke (JR/fget this :waypointsList) :jm_remove_1 l_gameLayer)
+        (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 l_gameLayer)))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_removeWaypoint_1 "Lorg/allbinary/game/layer/AllBinaryGameLayer;" 'jm_removeWaypoint_1)
 
     
@@ -162,23 +162,23 @@
 
     
 (defn jm_removeBuilding_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
-        (JR/invoke (JR/fget this :buildingList) :jm_add_1 @l_layerInterface)
-        (if (JR/invoke (JR/invoke this :jm_getBaseList_0) :jm_remove_1 @l_layerInterface)
+  (let [ l_layerInterface p_layerInterface]
+        (JR/invoke (JR/fget this :buildingList) :jm_add_1 l_layerInterface)
+        (if (JR/invoke (JR/invoke this :jm_getBaseList_0) :jm_remove_1 l_layerInterface)
             (do
-            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 @l_layerInterface))
-            (if (JR/invoke (JR/invoke this :jm_getFactoryList_0) :jm_remove_1 @l_layerInterface)
+            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 l_layerInterface))
+            (if (JR/invoke (JR/invoke this :jm_getFactoryList_0) :jm_remove_1 l_layerInterface)
             (do
-            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 @l_layerInterface))
-            (if (JR/invoke (JR/invoke this :jm_getGarrisonList_0) :jm_remove_1 @l_layerInterface)
+            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 l_layerInterface))
+            (if (JR/invoke (JR/invoke this :jm_getGarrisonList_0) :jm_remove_1 l_layerInterface)
             (do
-            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 @l_layerInterface))
-            (if (JR/invoke (JR/invoke this :jm_getLabList_0) :jm_remove_1 @l_layerInterface)
+            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 l_layerInterface))
+            (if (JR/invoke (JR/invoke this :jm_getLabList_0) :jm_remove_1 l_layerInterface)
             (do
-            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 @l_layerInterface))
-            (if (JR/invoke (JR/invoke this :jm_getHouseList_0) :jm_remove_1 @l_layerInterface)
+            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 l_layerInterface))
+            (if (JR/invoke (JR/invoke this :jm_getHouseList_0) :jm_remove_1 l_layerInterface)
             (do
-            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 @l_layerInterface)))))))))
+            (JR/invoke (JR/fget this :rtsLayerList) :jm_remove_1 l_layerInterface)))))))))
 (JR/signature 'AdvancedPlayerOwnedRTSLayers :jm_removeBuilding_1 "Lorg/allbinary/game/layer/AllBinaryGameLayer;" 'jm_removeBuilding_1)
 
     

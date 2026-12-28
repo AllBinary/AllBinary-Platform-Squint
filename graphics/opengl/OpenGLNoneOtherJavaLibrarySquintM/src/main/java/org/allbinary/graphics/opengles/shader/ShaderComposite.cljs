@@ -68,16 +68,16 @@
 
     
 (defn jinit_8 [this p_requiresOpenGLVersion p_shaderArray p_compositeShaderUpdater p_shaderInitializer p_modelViewProjection p_colorOpenGLProcessor p_vertexOpenGLProcessor p_disableProgramShaderOpenGLProcessor]
-  (let [ l_requiresOpenGLVersion (volatile! p_requiresOpenGLVersion) l_shaderArray (volatile! p_shaderArray) l_compositeShaderUpdater (volatile! p_compositeShaderUpdater) l_shaderInitializer (volatile! p_shaderInitializer) l_modelViewProjection (volatile! p_modelViewProjection) l_colorOpenGLProcessor (volatile! p_colorOpenGLProcessor) l_vertexOpenGLProcessor (volatile! p_vertexOpenGLProcessor) l_disableProgramShaderOpenGLProcessor (volatile! p_disableProgramShaderOpenGLProcessor)]
+  (let [ l_requiresOpenGLVersion p_requiresOpenGLVersion l_shaderArray p_shaderArray l_compositeShaderUpdater p_compositeShaderUpdater l_shaderInitializer p_shaderInitializer l_modelViewProjection p_modelViewProjection l_colorOpenGLProcessor p_colorOpenGLProcessor l_vertexOpenGLProcessor p_vertexOpenGLProcessor l_disableProgramShaderOpenGLProcessor p_disableProgramShaderOpenGLProcessor]
     nil (jinitfields this)
-        (JR/fset this :requiresOpenGLVersion @l_requiresOpenGLVersion)
-        (JR/fset this :shaderArray @l_shaderArray)
-        (JR/fset this :shaderInitializer @l_shaderInitializer)
-        (JR/fset this :compositeShaderUpdater @l_compositeShaderUpdater)
-        (JR/fset this :modelViewProjection @l_modelViewProjection)
-        (JR/fset this :colorOpenGLProcessor @l_colorOpenGLProcessor)
-        (JR/fset this :vertexOpenGLProcessor @l_vertexOpenGLProcessor)
-        (JR/fset this :disableProgramShaderOpenGLProcessor @l_disableProgramShaderOpenGLProcessor))
+        (JR/fset this :requiresOpenGLVersion l_requiresOpenGLVersion)
+        (JR/fset this :shaderArray l_shaderArray)
+        (JR/fset this :shaderInitializer l_shaderInitializer)
+        (JR/fset this :compositeShaderUpdater l_compositeShaderUpdater)
+        (JR/fset this :modelViewProjection l_modelViewProjection)
+        (JR/fset this :colorOpenGLProcessor l_colorOpenGLProcessor)
+        (JR/fset this :vertexOpenGLProcessor l_vertexOpenGLProcessor)
+        (JR/fset this :disableProgramShaderOpenGLProcessor l_disableProgramShaderOpenGLProcessor))
   this)
 
 (defn jnew_8 [p_requiresOpenGLVersion p_shaderArray p_compositeShaderUpdater p_shaderInitializer p_modelViewProjection p_colorOpenGLProcessor p_vertexOpenGLProcessor p_disableProgramShaderOpenGLProcessor ]
@@ -85,8 +85,8 @@
 
     
 (defn jm_init_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
-        (JR/fset this :programHandle (JR/invoke (JR/fget this :shaderInitializer) :jm_init_3 @l_gl (JR/fget this :shaderArray) (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getArrayInstance_0)))))
+  (let [ l_gl p_gl]
+        (JR/fset this :programHandle (JR/invoke (JR/fget this :shaderInitializer) :jm_init_3 l_gl (JR/fget this :shaderArray) (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getArrayInstance_0)))))
 (JR/signature 'ShaderComposite :jm_init_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_init_1)
 
 

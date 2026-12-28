@@ -48,30 +48,30 @@
   (let [ l_gameKeyFactory (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_gameKeyFactory (JR/scall 'GameKeyFactory :jm_getInstance_0))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :NONE))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :UP))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :DOWN))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :LEFT))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :RIGHT))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_POUND))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_STAR))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM0))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM1))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM2))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM3))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM4))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM5))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM6))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM7))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM8))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :KEY_NUM9))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :GAME_A))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :GAME_B))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :GAME_C))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :GAME_D))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :FIRE))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :LEVEL_DOWN))
-        (JR/invoke this :jm_setGameKey_1 (JR/fget @l_gameKeyFactory :LEVEL_UP)))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :NONE))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :UP))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :DOWN))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :LEFT))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :RIGHT))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_POUND))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_STAR))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM0))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM1))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM2))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM3))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM4))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM5))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM6))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM7))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM8))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :KEY_NUM9))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :GAME_A))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :GAME_B))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :GAME_C))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :GAME_D))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :FIRE))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :LEVEL_DOWN))
+        (GameKeyMappingFactory/jm_setGameKey_1 this (JR/fget @l_gameKeyFactory :LEVEL_UP)))
   this)
 
 (defn jnew_0 []
@@ -79,14 +79,14 @@
 
     
 (defn jm_getGameKey_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (JR/aget* (JR/fget this :intKeyToGameKey) @l_key)))
+  (let [ l_key p_key]
+        (JR/aget* (JR/fget this :intKeyToGameKey) l_key)))
 (JR/signature 'GameKeyMappingFactory :jm_getGameKey_1 "I" 'jm_getGameKey_1)
 
     
 (defn jm_setGameKey_1 [this p_gameKey]
-  (let [ l_gameKey (volatile! p_gameKey)]
-        (JR/aset* (JR/fget this :intKeyToGameKey) (JR/invoke @l_gameKey :jm_getId_0) @l_gameKey)))
+  (let [ l_gameKey p_gameKey]
+        (JR/aset* (JR/fget this :intKeyToGameKey) (JR/invoke l_gameKey :jm_getId_0) l_gameKey)))
 (JR/signature 'GameKeyMappingFactory :jm_setGameKey_1 "Lorg/allbinary/game/input/GameKey;" 'jm_setGameKey_1)
 
 

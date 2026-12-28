@@ -47,13 +47,13 @@
 
     
 (defn jm_updateColor_5 [this p_imageModifierUtil p_originalImage p_imageToShow p_index p_basicColor]
-  (let [ l_imageModifierUtil (volatile! p_imageModifierUtil) l_originalImage (volatile! p_originalImage) l_imageToShow (volatile! p_imageToShow) l_index (volatile! p_index) l_basicColor (volatile! p_basicColor)]
+  (let [ l_imageModifierUtil p_imageModifierUtil l_originalImage p_originalImage l_imageToShow p_imageToShow l_index p_index l_basicColor p_basicColor]
         nil))
 (JR/signature 'ModifierBaseProcessor :jm_updateColor_5 "Lorg/allbinary/media/image/ImageModifierUtil;Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;ILorg/allbinary/graphics/color/BasicColor;" 'jm_updateColor_5)
 
     
 (defn jm_updateAlpha_5 [this p_imageModifierUtil p_originalImage p_imageToShow p_index p_alpha]
-  (let [ l_imageModifierUtil (volatile! p_imageModifierUtil) l_originalImage (volatile! p_originalImage) l_imageToShow (volatile! p_imageToShow) l_index (volatile! p_index) l_alpha (volatile! p_alpha)]
+  (let [ l_imageModifierUtil p_imageModifierUtil l_originalImage p_originalImage l_imageToShow p_imageToShow l_index p_index l_alpha p_alpha]
         nil))
 (JR/signature 'ModifierBaseProcessor :jm_updateAlpha_5 "Lorg/allbinary/media/image/ImageModifierUtil;Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;II" 'jm_updateAlpha_5)
 

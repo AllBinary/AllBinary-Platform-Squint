@@ -56,9 +56,9 @@
 
     
 (defn jinit_3 [this p_title p_backgroundBasicColor p_foregroundBasicColor]
-  (let [ l_title (volatile! p_title) l_backgroundBasicColor (volatile! p_backgroundBasicColor) l_foregroundBasicColor (volatile! p_foregroundBasicColor) l_size (volatile! nil) l_index (volatile! nil)]
-        (ProgressCanvas/jinit_3 this @l_title @l_backgroundBasicColor @l_foregroundBasicColor) (jinitfields this)
-        (JR/invoke this :jm_init_0)
+  (let [ l_title p_title l_backgroundBasicColor p_backgroundBasicColor l_foregroundBasicColor p_foregroundBasicColor l_size (volatile! nil) l_index (volatile! nil)]
+        (ProgressCanvas/jinit_3 this l_title l_backgroundBasicColor l_foregroundBasicColor) (jinitfields this)
+        (AndroidBasicTitleProgressBar/jm_init_0 this)
         (JR/invoke (JR/scall 'DisplayChangeEventHandler :jm_getInstance_0) :jm_addListenerInterface_1 this)
         (vreset! l_size (JR/alen (JR/fget this :IMAGE)))
         (do (vreset! l_index 0)
@@ -84,17 +84,17 @@
 
     
 (defn jm_initActivity_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity) l_e (volatile! nil)]
+  (let [ l_activity p_activity l_e (volatile! nil)]
         (try (do
-            (if (not (JR/eq (JR/fget this :midletActivity) @l_activity))
+            (if (not (JR/eq (JR/fget this :midletActivity) l_activity))
                 (do
-                (JR/fset this :midletActivity @l_activity)
+                (JR/fset this :midletActivity l_activity)
                 (JR/fset this :showTitleProgressBarRunnable (ShowTitleProgressBarRunnable/jnew_2 (JR/fget this :midletActivity) this))
                 (JR/fset this :dismissTitleProgressBarRunnable (DismissTitleProgressBarRunnable/jnew_2 (JR/fget this :midletActivity) this))
                 (JR/fset this :titleProgressDialogSetProgressRunnable (TitleProgressBarSetProgressRunnable/jnew_2 (JR/fget this :midletActivity) this))
                 (JR/fset this :titleProgressDialogPortionSetProgressRunnable (TitleProgressBarPortionSetProgressRunnable/jnew_2 (JR/fget this :midletActivity) this))
-                (JR/invoke this :jm_loadProgressImages_0)))
-            (JR/invoke this :jm_updateCurrent_0))
+                (AndroidBasicTitleProgressBar/jm_loadProgressImages_0 this)))
+            (AndroidBasicTitleProgressBar/jm_updateCurrent_0 this))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :INIT) @l_e)) :else (throw jt)))))))
@@ -113,9 +113,9 @@
                 (vreset! l_currentImage nil)
                 (if (JR/invoke @l_displayInfo :jm_isPortrait_0)
                     (do
-                    (vreset! l_currentImage (JR/invoke this :jm_getImage_1 0)))
+                    (vreset! l_currentImage (AndroidBasicTitleProgressBar/jm_getImage_1 this 0)))
                     (do
-                    (vreset! l_currentImage (JR/invoke this :jm_getImage_1 2))))
+                    (vreset! l_currentImage (AndroidBasicTitleProgressBar/jm_getImage_1 this 2))))
                 (if (nil? @l_currentImage)
                     (do
                     (JR/fset this :animation (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0)))
@@ -127,16 +127,16 @@
 
     
 (defn jm_onEvent_1 [this p_eventObject]
-  (let [ l_eventObject (volatile! p_eventObject)]
+  (let [ l_eventObject p_eventObject]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
 (JR/signature 'AndroidBasicTitleProgressBar :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onDisplayChangeEvent_1 [this p_displayChangeEvent]
-  (let [ l_displayChangeEvent (volatile! p_displayChangeEvent) l_e (volatile! nil)]
+  (let [ l_displayChangeEvent p_displayChangeEvent l_e (volatile! nil)]
         (try (do
-            (JR/invoke this :jm_loadProgressImages_0)
-            (JR/invoke this :jm_updateCurrent_0))
+            (AndroidBasicTitleProgressBar/jm_loadProgressImages_0 this)
+            (AndroidBasicTitleProgressBar/jm_updateCurrent_0 this))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget (JR/fget this :commonStrings) :EXCEPTION_LABEL)) (JR/s (JR/invoke (JR/scall 'ExceptionUtil :jm_getInstance_0) :jm_getStackTrace_1 @l_e))) this (JR/fget (JR/fget this :canvasStrings) :ON_DISPLAY_CHANGE_EVENT))
@@ -152,9 +152,9 @@
             (vreset! l_lastHeight (JR/invoke @l_displayInfo :jm_getLastHeight_0))
             (if (JR/invoke @l_displayInfo :jm_isPortraitWH_2 @l_lastWidth @l_lastHeight)
                 (do
-                (JR/invoke this :jm_setImages_3 0 @l_lastWidth @l_lastHeight))
+                (AndroidBasicTitleProgressBar/jm_setImages_3 this 0 @l_lastWidth @l_lastHeight))
                 (do
-                (JR/invoke this :jm_setImages_3 2 @l_lastWidth @l_lastHeight))))
+                (AndroidBasicTitleProgressBar/jm_setImages_3 this 2 @l_lastWidth @l_lastHeight))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.IllegalArgumentException) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "IllegalArgumentException ") (JR/s (JR/invoke (JR/scall 'ExceptionUtil :jm_getInstance_0) :jm_getStackTrace_1 @l_e))) this "loadProgressImages")
@@ -196,10 +196,10 @@
 
     
 (defn jm_addEarlyPortion_3 [this p_value p_text p_index]
-  (let [ l_value (volatile! p_value) l_text (volatile! p_text) l_index (volatile! p_index) l_e (volatile! nil)]
+  (let [ l_value p_value l_text p_text l_index p_index l_e (volatile! nil)]
         (try (do
-            (JR/fset this :portion @l_value)
-            (JR/invoke-super 'ProgressCanvas this :jm_addEarlyPortion_3 @l_value @l_text @l_index)
+            (JR/fset this :portion l_value)
+            (JR/invoke-super 'ProgressCanvas this :jm_addEarlyPortion_3 l_value l_text l_index)
             (if (not (JR/eq (JR/fget this :midletActivity) (JR/sget 'AndroidUtil "NULL_ACTIVITY")))
                 (do
                 (JR/invoke (JR/fget this :midletActivity) :jm_runOnUiThread_1 (JR/fget this :titleProgressDialogPortionSetProgressRunnable)))))
@@ -210,10 +210,10 @@
 
     
 (defn jm_addPortion_3 [this p_value p_text p_index]
-  (let [ l_value (volatile! p_value) l_text (volatile! p_text) l_index (volatile! p_index) l_e (volatile! nil)]
+  (let [ l_value p_value l_text p_text l_index p_index l_e (volatile! nil)]
         (try (do
-            (JR/fset this :portion @l_value)
-            (JR/invoke-super 'ProgressCanvas this :jm_addPortion_3 @l_value @l_text @l_index)
+            (JR/fset this :portion l_value)
+            (JR/invoke-super 'ProgressCanvas this :jm_addPortion_3 l_value l_text l_index)
             (JR/invoke (JR/fget this :midletActivity) :jm_runOnUiThread_1 (JR/fget this :titleProgressDialogPortionSetProgressRunnable)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -222,10 +222,10 @@
 
     
 (defn jm_addNormalPortion_2 [this p_value p_text]
-  (let [ l_value (volatile! p_value) l_text (volatile! p_text) l_e (volatile! nil)]
+  (let [ l_value p_value l_text p_text l_e (volatile! nil)]
         (try (do
-            (JR/fset this :portion @l_value)
-            (JR/invoke-super 'ProgressCanvas this :jm_addNormalPortion_2 @l_value @l_text)
+            (JR/fset this :portion l_value)
+            (JR/invoke-super 'ProgressCanvas this :jm_addNormalPortion_2 l_value l_text)
             (JR/invoke (JR/fget this :midletActivity) :jm_runOnUiThread_1 (JR/fget this :titleProgressDialogPortionSetProgressRunnable)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -234,9 +234,9 @@
 
     
 (defn jm_setValue_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_e (volatile! nil)]
+  (let [ l_value p_value l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'ProgressCanvas this :jm_setValue_1 @l_value)
+            (JR/invoke-super 'ProgressCanvas this :jm_setValue_1 l_value)
             (JR/invoke (JR/fget this :midletActivity) :jm_runOnUiThread_1 (JR/fget this :titleProgressDialogSetProgressRunnable)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -250,25 +250,25 @@
 
     
 (defn jm_setImages_3 [this p_index p_lastWidth p_lastHeight]
-  (let [ l_index (volatile! p_index) l_lastWidth (volatile! p_lastWidth) l_lastHeight (volatile! p_lastHeight) l_image (volatile! nil) l_nextIndex (volatile! nil)]
+  (let [ l_index p_index l_lastWidth p_lastWidth l_lastHeight p_lastHeight l_image (volatile! nil) l_nextIndex (volatile! nil)]
         (vreset! l_image (JR/fget this :image))
         (if (not (JR/eq @l_image (JR/sget 'NullImage "NULL_IMAGE")))
             (do
             (if (JR/invoke (JR/scall 'Features :jm_getInstance_0) :jm_isFeature_1 (JR/fget (JR/scall 'MainFeatureFactory :jm_getInstance_0) :FULL_SCREEN))
                 (do
-                (if (JR/eq (JR/aget* (JR/fget this :IMAGE) @l_index) (JR/sget 'NullImage "NULL_IMAGE"))
+                (if (JR/eq (JR/aget* (JR/fget this :IMAGE) l_index) (JR/sget 'NullImage "NULL_IMAGE"))
                     (do
-                    (JR/aset* (JR/fget this :IMAGE) @l_index (JR/invoke (JR/scall 'ImageScaleUtil :jm_getInstance_0) :jm_createImage2_7 (JR/scall 'ImageCacheFactory :jm_getInstance_0) @l_image (JR/f32 @l_lastWidth) (JR/f32 (JR/invoke @l_image :jm_getWidth_0)) (- (JR/f32 @l_lastHeight) 20.0) (JR/f32 (JR/invoke @l_image :jm_getHeight_0)) false)))))
+                    (JR/aset* (JR/fget this :IMAGE) l_index (JR/invoke (JR/scall 'ImageScaleUtil :jm_getInstance_0) :jm_createImage2_7 (JR/scall 'ImageCacheFactory :jm_getInstance_0) @l_image (JR/f32 l_lastWidth) (JR/f32 (JR/invoke @l_image :jm_getWidth_0)) (- (JR/f32 l_lastHeight) 20.0) (JR/f32 (JR/invoke @l_image :jm_getHeight_0)) false)))))
                 (do
-                (vreset! l_nextIndex (int (JR/unchecked-add @l_index 1)))
+                (vreset! l_nextIndex (int (JR/unchecked-add l_index 1)))
                 (if (JR/eq (JR/aget* (JR/fget this :IMAGE) @l_nextIndex) (JR/sget 'NullImage "NULL_IMAGE"))
                     (do
-                    (JR/aset* (JR/fget this :IMAGE) @l_nextIndex (JR/invoke (JR/scall 'ImageScaleUtil :jm_getInstance_0) :jm_createImage2_7 (JR/scall 'ImageCacheFactory :jm_getInstance_0) @l_image (JR/f32 @l_lastWidth) (JR/f32 (JR/invoke @l_image :jm_getWidth_0)) (- (JR/f32 @l_lastHeight) 28.0) (JR/f32 (JR/invoke @l_image :jm_getHeight_0)) false))))))))))
+                    (JR/aset* (JR/fget this :IMAGE) @l_nextIndex (JR/invoke (JR/scall 'ImageScaleUtil :jm_getInstance_0) :jm_createImage2_7 (JR/scall 'ImageCacheFactory :jm_getInstance_0) @l_image (JR/f32 l_lastWidth) (JR/f32 (JR/invoke @l_image :jm_getWidth_0)) (- (JR/f32 l_lastHeight) 28.0) (JR/f32 (JR/invoke @l_image :jm_getHeight_0)) false))))))))))
 (JR/signature 'AndroidBasicTitleProgressBar :jm_setImages_3 "III" 'jm_setImages_3)
 
     
 (defn jm_initOpenGL_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_preResourceImageUtil (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_preResourceImageUtil (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :INIT))
         (JR/fset this :image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_getWithKey_1 (AndroidBasicTitleProgressBar/jstatic_RESOURCE)))
         (vreset! l_preResourceImageUtil (JR/scall 'PreResourceImageUtil :jm_getInstance_0))
@@ -278,14 +278,14 @@
             (if (not (JR/eq (JR/aget* (JR/fget this :IMAGE) @l_index) (JR/sget 'NullImage "NULL_IMAGE")))
                 (do
                 (JR/aset* (JR/fget this :IMAGE) @l_index (JR/invoke @l_preResourceImageUtil :jm_encapsulate_1 (JR/aget* (JR/fget this :IMAGE) @l_index)))))))
-        (JR/invoke this :jm_updateCurrent_0)))
+        (AndroidBasicTitleProgressBar/jm_updateCurrent_0 this)))
 (JR/signature 'AndroidBasicTitleProgressBar :jm_initOpenGL_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_initOpenGL_1)
 
     
 (defn jm_update_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_preResourceImageUtil (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_preResourceImageUtil (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
-        (JR/invoke this :jm_initOpenGL_1 @l_graphics)
+        (JR/invoke this :jm_initOpenGL_1 l_graphics)
         (JR/fset this :image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_getWithKey_1 (AndroidBasicTitleProgressBar/jstatic_RESOURCE)))
         (vreset! l_preResourceImageUtil (JR/scall 'PreResourceImageUtil :jm_getInstance_0))
         (vreset! l_size (JR/alen (JR/fget this :IMAGE)))
@@ -293,27 +293,27 @@
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (if (not (JR/eq (JR/aget* (JR/fget this :IMAGE) @l_index) (JR/sget 'NullImage "NULL_IMAGE")))
                 (do
-                (JR/invoke @l_preResourceImageUtil :jm_update_2 @l_graphics (JR/aget* (JR/fget this :IMAGE) @l_index))))))))
+                (JR/invoke @l_preResourceImageUtil :jm_update_2 l_graphics (JR/aget* (JR/fget this :IMAGE) @l_index))))))))
 (JR/signature 'AndroidBasicTitleProgressBar :jm_update_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_update_1)
 
     
 (defn jm_getImage_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_image (volatile! nil)]
+  (let [ l_index p_index l_image (volatile! nil)]
         (vreset! l_image (JR/sget 'NullImage "NULL_IMAGE"))
         (if (JR/invoke (JR/scall 'Features :jm_getInstance_0) :jm_isFeature_1 (JR/fget (JR/scall 'MainFeatureFactory :jm_getInstance_0) :FULL_SCREEN))
             (do
-            (vreset! l_image (JR/aget* (JR/fget this :IMAGE) @l_index)))
+            (vreset! l_image (JR/aget* (JR/fget this :IMAGE) l_index)))
             (do
-            (vreset! l_image (JR/aget* (JR/fget this :IMAGE) (int (JR/unchecked-add @l_index 1))))))
+            (vreset! l_image (JR/aget* (JR/fget this :IMAGE) (int (JR/unchecked-add l_index 1))))))
         @l_image))
 (JR/signature 'AndroidBasicTitleProgressBar :jm_getImage_1 "I" 'jm_getImage_1)
 
     
 (defn jm_paint2_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_e (volatile! nil)]
+  (let [ l_graphics p_graphics l_e (volatile! nil)]
         (try (do
-            (JR/invoke (JR/fget this :animation) :jm_paintXY_3 @l_graphics 0 20)
-            (JR/invoke-super 'ProgressCanvas this :jm_paint2_1 @l_graphics))
+            (JR/invoke (JR/fget this :animation) :jm_paintXY_3 l_graphics 0 20)
+            (JR/invoke-super 'ProgressCanvas this :jm_paint2_1 l_graphics))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :canvasStrings) :PAINT) @l_e)) :else (throw jt)))))))
@@ -321,20 +321,20 @@
 
     
 (defn jm_setBackgroundResource_1 [p_background]
-  (let [this nil l_background (volatile! p_background)]
-        (AndroidBasicTitleProgressBar/jstatic_set_background @l_background)))
+  (let [this nil l_background p_background]
+        (AndroidBasicTitleProgressBar/jstatic_set_background l_background)))
 
     
 (defn jm_setBackground_1 [this p_background]
-  (let [ l_background (volatile! p_background)]
-        (JR/invoke-super 'ProgressCanvas this :jm_setBackground_1 @l_background)
-        (JR/invoke this :jm_updateCurrent_0)))
+  (let [ l_background p_background]
+        (JR/invoke-super 'ProgressCanvas this :jm_setBackground_1 l_background)
+        (AndroidBasicTitleProgressBar/jm_updateCurrent_0 this)))
 (JR/signature 'AndroidBasicTitleProgressBar :jm_setBackground_1 "Z" 'jm_setBackground_1)
 
     
 (defn jm_setPortion_1 [this p_portion]
-  (let [ l_portion (volatile! p_portion)]
-        (JR/fset this :portion @l_portion)))
+  (let [ l_portion p_portion]
+        (JR/fset this :portion l_portion)))
 (JR/signature 'AndroidBasicTitleProgressBar :jm_setPortion_1 "I" 'jm_setPortion_1)
 
     

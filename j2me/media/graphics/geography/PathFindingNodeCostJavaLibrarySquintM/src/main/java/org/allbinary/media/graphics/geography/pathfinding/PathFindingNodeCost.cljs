@@ -38,9 +38,9 @@
 
     
 (defn jinit_3 [this p_parent p_geographicMapCellPosition p_pathFindingNodeCostInfo]
-  (let [ l_parent (volatile! p_parent) l_geographicMapCellPosition (volatile! p_geographicMapCellPosition) l_pathFindingNodeCostInfo (volatile! p_pathFindingNodeCostInfo)]
-        (PathFindingNode/jinit_2 this @l_parent @l_geographicMapCellPosition) (jinitfields this)
-        (JR/fset this :pathFindingNodeCostInfoP @l_pathFindingNodeCostInfo)
+  (let [ l_parent p_parent l_geographicMapCellPosition p_geographicMapCellPosition l_pathFindingNodeCostInfo p_pathFindingNodeCostInfo]
+        (PathFindingNode/jinit_2 this l_parent l_geographicMapCellPosition) (jinitfields this)
+        (JR/fset this :pathFindingNodeCostInfoP l_pathFindingNodeCostInfo)
         (if (nil? (JR/fget this :geographicMapCellPosition))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "No GeographicMapCellPosition"))))
@@ -59,14 +59,14 @@
 
     
 (defn jm_setPathFindingNodeCostInfo_1 [this p_pathFindingNodeCostInfo]
-  (let [ l_pathFindingNodeCostInfo (volatile! p_pathFindingNodeCostInfo)]
-        (JR/fset this :pathFindingNodeCostInfoP @l_pathFindingNodeCostInfo)))
+  (let [ l_pathFindingNodeCostInfo p_pathFindingNodeCostInfo]
+        (JR/fset this :pathFindingNodeCostInfoP l_pathFindingNodeCostInfo)))
 (JR/signature 'PathFindingNodeCost :jm_setPathFindingNodeCostInfo_1 "Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo;" 'jm_setPathFindingNodeCostInfo_1)
 
     
 (defn jm_compareTo_1 [this p_pathFindingNodeCost]
-  (let [ l_pathFindingNodeCost (volatile! p_pathFindingNodeCost)]
-        (JR/invoke (JR/fget this :pathFindingNodeCostInfoP) :jm_compareTo_1 (JR/fget @l_pathFindingNodeCost :pathFindingNodeCostInfoP))))
+  (let [ l_pathFindingNodeCost p_pathFindingNodeCost]
+        (JR/invoke (JR/fget this :pathFindingNodeCostInfoP) :jm_compareTo_1 (JR/fget l_pathFindingNodeCost :pathFindingNodeCostInfoP))))
 (JR/signature 'PathFindingNodeCost :jm_compareTo_1 "Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCost;" 'jm_compareTo_1)
 
     

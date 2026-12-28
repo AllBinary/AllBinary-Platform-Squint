@@ -54,8 +54,8 @@
 
     
 (defn jm_isCustomScaling_1 [this p_image]
-  (let [ l_image (volatile! p_image) l_imageName (volatile! nil) l_isNormalScaling (volatile! nil) l_size (volatile! nil) l_name (volatile! nil) l_index (volatile! nil)](JR/method
-        (vreset! l_imageName (JR/invoke @l_image :jm_getName_0))
+  (let [ l_image p_image l_imageName (volatile! nil) l_isNormalScaling (volatile! nil) l_size (volatile! nil) l_name (volatile! nil) l_index (volatile! nil)](JR/method
+        (vreset! l_imageName (JR/invoke l_image :jm_getName_0))
         (vreset! l_isNormalScaling (or (== (JR/invoke (JR/fget this :list) :jm_size_0) 0) (JR/invoke @l_imageName :jm_startsWith_1 (JR/fget this :EXCLUSION))))
         (if @l_isNormalScaling
             (do

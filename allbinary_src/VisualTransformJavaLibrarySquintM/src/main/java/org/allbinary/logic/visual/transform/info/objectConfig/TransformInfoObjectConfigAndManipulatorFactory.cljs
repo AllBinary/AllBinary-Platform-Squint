@@ -52,10 +52,10 @@
 
     
 (defn jm_getInstance_3_oLorg_allbinary_logic_system_security_licensing_AbeClientInformationInterface_Lorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_allbinary_logic_io_path_AbPath_ [this p_abeClientInformation p_transformInfoInterface p_objectConfigFileAbPath]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface) l_objectConfigFileAbPath (volatile! p_objectConfigFileAbPath) l_data (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface l_objectConfigFileAbPath p_objectConfigFileAbPath l_data (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_data (JR/invoke (CryptFileReader/jnew_2 (JR/fget (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0) :UNCRYPTED_EXTENSION) (JR/fget (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0) :ENCRYPTED_EXTENSION)) :jm_get_1 @l_objectConfigFileAbPath))
-            (JR/jreturn (JR/invoke this :jm_getInstance_3 @l_abeClientInformation @l_transformInfoInterface (JR/scall 'DomDocumentHelper :jm_create_1 @l_data))))
+            (vreset! l_data (JR/invoke (CryptFileReader/jnew_2 (JR/fget (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0) :UNCRYPTED_EXTENSION) (JR/fget (JR/scall 'TransformInfoObjectConfigData :jm_getInstance_0) :ENCRYPTED_EXTENSION)) :jm_get_1 l_objectConfigFileAbPath))
+            (JR/jreturn (JR/invoke this :jm_getInstance_3 l_abeClientInformation l_transformInfoInterface (JR/scall 'DomDocumentHelper :jm_create_1 @l_data))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEWERROR))
@@ -70,20 +70,20 @@
 
     
 (defn jm_getInstance_2 [this p_abeClientInformation p_transformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface) l_stringValidationUtil (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface l_stringValidationUtil (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
-            (if (and (some? @l_transformInfoInterface) (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke @l_transformInfoInterface :jm_getStoreName_0))))
+            (if (and (some? l_transformInfoInterface) (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke l_transformInfoInterface :jm_getStoreName_0))))
                 (do
-                (JR/jreturn (GenericStoreTransformInfoObjectConfig/jnew_2 @l_abeClientInformation @l_transformInfoInterface)))
+                (JR/jreturn (GenericStoreTransformInfoObjectConfig/jnew_2 l_abeClientInformation l_transformInfoInterface)))
                 (do
-                (JR/jreturn (TransformInfoObjectConfig/jnew_1 @l_transformInfoInterface)))))
+                (JR/jreturn (TransformInfoObjectConfig/jnew_1 l_transformInfoInterface)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_error "Failed To Get Instance: ")
-            (if (some? @l_transformInfoInterface)
+            (if (some? l_transformInfoInterface)
                 (do
-                (vreset! l_error (str (JR/s @l_error) (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))))))
+                (vreset! l_error (str (JR/s @l_error) (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))))))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) (TransformInfoObjectConfigAndManipulatorFactory/jm_getInstance_0) (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE) @l_e)))
@@ -92,20 +92,20 @@
 
     
 (defn jm_getInstance_3_oLorg_allbinary_logic_system_security_licensing_AbeClientInformationInterface_Lorg_allbinary_logic_visual_transform_info_TransformInfoInterface_Lorg_w3c_dom_Document_ [this p_abeClientInformation p_transformInfoInterface p_document]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface) l_document (volatile! p_document) l_stringValidationUtil (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface l_document p_document l_stringValidationUtil (volatile! nil) l_error (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))
-            (if (and (some? @l_transformInfoInterface) (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke @l_transformInfoInterface :jm_getStoreName_0))))
+            (if (and (some? l_transformInfoInterface) (not (JR/invoke @l_stringValidationUtil :jm_isEmpty_1 (JR/invoke l_transformInfoInterface :jm_getStoreName_0))))
                 (do
-                (JR/jreturn (GenericStoreTransformInfoObjectConfig/jnew_3 @l_abeClientInformation @l_transformInfoInterface @l_document)))
+                (JR/jreturn (GenericStoreTransformInfoObjectConfig/jnew_3 l_abeClientInformation l_transformInfoInterface l_document)))
                 (do
-                (JR/jreturn (TransformInfoObjectConfig/jnew_2 @l_transformInfoInterface @l_document)))))
+                (JR/jreturn (TransformInfoObjectConfig/jnew_2 l_transformInfoInterface l_document)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_error "Failed To Get Instance: ")
-            (if (some? @l_transformInfoInterface)
+            (if (some? l_transformInfoInterface)
                 (do
-                (vreset! l_error (str (JR/s @l_error) (JR/s (JR/invoke @l_transformInfoInterface :jm_getName_0))))))
+                (vreset! l_error (str (JR/s @l_error) (JR/s (JR/invoke l_transformInfoInterface :jm_getName_0))))))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) (TransformInfoObjectConfigAndManipulatorFactory/jm_getInstance_0) "getInstance(document)" @l_e)))

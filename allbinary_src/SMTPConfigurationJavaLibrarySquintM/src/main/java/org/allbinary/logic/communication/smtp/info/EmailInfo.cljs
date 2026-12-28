@@ -36,13 +36,13 @@
 
     
 (defn jinit_1 [this p_basicEmailInfo]
-  (let [ l_basicEmailInfo (volatile! p_basicEmailInfo) l_commonStrings (volatile! nil)]
+  (let [ l_basicEmailInfo p_basicEmailInfo l_commonStrings (volatile! nil)]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :START) this (JR/fget @l_commonStrings :CONSTRUCTOR))))
-        (JR/invoke this :jm_init_3 @l_basicEmailInfo nil nil))
+        (EmailInfo/jm_init_3 this l_basicEmailInfo nil nil))
   this)
 
 (defn jnew_1 [p_basicEmailInfo ]
@@ -50,13 +50,13 @@
 
     
 (defn jinit_3 [this p_basicEmailInfo p_htmlAttachment p_contentBase]
-  (let [ l_basicEmailInfo (volatile! p_basicEmailInfo) l_htmlAttachment (volatile! p_htmlAttachment) l_contentBase (volatile! p_contentBase) l_commonStrings (volatile! nil)]
+  (let [ l_basicEmailInfo p_basicEmailInfo l_htmlAttachment p_htmlAttachment l_contentBase p_contentBase l_commonStrings (volatile! nil)]
     nil (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :START) this (JR/fget @l_commonStrings :CONSTRUCTOR))))
-        (JR/invoke this :jm_init_3 @l_basicEmailInfo nil nil))
+        (EmailInfo/jm_init_3 this l_basicEmailInfo nil nil))
   this)
 
 (defn jnew_3 [p_basicEmailInfo p_htmlAttachment p_contentBase ]
@@ -64,10 +64,10 @@
 
     
 (defn jm_init_3 [this p_basicEmailInfo p_htmlAttachment p_contentBase]
-  (let [ l_basicEmailInfo (volatile! p_basicEmailInfo) l_htmlAttachment (volatile! p_htmlAttachment) l_contentBase (volatile! p_contentBase)]
-        (JR/fset this :basicEmailInfo @l_basicEmailInfo)
-        (JR/fset this :htmlAttachment @l_htmlAttachment)
-        (JR/fset this :contentBase @l_contentBase)))
+  (let [ l_basicEmailInfo p_basicEmailInfo l_htmlAttachment p_htmlAttachment l_contentBase p_contentBase]
+        (JR/fset this :basicEmailInfo l_basicEmailInfo)
+        (JR/fset this :htmlAttachment l_htmlAttachment)
+        (JR/fset this :contentBase l_contentBase)))
 (JR/signature 'EmailInfo :jm_init_3 "Lorg/allbinary/logic/communication/smtp/info/BasicEmailInfo;Ljava/lang/String;Ljava/lang/String;" 'jm_init_3)
 
     

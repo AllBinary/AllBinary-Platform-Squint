@@ -42,8 +42,8 @@
 
     
 (defn jm_isDirectionKey_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (if (or (or (or (== @l_key (JR/sget 'Canvas "UP")) (== @l_key (JR/sget 'Canvas "DOWN"))) (== @l_key (JR/sget 'Canvas "LEFT"))) (== @l_key (JR/sget 'Canvas "RIGHT")))
+  (let [ l_key p_key]
+        (if (or (or (or (== l_key (JR/sget 'Canvas "UP")) (== l_key (JR/sget 'Canvas "DOWN"))) (== l_key (JR/sget 'Canvas "LEFT"))) (== l_key (JR/sget 'Canvas "RIGHT")))
             (do
             true)
             (do

@@ -49,15 +49,15 @@
 
     
 (defn jm_getInstance_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_abeClientInformation (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_abeClientInformation (volatile! nil)]
         (vreset! l_abeClientInformation (JR/scall 'ServiceClientInformationInterfaceFactory :jm_getInstance_0))
-        (JR/scall 'HelperFactory :jm_getInstance_5 @l_abeClientInformation (CustomLoaderHelperFactory/jstatic_FACTORYNAME) (CustomLoaderHelperFactory/jstatic_CLASSNAME) @l_hashMap @l_pageContext)))
+        (JR/scall 'HelperFactory :jm_getInstance_5 @l_abeClientInformation (CustomLoaderHelperFactory/jstatic_FACTORYNAME) (CustomLoaderHelperFactory/jstatic_CLASSNAME) l_hashMap l_pageContext)))
 (JR/signature 'CustomLoaderHelperFactory :jm_getInstance_2 "Ljava/util/HashMap;Ljavax/servlet/jsp/PageContext;" 'jm_getInstance_2)
 
     
 (defn jm_getInstance_1 [this p_abeClientInformation]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
-        (JR/scall 'HelperFactory :jm_getInstance_3 @l_abeClientInformation (CustomLoaderHelperFactory/jstatic_FACTORYNAME) (CustomLoaderHelperFactory/jstatic_CLASSNAME))))
+  (let [ l_abeClientInformation p_abeClientInformation]
+        (JR/scall 'HelperFactory :jm_getInstance_3 l_abeClientInformation (CustomLoaderHelperFactory/jstatic_FACTORYNAME) (CustomLoaderHelperFactory/jstatic_CLASSNAME))))
 (JR/signature 'CustomLoaderHelperFactory :jm_getInstance_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_getInstance_1)
 
 

@@ -28,11 +28,13 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
   (JR/fdefault this :commonStrings nil)
   (JR/fdefault this :player nil)
   (JR/fdefault this :timeElapsedHelper nil)
   (JR/fdefault this :gameTickTimeDelayHelper nil)
+    (JR/fset this :lockObject (JR/jvm-new java.lang.Object))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :timeElapsedHelper (TimeDelayHelper/jnew_1 0))
@@ -41,10 +43,10 @@
 
     
 (defn jinit_2 [this p_player p_repeatTime]
-  (let [ l_player (volatile! p_player) l_repeatTime (volatile! p_repeatTime)]
+  (let [ l_player p_player l_repeatTime p_repeatTime]
     nil (jinitfields this)
-        (JR/fset this :player @l_player)
-        (JR/fset (JR/fget this :timeElapsedHelper) :delay @l_repeatTime))
+        (JR/fset this :player l_player)
+        (JR/fset (JR/fget this :timeElapsedHelper) :delay l_repeatTime))
   this)
 
 (defn jnew_2 [p_player p_repeatTime ]
@@ -52,14 +54,15 @@
 
     
 (defn jm_addPlayerListener_1 [this p_playerListener]
-  (JR/locking this (let [ l_playerListener (volatile! p_playerListener)]
-        (JR/invoke (JR/fget this :player) :jm_addPlayerListener_1 @l_playerListener))))
+  (let [ l_playerListener p_playerListener]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke (JR/fget this :player) :jm_addPlayerListener_1 l_playerListener))))
 (JR/signature 'PlayerComposite :jm_addPlayerListener_1 "Ljavax/microedition/media/PlayerListener;" 'jm_addPlayerListener_1)
 
     
 (defn jm_removePlayerListener_1 [this p_playerListener]
-  (let [ l_playerListener (volatile! p_playerListener)]
-        (JR/invoke (JR/fget this :player) :jm_removePlayerListener_1 @l_playerListener)))
+  (let [ l_playerListener p_playerListener]
+        (JR/invoke (JR/fget this :player) :jm_removePlayerListener_1 l_playerListener)))
 (JR/signature 'PlayerComposite :jm_removePlayerListener_1 "Ljavax/microedition/media/PlayerListener;" 'jm_removePlayerListener_1)
 
     
@@ -94,8 +97,9 @@
 
     
 (defn jm_setTimeBase_1 [this p_timeBase]
-  (JR/locking this (let [ l_timeBase (volatile! p_timeBase)]
-        (JR/invoke (JR/fget this :player) :jm_setTimeBase_1 @l_timeBase))))
+  (let [ l_timeBase p_timeBase]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke (JR/fget this :player) :jm_setTimeBase_1 l_timeBase))))
 (JR/signature 'PlayerComposite :jm_setTimeBase_1 "Ljavax/microedition/media/TimeBase;" 'jm_setTimeBase_1)
 
     
@@ -123,15 +127,15 @@
 
     
 (defn jm_setLoopCount_1 [this p_count]
-  (let [ l_count (volatile! p_count)]
-        (JR/invoke (JR/fget this :player) :jm_setLoopCount_1 @l_count)))
+  (let [ l_count p_count]
+        (JR/invoke (JR/fget this :player) :jm_setLoopCount_1 l_count)))
 (JR/signature 'PlayerComposite :jm_setLoopCount_1 "I" 'jm_setLoopCount_1)
 
     
 (defn jm_setMediaTime_1 [this p_now]
-  (let [ l_now (volatile! p_now) l_e (volatile! nil)](JR/method
+  (let [ l_now p_now l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (JR/invoke (JR/fget this :player) :jm_setMediaTime_1 @l_now)))
+            (JR/jreturn (JR/invoke (JR/fget this :player) :jm_setMediaTime_1 l_now)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "setMediaTime" @l_e)
@@ -160,8 +164,8 @@
 
     
 (defn jm_getControl_1 [this p_controlType]
-  (let [ l_controlType (volatile! p_controlType)]
-        (JR/invoke (JR/fget this :player) :jm_getControl_1 @l_controlType)))
+  (let [ l_controlType p_controlType]
+        (JR/invoke (JR/fget this :player) :jm_getControl_1 l_controlType)))
 (JR/signature 'PlayerComposite :jm_getControl_1 "Ljava/lang/String;" 'jm_getControl_1)
 
     
@@ -171,9 +175,9 @@
 
     
 (defn jm_setVolume_2 [this p_leftVolume p_rightVolume]
-  (let [ l_leftVolume (volatile! p_leftVolume) l_rightVolume (volatile! p_rightVolume) l_controllable2 (volatile! nil)]
+  (let [ l_leftVolume p_leftVolume l_rightVolume p_rightVolume l_controllable2 (volatile! nil)]
         (vreset! l_controllable2 (JR/fget this :player))
-        (JR/invoke @l_controllable2 :jm_setVolume_2 @l_leftVolume @l_rightVolume)))
+        (JR/invoke @l_controllable2 :jm_setVolume_2 l_leftVolume l_rightVolume)))
 (JR/signature 'PlayerComposite :jm_setVolume_2 "II" 'jm_setVolume_2)
 
     

@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_files p_bufferedImageArray]
-  (let [ l_files (volatile! p_files) l_bufferedImageArray (volatile! p_bufferedImageArray)]
+  (let [ l_files p_files l_bufferedImageArray p_bufferedImageArray]
         nil (jinitfields this)
-        (JR/fset this :bufferedImageArray @l_bufferedImageArray)
-        (JR/fset this :files @l_files))
+        (JR/fset this :bufferedImageArray l_bufferedImageArray)
+        (JR/fset this :files l_files))
   this)
 
 (defn jnew_2 [p_files p_bufferedImageArray ]

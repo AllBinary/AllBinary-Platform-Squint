@@ -50,8 +50,8 @@
 
     
 (defn jm_setAlpha_1 [this p_alpha]
-  (let [ l_alpha (volatile! p_alpha)]
-        (JR/fset this :alphaP @l_alpha)))
+  (let [ l_alpha p_alpha]
+        (JR/fset this :alphaP l_alpha)))
 (JR/signature 'Animation :jm_setAlpha_1 "I" 'jm_setAlpha_1)
 
     
@@ -61,13 +61,13 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 @l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0))))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0))))
 (JR/signature 'Animation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paintThreedXYZ_4 [this p_graphics p_x p_y p_z]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_z p_z]
         nil))
 (JR/signature 'Animation :jm_paintThreedXYZ_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintThreedXYZ_4)
 
@@ -83,14 +83,14 @@
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/fset this :basicColor @l_basicColor)
+  (let [ l_basicColor p_basicColor]
+        (JR/fset this :basicColor l_basicColor)
         (JR/fset this :colorP (JR/invoke (JR/fget this :basicColor) :jm_intValue_0))))
 (JR/signature 'Animation :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_setBackgroundBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
+  (let [ l_basicColor p_basicColor]
         nil))
 (JR/signature 'Animation :jm_setBackgroundBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBackgroundBasicColorP_1)
 
@@ -101,8 +101,8 @@
 
     
 (defn jm_changeBasicColor_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/fset this :changeBasicColorP @l_basicColor)
+  (let [ l_basicColor p_basicColor]
+        (JR/fset this :changeBasicColorP l_basicColor)
         (JR/fset this :changeColorP (JR/invoke (JR/fget this :changeBasicColorP) :jm_intValue_0))))
 (JR/signature 'Animation :jm_changeBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_changeBasicColor_1)
 
@@ -118,25 +118,25 @@
 
     
 (defn jm_setScale_2 [this p_scaleX p_scaleY]
-  (let [ l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY)]
+  (let [ l_scaleX p_scaleX l_scaleY p_scaleY]
         nil))
 (JR/signature 'Animation :jm_setScale_2 "FF" 'jm_setScale_2)
 
     
 (defn jm_setMaxScale_2 [this p_maxScaleX p_maxScaleY]
-  (let [ l_maxScaleX (volatile! p_maxScaleX) l_maxScaleY (volatile! p_maxScaleY)]
+  (let [ l_maxScaleX p_maxScaleX l_maxScaleY p_maxScaleY]
         nil))
 (JR/signature 'Animation :jm_setMaxScale_2 "FF" 'jm_setMaxScale_2)
 
     
 (defn jm_set_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
+  (let [ l_gl p_gl]
         nil))
 (JR/signature 'Animation :jm_set_1 "Ljavax/microedition/khronos/opengles/GL;" 'jm_set_1)
 
     
 (defn jm_setDx_1 [this p_dx]
-  (let [ l_dx (volatile! p_dx)]
+  (let [ l_dx p_dx]
         nil))
 (JR/signature 'Animation :jm_setDx_1 "I" 'jm_setDx_1)
 
@@ -147,7 +147,7 @@
 
     
 (defn jm_setDy_1 [this p_dy]
-  (let [ l_dy (volatile! p_dy)]
+  (let [ l_dy p_dy]
         nil))
 (JR/signature 'Animation :jm_setDy_1 "I" 'jm_setDy_1)
 

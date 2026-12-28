@@ -44,7 +44,7 @@
 
     
 (defn jm_isValid_3 [this p_frame p_bufferedImage p_rectangle]
-  (let [ l_frame (volatile! p_frame) l_bufferedImage (volatile! p_bufferedImage) l_rectangle (volatile! p_rectangle)]
+  (let [ l_frame p_frame l_bufferedImage p_bufferedImage l_rectangle p_rectangle]
         true))
 (JR/signature 'NoMotionRectangleConstraints :jm_isValid_3 "Ljava/lang/Long;Ljava/awt/image/BufferedImage;Ljava/awt/Rectangle;" 'jm_isValid_3)
 

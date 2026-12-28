@@ -37,11 +37,11 @@
 
     
 (defn jinit_3 [this p_ram p_projectile p_drops]
-  (let [ l_ram (volatile! p_ram) l_projectile (volatile! p_projectile) l_drops (volatile! p_drops)]
+  (let [ l_ram p_ram l_projectile p_projectile l_drops p_drops]
     nil (jinitfields this)
-        (JR/invoke this :jm_setRam_1 @l_ram)
-        (JR/invoke this :jm_setProjectile_1 @l_projectile)
-        (JR/invoke this :jm_setDrops_1 @l_drops))
+        (JR/invoke this :jm_setRam_1 l_ram)
+        (JR/invoke this :jm_setProjectile_1 l_projectile)
+        (JR/invoke this :jm_setDrops_1 l_drops))
   this)
 
 (defn jnew_3 [p_ram p_projectile p_drops ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setRam_1 [this p_ram]
-  (let [ l_ram (volatile! p_ram)]
-        (JR/fset this :ram @l_ram)))
+  (let [ l_ram p_ram]
+        (JR/fset this :ram l_ram)))
 (JR/signature 'Aggression :jm_setRam_1 "Ljava/lang/Integer;" 'jm_setRam_1)
 
     
@@ -65,8 +65,8 @@
 
     
 (defn jm_setProjectile_1 [this p_projectile]
-  (let [ l_projectile (volatile! p_projectile)]
-        (JR/fset this :projectile @l_projectile)))
+  (let [ l_projectile p_projectile]
+        (JR/fset this :projectile l_projectile)))
 (JR/signature 'Aggression :jm_setProjectile_1 "Ljava/lang/Integer;" 'jm_setProjectile_1)
 
     
@@ -76,8 +76,8 @@
 
     
 (defn jm_setDrops_1 [this p_drops]
-  (let [ l_drops (volatile! p_drops)]
-        (JR/fset this :drops @l_drops)))
+  (let [ l_drops p_drops]
+        (JR/fset this :drops l_drops)))
 (JR/signature 'Aggression :jm_setDrops_1 "Ljava/lang/Integer;" 'jm_setDrops_1)
 
 

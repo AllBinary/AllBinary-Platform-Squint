@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_2 [p_inputMappingInterface p_basicColor]
-  (let [this nil l_inputMappingInterface (volatile! p_inputMappingInterface) l_basicColor (volatile! p_basicColor)]
-        (TouchButtonsPaintableComposite/jnew_2 @l_inputMappingInterface @l_basicColor)))
+  (let [this nil l_inputMappingInterface p_inputMappingInterface l_basicColor p_basicColor]
+        (TouchButtonsPaintableComposite/jnew_2 l_inputMappingInterface l_basicColor)))
 
 
 

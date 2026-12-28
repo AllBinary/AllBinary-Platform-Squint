@@ -31,8 +31,10 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
   (JR/fdefault this :genericOperatingSystem nil)
+    (JR/fset this :lockObject (JR/jvm-new java.lang.Object))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :genericOperatingSystem (JR/sget 'NoOperatingSystem "NO_OPERATING_SYSTEM"))
   this)
@@ -54,16 +56,17 @@
 
     
 (defn jm_getOperatingSystemInstance_0 [this]
-  (JR/locking this (let [ l_commonStrings (volatile! nil) l_osString (volatile! nil) l_e (volatile! nil)]
-        (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-        (try (do
-            (vreset! l_osString (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "OperatingSystem Info: ") :jm_append_1 (JR/to-string-of (JR/fget this :genericOperatingSystem)))))
-            (JR/println* @l_osString)
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_osString this (JR/fget @l_commonStrings :GET_INSTANCE)))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :GET_INSTANCE) @l_e)) :else (throw jt)))))
-        (JR/fget this :genericOperatingSystem))))
+  (let [ l_commonStrings (volatile! nil) l_osString (volatile! nil) l_e (volatile! nil)](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
+            (try (do
+                (vreset! l_osString (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "OperatingSystem Info: ") :jm_append_1 (JR/to-string-of (JR/fget this :genericOperatingSystem)))))
+                (JR/println* @l_osString)
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 @l_osString this (JR/fget @l_commonStrings :GET_INSTANCE)))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :GET_INSTANCE) @l_e)) :else (throw jt)))))
+            (JR/jreturn (JR/fget this :genericOperatingSystem))))))
 
 
 

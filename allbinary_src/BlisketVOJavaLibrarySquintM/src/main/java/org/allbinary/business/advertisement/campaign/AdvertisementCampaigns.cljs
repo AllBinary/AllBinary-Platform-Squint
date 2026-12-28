@@ -32,7 +32,7 @@
 
     
 (defn jinit_1 [this p_vector]
-  (let [ l_vector (volatile! p_vector)]
+  (let [ l_vector p_vector]
     nil (jinitfields this)
         (JR/fset this :advertisementsVector (JR/fget this :advertisementsVector)))
   this)
@@ -42,14 +42,14 @@
 
     
 (defn jm_add_1 [this p_advertisementInterface]
-  (let [ l_advertisementInterface (volatile! p_advertisementInterface)]
-        (JR/invoke (JR/fget this :advertisementsVector) :jm_add_1 @l_advertisementInterface)))
+  (let [ l_advertisementInterface p_advertisementInterface]
+        (JR/invoke (JR/fget this :advertisementsVector) :jm_add_1 l_advertisementInterface)))
 (JR/signature 'AdvertisementCampaigns :jm_add_1 "Lorg/allbinary/business/advertisement/AdvertisementInterface;" 'jm_add_1)
 
     
 (defn jm_get_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :advertisementsVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :advertisementsVector) :jm_get_1 l_index)))
 (JR/signature 'AdvertisementCampaigns :jm_get_1 "I" 'jm_get_1)
 
     
@@ -64,7 +64,7 @@
 
     
 (defn jm_search_1 [this p_advertisementSearchInterface]
-  (let [ l_advertisementSearchInterface (volatile! p_advertisementSearchInterface)]
+  (let [ l_advertisementSearchInterface p_advertisementSearchInterface]
         nil))
 (JR/signature 'AdvertisementCampaigns :jm_search_1 "Lorg/allbinary/business/advertisement/search/AdvertisementSearchInterface;" 'jm_search_1)
 

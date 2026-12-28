@@ -45,13 +45,13 @@
 
     
 (defn jinit_5 [this p_partInterfaceArray p_dropSize p_startIndex p_countedTotalStringColor p_countedPartsBorder]
-  (let [ l_partInterfaceArray (volatile! p_partInterfaceArray) l_dropSize (volatile! p_dropSize) l_startIndex (volatile! p_startIndex) l_countedTotalStringColor (volatile! p_countedTotalStringColor) l_countedPartsBorder (volatile! p_countedPartsBorder)]
+  (let [ l_partInterfaceArray p_partInterfaceArray l_dropSize p_dropSize l_startIndex p_startIndex l_countedTotalStringColor p_countedTotalStringColor l_countedPartsBorder p_countedPartsBorder]
     nil (jinitfields this)
-        (JR/fset this :partInterfaceArray @l_partInterfaceArray)
-        (JR/fset this :startIndex @l_startIndex)
-        (JR/fset this :countedTotalStringColor @l_countedTotalStringColor)
-        (JR/fset this :countedPartsBorder @l_countedPartsBorder)
-        (JR/fset this :dropSize @l_dropSize))
+        (JR/fset this :partInterfaceArray l_partInterfaceArray)
+        (JR/fset this :startIndex l_startIndex)
+        (JR/fset this :countedTotalStringColor l_countedTotalStringColor)
+        (JR/fset this :countedPartsBorder l_countedPartsBorder)
+        (JR/fset this :dropSize l_dropSize))
   this)
 
 (defn jnew_5 [p_partInterfaceArray p_dropSize p_startIndex p_countedTotalStringColor p_countedPartsBorder ]
@@ -59,8 +59,8 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil) l_XXString (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil) l_XXString (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :height (JR/invoke @l_font :jm_getHeight_0))
         (if (> (JR/fget this :dropSize) (JR/invoke @l_font :jm_getHeight_0))
             (do
@@ -74,8 +74,8 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_lastWidth (volatile! nil) l_widthEdge (volatile! nil) l_size (volatile! nil) l_count (volatile! nil) l_y (volatile! nil) l_countedLayerInterfaceFactory (volatile! nil) l_pickedUpLayerInterfaceFactoryInterface (volatile! nil) l_layerInterface (volatile! nil) l_charArray (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
+  (let [ l_graphics p_graphics l_lastWidth (volatile! nil) l_widthEdge (volatile! nil) l_size (volatile! nil) l_count (volatile! nil) l_y (volatile! nil) l_countedLayerInterfaceFactory (volatile! nil) l_pickedUpLayerInterfaceFactoryInterface (volatile! nil) l_layerInterface (volatile! nil) l_charArray (volatile! nil) l_index (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
         (vreset! l_lastWidth (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastWidth_0))
         (vreset! l_widthEdge (int (JR/unchecked-subtract @l_lastWidth (JR/fget this :dropSize))))
         (vreset! l_size (JR/alen (JR/fget this :partInterfaceArray)))
@@ -94,21 +94,21 @@
                 (vreset! l_layerInterface (JR/invoke @l_pickedUpLayerInterfaceFactoryInterface :jm_getIconLayer_0))
                 (vreset! l_y (int (JR/unchecked-add 40 (JR/imul @l_count (JR/fget this :height)))))
                 (JR/invoke @l_layerInterface :jm_setPosition_3 @l_widthEdge @l_y (JR/invoke @l_layerInterface :jm_getZP_0))
-                (JR/invoke @l_layerInterface :jm_paint_1 @l_graphics)
-                (JR/invoke @l_graphics :jm_setColor_1 (JR/fget this :countedTotalStringColor))
-                (JR/invoke @l_countedLayerInterfaceFactory :jm_paint_1 @l_graphics)
+                (JR/invoke @l_layerInterface :jm_paint_1 l_graphics)
+                (JR/invoke l_graphics :jm_setColor_1 (JR/fget this :countedTotalStringColor))
+                (JR/invoke @l_countedLayerInterfaceFactory :jm_paint_1 l_graphics)
                 (vreset! l_charArray (JR/invoke @l_countedLayerInterfaceFactory :jm_getTotalString_0))
-                (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray 0 (JR/alen @l_charArray) (int (JR/unchecked-subtract @l_widthEdge (JR/invoke @l_countedLayerInterfaceFactory :jm_getXOffset_0))) @l_y 0)
+                (JR/invoke l_graphics :jm_drawChars_6 @l_charArray 0 (JR/alen @l_charArray) (int (JR/unchecked-subtract @l_widthEdge (JR/invoke @l_countedLayerInterfaceFactory :jm_getXOffset_0))) @l_y 0)
                 (JR/vinc l_count 1 :int false)))))
         (if (> @l_count 0)
             (do
-            (JR/invoke @l_graphics :jm_setColor_1 (JR/fget this :countedPartsBorder))
-            (JR/invoke @l_graphics :jm_drawRect_4 (int (JR/unchecked-subtract @l_lastWidth (int (JR/unchecked-add (CountedLayersHudPaintable/jstatic_XXStringWidth) (JR/fget this :dropSize))))) 40 (int (JR/unchecked-add (CountedLayersHudPaintable/jstatic_XXStringWidth) (JR/fget this :dropSize))) (int (JR/unchecked-add (JR/imul @l_count (JR/fget this :height)) 3)))))))
+            (JR/invoke l_graphics :jm_setColor_1 (JR/fget this :countedPartsBorder))
+            (JR/invoke l_graphics :jm_drawRect_4 (int (JR/unchecked-subtract @l_lastWidth (int (JR/unchecked-add (CountedLayersHudPaintable/jstatic_XXStringWidth) (JR/fget this :dropSize))))) 40 (int (JR/unchecked-add (CountedLayersHudPaintable/jstatic_XXStringWidth) (JR/fget this :dropSize))) (int (JR/unchecked-add (JR/imul @l_count (JR/fget this :height)) 3)))))))
 (JR/signature 'CountedLayersHudPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'CountedLayersHudPaintable :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 

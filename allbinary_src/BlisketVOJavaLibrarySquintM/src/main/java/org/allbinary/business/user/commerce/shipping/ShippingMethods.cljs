@@ -37,10 +37,10 @@
 
     
 (defn jinit_2 [this p_abeClientInformation p_storeFrontInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_storeFrontInterface (volatile! p_storeFrontInterface)]
+  (let [ l_abeClientInformation p_abeClientInformation l_storeFrontInterface p_storeFrontInterface]
     nil (jinitfields this)
-        (JR/fset this :defaultShippingMethodInterface (JR/invoke (ShippingMethodsFactory/jnew_2 @l_abeClientInformation @l_storeFrontInterface) :jm_getDefaultInstance_0))
-        (JR/fset this :shippingVector (JR/invoke (ShippingMethodsFactory/jnew_2 @l_abeClientInformation @l_storeFrontInterface) :jm_getInstance_0)))
+        (JR/fset this :defaultShippingMethodInterface (JR/invoke (ShippingMethodsFactory/jnew_2 l_abeClientInformation l_storeFrontInterface) :jm_getDefaultInstance_0))
+        (JR/fset this :shippingVector (JR/invoke (ShippingMethodsFactory/jnew_2 l_abeClientInformation l_storeFrontInterface) :jm_getInstance_0)))
   this)
 
 (defn jnew_2 [p_abeClientInformation p_storeFrontInterface ]
@@ -53,16 +53,16 @@
 
     
 (defn jm_getShippingInterface_1 [this p_name]
-  (let [ l_name (volatile! p_name) l_shipping (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_error (volatile! nil)](JR/method
+  (let [ l_name p_name l_shipping (volatile! nil) l_size (volatile! nil) l_index (volatile! nil) l_error (volatile! nil)](JR/method
         (vreset! l_shipping nil)
         (vreset! l_size (JR/invoke (JR/fget this :shippingVector) :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_shipping (JR/invoke (JR/fget this :shippingVector) :jm_get_1 @l_index))
-            (if (== (JR/invoke @l_name :jm_compareTo_1 (JR/invoke @l_shipping :jm_getName_0)) 0)
+            (if (== (JR/invoke l_name :jm_compareTo_1 (JR/invoke @l_shipping :jm_getName_0)) 0)
                 (do
                 (JR/jreturn @l_shipping)))))
-        (vreset! l_error (str (JR/s "Error Finding Shipping: ") (JR/s @l_name)))
+        (vreset! l_error (str (JR/s "Error Finding Shipping: ") (JR/s l_name)))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SHIPPINGERROR))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "getShippingInterface(String name)")))

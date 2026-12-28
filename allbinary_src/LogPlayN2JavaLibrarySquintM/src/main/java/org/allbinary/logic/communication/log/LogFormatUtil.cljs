@@ -75,55 +75,55 @@
 
     
 (defn jm_get_4 [this p_className p_functionName p_specialMessage p_exception]
-  (let [ l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_specialMessage (volatile! p_specialMessage) l_exception (volatile! p_exception) l_stringBuffer (volatile! nil)]
-        (vreset! l_stringBuffer (JR/invoke this :jm_getF_2 @l_className @l_functionName))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getO_1 @l_exception))
+  (let [ l_className p_className l_functionName p_functionName l_specialMessage p_specialMessage l_exception p_exception l_stringBuffer (volatile! nil)]
+        (vreset! l_stringBuffer (LogFormatUtil/jm_getF_2 this l_className l_functionName))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getO_1 l_exception))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :SPECIAL_MESSAGE))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_specialMessage)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_specialMessage)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :NEW_LINE))
         (JR/to-string-of @l_stringBuffer)))
 (JR/signature 'LogFormatUtil :jm_get_4 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;" 'jm_get_4)
 
     
 (defn jm_getS_3 [this p_className p_functionName p_specialMessage]
-  (let [ l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_specialMessage (volatile! p_specialMessage) l_stringBuffer (volatile! nil)]
-        (vreset! l_stringBuffer (JR/invoke this :jm_getF_2 @l_className @l_functionName))
+  (let [ l_className p_className l_functionName p_functionName l_specialMessage p_specialMessage l_stringBuffer (volatile! nil)]
+        (vreset! l_stringBuffer (LogFormatUtil/jm_getF_2 this l_className l_functionName))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :SPECIAL_MESSAGE))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_specialMessage)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_specialMessage)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :NEW_LINE))
         (JR/to-string-of @l_stringBuffer)))
 (JR/signature 'LogFormatUtil :jm_getS_3 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;" 'jm_getS_3)
 
     
 (defn jm_getF_2 [this p_className p_functionName]
-  (let [ l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_stringBuffer (volatile! nil)]
+  (let [ l_className p_className l_functionName p_functionName l_stringBuffer (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :TIME))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/fget this :timeStampUtil) :jm_getAsString_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :CLASS_NAME))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_className)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_className)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :FUNCTION_CALL))
-        (JR/invoke @l_stringBuffer :jm_append_1 @l_functionName)
+        (JR/invoke @l_stringBuffer :jm_append_1 l_functionName)
         @l_stringBuffer))
 (JR/signature 'LogFormatUtil :jm_getF_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_getF_2)
 
     
 (defn jm_getO_1 [this p_exception]
-  (let [ l_exception (volatile! p_exception) l_stringBuffer (volatile! nil) l_exceptionAsString (volatile! nil)]
-        (if (not (JR/eq @l_exception (JR/fget (JR/fget this :nullUtil) :NULL_OBJECT)))
+  (let [ l_exception p_exception l_stringBuffer (volatile! nil) l_exceptionAsString (volatile! nil)]
+        (if (not (JR/eq l_exception (JR/fget (JR/fget this :nullUtil) :NULL_OBJECT)))
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :LOG_ERROR))
-            (vreset! l_exceptionAsString (JR/to-string-of @l_exception))
+            (vreset! l_exceptionAsString (JR/to-string-of l_exception))
             (if (some? @l_exceptionAsString)
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 @l_exceptionAsString))
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :EMPTY))))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :STACK_TRACE))
-            (if (not (JR/eq @l_exception (JR/fget (JR/fget this :nullUtil) :NULL_OBJECT)))
+            (if (not (JR/eq l_exception (JR/fget (JR/fget this :nullUtil) :NULL_OBJECT)))
                 (do
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/fget this :exceptionUtil) :jm_getStackTrace_1 @l_exception)))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/fget this :exceptionUtil) :jm_getStackTrace_1 l_exception)))
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :stringUtil) :NULL_STRING))))
             (JR/to-string-of @l_stringBuffer))

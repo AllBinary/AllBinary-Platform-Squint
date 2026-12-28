@@ -40,9 +40,9 @@
 
     
 (defn jinit_1 [this p_max]
-  (let [ l_max (volatile! p_max)]
+  (let [ l_max p_max]
     nil (jinitfields this)
-        (JR/fset this :max @l_max))
+        (JR/fset this :max l_max))
   this)
 
 (defn jnew_1 [p_max ]
@@ -50,11 +50,11 @@
 
     
 (defn jm_add_1 [this p_sound]
-  (let [ l_sound (volatile! p_sound) l_e (volatile! nil)]
+  (let [ l_sound p_sound l_e (volatile! nil)]
         (try (do
-            (if (not (JR/invoke (JR/fget this :list) :jm_contains_1 @l_sound))
+            (if (not (JR/invoke (JR/fget this :list) :jm_contains_1 l_sound))
                 (do
-                (JR/invoke (JR/fget this :list) :jm_add_1 @l_sound))))
+                (JR/invoke (JR/fget this :list) :jm_add_1 l_sound))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_put_3 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :ADD))) :else (throw jt)))))))

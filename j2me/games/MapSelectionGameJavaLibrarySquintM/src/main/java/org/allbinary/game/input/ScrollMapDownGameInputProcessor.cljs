@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_scrollMapPlayerGameInput]
-  (let [ l_scrollMapPlayerGameInput (volatile! p_scrollMapPlayerGameInput)]
-        (ScrollMapGameInputProcessor/jinit_1 this @l_scrollMapPlayerGameInput) (jinitfields this))
+  (let [ l_scrollMapPlayerGameInput p_scrollMapPlayerGameInput]
+        (ScrollMapGameInputProcessor/jinit_1 this l_scrollMapPlayerGameInput) (jinitfields this))
   this)
 
 (defn jnew_1 [p_scrollMapPlayerGameInput ]
@@ -40,7 +40,7 @@
 
     
 (defn jm_processEvent_2 [this p_allbinaryLayerManager p_gameKeyEvent]
-  (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
+  (let [ l_allbinaryLayerManager p_allbinaryLayerManager l_gameKeyEvent p_gameKeyEvent]
         (JR/invoke (JR/fget this :scrollMapPlayerGameInput) :jm_down_0)))
 (JR/signature 'ScrollMapDownGameInputProcessor :jm_processEvent_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_processEvent_2)
 

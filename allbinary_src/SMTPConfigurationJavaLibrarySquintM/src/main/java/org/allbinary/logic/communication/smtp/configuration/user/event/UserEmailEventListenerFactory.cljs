@@ -41,12 +41,12 @@
 
     
 (defn jm_getInstance_3 [p_abeClientInformation p_userEmailEventConfigurationInterface p_userInterface]
-  (let [this nil l_abeClientInformation (volatile! p_abeClientInformation) l_userEmailEventConfigurationInterface (volatile! p_userEmailEventConfigurationInterface) l_userInterface (volatile! p_userInterface) l_params (volatile! nil) l_classes (volatile! nil)]
+  (let [this nil l_abeClientInformation p_abeClientInformation l_userEmailEventConfigurationInterface p_userEmailEventConfigurationInterface l_userInterface p_userInterface l_params (volatile! nil) l_classes (volatile! nil)]
         (vreset! l_params (JR/anew "Object" 1 1))
         (vreset! l_classes (JR/anew "Object" 1 1))
         (JR/aset* @l_classes 0 (JR/class-literal 'UserInterface))
-        (JR/aset* @l_params 0 @l_userInterface)
-        (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 @l_abeClientInformation (JR/invoke @l_userEmailEventConfigurationInterface :jm_getEventListenerClassPath_0) @l_classes @l_params)))
+        (JR/aset* @l_params 0 l_userInterface)
+        (JR/invoke (JR/scall 'AbeFactory :jm_getInstance_0) :jm_getInstance_4 l_abeClientInformation (JR/invoke l_userEmailEventConfigurationInterface :jm_getEventListenerClassPath_0) @l_classes @l_params)))
 
 
 

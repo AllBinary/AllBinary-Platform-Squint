@@ -39,14 +39,14 @@
 
     
 (defn jinit_4 [this p_inputAutomationActionInterface p_genericProfile p_motionRectangleConstraintsInterface p_imageComparatorConstraintsInterface]
-  (let [ l_inputAutomationActionInterface (volatile! p_inputAutomationActionInterface) l_genericProfile (volatile! p_genericProfile) l_motionRectangleConstraintsInterface (volatile! p_motionRectangleConstraintsInterface) l_imageComparatorConstraintsInterface (volatile! p_imageComparatorConstraintsInterface) l_vector (volatile! nil) l_size (volatile! nil) l_genericProfileDataWorkerType (volatile! nil) l_index (volatile! nil)]
-        (AbstractInputAutomationWorker/jinit_1 this @l_inputAutomationActionInterface) (jinitfields this)
+  (let [ l_inputAutomationActionInterface p_inputAutomationActionInterface l_genericProfile p_genericProfile l_motionRectangleConstraintsInterface p_motionRectangleConstraintsInterface l_imageComparatorConstraintsInterface p_imageComparatorConstraintsInterface l_vector (volatile! nil) l_size (volatile! nil) l_genericProfileDataWorkerType (volatile! nil) l_index (volatile! nil)]
+        (AbstractInputAutomationWorker/jinit_1 this l_inputAutomationActionInterface) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_setCaptureWorker_1 (JR/scall 'GenericProfileCaptureWorkerFactory :jm_getInstance_1 @l_genericProfile))
-        (JR/invoke this :jm_setInputAutomationActionInterface_1 @l_inputAutomationActionInterface)
-        (JR/invoke this :jm_setImageComparisonWorker_1 (ImageComparisonWorker/jnew_1 @l_imageComparatorConstraintsInterface))
-        (JR/invoke this :jm_setMotionRectanglesWorker_1 (MotionRectanglesWorker/jnew_1 @l_motionRectangleConstraintsInterface))
-        (JR/invoke this :jm_setGenericProfile_1 @l_genericProfile)
+        (JR/invoke this :jm_setCaptureWorker_1 (JR/scall 'GenericProfileCaptureWorkerFactory :jm_getInstance_1 l_genericProfile))
+        (JR/invoke this :jm_setInputAutomationActionInterface_1 l_inputAutomationActionInterface)
+        (JR/invoke this :jm_setImageComparisonWorker_1 (ImageComparisonWorker/jnew_1 l_imageComparatorConstraintsInterface))
+        (JR/invoke this :jm_setMotionRectanglesWorker_1 (MotionRectanglesWorker/jnew_1 l_motionRectangleConstraintsInterface))
+        (JR/invoke this :jm_setGenericProfile_1 l_genericProfile)
         (vreset! l_vector (JR/invoke (JR/invoke this :jm_getGenericProfile_0) :jm_getGenericProfileDataWorkerTypeVector_0))
         (vreset! l_size (JR/invoke @l_vector :jm_size_0))
         (do (vreset! l_index 0)
@@ -109,8 +109,8 @@
 
     
 (defn jm_setGenericProfile_1 [this p_genericProfile]
-  (let [ l_genericProfile (volatile! p_genericProfile)]
-        (JR/fset this :genericProfile @l_genericProfile)))
+  (let [ l_genericProfile p_genericProfile]
+        (JR/fset this :genericProfile l_genericProfile)))
 (JR/signature 'GenericInputAutomationWorker :jm_setGenericProfile_1 "Lorg/allbinary/input/automation/module/generic/configuration/profile/GenericProfile;" 'jm_setGenericProfile_1)
 
     
@@ -120,8 +120,8 @@
 
     
 (defn jm_setFrame_1 [this p_frame]
-  (let [ l_frame (volatile! p_frame)]
-        (JR/fset this :frame @l_frame)))
+  (let [ l_frame p_frame]
+        (JR/fset this :frame l_frame)))
 (JR/signature 'GenericInputAutomationWorker :jm_setFrame_1 "Ljava/lang/Long;" 'jm_setFrame_1)
 
 

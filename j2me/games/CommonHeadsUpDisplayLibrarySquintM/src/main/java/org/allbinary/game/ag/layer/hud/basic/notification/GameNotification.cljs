@@ -48,12 +48,12 @@
 
     
 (defn jm_add_3 [this p_string p_seconds p_basicColor]
-  (let [ l_string (volatile! p_string) l_seconds (volatile! p_seconds) l_basicColor (volatile! p_basicColor)]
-        (if (not (JR/invoke (JR/fget this :stringList) :jm_contains_1 @l_string))
+  (let [ l_string p_string l_seconds p_seconds l_basicColor p_basicColor]
+        (if (not (JR/invoke (JR/fget this :stringList) :jm_contains_1 l_string))
             (do
-            (JR/invoke (JR/fget this :stringList) :jm_add_1 @l_string)
-            (JR/invoke (JR/fget this :timeList) :jm_add_1 @l_seconds)
-            (JR/invoke (JR/fget this :colorList) :jm_add_1 @l_basicColor)))))
+            (JR/invoke (JR/fget this :stringList) :jm_add_1 l_string)
+            (JR/invoke (JR/fget this :timeList) :jm_add_1 l_seconds)
+            (JR/invoke (JR/fget this :colorList) :jm_add_1 l_basicColor)))))
 (JR/signature 'GameNotification :jm_add_3 "Ljava/lang/String;Ljava/lang/Integer;Lorg/allbinary/graphics/color/BasicColor;" 'jm_add_3)
 
     

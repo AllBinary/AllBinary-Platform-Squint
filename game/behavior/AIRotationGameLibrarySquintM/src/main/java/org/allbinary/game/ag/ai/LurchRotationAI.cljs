@@ -32,11 +32,11 @@
 
     
 (defn jinit_2 [this p_ownerLayerInterface p_gameInput]
-  (let [ l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput) l_rotationAnimationInterfaceCompositeInterface (volatile! nil)]
-        (LurchAI/jinit_2 this @l_ownerLayerInterface @l_gameInput) (jinitfields this)
+  (let [ l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput l_rotationAnimationInterfaceCompositeInterface (volatile! nil)]
+        (LurchAI/jinit_2 this l_ownerLayerInterface l_gameInput) (jinitfields this)
         (vreset! l_rotationAnimationInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface_0))
         (JR/fset this :rotationAnimationInterface (JR/invoke @l_rotationAnimationInterfaceCompositeInterface :jm_getRotationAnimationInterface_0))
-        (JR/invoke this :jm_update_0))
+        (LurchRotationAI/jm_update_0 this))
   this)
 
 (defn jnew_2 [p_ownerLayerInterface p_gameInput ]
@@ -46,7 +46,7 @@
 (defn jm_reverse_0 [this]
   (let []
         (JR/invoke-super 'LurchAI this :jm_reverse_0)
-        (JR/invoke this :jm_update_0)))
+        (LurchRotationAI/jm_update_0 this)))
 
     
 (defn jm_update_0 [this]

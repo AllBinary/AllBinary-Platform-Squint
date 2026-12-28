@@ -37,10 +37,10 @@
 
     
 (defn jinit_1 [this p_imageProcessorInput]
-  (let [ l_imageProcessorInput (volatile! p_imageProcessorInput) l_numberStringArray (volatile! nil) l_index (volatile! nil) l_araster (volatile! nil)]
+  (let [ l_imageProcessorInput p_imageProcessorInput l_numberStringArray (volatile! nil) l_index (volatile! nil) l_araster (volatile! nil)]
         (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0)
-        (JR/fset this :imageProcessorInput @l_imageProcessorInput)
+        (CreateIconImagesJPanel/jm_initComponents_0 this)
+        (JR/fset this :imageProcessorInput l_imageProcessorInput)
         (vreset! l_numberStringArray (JR/anew "String" 1 101))
         (JR/aset* @l_numberStringArray 0 (JR/s (int (JR/unchecked-negate (JR/c2i 1)))))
         (do (vreset! l_index 1)
@@ -60,7 +60,7 @@
     
 (defn jm_process_0 [this]
   (let []
-        (JR/invoke (let [] (JR/anon java.lang.Thread this {
+        (JR/invoke (let [ jthis (JR/anon java.lang.Thread this {
             :jm_run_0 (fn [jthis] (let [ l_logUtil (volatile! nil) l_imageUtil (volatile! nil) l_stringMaker (volatile! nil) l_imageProcessorInput (volatile! nil) l_files (volatile! nil) l_iconWidthList (volatile! nil) l_iconHeightList (volatile! nil) l_ANDROID (volatile! nil) l_IOS (volatile! nil) l_size (volatile! nil) l_width (volatile! nil) l_height (volatile! nil) l_generatedBufferedImageArray (volatile! nil) l_imagePersistanceUtil (volatile! nil) l_filePath (volatile! nil) l_endIndex (volatile! nil) l_path (volatile! nil) l_newFilePath (volatile! nil) l_index (volatile! nil) l_index2 (volatile! nil) l_e (volatile! nil)]
                 (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
                 (try (do
@@ -99,7 +99,7 @@
                     (JR/invoke (JR/invoke (JR/enclosing jthis 'CreateIconImagesJPanel) :jm_getParent_0) :jm_repaint_0))
                     (catch :default jt (let [je (JR/caught jt)] (cond
                         (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-                    (JR/invoke @l_logUtil :jm_put_4 (JR/fget (JR/fget jthis :commonStrings) :EXCEPTION) jthis (JR/fget (JR/fget jthis :commonStrings) :RUN) @l_e)) :else (throw jt)))))))} [])) :jm_start_0)))
+                    (JR/invoke @l_logUtil :jm_put_4 (JR/fget (JR/fget jthis :commonStrings) :EXCEPTION) jthis (JR/fget (JR/fget jthis :commonStrings) :RUN) @l_e)) :else (throw jt)))))))} [])] jthis) :jm_start_0)))
 
     
 (defn jm_getImageProcessorInput_0 [this]
@@ -108,8 +108,8 @@
 
     
 (defn jm_setImageProcessorInput_1 [this p_imageProcessorInput]
-  (let [ l_imageProcessorInput (volatile! p_imageProcessorInput)]
-        (JR/fset this :imageProcessorInput @l_imageProcessorInput)))
+  (let [ l_imageProcessorInput p_imageProcessorInput]
+        (JR/fset this :imageProcessorInput l_imageProcessorInput)))
 (JR/signature 'CreateIconImagesJPanel :jm_setImageProcessorInput_1 "Lorg/allbinary/media/image/ImageProcessorInput;" 'jm_setImageProcessorInput_1)
 
     
@@ -117,9 +117,9 @@
   (let [ l_layout (volatile! nil)]
         (JR/fset this :aboveJButton (JR/jvm-new javax.swing.JButton))
         (JR/invoke (JR/fget this :aboveJButton) :jm_setText_1 "Process")
-        (JR/invoke (JR/fget this :aboveJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_aboveJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :aboveJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_aboveJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (vreset! l_layout (JR/jvm-new javax.swing.GroupLayout this))
         (JR/invoke this :jm_setLayout_1 @l_layout)
         (JR/invoke @l_layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke @l_layout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createSequentialGroup_0) :jm_addComponent_1 (JR/fget this :aboveJButton)) :jm_addGap_3 0 335 java.lang.Short/MAX_VALUE)))
@@ -127,7 +127,7 @@
 
     
 (defn jm_aboveJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke this :jm_process_0)))
 (JR/signature 'CreateIconImagesJPanel :jm_aboveJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_aboveJButtonActionPerformed_1)
 

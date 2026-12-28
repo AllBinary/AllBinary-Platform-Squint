@@ -46,19 +46,19 @@
 
     
 (defn jm_getInstanceNoF_3 [p_specialMessage p_anyType p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_exception (volatile! p_exception)]
-        (Log/jnew_4 @l_specialMessage @l_anyType (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) @l_exception)))
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_exception p_exception]
+        (Log/jnew_4 l_specialMessage l_anyType (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) l_exception)))
 
     
 (defn jm_getInstance_4 [p_specialMessage p_anyType p_functionName p_exception]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_exception (volatile! p_exception)]
-        (Log/jnew_4 @l_specialMessage @l_anyType @l_functionName @l_exception)))
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_exception p_exception]
+        (Log/jnew_4 l_specialMessage l_anyType l_functionName l_exception)))
 
     
 (defn jm_getInstanceF_3 [p_specialMessage p_anyType p_functionName]
-  (let [this nil l_specialMessage (volatile! p_specialMessage) l_anyType (volatile! p_anyType) l_functionName (volatile! p_functionName) l_nullUtil (volatile! nil)]
+  (let [this nil l_specialMessage p_specialMessage l_anyType p_anyType l_functionName p_functionName l_nullUtil (volatile! nil)]
         (vreset! l_nullUtil (JR/scall 'NullUtil :jm_getInstance_0))
-        (Log/jnew_4 @l_specialMessage @l_anyType @l_functionName (JR/fget @l_nullUtil :NULL_OBJECT))))
+        (Log/jnew_4 l_specialMessage l_anyType l_functionName (JR/fget @l_nullUtil :NULL_OBJECT))))
 
 
 

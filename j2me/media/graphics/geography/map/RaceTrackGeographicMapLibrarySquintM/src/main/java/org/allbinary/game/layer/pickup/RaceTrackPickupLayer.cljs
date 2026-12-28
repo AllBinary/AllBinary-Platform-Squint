@@ -46,16 +46,16 @@
 
     
 (defn jm_setTiledLayer_1 [this p_tiledLayer]
-  (let [ l_tiledLayer (volatile! p_tiledLayer) l_viewPosition (volatile! nil)]
+  (let [ l_tiledLayer p_tiledLayer l_viewPosition (volatile! nil)]
         (vreset! l_viewPosition (JR/invoke this :jm_getViewPosition_0))
-        (JR/invoke @l_viewPosition :jm_setTiledLayer_1 @l_tiledLayer)
+        (JR/invoke @l_viewPosition :jm_setTiledLayer_1 l_tiledLayer)
         (JR/invoke (JR/fget this :viewPositionEventHandler) :jm_addListener_1 this)))
 (JR/signature 'RaceTrackPickupLayer :jm_setTiledLayer_1 "Lorg/allbinary/game/layer/AllBinaryTiledLayer;" 'jm_setTiledLayer_1)
 
     
 (defn jm_setDestroyed_1 [this p_destroyed]
-  (let [ l_destroyed (volatile! p_destroyed)]
-        (JR/invoke-super 'PickupLayer this :jm_setDestroyed_1 @l_destroyed)
+  (let [ l_destroyed p_destroyed]
+        (JR/invoke-super 'PickupLayer this :jm_setDestroyed_1 l_destroyed)
         (if (JR/invoke this :jm_isDestroyed_0)
             (do
             (JR/invoke (JR/fget this :viewPositionEventHandler) :jm_removeListener_1 this)))))

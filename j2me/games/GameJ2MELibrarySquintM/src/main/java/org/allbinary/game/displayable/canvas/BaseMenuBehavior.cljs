@@ -47,37 +47,37 @@
 
     
 (defn jm_onDisplayChangeEvent_2 [this p_allBinaryGameCanvas p_displayChangeEvent]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas) l_displayChangeEvent (volatile! p_displayChangeEvent)]
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas l_displayChangeEvent p_displayChangeEvent]
         nil))
 (JR/signature 'BaseMenuBehavior :jm_onDisplayChangeEvent_2 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;Lorg/allbinary/graphics/displayable/event/DisplayChangeEvent;" 'jm_onDisplayChangeEvent_2)
 
     
 (defn jm_initSpecialPaint_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
-        (JR/invoke @l_allBinaryGameCanvas :jm_setNonBotPaintableP_1 (JR/scall 'NullPaintable :jm_getInstance_0))))
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
+        (JR/invoke l_allBinaryGameCanvas :jm_setNonBotPaintableP_1 (JR/scall 'NullPaintable :jm_getInstance_0))))
 (JR/signature 'BaseMenuBehavior :jm_initSpecialPaint_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_initSpecialPaint_1)
 
     
 (defn jm_initMenu_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
         nil))
 (JR/signature 'BaseMenuBehavior :jm_initMenu_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_initMenu_1)
 
     
 (defn jm_updateMenu_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
         nil))
 (JR/signature 'BaseMenuBehavior :jm_updateMenu_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_updateMenu_1)
 
     
 (defn jm_popupMenu_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
         nil))
 (JR/signature 'BaseMenuBehavior :jm_popupMenu_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_popupMenu_1)
 
     
 (defn jm_closeMenu_1 [this p_allBinaryGameCanvas]
-  (let [ l_allBinaryGameCanvas (volatile! p_allBinaryGameCanvas)]
+  (let [ l_allBinaryGameCanvas p_allBinaryGameCanvas]
         nil))
 (JR/signature 'BaseMenuBehavior :jm_closeMenu_1 "Lorg/allbinary/game/displayable/canvas/AllBinaryGameCanvas;" 'jm_closeMenu_1)
 

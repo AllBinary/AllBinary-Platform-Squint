@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_categoryInterface]
-  (let [ l_categoryInterface (volatile! p_categoryInterface)]
+  (let [ l_categoryInterface p_categoryInterface]
     nil (jinitfields this)
-        (JR/fset this :categoryInterface @l_categoryInterface))
+        (JR/fset this :categoryInterface l_categoryInterface))
   this)
 
 (defn jnew_1 [p_categoryInterface ]
@@ -42,14 +42,14 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil) l_childArray (volatile! nil) l_size (volatile! nil) l_childCategoryInterface (volatile! nil) l_childCategoryNode (volatile! nil) l_i (volatile! nil)]
-        (vreset! l_node (JR/invoke (StoreThemeCategoryView/jnew_1 (JR/fget this :categoryInterface)) :jm_toXmlNode_1 @l_document))
+  (let [ l_document p_document l_node (volatile! nil) l_childArray (volatile! nil) l_size (volatile! nil) l_childCategoryInterface (volatile! nil) l_childCategoryNode (volatile! nil) l_i (volatile! nil)]
+        (vreset! l_node (JR/invoke (StoreThemeCategoryView/jnew_1 (JR/fget this :categoryInterface)) :jm_toXmlNode_1 l_document))
         (vreset! l_childArray (JR/invoke (JR/invoke (JR/fget this :categoryInterface) :jm_getChildNodes_0) :jm_toArray_0))
         (vreset! l_size (JR/alen @l_childArray))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i @l_size) (do (JR/vinc l_i 1 :int false))
             (vreset! l_childCategoryInterface (JR/aget* @l_childArray @l_i))
-            (vreset! l_childCategoryNode (JR/invoke (StoreThemeCategoriesView/jnew_1 @l_childCategoryInterface) :jm_toXmlNode_1 @l_document))
+            (vreset! l_childCategoryNode (JR/invoke (StoreThemeCategoriesView/jnew_1 @l_childCategoryInterface) :jm_toXmlNode_1 l_document))
             (JR/invoke @l_node :jm_appendChild_1 @l_childCategoryNode)))
         @l_node))
 (JR/signature 'StoreThemeCategoriesView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)

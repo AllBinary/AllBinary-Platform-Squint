@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_highScoresCanvas]
-  (let [ l_highScoresCanvas (volatile! p_highScoresCanvas)]
+  (let [ l_highScoresCanvas p_highScoresCanvas]
     (ARunnable/jinit_0 this) (jinitfields this)
-        (JR/fset this :highScoresCanvas @l_highScoresCanvas))
+        (JR/fset this :highScoresCanvas l_highScoresCanvas))
   this)
 
 (defn jnew_1 [p_highScoresCanvas ]

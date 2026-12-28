@@ -60,9 +60,9 @@
 
     
 (defn jm_setInstalled_1 [this p_installed]
-  (let [ l_installed (volatile! p_installed)]
-        (JR/fset this :installed @l_installed)
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Installed: ") (JR/s @l_installed)) this "setIntalled")))
+  (let [ l_installed p_installed]
+        (JR/fset this :installed l_installed)
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Installed: ") (JR/s l_installed)) this "setIntalled")))
 (JR/signature 'InputAutomationConfiguration :jm_setInstalled_1 "Z" 'jm_setInstalled_1)
 
     

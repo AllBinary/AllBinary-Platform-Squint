@@ -47,14 +47,14 @@
 
     
 (defn jm_process_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity)]
+  (let [ l_activity p_activity]
         nil))
 (JR/signature 'ActivityFractureUtilAPI1 :jm_process_1 "Landroid/app/Activity;" 'jm_process_1)
 
     
 (defn jm_setFullScreen_1 [this p_activity]
-  (let [ l_activity (volatile! p_activity)]
-        (JR/invoke (JR/invoke @l_activity :jm_getWindow_0) :jm_setFlags_2 (JR/fget (JR/sget 'WindowManager "LayoutParams") :FLAG_FULLSCREEN) (JR/fget (JR/sget 'WindowManager "LayoutParams") :FLAG_FULLSCREEN))))
+  (let [ l_activity p_activity]
+        (JR/invoke (JR/invoke l_activity :jm_getWindow_0) :jm_setFlags_2 (JR/fget (JR/sget 'WindowManager "LayoutParams") :FLAG_FULLSCREEN) (JR/fget (JR/sget 'WindowManager "LayoutParams") :FLAG_FULLSCREEN))))
 (JR/signature 'ActivityFractureUtilAPI1 :jm_setFullScreen_1 "Landroid/app/Activity;" 'jm_setFullScreen_1)
 
 

@@ -34,11 +34,11 @@
 
     
 (defn jinit_3 [this p_width p_height p_type]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height) l_type (volatile! p_type)]
+  (let [ l_width p_width l_height p_height l_type p_type]
     nil (jinitfields this)
-        (JR/fset this :width @l_width)
-        (JR/fset this :height @l_height)
-        (JR/fset this :type @l_type))
+        (JR/fset this :width l_width)
+        (JR/fset this :height l_height)
+        (JR/fset this :type l_type))
   this)
 
 (defn jnew_3 [p_width p_height p_type ]
@@ -51,8 +51,8 @@
 
     
 (defn jm_setWidth_1 [this p_width]
-  (let [ l_width (volatile! p_width)]
-        (JR/fset this :width @l_width)))
+  (let [ l_width p_width]
+        (JR/fset this :width l_width)))
 (JR/signature 'BufferedImageInfo :jm_setWidth_1 "I" 'jm_setWidth_1)
 
     
@@ -62,8 +62,8 @@
 
     
 (defn jm_setHeight_1 [this p_height]
-  (let [ l_height (volatile! p_height)]
-        (JR/fset this :height @l_height)))
+  (let [ l_height p_height]
+        (JR/fset this :height l_height)))
 (JR/signature 'BufferedImageInfo :jm_setHeight_1 "I" 'jm_setHeight_1)
 
     
@@ -73,8 +73,8 @@
 
     
 (defn jm_setType_1 [this p_type]
-  (let [ l_type (volatile! p_type)]
-        (JR/fset this :type @l_type)))
+  (let [ l_type p_type]
+        (JR/fset this :type l_type)))
 (JR/signature 'BufferedImageInfo :jm_setType_1 "I" 'jm_setType_1)
 
     

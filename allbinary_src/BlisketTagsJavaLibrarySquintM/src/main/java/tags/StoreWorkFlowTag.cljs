@@ -48,8 +48,8 @@
 
     
 (defn jm_setName_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :viewName @l_value)
+  (let [ l_value p_value]
+        (JR/fset this :viewName l_value)
         (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME) (JR/fget this :viewName))))
 (JR/signature 'StoreWorkFlowTag :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
@@ -79,7 +79,7 @@
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :tagStrings) :DO_START_TAG))))
             (JR/invoke this :jm_setHelper_0)
-            (JR/jreturn (JR/invoke this :jm_process_0)))
+            (JR/jreturn (StoreWorkFlowTag/jm_process_0 this)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'LicensingException) (do (vreset! l_e je)
             (JR/scall 'AbResponseHandler :jm_sendJspTagLicensingRedirect_2 (JR/fget this :pageContext) @l_e)

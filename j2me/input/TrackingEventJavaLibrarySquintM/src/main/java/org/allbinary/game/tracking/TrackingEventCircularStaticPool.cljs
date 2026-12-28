@@ -31,7 +31,9 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :EVENT_POOL nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :EVENT_POOL (AllBinaryEventCircularPool/jnew_1 20))
   this)
 
@@ -54,10 +56,11 @@
 
     
 (defn jm_getNextInstance_1 [this p_layerInterface]
-  (JR/locking this (let [ l_layerInterface (volatile! p_layerInterface) l_trackingEvent (volatile! nil)]
-        (vreset! l_trackingEvent (JR/invoke (JR/fget this :EVENT_POOL) :jm_getNextInstance_0))
-        (JR/invoke @l_trackingEvent :jm_setLayerInterfaceForCircularStaticPool_1 @l_layerInterface)
-        @l_trackingEvent)))
+  (let [ l_layerInterface p_layerInterface l_trackingEvent (volatile! nil)](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (vreset! l_trackingEvent (JR/invoke (JR/fget this :EVENT_POOL) :jm_getNextInstance_0))
+            (JR/invoke @l_trackingEvent :jm_setLayerInterfaceForCircularStaticPool_1 l_layerInterface)
+            (JR/jreturn @l_trackingEvent)))))
 (JR/signature 'TrackingEventCircularStaticPool :jm_getNextInstance_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_getNextInstance_1)
 
 

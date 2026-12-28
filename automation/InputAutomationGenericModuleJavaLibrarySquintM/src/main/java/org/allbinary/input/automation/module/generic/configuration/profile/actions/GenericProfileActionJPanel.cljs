@@ -43,7 +43,7 @@
 (defn jinit_0 [this]
   (let []
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
-        (JR/invoke this :jm_initComponents_0))
+        (GenericProfileActionJPanel/jm_initComponents_0 this))
   this)
 
 (defn jnew_0 []
@@ -70,8 +70,8 @@
 
     
 (defn jm_setGenericProfileAction_1 [this p_genericProfileAction]
-  (let [ l_genericProfileAction (volatile! p_genericProfileAction)]
-        (JR/fset this :genericProfileAction @l_genericProfileAction)))
+  (let [ l_genericProfileAction p_genericProfileAction]
+        (JR/fset this :genericProfileAction l_genericProfileAction)))
 (JR/signature 'GenericProfileActionJPanel :jm_setGenericProfileAction_1 "Lorg/allbinary/input/automation/module/generic/configuration/profile/actions/GenericProfileAction;" 'jm_setGenericProfileAction_1)
 
     
@@ -81,8 +81,8 @@
 
     
 (defn jm_setGenericProfileActionScriptJPanel_1 [this p_genericProfileActionScriptJPanel]
-  (let [ l_genericProfileActionScriptJPanel (volatile! p_genericProfileActionScriptJPanel)]
-        (JR/fset this :genericProfileActionScriptJPanel @l_genericProfileActionScriptJPanel)))
+  (let [ l_genericProfileActionScriptJPanel p_genericProfileActionScriptJPanel]
+        (JR/fset this :genericProfileActionScriptJPanel l_genericProfileActionScriptJPanel)))
 (JR/signature 'GenericProfileActionJPanel :jm_setGenericProfileActionScriptJPanel_1 "Lorg/allbinary/input/automation/module/generic/configuration/profile/actions/script/GenericProfileActionScriptJPanel;" 'jm_setGenericProfileActionScriptJPanel_1)
 
     
@@ -105,17 +105,17 @@
         (JR/invoke (JR/fget this :genericProfileActionScriptJScrollPane) :jm_setViewportView_1 (JR/fget this :blankProfileActionScriptJPanel))
         (JR/invoke (JR/fget this :ifJLabel) :jm_setText_1 "Conditions:")
         (JR/invoke (JR/fget this :newColorAtJButton) :jm_setText_1 "Color Range At")
-        (JR/invoke (JR/fget this :newColorAtJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_newColorAtJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :newColorAtJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_newColorAtJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :newTimeIntervalJButton) :jm_setText_1 "Time Interval")
-        (JR/invoke (JR/fget this :newTimeIntervalJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_newTimeIntervalJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :newTimeIntervalJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_newTimeIntervalJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :newAlwaysJButton) :jm_setText_1 "Always On/Off")
-        (JR/invoke (JR/fget this :newAlwaysJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_newAlwaysJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :newAlwaysJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_newAlwaysJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (vreset! l_layout (JR/jvm-new javax.swing.GroupLayout this))
         (JR/invoke this :jm_setLayout_1 @l_layout)
         (JR/invoke @l_layout :jm_setHorizontalGroup_1 (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_layout :jm_createSequentialGroup_0) :jm_addComponent_1 (JR/fget this :ifJLabel)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addComponent_1 (JR/fget this :newColorAtJButton)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addComponent_1 (JR/fget this :newTimeIntervalJButton)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addComponent_1 (JR/fget this :newAlwaysJButton)) :jm_addContainerGap_2 61 java.lang.Short/MAX_VALUE)) :jm_addComponent_4 (JR/fget this :genericProfileActionScriptJScrollPane) javax.swing.GroupLayout/DEFAULT_SIZE 440 java.lang.Short/MAX_VALUE))
@@ -123,7 +123,7 @@
 
     
 (defn jm_newTimeIntervalJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "New Time Interval Action Condition" this "newTimeIntervalJButtonActionPerformed")
         (JR/invoke (JR/invoke (JR/invoke this :jm_getGenericProfileAction_0) :jm_getGenericProfileActionScript_0) :jm_addCondition_1 (TimeIntervalActionScriptCondition/jnew_0))
         (JR/invoke this :jm_updateProfileActionUI_0)))
@@ -131,7 +131,7 @@
 
     
 (defn jm_newAlwaysJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "New EveryTime Action Condition" this "newEveryTimeJButtonActionPerformed")
         (JR/invoke (JR/invoke (JR/invoke this :jm_getGenericProfileAction_0) :jm_getGenericProfileActionScript_0) :jm_addCondition_1 (AlwaysActionScriptCondition/jnew_0))
         (JR/invoke this :jm_updateProfileActionUI_0)))
@@ -139,7 +139,7 @@
 
     
 (defn jm_newColorAtJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "New Color At Action Condition" this "newColorAtJButtonActionPerformed")
         (JR/invoke (JR/invoke (JR/invoke this :jm_getGenericProfileAction_0) :jm_getGenericProfileActionScript_0) :jm_addCondition_1 (ColorAtActionScriptCondition/jnew_0))
         (JR/invoke this :jm_updateProfileActionUI_0)))

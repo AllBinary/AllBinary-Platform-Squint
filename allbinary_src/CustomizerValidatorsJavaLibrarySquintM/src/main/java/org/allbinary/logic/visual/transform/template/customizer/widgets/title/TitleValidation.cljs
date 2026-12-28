@@ -42,8 +42,8 @@
 
     
 (defn jinit_1_oLorg_w3c_dom_Node_ [this p_node]
-  (let [ l_node (volatile! p_node)]
-        (TitleView/jinit_1 this @l_node) (jinitfields this))
+  (let [ l_node p_node]
+        (TitleView/jinit_1 this l_node) (jinitfields this))
   this)
 
 (declare jinit_1_oLorg_w3c_dom_Node_ jinit_1_oLjava_util_HashMap_)
@@ -55,8 +55,8 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
-        (TitleView/jinit_1 this @l_hashMap) (jinitfields this))
+  (let [ l_hashMap p_hashMap]
+        (TitleView/jinit_1 this l_hashMap) (jinitfields this))
   this)
 
     
@@ -102,7 +102,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'TitleValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

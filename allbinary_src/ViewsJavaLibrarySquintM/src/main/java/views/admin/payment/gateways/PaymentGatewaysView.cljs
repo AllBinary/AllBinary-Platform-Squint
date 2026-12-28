@@ -34,9 +34,9 @@
 
     
 (defn jinit_2 [this p_transformInfoInterface p_gatewayVector]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_gatewayVector (volatile! p_gatewayVector)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
-        (JR/fset this :paymentGatewayVector @l_gatewayVector))
+  (let [ l_transformInfoInterface p_transformInfoInterface l_gatewayVector p_gatewayVector]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
+        (JR/fset this :paymentGatewayVector l_gatewayVector))
   this)
 
 (defn jnew_2 [p_transformInfoInterface p_gatewayVector ]
@@ -44,17 +44,17 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_storeName (volatile! nil) l_paymentGatewaysNode (volatile! nil) l_size (volatile! nil) l_paymentType (volatile! nil) l_hashMap (volatile! nil) l_paymentGatewayNode (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_storeName (volatile! nil) l_paymentGatewaysNode (volatile! nil) l_size (volatile! nil) l_paymentType (volatile! nil) l_hashMap (volatile! nil) l_paymentGatewayNode (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_storeName (JR/invoke (JR/invoke this :jm_getTransformInfoInterface_0) :jm_getStoreName_0))
-            (vreset! l_paymentGatewaysNode (JR/invoke @l_document :jm_createElement_1 (JR/sget 'PaymentGatewaysData "NAME")))
+            (vreset! l_paymentGatewaysNode (JR/invoke l_document :jm_createElement_1 (JR/sget 'PaymentGatewaysData "NAME")))
             (vreset! l_size (JR/invoke (JR/fget this :paymentGatewayVector) :jm_size_0))
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_paymentType (JR/invoke (JR/fget this :paymentGatewayVector) :jm_get_1 @l_index))
                 (vreset! l_hashMap (JR/invoke @l_paymentType :jm_toHashMap_0))
                 (JR/invoke @l_hashMap :jm_put_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :DEFAULT) (JR/invoke (JR/invoke (JR/invoke (JR/scall 'PaymentTypeUtil :jm_getInstance_0) :jm_getDefault_1 @l_storeName) :jm_getBasicPaymentType_0) :jm_getName_0))
-                (vreset! l_paymentGatewayNode (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/to-string-of (JR/sget 'PaymentGatewayData "NAME")) @l_hashMap))
+                (vreset! l_paymentGatewayNode (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/to-string-of (JR/sget 'PaymentGatewayData "NAME")) @l_hashMap))
                 (JR/invoke @l_paymentGatewaysNode :jm_appendChild_1 @l_paymentGatewayNode)))
             (JR/jreturn @l_paymentGatewaysNode))
             (catch :default jt (let [je (JR/caught jt)] (cond

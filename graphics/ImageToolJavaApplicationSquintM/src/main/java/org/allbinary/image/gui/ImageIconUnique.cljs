@@ -32,9 +32,9 @@
 
     
 (defn jinit_2 [this p_bufferedImage p_index]
-  (let [ l_bufferedImage (volatile! p_bufferedImage) l_index (volatile! p_index)]
-        (JR/jsuper-init this 'javax.swing.ImageIcon [@l_bufferedImage]) (jinitfields this)
-        (JR/invoke this :jm_setId_1 @l_index))
+  (let [ l_bufferedImage p_bufferedImage l_index p_index]
+        (JR/jsuper-init this 'javax.swing.ImageIcon [l_bufferedImage]) (jinitfields this)
+        (JR/invoke this :jm_setId_1 l_index))
   this)
 
 (defn jnew_2 [p_bufferedImage p_index ]
@@ -47,8 +47,8 @@
 
     
 (defn jm_setId_1 [this p_id]
-  (let [ l_id (volatile! p_id)]
-        (JR/fset this :id @l_id)))
+  (let [ l_id p_id]
+        (JR/fset this :id l_id)))
 (JR/signature 'ImageIconUnique :jm_setId_1 "I" 'jm_setId_1)
 
 

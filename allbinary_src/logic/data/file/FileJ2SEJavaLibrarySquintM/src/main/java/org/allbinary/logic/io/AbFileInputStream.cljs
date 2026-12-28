@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/jsuper-init this 'java.io.FileInputStream [@l_name]) (jinitfields this))
+  (let [ l_name p_name]
+        (JR/jsuper-init this 'java.io.FileInputStream [l_name]) (jinitfields this))
   this)
 
 (defn jnew_1 [p_name ]
@@ -40,13 +40,13 @@
 
     
 (defn jm_createFromAbFile_1 [p_file]
-  (let [this nil l_file (volatile! p_file)]
-        (AbFileInputStream/jnew_1 (JR/invoke (JR/scall 'AbFileNativeUtil :jm_get_1 @l_file) :jm_getPath_0))))
+  (let [this nil l_file p_file]
+        (AbFileInputStream/jnew_1 (JR/invoke (JR/scall 'AbFileNativeUtil :jm_get_1 l_file) :jm_getPath_0))))
 
     
 (defn jm_createFromFile_1 [p_file]
-  (let [this nil l_file (volatile! p_file)]
-        (AbFileInputStream/jnew_1 (JR/invoke @l_file :jm_getPath_0))))
+  (let [this nil l_file p_file]
+        (AbFileInputStream/jnew_1 (JR/invoke l_file :jm_getPath_0))))
 
 
 

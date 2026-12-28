@@ -40,12 +40,12 @@
 
     
 (defn jinit_3 [this p_transformInfoObjectConfigGeneratorFactoryInterface p_transformInfoObjectConfigAndManipulatorFactoryInterface p_transformInfoFactoryInterface]
-  (let [ l_transformInfoObjectConfigGeneratorFactoryInterface (volatile! p_transformInfoObjectConfigGeneratorFactoryInterface) l_transformInfoObjectConfigAndManipulatorFactoryInterface (volatile! p_transformInfoObjectConfigAndManipulatorFactoryInterface) l_transformInfoFactoryInterface (volatile! p_transformInfoFactoryInterface)]
+  (let [ l_transformInfoObjectConfigGeneratorFactoryInterface p_transformInfoObjectConfigGeneratorFactoryInterface l_transformInfoObjectConfigAndManipulatorFactoryInterface p_transformInfoObjectConfigAndManipulatorFactoryInterface l_transformInfoFactoryInterface p_transformInfoFactoryInterface]
         (AbSqlBean/jinit_1 this (UserDbInitInfo/jnew_0)) (jinitfields this)
         (JR/invoke this :jm_setTableName_1 (JR/fget this :tableName))
-        (JR/fset this :transformInfoObjectConfigGeneratorFactoryInterface @l_transformInfoObjectConfigGeneratorFactoryInterface)
-        (JR/fset this :transformInfoObjectConfigAndManipulatorFactoryInterface @l_transformInfoObjectConfigAndManipulatorFactoryInterface)
-        (JR/fset this :transformInfoFactoryInterface @l_transformInfoFactoryInterface))
+        (JR/fset this :transformInfoObjectConfigGeneratorFactoryInterface l_transformInfoObjectConfigGeneratorFactoryInterface)
+        (JR/fset this :transformInfoObjectConfigAndManipulatorFactoryInterface l_transformInfoObjectConfigAndManipulatorFactoryInterface)
+        (JR/fset this :transformInfoFactoryInterface l_transformInfoFactoryInterface))
   this)
 
 (defn jnew_3 [p_transformInfoObjectConfigGeneratorFactoryInterface p_transformInfoObjectConfigAndManipulatorFactoryInterface p_transformInfoFactoryInterface ]
@@ -53,9 +53,9 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values) l_e (volatile! nil)]
+  (let [ l_values p_values l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)
+            (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget this :INSERT)))))
@@ -68,9 +68,9 @@
 
     
 (defn jm_delete_1 [this p_value]
-  (let [ l_value (volatile! p_value) l_e (volatile! nil)]
+  (let [ l_value p_value l_e (volatile! nil)]
         (try (do
-            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME) @l_value)
+            (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_2 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME) l_value)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :SUCCESS) this (JR/fget (JR/fget this :commonStrings) :delete)))))
@@ -83,10 +83,10 @@
 
     
 (defn jm_get_3 [this p_name p_propertiesHashMap p_pageContext]
-  (let [ l_name (volatile! p_name) l_propertiesHashMap (volatile! p_propertiesHashMap) l_pageContext (volatile! p_pageContext) l_transformInfoData (volatile! nil) l_keysAndValues (volatile! nil) l_hashMap (volatile! nil) l_anyType (volatile! nil) l_string (volatile! nil) l_objectData (volatile! nil)]
+  (let [ l_name p_name l_propertiesHashMap p_propertiesHashMap l_pageContext p_pageContext l_transformInfoData (volatile! nil) l_keysAndValues (volatile! nil) l_hashMap (volatile! nil) l_anyType (volatile! nil) l_string (volatile! nil) l_objectData (volatile! nil)]
         (vreset! l_transformInfoData (JR/scall 'TransformInfoData :jm_getInstance_0))
         (vreset! l_keysAndValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget @l_transformInfoData :NAME) @l_name)
+        (JR/invoke @l_keysAndValues :jm_put_2 (JR/fget @l_transformInfoData :NAME) l_name)
         (vreset! l_hashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_keysAndValues))
         (if (some? @l_hashMap)
             (do
@@ -100,16 +100,16 @@
                 (do
                 (vreset! l_string @l_objectData)
                 (JR/invoke @l_hashMap :jm_put_2 (JR/fget @l_transformInfoData :DATA) (JR/new-string (JR/scall 'Encoder :jm_decode_1 @l_string)))))
-            (JR/invoke (JR/fget this :transformInfoFactoryInterface) :jm_getInstance_3 @l_hashMap @l_propertiesHashMap @l_pageContext))
+            (JR/invoke (JR/fget this :transformInfoFactoryInterface) :jm_getInstance_3 @l_hashMap l_propertiesHashMap l_pageContext))
             (do
             nil))))
 (JR/signature 'TransformInfoEntity :jm_get_3 "Ljava/lang/String;Ljava/util/HashMap;Ljavax/servlet/jsp/PageContext;" 'jm_get_3)
 
     
 (defn jm_getObjectConfigs_1 [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName) l_objectConfigVector (volatile! nil) l_objectConfigColumnVector (volatile! nil) l_size (volatile! nil) l_objectConfigString (volatile! nil) l_i (volatile! nil)]
+  (let [ l_storeName p_storeName l_objectConfigVector (volatile! nil) l_objectConfigColumnVector (volatile! nil) l_size (volatile! nil) l_objectConfigString (volatile! nil) l_i (volatile! nil)]
         (vreset! l_objectConfigVector (BasicArrayListD/jnew_0))
-        (vreset! l_objectConfigColumnVector (JR/invoke this :jm_getColumnWhere_3 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :OBJECTCONFIG) (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) @l_storeName))
+        (vreset! l_objectConfigColumnVector (JR/invoke this :jm_getColumnWhere_3 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :OBJECTCONFIG) (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) l_storeName))
         (vreset! l_size (JR/invoke @l_objectConfigColumnVector :jm_size_0))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i @l_size) (do (JR/vinc l_i 1 :int false))
@@ -121,9 +121,9 @@
 
     
 (defn jm_getNames_1 [this p_storeName]
-  (let [ l_storeName (volatile! p_storeName) l_viewNameVector (volatile! nil) l_columnVector (volatile! nil) l_size (volatile! nil) l_viewNameString (volatile! nil) l_i (volatile! nil)]
+  (let [ l_storeName p_storeName l_viewNameVector (volatile! nil) l_columnVector (volatile! nil) l_size (volatile! nil) l_viewNameString (volatile! nil) l_i (volatile! nil)]
         (vreset! l_viewNameVector (BasicArrayListD/jnew_0))
-        (vreset! l_columnVector (JR/invoke this :jm_getColumnWhere_3 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME) (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) @l_storeName))
+        (vreset! l_columnVector (JR/invoke this :jm_getColumnWhere_3 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME) (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME) l_storeName))
         (vreset! l_size (JR/invoke @l_columnVector :jm_size_0))
         (do (vreset! l_i 0)
             (JR/jfor false false (< @l_i @l_size) (do (JR/vinc l_i 1 :int false))
@@ -171,12 +171,12 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (TransformInfoEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_update_1 [this p_updatedValues]
-  (let [ l_updatedValues (volatile! p_updatedValues)]
-        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME) (JR/invoke @l_updatedValues :jm_get_1 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME)) @l_updatedValues)))
+  (let [ l_updatedValues p_updatedValues]
+        (JR/invoke-super 'AbSqlBean this :jm_updateWhere_3 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME) (JR/invoke l_updatedValues :jm_get_1 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :NAME)) l_updatedValues)))
 (JR/signature 'TransformInfoEntity :jm_update_1 "Ljava/util/HashMap;" 'jm_update_1)
 
     

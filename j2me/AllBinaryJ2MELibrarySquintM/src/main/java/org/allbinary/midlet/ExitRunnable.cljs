@@ -38,11 +38,11 @@
 
     
 (defn jinit_3 [this p_midlet p_processor p_isProgress]
-  (let [ l_midlet (volatile! p_midlet) l_processor (volatile! p_processor) l_isProgress (volatile! p_isProgress)]
+  (let [ l_midlet p_midlet l_processor p_processor l_isProgress p_isProgress]
     nil (jinitfields this)
-        (JR/fset this :midlet @l_midlet)
-        (JR/fset this :isProgress @l_isProgress)
-        (JR/fset this :processor @l_processor))
+        (JR/fset this :midlet l_midlet)
+        (JR/fset this :isProgress l_isProgress)
+        (JR/fset this :processor l_processor))
   this)
 
 (defn jnew_3 [p_midlet p_processor p_isProgress ]

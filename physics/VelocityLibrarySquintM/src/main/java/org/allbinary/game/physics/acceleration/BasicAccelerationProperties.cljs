@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_forward p_reverse]
-  (let [ l_forward (volatile! p_forward) l_reverse (volatile! p_reverse)]
+  (let [ l_forward p_forward l_reverse p_reverse]
     nil (jinitfields this)
-        (JR/invoke this :jm_setForward_1 @l_forward)
-        (JR/invoke this :jm_setReverse_1 @l_reverse))
+        (JR/invoke this :jm_setForward_1 l_forward)
+        (JR/invoke this :jm_setReverse_1 l_reverse))
   this)
 
 (defn jnew_2 [p_forward p_reverse ]
@@ -44,8 +44,8 @@
 
     
 (defn jm_setReverse_1 [this p_reverse]
-  (let [ l_reverse (volatile! p_reverse)]
-        (JR/fset this :reverse @l_reverse)))
+  (let [ l_reverse p_reverse]
+        (JR/fset this :reverse l_reverse)))
 (JR/signature 'BasicAccelerationProperties :jm_setReverse_1 "I" 'jm_setReverse_1)
 
     
@@ -55,8 +55,8 @@
 
     
 (defn jm_setForward_1 [this p_forward]
-  (let [ l_forward (volatile! p_forward)]
-        (JR/fset this :forward @l_forward)))
+  (let [ l_forward p_forward]
+        (JR/fset this :forward l_forward)))
 (JR/signature 'BasicAccelerationProperties :jm_setForward_1 "I" 'jm_setForward_1)
 
     

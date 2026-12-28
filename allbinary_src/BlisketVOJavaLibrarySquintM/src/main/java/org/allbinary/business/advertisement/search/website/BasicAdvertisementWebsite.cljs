@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_websiteId]
-  (let [ l_websiteId (volatile! p_websiteId)]
+  (let [ l_websiteId p_websiteId]
     nil (jinitfields this)
-        (JR/fset this :websiteId @l_websiteId))
+        (JR/fset this :websiteId l_websiteId))
   this)
 
 (defn jnew_1 [p_websiteId ]

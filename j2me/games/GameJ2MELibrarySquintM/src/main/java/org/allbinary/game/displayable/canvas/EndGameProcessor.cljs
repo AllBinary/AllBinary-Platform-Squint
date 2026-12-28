@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_gameCanvas]
-  (let [ l_gameCanvas (volatile! p_gameCanvas)]
+  (let [ l_gameCanvas p_gameCanvas]
     (Processor/jinit_0 this) (jinitfields this)
-        (JR/fset this :gameCanvas @l_gameCanvas))
+        (JR/fset this :gameCanvas l_gameCanvas))
   this)
 
 (defn jnew_1 [p_gameCanvas ]

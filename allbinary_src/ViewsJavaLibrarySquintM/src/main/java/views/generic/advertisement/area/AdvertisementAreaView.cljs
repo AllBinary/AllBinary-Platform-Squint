@@ -34,8 +34,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :advertisementAreaName (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_get_1 (JR/fget (JR/scall 'AdvertisementAreaData :jm_getInstance_0) :NAME))))
   this)
 
@@ -44,7 +44,7 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_advertisementAreasEntityInterface (volatile! nil) l_advertisementAreaInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_advertisementAreasEntityInterface (volatile! nil) l_advertisementAreaInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_advertisementAreasEntityInterface (JR/scall 'AdvertisementAreasEntityFactory :jm_getInstance_0))
             (vreset! l_advertisementAreaInterface (JR/invoke @l_advertisementAreasEntityInterface :jm_get_2 (JR/invoke (JR/invoke this :jm_getTransformInfoInterface_0) :jm_getStoreName_0) (JR/fget this :advertisementAreaName)))

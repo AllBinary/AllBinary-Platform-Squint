@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_lockedIndex]
-  (let [ l_lockedIndex (volatile! p_lockedIndex)]
+  (let [ l_lockedIndex p_lockedIndex]
     (ItemPaintableFactory/jinit_0 this) (jinitfields this)
-        (JR/fset this :lockedIndex @l_lockedIndex))
+        (JR/fset this :lockedIndex l_lockedIndex))
   this)
 
 (defn jnew_1 [p_lockedIndex ]
@@ -42,7 +42,7 @@
 
     
 (defn jm_getInstanceItemPaintable_1 [this p_paintableForm]
-  (let [ l_paintableForm (volatile! p_paintableForm)]
+  (let [ l_paintableForm p_paintableForm]
         (LockablePaintable/jnew_1 (JR/fget this :lockedIndex))))
 (JR/signature 'LockableFormPaintableFactory :jm_getInstanceItemPaintable_1 "Lorg/allbinary/graphics/form/PaintableForm;" 'jm_getInstanceItemPaintable_1)
 

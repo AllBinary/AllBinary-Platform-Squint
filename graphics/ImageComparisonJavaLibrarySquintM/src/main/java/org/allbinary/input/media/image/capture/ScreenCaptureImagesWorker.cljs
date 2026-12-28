@@ -51,18 +51,20 @@
 
     
 (defn jm_isRunning_0 [this]
-  (JR/locking this (let []
-        (JR/fget this :running))))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn (JR/fget this :running))))))
 
     
 (defn jm_setRunning_1 [this p_running]
-  (JR/locking this (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running))))
+  (let [ l_running p_running]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/fset this :running l_running))))
 (JR/signature 'ScreenCaptureImagesWorker :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_setThread_1 [this p_thread]
-  (let [ l_thread (volatile! p_thread)]
+  (let [ l_thread p_thread]
         nil))
 (JR/signature 'ScreenCaptureImagesWorker :jm_setThread_1 "Ljava/lang/Thread;" 'jm_setThread_1)
 

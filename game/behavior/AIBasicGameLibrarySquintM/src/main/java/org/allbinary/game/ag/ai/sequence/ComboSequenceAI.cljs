@@ -31,8 +31,8 @@
 
     
 (defn jinit_3 [this p_artificialIntelligenceInterface p_ownerLayerInterface p_gameInput]
-  (let [ l_artificialIntelligenceInterface (volatile! p_artificialIntelligenceInterface) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput)]
-        (SequenceAI/jinit_3 this @l_artificialIntelligenceInterface @l_ownerLayerInterface @l_gameInput) (jinitfields this))
+  (let [ l_artificialIntelligenceInterface p_artificialIntelligenceInterface l_ownerLayerInterface p_ownerLayerInterface l_gameInput p_gameInput]
+        (SequenceAI/jinit_3 this l_artificialIntelligenceInterface l_ownerLayerInterface l_gameInput) (jinitfields this))
   this)
 
 (defn jnew_3 [p_artificialIntelligenceInterface p_ownerLayerInterface p_gameInput ]
@@ -40,13 +40,13 @@
 
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_artificialIntelligenceInterfaceArray (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_artificialIntelligenceInterfaceArray (volatile! nil) l_size (volatile! nil) l_index (volatile! nil)]
         (vreset! l_artificialIntelligenceInterfaceArray (JR/invoke this :jm_getArtificialIntelligenceInterface_0))
         (vreset! l_size (JR/alen @l_artificialIntelligenceInterfaceArray))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/invoke this :jm_setIndex_1 @l_index)
-            (JR/invoke-super 'SequenceAI this :jm_processAI_1 @l_allBinaryLayerManager)))))
+            (JR/invoke-super 'SequenceAI this :jm_processAI_1 l_allBinaryLayerManager)))))
 (JR/signature 'ComboSequenceAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
 

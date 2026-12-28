@@ -47,10 +47,10 @@
 
     
 (defn jm_init_1 [p_licenseInterface]
-  (let [this nil l_licenseInterface (volatile! p_licenseInterface)]
-        (if (some? @l_licenseInterface)
+  (let [this nil l_licenseInterface p_licenseInterface]
+        (if (some? l_licenseInterface)
             (do
-            (LicenseInterfaceSingleton/jstatic_set_licenseInterface @l_licenseInterface)))))
+            (LicenseInterfaceSingleton/jstatic_set_licenseInterface l_licenseInterface)))))
 
 
 

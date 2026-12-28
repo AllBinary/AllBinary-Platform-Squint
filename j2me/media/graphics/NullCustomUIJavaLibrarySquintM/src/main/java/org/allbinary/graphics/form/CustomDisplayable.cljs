@@ -26,7 +26,7 @@
 
     
 (defn jm_setTitle_1 [this p_title]
-  (let [ l_title (volatile! p_title)]
+  (let [ l_title p_title]
         nil))
 (JR/signature 'CustomDisplayable :jm_setTitle_1 "Ljava/lang/String;" 'jm_setTitle_1)
 

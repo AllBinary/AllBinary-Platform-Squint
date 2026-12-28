@@ -38,11 +38,11 @@
 
     
 (defn jinit_3 [this p_name p_heading p_columnTwoHeading]
-  (let [ l_name (volatile! p_name) l_heading (volatile! p_heading) l_columnTwoHeading (volatile! p_columnTwoHeading)]
+  (let [ l_name p_name l_heading p_heading l_columnTwoHeading p_columnTwoHeading]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :heading @l_heading)
-        (JR/fset this :columnTwoHeading @l_columnTwoHeading))
+        (JR/fset this :name l_name)
+        (JR/fset this :heading l_heading)
+        (JR/fset this :columnTwoHeading l_columnTwoHeading))
   this)
 
 (defn jnew_3 [p_name p_heading p_columnTwoHeading ]
@@ -50,8 +50,8 @@
 
     
 (defn jm_setList_1 [this p_orderedHighScoresList]
-  (let [ l_orderedHighScoresList (volatile! p_orderedHighScoresList)]
-        (JR/fset this :orderedHighScoresList @l_orderedHighScoresList)))
+  (let [ l_orderedHighScoresList p_orderedHighScoresList]
+        (JR/fset this :orderedHighScoresList l_orderedHighScoresList)))
 (JR/signature 'HighScores :jm_setList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setList_1)
 
     
@@ -71,8 +71,8 @@
 
     
 (defn jm_addHighScore_1 [this p_newHighScore]
-  (let [ l_newHighScore (volatile! p_newHighScore)]
-        (JR/invoke (JR/fget this :orderedHighScoresList) :jm_add_1 @l_newHighScore)))
+  (let [ l_newHighScore p_newHighScore]
+        (JR/invoke (JR/fget this :orderedHighScoresList) :jm_add_1 l_newHighScore)))
 (JR/signature 'HighScores :jm_addHighScore_1 "Lorg/allbinary/game/score/HighScore;" 'jm_addHighScore_1)
 
     
@@ -92,7 +92,7 @@
 
     
 (defn jm_isBestScore_1 [this p_newHighScore]
-  (let [ l_newHighScore (volatile! p_newHighScore)]
+  (let [ l_newHighScore p_newHighScore]
         false))
 (JR/signature 'HighScores :jm_isBestScore_1 "Lorg/allbinary/game/score/HighScore;" 'jm_isBestScore_1)
 

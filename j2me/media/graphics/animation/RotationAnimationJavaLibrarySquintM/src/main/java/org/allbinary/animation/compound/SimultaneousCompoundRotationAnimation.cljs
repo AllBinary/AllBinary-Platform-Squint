@@ -32,9 +32,9 @@
 
     
 (defn jinit_2 [this p_animationInterfaceArray p_animationBehavior]
-  (let [ l_animationInterfaceArray (volatile! p_animationInterfaceArray) l_animationBehavior (volatile! p_animationBehavior)]
-        (RotationAnimation/jinit_3 this (JR/scall 'AngleInfo :jm_getInstance_1 (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :QUARTER_TOTAL_ANGLE)) (JR/scall 'CircularIndexUtil :jm_createInstance_1 4) @l_animationBehavior) (jinitfields this)
-        (JR/fset this :animationInterfaceArray @l_animationInterfaceArray))
+  (let [ l_animationInterfaceArray p_animationInterfaceArray l_animationBehavior p_animationBehavior]
+        (RotationAnimation/jinit_3 this (JR/scall 'AngleInfo :jm_getInstance_1 (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :QUARTER_TOTAL_ANGLE)) (JR/scall 'CircularIndexUtil :jm_createInstance_1 4) l_animationBehavior) (jinitfields this)
+        (JR/fset this :animationInterfaceArray l_animationInterfaceArray))
   this)
 
 (defn jnew_2 [p_animationInterfaceArray p_animationBehavior ]
@@ -42,10 +42,10 @@
 
     
 (defn jm_setFrame_1 [this p_frameIndex]
-  (let [ l_frameIndex (volatile! p_frameIndex) l_index (volatile! nil)]
+  (let [ l_frameIndex p_frameIndex l_index (volatile! nil)]
         (do (vreset! l_index (JR/alen (JR/fget this :animationInterfaceArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_setFrame_1 @l_frameIndex)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_setFrame_1 l_frameIndex)))))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
@@ -93,7 +93,7 @@
 
     
 (defn jm_setSequence_1 [this p_sequence]
-  (let [ l_sequence (volatile! p_sequence)]
+  (let [ l_sequence p_sequence]
         nil))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
@@ -104,48 +104,48 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_index (volatile! nil)]
         (do (vreset! l_index (JR/alen (JR/fget this :animationInterfaceArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_paintXY_3 @l_graphics @l_x @l_y)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_paintXY_3 l_graphics l_x l_y)))))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paintThreedXYZ_4 [this p_graphics p_x p_y p_z]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z) l_index (volatile! nil)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_z p_z l_index (volatile! nil)]
         (do (vreset! l_index (JR/alen (JR/fget this :animationInterfaceArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_paintThreedXYZ_4 @l_graphics @l_x @l_y @l_z)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_paintThreedXYZ_4 l_graphics l_x l_y l_z)))))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_paintThreedXYZ_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintThreedXYZ_4)
 
     
 (defn jm_setFrameByDirection_1 [this p_direction]
-  (let [ l_direction (volatile! p_direction) l_index (volatile! nil)]
+  (let [ l_direction p_direction l_index (volatile! nil)]
         (do (vreset! l_index (JR/alen (JR/fget this :animationInterfaceArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_setFrameByDirection_1 @l_direction)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_setFrameByDirection_1 l_direction)))))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_setFrameByDirection_1 "Lorg/allbinary/direction/Direction;" 'jm_setFrameByDirection_1)
 
     
 (defn jm_setFrameToAngle_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle) l_index (volatile! nil)]
+  (let [ l_angle p_angle l_index (volatile! nil)]
         (do (vreset! l_index (JR/alen (JR/fget this :animationInterfaceArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_setFrameToAngle_1 @l_angle)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_setFrameToAngle_1 l_angle)))))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_setFrameToAngle_1 "Lorg/allbinary/math/Angle;" 'jm_setFrameToAngle_1)
 
     
 (defn jm_adjustFrameToAngle_1 [this p_newAngle]
-  (let [ l_newAngle (volatile! p_newAngle)]
-        (JR/invoke this :jm_adjustFrame_1 (JR/invoke @l_newAngle :jm_getValue_0))))
+  (let [ l_newAngle p_newAngle]
+        (JR/invoke this :jm_adjustFrame_1 (JR/invoke l_newAngle :jm_getValue_0))))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_adjustFrameToAngle_1 "Lorg/allbinary/math/Angle;" 'jm_adjustFrameToAngle_1)
 
     
 (defn jm_adjustFrame_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle) l_index (volatile! nil)]
+  (let [ l_angle p_angle l_index (volatile! nil)]
         (do (vreset! l_index (JR/alen (JR/fget this :animationInterfaceArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_adjustFrame_1 @l_angle)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_adjustFrame_1 l_angle)))))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_adjustFrame_1 "S" 'jm_adjustFrame_1)
 
     
@@ -160,16 +160,16 @@
 
     
 (defn jm_setAnimationInterfaceArray_1 [this p_animationInterfaceArray]
-  (let [ l_animationInterfaceArray (volatile! p_animationInterfaceArray)]
-        (JR/fset this :animationInterfaceArray @l_animationInterfaceArray)))
+  (let [ l_animationInterfaceArray p_animationInterfaceArray]
+        (JR/fset this :animationInterfaceArray l_animationInterfaceArray)))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_setAnimationInterfaceArray_1 "[Lorg/allbinary/animation/RotationAnimation;" 'jm_setAnimationInterfaceArray_1)
 
     
 (defn jm_set_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl) l_index (volatile! nil)]
+  (let [ l_gl p_gl l_index (volatile! nil)]
         (do (vreset! l_index (JR/alen (JR/fget this :animationInterfaceArray)))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
-            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_set_1 @l_gl)))))
+            (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_set_1 l_gl)))))
 (JR/signature 'SimultaneousCompoundRotationAnimation :jm_set_1 "Ljavax/microedition/khronos/opengles/GL;" 'jm_set_1)
 
 

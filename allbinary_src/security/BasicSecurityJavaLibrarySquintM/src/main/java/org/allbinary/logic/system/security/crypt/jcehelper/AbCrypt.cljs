@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_algorithm]
-  (let [ l_algorithm (volatile! p_algorithm)]
+  (let [ l_algorithm p_algorithm]
     nil (jinitfields this)
-        (JR/fset this :algorithm @l_algorithm))
+        (JR/fset this :algorithm l_algorithm))
   this)
 
 (defn jnew_1 [p_algorithm ]
@@ -46,7 +46,7 @@
 
     
 (defn jm_init_1 [this p_keyAsString]
-  (let [ l_keyAsString (volatile! p_keyAsString) l_commonStrings (volatile! nil) l_e (volatile! nil) l_key (volatile! nil) l_keySpec (volatile! nil) l_keyFactory (volatile! nil) l_secretKey (volatile! nil) l_cipher (volatile! nil)]
+  (let [ l_keyAsString p_keyAsString l_commonStrings (volatile! nil) l_e (volatile! nil) l_key (volatile! nil) l_keySpec (volatile! nil) l_keyFactory (volatile! nil) l_secretKey (volatile! nil) l_cipher (volatile! nil)]
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (try (do
             (try (do
@@ -54,7 +54,7 @@
                 (catch :default jt (let [je (JR/caught jt)] (cond
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
                 (JR/scall 'PreLogUtil :jm_putOE_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :INIT) @l_e)) :else (throw jt)))))
-            (vreset! l_key (JR/invoke (JR/fget this :tsUtil) :jm_getByteArray_1 @l_keyAsString))
+            (vreset! l_key (JR/invoke (JR/fget this :tsUtil) :jm_getByteArray_1 l_keyAsString))
             (vreset! l_keySpec (JR/invoke (JR/scall 'KeySpecFactory :jm_getInstance_0) :jm_getInstance_2 (JR/fget this :algorithm) @l_key))
             (vreset! l_keyFactory (javax.crypto.SecretKeyFactory/getInstance (JR/fget this :algorithm)))
             (vreset! l_secretKey (JR/invoke @l_keyFactory :jm_generateSecret_1 @l_keySpec))
@@ -67,9 +67,9 @@
 
     
 (defn jm_encrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array) l_e (volatile! nil)](JR/method
+  (let [ l_array p_array l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (JR/invoke (JR/fget this :secretComposite) :jm_encrypt_1 @l_array)))
+            (JR/jreturn (JR/invoke (JR/fget this :secretComposite) :jm_encrypt_1 l_array)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_putOE_4 "Encrypt Failed" this "encrypt" @l_e)
@@ -78,9 +78,9 @@
 
     
 (defn jm_decrypt_1 [this p_array]
-  (let [ l_array (volatile! p_array) l_e (volatile! nil)](JR/method
+  (let [ l_array p_array l_e (volatile! nil)](JR/method
         (try (do
-            (JR/jreturn (JR/invoke (JR/fget this :secretComposite) :jm_decrypt_1 @l_array)))
+            (JR/jreturn (JR/invoke (JR/fget this :secretComposite) :jm_decrypt_1 l_array)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_putOE_4 "decrypt Failed" this "decrypt" @l_e)

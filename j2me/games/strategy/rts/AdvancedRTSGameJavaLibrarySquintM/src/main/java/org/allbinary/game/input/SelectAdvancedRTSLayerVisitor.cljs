@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_selectedRTSLayersPlayerGameInput]
-  (let [ l_selectedRTSLayersPlayerGameInput (volatile! p_selectedRTSLayersPlayerGameInput)]
+  (let [ l_selectedRTSLayersPlayerGameInput p_selectedRTSLayersPlayerGameInput]
     (Visitor/jinit_0 this) (jinitfields this)
-        (JR/fset this :selectedRTSLayersPlayerGameInput @l_selectedRTSLayersPlayerGameInput))
+        (JR/fset this :selectedRTSLayersPlayerGameInput l_selectedRTSLayersPlayerGameInput))
   this)
 
 (defn jnew_1 [p_selectedRTSLayersPlayerGameInput ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_visit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType) l_selectedLayer (volatile! nil) l_rtsGameLayer (volatile! nil) l_assignWaypointsUtil (volatile! nil) l_list (volatile! nil) l_currentRTSLayer (volatile! nil) l_unitLayer (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_selectedLayer @l_anyType)
+  (let [ l_anyType p_anyType l_selectedLayer (volatile! nil) l_rtsGameLayer (volatile! nil) l_assignWaypointsUtil (volatile! nil) l_list (volatile! nil) l_currentRTSLayer (volatile! nil) l_unitLayer (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_selectedLayer l_anyType)
         (if (and (not (JR/eq @l_selectedLayer (JR/scall 'CollidableDestroyableDamageableLayer :jm_getNullInstance_0))) (== (JR/invoke @l_selectedLayer :jm_getType_0) (JR/scall 'BuildingLayer :jm_getStaticType_0)))
             (do
             (vreset! l_rtsGameLayer @l_selectedLayer)

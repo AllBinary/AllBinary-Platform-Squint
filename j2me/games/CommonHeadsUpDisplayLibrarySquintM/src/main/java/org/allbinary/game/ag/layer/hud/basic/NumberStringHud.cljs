@@ -39,15 +39,15 @@
 
     
 (defn jinit_6 [this p_prependString p_max p_location p_direction p_bufferZone p_basicColor]
-  (let [ l_prependString (volatile! p_prependString) l_max (volatile! p_max) l_location (volatile! p_location) l_direction (volatile! p_direction) l_bufferZone (volatile! p_bufferZone) l_basicColor (volatile! p_basicColor)]
-        (BasicHud/jinit_4 this @l_location @l_direction @l_bufferZone @l_basicColor) (jinitfields this)
-        (JR/fset this :prependString @l_prependString)
-        (JR/fset this :PREPEND_STRING (JR/invoke @l_prependString :jm_toCharArray_0))
+  (let [ l_prependString p_prependString l_max p_max l_location p_location l_direction p_direction l_bufferZone p_bufferZone l_basicColor p_basicColor]
+        (BasicHud/jinit_4 this l_location l_direction l_bufferZone l_basicColor) (jinitfields this)
+        (JR/fset this :prependString l_prependString)
+        (JR/fset this :PREPEND_STRING (JR/invoke l_prependString :jm_toCharArray_0))
         (JR/fset this :valueString (JR/aget* (JR/fget (JR/scall 'PrimitiveLongSingleton :jm_getInstance_0) :NUMBER_CHAR_ARRAYS) 0))
-        (JR/fset this :primitiveLongUtil (JR/scall 'PrimitiveLongUtil :jm_createPowerOfTen_1 (int (JR/unchecked-add @l_max 1))))
-        (JR/fset this :max @l_max)
+        (JR/fset this :primitiveLongUtil (JR/scall 'PrimitiveLongUtil :jm_createPowerOfTen_1 (int (JR/unchecked-add l_max 1))))
+        (JR/fset this :max l_max)
         (JR/fset this :value 0)
-        (if (== @l_direction 0)
+        (if (== l_direction 0)
             (do
             (JR/jthrow (JR/jvm-new java.lang.RuntimeException (JR/fget (JR/scall 'BasicHudFactory :jm_getInstance_0) :DIRECTION_EXCEPTION))))))
   this)
@@ -57,10 +57,10 @@
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/fset this :offset (int (JR/unchecked-add (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :prependString)) (JR/scall 'MyFontProcessor :jm_defaultCharWidth_1 @l_font))))
-        (JR/invoke-super 'BasicHud this :jm_updateMeasurement_1 @l_graphics)))
+        (JR/invoke-super 'BasicHud this :jm_updateMeasurement_1 l_graphics)))
 (JR/signature 'NumberStringHud :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
@@ -70,14 +70,14 @@
 
     
 (defn jm_add_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke this :jm_set_1 (int (JR/unchecked-add (JR/fget this :value) @l_value)))))
+  (let [ l_value p_value]
+        (JR/invoke this :jm_set_1 (int (JR/unchecked-add (JR/fget this :value) l_value)))))
 (JR/signature 'NumberStringHud :jm_add_1 "I" 'jm_add_1)
 
     
 (defn jm_set_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :value @l_value)
+  (let [ l_value p_value]
+        (JR/fset this :value l_value)
         (if (> (JR/fget this :value) (JR/fget this :max))
             (do
             (JR/fset this :value 0)))
@@ -87,32 +87,32 @@
 
     
 (defn jm_reduce_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke this :jm_set_1 (int (JR/unchecked-subtract (JR/fget this :value) @l_value)))))
+  (let [ l_value p_value]
+        (JR/invoke this :jm_set_1 (int (JR/unchecked-subtract (JR/fget this :value) l_value)))))
 (JR/signature 'NumberStringHud :jm_reduce_1 "I" 'jm_reduce_1)
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke-super 'BasicHud this :jm_paintDX_8 @l_graphics (JR/fget this :PREPEND_STRING) 0 (JR/alen (JR/fget this :PREPEND_STRING)) (JR/fget this :valueString) 0 (JR/fget this :valueTotalDigits) (JR/fget this :offset))))
+  (let [ l_graphics p_graphics]
+        (JR/invoke-super 'BasicHud this :jm_paintDX_8 l_graphics (JR/fget this :PREPEND_STRING) 0 (JR/alen (JR/fget this :PREPEND_STRING)) (JR/fget this :valueString) 0 (JR/fget this :valueTotalDigits) (JR/fget this :offset))))
 (JR/signature 'NumberStringHud :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_charArray (volatile! nil) l_len (volatile! nil) l_charArray2 (volatile! nil) l_len2 (volatile! nil)]
-        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 @l_graphics)
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_charArray (volatile! nil) l_len (volatile! nil) l_charArray2 (volatile! nil) l_len2 (volatile! nil)]
+        (JR/invoke (JR/fget this :myFontProcessor) :jm_process_1 l_graphics)
         (vreset! l_charArray (JR/fget this :PREPEND_STRING))
         (vreset! l_len (JR/alen (JR/fget this :PREPEND_STRING)))
         (vreset! l_charArray2 (JR/fget this :valueString))
         (vreset! l_len2 (JR/fget this :valueTotalDigits))
-        (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/invoke this :jm_getBasicColorP_0))
-        (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray 0 @l_len @l_x @l_y 0)
-        (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray2 0 @l_len2 (int (JR/unchecked-subtract @l_x (JR/fget this :offset))) @l_y 0)))
+        (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 l_graphics (JR/invoke this :jm_getBasicColorP_0))
+        (JR/invoke l_graphics :jm_drawChars_6 @l_charArray 0 @l_len l_x l_y 0)
+        (JR/invoke l_graphics :jm_drawChars_6 @l_charArray2 0 @l_len2 (int (JR/unchecked-subtract l_x (JR/fget this :offset))) l_y 0)))
 (JR/signature 'NumberStringHud :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'NumberStringHud :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 

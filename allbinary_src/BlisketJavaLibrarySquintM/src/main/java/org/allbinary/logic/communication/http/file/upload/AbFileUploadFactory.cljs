@@ -52,10 +52,10 @@
 
     
 (defn jm_getFileItemStreamList_1 [this p_httpServletRequest]
-  (let [ l_httpServletRequest (volatile! p_httpServletRequest) l_fileUpload (volatile! nil) l_iterator (volatile! nil) l_items (volatile! nil) l_fileItemStream (volatile! nil) l_fileItem (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_httpServletRequest p_httpServletRequest l_fileUpload (volatile! nil) l_iterator (volatile! nil) l_items (volatile! nil) l_fileItemStream (volatile! nil) l_fileItem (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_fileUpload (AbFileUpload/jnew_1 (AbFileItemFactory/jnew_0)))
-            (vreset! l_iterator (JR/invoke @l_fileUpload :jm_getItemIterator_1 @l_httpServletRequest))
+            (vreset! l_iterator (JR/invoke @l_fileUpload :jm_getItemIterator_1 l_httpServletRequest))
             (vreset! l_items (JR/jvm-new java.util.ArrayList))
             (JR/jwhile false false (JR/invoke @l_iterator :jm_hasNext_0)
                 (vreset! l_fileItemStream (JR/invoke @l_iterator :jm_next_0))
@@ -74,10 +74,10 @@
 
     
 (defn jm_getFileItemList_1 [this p_httpServletRequest]
-  (let [ l_httpServletRequest (volatile! p_httpServletRequest) l_abFileUpload (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_httpServletRequest p_httpServletRequest l_abFileUpload (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_abFileUpload (AbFileUpload/jnew_1 (AbFileItemFactory/jnew_0)))
-            (JR/jreturn (JR/invoke @l_abFileUpload :jm_parseRequest_1 @l_httpServletRequest)))
+            (JR/jreturn (JR/invoke @l_abFileUpload :jm_parseRequest_1 l_httpServletRequest)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

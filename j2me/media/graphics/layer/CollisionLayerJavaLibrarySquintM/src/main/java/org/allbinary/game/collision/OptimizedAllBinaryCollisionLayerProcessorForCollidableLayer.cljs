@@ -40,8 +40,8 @@
 
     
 (defn jm_processAt_3 [this p_allBinaryLayerManager p_layerInterface p_startIndex]
-  (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_layerInterface (volatile! p_layerInterface) l_startIndex (volatile! p_startIndex) l_collidableInterfaceCompositeInterface (volatile! nil) l_collidableBase (volatile! nil) l_layerManager (volatile! nil) l_size (volatile! nil) l_collidableInterfaceCompositeInterface2 (volatile! nil) l_collidableBase2 (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_collidableInterfaceCompositeInterface @l_layerInterface)
+  (let [ l_allBinaryLayerManager p_allBinaryLayerManager l_layerInterface p_layerInterface l_startIndex p_startIndex l_collidableInterfaceCompositeInterface (volatile! nil) l_collidableBase (volatile! nil) l_layerManager (volatile! nil) l_size (volatile! nil) l_collidableInterfaceCompositeInterface2 (volatile! nil) l_collidableBase2 (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_collidableInterfaceCompositeInterface l_layerInterface)
         (vreset! l_collidableBase (JR/invoke @l_collidableInterfaceCompositeInterface :jm_getCollidableInferface_0))
         (if (JR/invoke @l_collidableBase :jm_isCollidable_1 @l_collidableInterfaceCompositeInterface)
             (do
@@ -49,7 +49,7 @@
             (vreset! l_size (JR/invoke @l_layerManager :jm_getSize_0))
             (vreset! l_collidableInterfaceCompositeInterface2 nil)
             (vreset! l_collidableBase2 nil)
-            (do (vreset! l_index (int (JR/unchecked-add @l_startIndex 1)))
+            (do (vreset! l_index (int (JR/unchecked-add l_startIndex 1)))
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_collidableInterfaceCompositeInterface2 (JR/invoke @l_layerManager :jm_getLayerAt_1 @l_index))
                 (vreset! l_collidableBase2 (JR/invoke @l_collidableInterfaceCompositeInterface2 :jm_getCollidableInferface_0))
@@ -61,8 +61,8 @@
 
     
 (defn jm_isProcessorLayer_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
-        (if (JR/invoke @l_layerInterface :jm_implmentsCollidableInterface_0)
+  (let [ l_layerInterface p_layerInterface]
+        (if (JR/invoke l_layerInterface :jm_implmentsCollidableInterface_0)
             (do
             true)
             (do

@@ -48,27 +48,27 @@
 
     
 (defn jm_createImageUrl_1 [this p_url]
-  (let [ l_url (volatile! p_url)]
-        (JR/scall 'Image :jm_createImage_1 @l_url)))
+  (let [ l_url p_url]
+        (JR/scall 'Image :jm_createImage_1 l_url)))
 (JR/signature 'ImageFactory :jm_createImageUrl_1 "Ljava/lang/String;" 'jm_createImageUrl_1)
 
     
 (defn jm_createImage_3 [this p_caller p_width p_height]
-  (let [ l_caller (volatile! p_caller) l_width (volatile! p_width) l_height (volatile! p_height)]
-        (JR/invoke (JR/scall 'MIDPUtil :jm_getInstance_0) :jm_createImageWH_2 @l_width @l_height)))
+  (let [ l_caller p_caller l_width p_width l_height p_height]
+        (JR/invoke (JR/scall 'MIDPUtil :jm_getInstance_0) :jm_createImageWH_2 l_width l_height)))
 (JR/signature 'ImageFactory :jm_createImage_3 "Ljava/lang/String;II" 'jm_createImage_3)
 
     
 (defn jm_createImageFromInputStream_2 [this p_key p_inputStream]
-  (let [ l_key (volatile! p_key) l_inputStream (volatile! p_inputStream) l_image (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'MIDPUtil :jm_getInstance_0) :jm_createImageFromInputStream_1 @l_inputStream))
+  (let [ l_key p_key l_inputStream p_inputStream l_image (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'MIDPUtil :jm_getInstance_0) :jm_createImageFromInputStream_1 l_inputStream))
         @l_image))
 (JR/signature 'ImageFactory :jm_createImageFromInputStream_2 "Ljava/lang/Object;Ljava/io/InputStream;" 'jm_createImageFromInputStream_2)
 
     
 (defn jm_createImageFromInputStream_1 [this p_inputStream]
-  (let [ l_inputStream (volatile! p_inputStream)]
-        (JR/invoke (JR/scall 'MIDPUtil :jm_getInstance_0) :jm_createImageFromInputStream_1 @l_inputStream)))
+  (let [ l_inputStream p_inputStream]
+        (JR/invoke (JR/scall 'MIDPUtil :jm_getInstance_0) :jm_createImageFromInputStream_1 l_inputStream)))
 (JR/signature 'ImageFactory :jm_createImageFromInputStream_1 "Ljava/io/InputStream;" 'jm_createImageFromInputStream_1)
 
 

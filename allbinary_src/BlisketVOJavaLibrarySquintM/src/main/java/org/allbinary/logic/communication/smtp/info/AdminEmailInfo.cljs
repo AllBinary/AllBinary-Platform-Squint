@@ -33,8 +33,8 @@
 
     
 (defn jinit_2 [this p_subject p_textBody]
-  (let [ l_subject (volatile! p_subject) l_textBody (volatile! p_textBody) l_commonStrings (volatile! nil)]
-        (BasicEmailInfo/jinit_2 this @l_subject @l_textBody) (jinitfields this)
+  (let [ l_subject p_subject l_textBody p_textBody l_commonStrings (volatile! nil)]
+        (BasicEmailInfo/jinit_2 this l_subject l_textBody) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :EMAILLOGGING))
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

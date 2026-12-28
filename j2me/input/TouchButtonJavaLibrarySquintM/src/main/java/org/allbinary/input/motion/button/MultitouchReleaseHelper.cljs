@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_touchButtonRecognizer]
-  (let [ l_touchButtonRecognizer (volatile! p_touchButtonRecognizer)]
-        (ReleaseHelper/jinit_1 this @l_touchButtonRecognizer) (jinitfields this))
+  (let [ l_touchButtonRecognizer p_touchButtonRecognizer]
+        (ReleaseHelper/jinit_1 this l_touchButtonRecognizer) (jinitfields this))
   this)
 
 (defn jnew_1 [p_touchButtonRecognizer ]
@@ -40,8 +40,8 @@
 
     
 (defn jm_release_2 [this p_touchButtonInput p_deviceId]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput) l_deviceId (volatile! p_deviceId) l_cancelTouchButtonInput (volatile! nil) l_nextTouchButtonInput (volatile! nil) l_gameKeyEvent (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_cancelTouchButtonInput (JR/invoke (JR/scall 'CancelTouchButtonInputFactory :jm_getInstance_0) :jm_getCancel_1 @l_touchButtonInput))
+  (let [ l_touchButtonInput p_touchButtonInput l_deviceId p_deviceId l_cancelTouchButtonInput (volatile! nil) l_nextTouchButtonInput (volatile! nil) l_gameKeyEvent (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_cancelTouchButtonInput (JR/invoke (JR/scall 'CancelTouchButtonInputFactory :jm_getInstance_0) :jm_getCancel_1 l_touchButtonInput))
         (vreset! l_nextTouchButtonInput nil)
         (vreset! l_gameKeyEvent nil)
         (do (vreset! l_index (int (JR/unchecked-subtract (JR/invoke (JR/fget (JR/fget this :touchButtonRecognizer) :currentlyPressedTouchButtonSingleton) :jm_size_0) 1)))
@@ -51,7 +51,7 @@
                 (do
                 (vreset! l_gameKeyEvent (JR/invoke @l_nextTouchButtonInput :jm_getGameKeyEvent_0))
                 (JR/invoke (JR/fget (JR/fget this :touchButtonRecognizer) :upGameKeyEventHandler) :jm_fireEvent_1 @l_gameKeyEvent)
-                (JR/invoke (JR/invoke (JR/fget (JR/fget this :touchButtonRecognizer) :upGameKeyEventHandler) :jm_getInstanceForDevice_1 @l_deviceId) :jm_fireEvent_1 @l_gameKeyEvent)
+                (JR/invoke (JR/invoke (JR/fget (JR/fget this :touchButtonRecognizer) :upGameKeyEventHandler) :jm_getInstanceForDevice_1 l_deviceId) :jm_fireEvent_1 @l_gameKeyEvent)
                 (JR/invoke (JR/fget (JR/fget this :touchButtonRecognizer) :currentlyPressedTouchButtonSingleton) :jm_removeAt_1 @l_index)))))))
 (JR/signature 'MultitouchReleaseHelper :jm_release_2 "Lorg/allbinary/input/motion/button/TouchButtonInput;I" 'jm_release_2)
 

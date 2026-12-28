@@ -39,25 +39,25 @@
 
     
 (defn jm_visit_3 [this p_graph p_startPathFindingNodeList p_endPathFindingNodeList]
-  (let [ l_graph (volatile! p_graph) l_startPathFindingNodeList (volatile! p_startPathFindingNodeList) l_endPathFindingNodeList (volatile! p_endPathFindingNodeList)]
+  (let [ l_graph p_graph l_startPathFindingNodeList p_startPathFindingNodeList l_endPathFindingNodeList p_endPathFindingNodeList]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'PathFinderGraphVisitorBase :jm_visit_3 "Ljava/lang/Object;Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/util/BasicArrayList;" 'jm_visit_3)
 
     
 (defn jm_fixPath_3 [this p_startPathFindingNodeList p_endPathFindingNodeList p_pathList]
-  (let [ l_startPathFindingNodeList (volatile! p_startPathFindingNodeList) l_endPathFindingNodeList (volatile! p_endPathFindingNodeList) l_pathList (volatile! p_pathList)]
+  (let [ l_startPathFindingNodeList p_startPathFindingNodeList l_endPathFindingNodeList p_endPathFindingNodeList l_pathList p_pathList]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'PathFinderGraphVisitorBase :jm_fixPath_3 "Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/util/BasicArrayList;" 'jm_fixPath_3)
 
     
 (defn jm_isValid_1 [this p_graphPath]
-  (let [ l_graphPath (volatile! p_graphPath)]
+  (let [ l_graphPath p_graphPath]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'PathFinderGraphVisitorBase :jm_isValid_1 "Ljava/lang/Object;" 'jm_isValid_1)
 
     
 (defn jm_getInvalidReason_1 [this p_graphPath]
-  (let [ l_graphPath (volatile! p_graphPath)]
+  (let [ l_graphPath p_graphPath]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'PathFinderGraphVisitorBase :jm_getInvalidReason_1 "Ljava/lang/Object;" 'jm_getInvalidReason_1)
 

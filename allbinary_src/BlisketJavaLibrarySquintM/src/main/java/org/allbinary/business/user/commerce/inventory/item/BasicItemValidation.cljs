@@ -38,9 +38,9 @@
 
     
 (defn jinit_1 [this p_itemInterface]
-  (let [ l_itemInterface (volatile! p_itemInterface)]
+  (let [ l_itemInterface p_itemInterface]
     (Validation/jinit_0 this) (jinitfields this)
-        (JR/fset this :itemInterface @l_itemInterface))
+        (JR/fset this :itemInterface l_itemInterface))
   this)
 
 (defn jnew_1 [p_itemInterface ]
@@ -212,7 +212,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'BasicItemValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

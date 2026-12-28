@@ -52,17 +52,17 @@
 
     
 (defn jm_registerAsService_1 [this p_bundleContext]
-  (let [ l_bundleContext (volatile! p_bundleContext)]
-        (JR/scall 'OSGIActivatorUtil :jm_registerAsService_3 @l_bundleContext (JR/invoke this :jm_getServiceFactory_0) (JR/invoke (JR/class-literal 'InputAutomationRobotServiceInterface) :jm_getName_0))))
+  (let [ l_bundleContext p_bundleContext]
+        (JR/scall 'OSGIActivatorUtil :jm_registerAsService_3 l_bundleContext (JR/invoke this :jm_getServiceFactory_0) (JR/invoke (JR/class-literal 'InputAutomationRobotServiceInterface) :jm_getName_0))))
 (JR/signature 'InputAutomationRobotBundleActivator :jm_registerAsService_1 "Lorg/osgi/framework/BundleContext;" 'jm_registerAsService_1)
 
     
 (defn jm_getInputAutomationRobotChangeListener_1 [this p_context]
-  (let [ l_context (volatile! p_context) l_serviceReference (volatile! nil) l_inputAutomationRobotChangeListener (volatile! nil)]
-        (vreset! l_serviceReference (JR/invoke @l_context :jm_getServiceReference_1 (JR/invoke (JR/class-literal 'InputAutomationRobotChangeListener) :jm_getName_0)))
+  (let [ l_context p_context l_serviceReference (volatile! nil) l_inputAutomationRobotChangeListener (volatile! nil)]
+        (vreset! l_serviceReference (JR/invoke l_context :jm_getServiceReference_1 (JR/invoke (JR/class-literal 'InputAutomationRobotChangeListener) :jm_getName_0)))
         (if (some? @l_serviceReference)
             (do
-            (vreset! l_inputAutomationRobotChangeListener (JR/invoke @l_context :jm_getService_1 @l_serviceReference))
+            (vreset! l_inputAutomationRobotChangeListener (JR/invoke l_context :jm_getService_1 @l_serviceReference))
             (if (nil? @l_inputAutomationRobotChangeListener)
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception "No Service For ServiceReference"))))
@@ -74,10 +74,10 @@
 
     
 (defn jm_addRobots_1 [this p_context]
-  (let [ l_context (volatile! p_context) l_inputAutomationRobotChangeListener (volatile! nil) l_inputAutomationRobotChangeEvent (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_context p_context l_inputAutomationRobotChangeListener (volatile! nil) l_inputAutomationRobotChangeEvent (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "addRobots")
-            (vreset! l_inputAutomationRobotChangeListener (JR/invoke this :jm_getInputAutomationRobotChangeListener_1 @l_context))
+            (vreset! l_inputAutomationRobotChangeListener (InputAutomationRobotBundleActivator/jm_getInputAutomationRobotChangeListener_1 this l_context))
             (if (some? @l_inputAutomationRobotChangeListener)
                 (do
                 (do (vreset! l_index 0)
@@ -91,10 +91,10 @@
 
     
 (defn jm_removeRobots_1 [this p_context]
-  (let [ l_context (volatile! p_context) l_inputAutomationRobotChangeListener (volatile! nil) l_inputAutomationRobotChangeEvent (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_context p_context l_inputAutomationRobotChangeListener (volatile! nil) l_inputAutomationRobotChangeEvent (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "removeRobots")
-            (vreset! l_inputAutomationRobotChangeListener (JR/invoke this :jm_getInputAutomationRobotChangeListener_1 @l_context))
+            (vreset! l_inputAutomationRobotChangeListener (InputAutomationRobotBundleActivator/jm_getInputAutomationRobotChangeListener_1 this l_context))
             (if (some? @l_inputAutomationRobotChangeListener)
                 (do
                 (do (vreset! l_index 0)
@@ -108,17 +108,17 @@
 
     
 (defn jm_start_1 [this p_context]
-  (let [ l_context (volatile! p_context)]
+  (let [ l_context p_context]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :START))
-        (JR/invoke this :jm_addRobots_1 @l_context)
-        (JR/invoke this :jm_registerAsService_1 @l_context)))
+        (InputAutomationRobotBundleActivator/jm_addRobots_1 this l_context)
+        (JR/invoke this :jm_registerAsService_1 l_context)))
 (JR/signature 'InputAutomationRobotBundleActivator :jm_start_1 "Lorg/osgi/framework/BundleContext;" 'jm_start_1)
 
     
 (defn jm_stop_1 [this p_context]
-  (let [ l_context (volatile! p_context)]
+  (let [ l_context p_context]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Stop" this (JR/fget (JR/fget this :commonStrings) :START))
-        (JR/invoke this :jm_removeRobots_1 @l_context)))
+        (InputAutomationRobotBundleActivator/jm_removeRobots_1 this l_context)))
 (JR/signature 'InputAutomationRobotBundleActivator :jm_stop_1 "Lorg/osgi/framework/BundleContext;" 'jm_stop_1)
 
     
@@ -128,8 +128,8 @@
 
     
 (defn jm_setServiceFactory_1 [this p_serviceObject]
-  (let [ l_serviceObject (volatile! p_serviceObject)]
-        (JR/fset this :serviceFactory @l_serviceObject)))
+  (let [ l_serviceObject p_serviceObject]
+        (JR/fset this :serviceFactory l_serviceObject)))
 (JR/signature 'InputAutomationRobotBundleActivator :jm_setServiceFactory_1 "Lorg/osgi/framework/ServiceFactory;" 'jm_setServiceFactory_1)
 
     
@@ -139,8 +139,8 @@
 
     
 (defn jm_setInputRobotInterface_1 [this p_inputRobotInterface]
-  (let [ l_inputRobotInterface (volatile! p_inputRobotInterface)]
-        (JR/fset this :inputRobotInterface @l_inputRobotInterface)))
+  (let [ l_inputRobotInterface p_inputRobotInterface]
+        (JR/fset this :inputRobotInterface l_inputRobotInterface)))
 (JR/signature 'InputAutomationRobotBundleActivator :jm_setInputRobotInterface_1 "[Lorg/allbinary/input/automation/robot/InputRobotInterface;" 'jm_setInputRobotInterface_1)
 
 

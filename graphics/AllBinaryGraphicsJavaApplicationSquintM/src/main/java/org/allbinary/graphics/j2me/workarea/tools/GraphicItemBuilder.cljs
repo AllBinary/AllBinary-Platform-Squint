@@ -41,11 +41,11 @@
 
     
 (defn jm_getInstance_1 [p_node]
-  (let [this nil l_node (volatile! p_node) l_graphicItemName (volatile! nil)]
-        (vreset! l_graphicItemName (JR/invoke @l_node :jm_getNodeName_0))
+  (let [this nil l_node p_node l_graphicItemName (volatile! nil)]
+        (vreset! l_graphicItemName (JR/invoke l_node :jm_getNodeName_0))
         (if (== (JR/invoke @l_graphicItemName :jm_compareTo_1 (JR/fget (JR/scall 'PointsDomUtil :jm_getInstance_0) :LINES)) 0)
             (do
-            (LinesGraphicItem/jnew_1 @l_node))
+            (LinesGraphicItem/jnew_1 l_node))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Graphic Item Does Not Exist: ") (JR/s @l_graphicItemName))))))))
 

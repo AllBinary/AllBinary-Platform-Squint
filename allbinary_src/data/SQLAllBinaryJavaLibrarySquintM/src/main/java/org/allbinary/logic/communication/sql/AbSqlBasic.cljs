@@ -78,9 +78,9 @@
 
     
 (defn jinit_1 [this p_databaseConnectionInfoInterface]
-  (let [ l_databaseConnectionInfoInterface (volatile! p_databaseConnectionInfoInterface)]
+  (let [ l_databaseConnectionInfoInterface p_databaseConnectionInfoInterface]
     nil (jinitfields this)
-        (JR/fset this :databaseConnectionInfoInterface @l_databaseConnectionInfoInterface)
+        (JR/fset this :databaseConnectionInfoInterface l_databaseConnectionInfoInterface)
         (JR/fset this :connectAttemptCounter 0)
         (JR/fset this :conn nil))
   this)
@@ -90,11 +90,11 @@
 
     
 (defn jm_executeSQLStatement_1 [this p_statement]
-  (let [ l_statement (volatile! p_statement) l_stmt (volatile! nil) l_rset (volatile! nil) l_tempConnection (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_statement p_statement l_stmt (volatile! nil) l_rset (volatile! nil) l_tempConnection (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (JR/invoke this :jm_initialize_0)
+            (AbSqlBasic/jm_initialize_0 this)
             (vreset! l_stmt (JR/invoke (JR/fget this :conn) :jm_createStatement_0))
-            (JR/invoke @l_stmt :jm_execute_1 @l_statement)
+            (JR/invoke @l_stmt :jm_execute_1 l_statement)
             (vreset! l_rset (JR/invoke @l_stmt :jm_getResultSet_0))
             (JR/invoke @l_stmt :jm_close_0)
             (vreset! l_tempConnection (JR/fget this :conn))
@@ -105,7 +105,7 @@
                 (JR/instance-of je java.sql.SQLException) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGINGERROR))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s (JR/fget this :FAILED_SQL_STATEMENT)) (JR/s @l_statement)) this (JR/fget this :METHOD_EXECUTED_SQL_STATEMENT) @l_e)))
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s (JR/fget this :FAILED_SQL_STATEMENT)) (JR/s l_statement)) this (JR/fget this :METHOD_EXECUTED_SQL_STATEMENT) @l_e)))
             (JR/invoke (JR/fget this :conn) :jm_close_0)
             (JR/fset this :conn nil)
             (JR/jthrow @l_e)) :else (throw jt))))))))
@@ -113,19 +113,19 @@
 
     
 (defn jm_create_1 [this p_databaseName]
-  (let [ l_databaseName (volatile! p_databaseName) l_e (volatile! nil)](JR/method
+  (let [ l_databaseName p_databaseName l_e (volatile! nil)](JR/method
         (try (do
-            (JR/invoke this :jm_executeSQLStatement_1 (str (JR/s (JR/fget (JR/fget this :sqlStrings) :CREATE_DATABASE)) (JR/s @l_databaseName)))
+            (JR/invoke this :jm_executeSQLStatement_1 (str (JR/s (JR/fget (JR/fget this :sqlStrings) :CREATE_DATABASE)) (JR/s l_databaseName)))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :DATABASE_CREATED_LABEL)) (JR/s @l_databaseName)) this (JR/fget this :METHOD_CREATE))))
-            (JR/jreturn (str (JR/s @l_databaseName) (JR/s (JR/fget (JR/fget this :sqlStrings) :CREATE_RETURN)))))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :DATABASE_CREATED_LABEL)) (JR/s l_databaseName)) this (JR/fget this :METHOD_CREATE))))
+            (JR/jreturn (str (JR/s l_databaseName) (JR/s (JR/fget (JR/fget this :sqlStrings) :CREATE_RETURN)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGINGERROR))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s (JR/fget this :DATABASE_CREATION_FAILED_LABEL)) (JR/s @l_databaseName)) this (JR/fget this :METHOD_CREATE) @l_e)))
-            (JR/jreturn (str (JR/s (JR/fget this :DATABASE_CREATION_FAILED_LABEL)) (JR/s @l_databaseName)))) :else (throw jt))))))))
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s (JR/fget this :DATABASE_CREATION_FAILED_LABEL)) (JR/s l_databaseName)) this (JR/fget this :METHOD_CREATE) @l_e)))
+            (JR/jreturn (str (JR/s (JR/fget this :DATABASE_CREATION_FAILED_LABEL)) (JR/s l_databaseName)))) :else (throw jt))))))))
 (JR/signature 'AbSqlBasic :jm_create_1 "Ljava/lang/String;" 'jm_create_1)
 
     
@@ -143,7 +143,7 @@
                 (if (< (JR/fget this :connectAttemptCounter) 10)
                     (do
                     (JR/finc this :connectAttemptCounter 1 :int false)
-                    (JR/invoke this :jm_initialize_0))))
+                    (AbSqlBasic/jm_initialize_0 this))))
                 (catch :default jt (let [je (JR/caught jt)] (cond
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
                 (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGINGERROR))
@@ -164,7 +164,7 @@
                     (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGINGERROR))
                         (do
                         (JR/invoke (JR/fget this :logUtil) :jm_put_4 (str (JR/s (JR/fget this :LOAD_JDBC_DRIVER_FAILED_LABEL)) (JR/s (JR/invoke (JR/invoke this :jm_getDatabaseConnectionInfoInterface_0) :jm_getJdbcDriver_0))) this (JR/fget this :METHOD_INITIALIZE) @l_e)))) :else (throw jt))))))
-            (JR/invoke this :jm_createConnection_0))
+            (AbSqlBasic/jm_createConnection_0 this))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_se je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGINGERROR))
@@ -178,8 +178,8 @@
 
     
 (defn jm_setDatabaseConnectionInfoInterface_1 [this p_databaseConnectionInfoInterface]
-  (let [ l_databaseConnectionInfoInterface (volatile! p_databaseConnectionInfoInterface)]
-        (JR/fset this :databaseConnectionInfoInterface @l_databaseConnectionInfoInterface)))
+  (let [ l_databaseConnectionInfoInterface p_databaseConnectionInfoInterface]
+        (JR/fset this :databaseConnectionInfoInterface l_databaseConnectionInfoInterface)))
 (JR/signature 'AbSqlBasic :jm_setDatabaseConnectionInfoInterface_1 "Lorg/allbinary/business/init/db/DbConnectionInfo;" 'jm_setDatabaseConnectionInfoInterface_1)
 
 

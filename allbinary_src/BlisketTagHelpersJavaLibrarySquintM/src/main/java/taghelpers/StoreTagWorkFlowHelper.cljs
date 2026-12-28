@@ -36,12 +36,12 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext]
     (TagHelper/jinit_0 this) (jinitfields this)
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPER))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties: ") (JR/s (JR/to-string-of @l_hashMap))) this "StoreTagWorkFlowHelper()")))
-        (JR/fset this :storeWorkFlowInterface (JR/invoke (JR/scall 'StoreTagWorkFlowFactory :jm_getInstance_0) :jm_getInstance_3 (JR/fget this :abeClientInformation) @l_hashMap @l_pageContext)))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Properties: ") (JR/s (JR/to-string-of l_hashMap))) this "StoreTagWorkFlowHelper()")))
+        (JR/fset this :storeWorkFlowInterface (JR/invoke (JR/scall 'StoreTagWorkFlowFactory :jm_getInstance_0) :jm_getInstance_3 (JR/fget this :abeClientInformation) l_hashMap l_pageContext)))
   this)
 
 (defn jnew_2 [p_hashMap p_pageContext ]

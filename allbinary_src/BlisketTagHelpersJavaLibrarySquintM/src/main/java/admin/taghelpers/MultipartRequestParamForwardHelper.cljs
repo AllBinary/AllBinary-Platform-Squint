@@ -38,13 +38,13 @@
 
     
 (defn jinit_5 [this p_parentHelperTag p_page p_command p_paramVector p_pageContext]
-  (let [ l_parentHelperTag (volatile! p_parentHelperTag) l_page (volatile! p_page) l_command (volatile! p_command) l_paramVector (volatile! p_paramVector) l_pageContext (volatile! p_pageContext)]
+  (let [ l_parentHelperTag p_parentHelperTag l_page p_page l_command p_command l_paramVector p_paramVector l_pageContext p_pageContext]
     nil (jinitfields this)
-        (JR/fset this :pageContext @l_pageContext)
-        (JR/fset this :page @l_page)
-        (JR/fset this :command @l_command)
-        (JR/fset this :paramVector @l_paramVector)
-        (JR/fset this :requestMapInterface (JR/invoke (JR/scall 'InventoryItemViewParentTagHelper :jm_getInstance_0) :jm_getRequestMapInterface_1 @l_parentHelperTag)))
+        (JR/fset this :pageContext l_pageContext)
+        (JR/fset this :page l_page)
+        (JR/fset this :command l_command)
+        (JR/fset this :paramVector l_paramVector)
+        (JR/fset this :requestMapInterface (JR/invoke (JR/scall 'InventoryItemViewParentTagHelper :jm_getInstance_0) :jm_getRequestMapInterface_1 l_parentHelperTag)))
   this)
 
 (defn jnew_5 [p_parentHelperTag p_page p_command p_paramVector p_pageContext ]
@@ -54,9 +54,9 @@
 (defn jm_forward_0 [this]
   (let [ l_params (volatile! nil) l_stringBuffer (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
         (try (do
-            (if (JR/invoke this :jm_shouldForward_0)
+            (if (MultipartRequestParamForwardHelper/jm_shouldForward_0 this)
                 (do
-                (vreset! l_params (JR/invoke this :jm_getParams_0))
+                (vreset! l_params (MultipartRequestParamForwardHelper/jm_getParams_0 this))
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :page))
                 (JR/invoke @l_stringBuffer :jm_append_1 @l_params)

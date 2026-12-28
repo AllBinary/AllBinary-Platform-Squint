@@ -27,6 +27,7 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :imageModifierUtil nil)
   (JR/fdefault this :androidImageUtil nil)
   (JR/fdefault this :matrix nil)
@@ -34,6 +35,9 @@
   (JR/fdefault this :halfHeight 0)
   (JR/fdefault this :increment 0)
   (JR/fdefault this :originalImage nil)
+  (JR/fdefault this :paintedFrame 0)
+  (JR/fdefault this :paintChanged false)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :imageModifierUtil (JR/scall 'ImageModifierUtil :jm_getInstanceOrCreate_0))
     (JR/fset this :androidImageUtil (JR/scall 'AndroidImageUtil :jm_getInstance_0))
     (JR/fset this :matrix (Matrix/jnew_0))
@@ -41,11 +45,11 @@
 
     
 (defn jinit_5 [this p_originalImage p_image p_angleInfo p_totalAngle p_animationBehavior]
-  (let [ l_originalImage (volatile! p_originalImage) l_image (volatile! p_image) l_angleInfo (volatile! p_angleInfo) l_totalAngle (volatile! p_totalAngle) l_animationBehavior (volatile! p_animationBehavior)]
-        (ImageBaseRotationAnimation/jinit_4 this @l_image @l_angleInfo @l_totalAngle @l_animationBehavior) (jinitfields this)
-        (JR/fset this :originalImage @l_originalImage)
-        (JR/fset this :halfWidth (JR/ishr (JR/invoke @l_image :jm_getWidth_0) 1))
-        (JR/fset this :halfHeight (JR/ishr (JR/invoke @l_image :jm_getHeight_0) 1))
+  (let [ l_originalImage p_originalImage l_image p_image l_angleInfo p_angleInfo l_totalAngle p_totalAngle l_animationBehavior p_animationBehavior]
+        (ImageBaseRotationAnimation/jinit_4 this l_image l_angleInfo l_totalAngle l_animationBehavior) (jinitfields this)
+        (JR/fset this :originalImage l_originalImage)
+        (JR/fset this :halfWidth (JR/ishr (JR/invoke l_image :jm_getWidth_0) 1))
+        (JR/fset this :halfHeight (JR/ishr (JR/invoke l_image :jm_getHeight_0) 1))
         (JR/fset this :increment (JR/invoke (JR/invoke (JR/fget this :angleInfo) :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0)))
   this)
 
@@ -54,69 +58,64 @@
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor) l_changed (volatile! nil)]
-        (vreset! l_changed false)
-        (if (or (nil? (JR/invoke this :jm_getBasicColorP_0)) (not (== (JR/invoke (JR/invoke this :jm_getBasicColorP_0) :jm_intValue_0) (JR/invoke @l_basicColor :jm_intValue_0))))
-            (do
-            (JR/invoke (JR/fget this :imageModifierUtil) :jm_setColor_4 (JR/fget this :originalImage) (JR/invoke this :jm_getImage_0) 0 @l_basicColor)
-            (vreset! l_changed true)))
-        (JR/invoke-super 'ImageBaseRotationAnimation this :jm_setBasicColorP_1 @l_basicColor)
-        (if @l_changed
-            (do
-            (JR/invoke (JR/fget this :matrix) :jm_setRotate_3 0.0 (JR/f32 (JR/fget this :halfWidth)) (JR/f32 (JR/fget this :halfHeight)))
-            (JR/invoke this :jm_updateImage_0)))))
+  (let [ l_basicColor p_basicColor]
+        (JR/locking (JR/fget this :lockObject)
+            (if (or (nil? (JR/invoke this :jm_getBasicColorP_0)) (not (== (JR/invoke (JR/invoke this :jm_getBasicColorP_0) :jm_intValue_0) (JR/invoke l_basicColor :jm_intValue_0))))
+                (do
+                (JR/invoke (JR/fget this :imageModifierUtil) :jm_setColor_4 (JR/fget this :originalImage) (JR/invoke this :jm_getImage_0) 0 l_basicColor)
+                (JR/fset this :paintChanged true)))
+            (JR/invoke-super 'ImageBaseRotationAnimation this :jm_setBasicColorP_1 l_basicColor))))
 (JR/signature 'AllBinaryFlickerAndroidImageRotationAnimation :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_changeBasicColor_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/invoke this :jm_setBasicColorP_1 @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/invoke this :jm_setBasicColorP_1 l_basicColor)))
 (JR/signature 'AllBinaryFlickerAndroidImageRotationAnimation :jm_changeBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_changeBasicColor_1)
 
     
 (defn jm_setAlpha_1 [this p_alpha]
-  (let [ l_alpha (volatile! p_alpha) l_changed (volatile! nil)]
-        (vreset! l_changed false)
-        (if (not (JR/eq (JR/fget this :alphaP) @l_alpha))
-            (do
-            (vreset! l_changed true)))
-        (JR/invoke-super 'ImageBaseRotationAnimation this :jm_setAlpha_1 @l_alpha)
-        (JR/invoke (JR/fget this :imageModifierUtil) :jm_setAlpha_4 (JR/fget this :originalImage) (JR/invoke this :jm_getImage_0) 0 (JR/fget this :alphaP))
-        (if @l_changed
-            (do
-            (JR/invoke (JR/fget this :matrix) :jm_setRotate_3 0.0 (JR/f32 (JR/fget this :halfWidth)) (JR/f32 (JR/fget this :halfHeight)))
-            (JR/invoke this :jm_updateImage_0)))))
+  (let [ l_alpha p_alpha]
+        (JR/locking (JR/fget this :lockObject)
+            (if (not (JR/eq (JR/fget this :alphaP) l_alpha))
+                (do
+                (JR/fset this :paintChanged true)))
+            (JR/invoke-super 'ImageBaseRotationAnimation this :jm_setAlpha_1 l_alpha)
+            (JR/invoke (JR/fget this :imageModifierUtil) :jm_setAlpha_4 (JR/fget this :originalImage) (JR/invoke this :jm_getImage_0) 0 (JR/fget this :alphaP)))))
 (JR/signature 'AllBinaryFlickerAndroidImageRotationAnimation :jm_setAlpha_1 "I" 'jm_setAlpha_1)
 
     
 (defn jm_nextRotation_0 [this]
   (let []
-        (JR/invoke-super 'ImageBaseRotationAnimation this :jm_nextRotation_0)
-        (JR/invoke (JR/fget this :matrix) :jm_setRotate_3 (JR/f32 (JR/fget this :increment)) (JR/f32 (JR/fget this :halfWidth)) (JR/f32 (JR/fget this :halfHeight)))
-        (JR/invoke this :jm_updateImage_0)))
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke-super 'ImageBaseRotationAnimation this :jm_nextRotation_0))))
 
     
 (defn jm_previousRotation_0 [this]
   (let []
-        (JR/invoke-super 'ImageBaseRotationAnimation this :jm_previousRotation_0)
-        (JR/invoke (JR/fget this :matrix) :jm_setRotate_3 (JR/f32 (int (JR/unchecked-negate (JR/c2i (JR/fget this :increment))))) (JR/f32 (JR/fget this :halfWidth)) (JR/f32 (JR/fget this :halfHeight)))
-        (JR/invoke this :jm_updateImage_0)))
-
-    
-(defn jm_updateImage_0 [this]
-  (let []
-        (JR/invoke (JR/fget this :androidImageUtil) :jm_rotate_4 (JR/invoke this :jm_getImage_0) (JR/fget this :originalImage) (JR/fget this :matrix) (JR/fget (JR/fget this :imageModifierUtil) :paint))))
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke-super 'ImageBaseRotationAnimation this :jm_previousRotation_0))))
 
     
 (defn jm_setFrame_1 [this p_index]
-  (let [ l_index (volatile! p_index) l_currentFrame (volatile! nil) l_newFrame (volatile! nil)]
-        (vreset! l_currentFrame (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0))
-        (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)
-        (vreset! l_newFrame (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0))
-        (JR/invoke (JR/fget this :angleInfo) :jm_adjustAngle_1 @l_newFrame)
-        (JR/invoke (JR/fget this :matrix) :jm_setRotate_3 (* (JR/f32 (int (JR/unchecked-subtract @l_newFrame @l_currentFrame))) (JR/f32 (JR/fget this :increment))) (JR/f32 (JR/fget this :halfWidth)) (JR/f32 (JR/fget this :halfHeight)))
-        (JR/invoke this :jm_updateImage_0)))
+  (let [ l_index p_index]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke-super 'ImageBaseRotationAnimation this :jm_setFrame_1 l_index))))
 (JR/signature 'AllBinaryFlickerAndroidImageRotationAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
+
+    
+(defn jm_paintXY_3 [this p_graphics p_x p_y]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_frame (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (vreset! l_frame (JR/invoke this :jm_getFrame_0))
+            (if (or (JR/fget this :paintChanged) (not (== @l_frame (JR/fget this :paintedFrame))))
+                (do
+                (JR/invoke (JR/fget this :matrix) :jm_setRotate_3 (JR/imul (int (JR/unchecked-subtract @l_frame (JR/fget this :paintedFrame))) (JR/fget this :increment)) (JR/fget this :halfWidth) (JR/fget this :halfHeight))
+                (JR/invoke (JR/fget this :androidImageUtil) :jm_rotate_4 (JR/invoke this :jm_getImage_0) (JR/fget this :originalImage) (JR/fget this :matrix) (JR/fget (JR/fget this :imageModifierUtil) :paint))
+                (JR/fset this :paintedFrame @l_frame)
+                (JR/fset this :paintChanged false)))
+            (JR/invoke-super 'ImageBaseRotationAnimation this :jm_paintXY_3 l_graphics l_x l_y))))
+(JR/signature 'AllBinaryFlickerAndroidImageRotationAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 
 

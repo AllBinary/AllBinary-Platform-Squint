@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_scrollMapPlayerGameInput]
-  (let [ l_scrollMapPlayerGameInput (volatile! p_scrollMapPlayerGameInput)]
+  (let [ l_scrollMapPlayerGameInput p_scrollMapPlayerGameInput]
     (GameInputProcessor/jinit_0 this) (jinitfields this)
-        (JR/fset this :scrollMapPlayerGameInput @l_scrollMapPlayerGameInput))
+        (JR/fset this :scrollMapPlayerGameInput l_scrollMapPlayerGameInput))
   this)
 
 (defn jnew_1 [p_scrollMapPlayerGameInput ]

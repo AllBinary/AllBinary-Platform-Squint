@@ -46,11 +46,11 @@
 
     
 (defn jinit_1 [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap)]
+  (let [ l_hashMap p_hashMap]
     nil (jinitfields this)
-        (JR/fset this :userEmailConfigurationInterface (UserEmailConfiguration/jnew_1 @l_hashMap))
-        (JR/fset this :timeCreated (TimeCreated/jnew_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED))))
-        (JR/fset this :timeLastModified (TimeLastModified/jnew_1 (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :LASTMODIFIED)))))
+        (JR/fset this :userEmailConfigurationInterface (UserEmailConfiguration/jnew_1 l_hashMap))
+        (JR/fset this :timeCreated (TimeCreated/jnew_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :TIMECREATED))))
+        (JR/fset this :timeLastModified (TimeLastModified/jnew_1 (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :LASTMODIFIED)))))
   this)
 
 (defn jnew_1 [p_hashMap ]
@@ -63,8 +63,8 @@
 
     
 (defn jm_setUserEmailConfigurationInterface_1 [this p_userEmailConfigurationInterface]
-  (let [ l_userEmailConfigurationInterface (volatile! p_userEmailConfigurationInterface)]
-        (JR/fset this :userEmailConfigurationInterface @l_userEmailConfigurationInterface)))
+  (let [ l_userEmailConfigurationInterface p_userEmailConfigurationInterface]
+        (JR/fset this :userEmailConfigurationInterface l_userEmailConfigurationInterface)))
 (JR/signature 'UserConfiguration :jm_setUserEmailConfigurationInterface_1 "Lorg/allbinary/logic/communication/smtp/configuration/user/UserEmailConfigurationInterface;" 'jm_setUserEmailConfigurationInterface_1)
 
     
@@ -79,14 +79,14 @@
 
     
 (defn jm_setTimeCreated_1 [this p_timeCreated]
-  (let [ l_timeCreated (volatile! p_timeCreated)]
-        (JR/fset this :timeCreated @l_timeCreated)))
+  (let [ l_timeCreated p_timeCreated]
+        (JR/fset this :timeCreated l_timeCreated)))
 (JR/signature 'UserConfiguration :jm_setTimeCreated_1 "Lorg/allbinary/business/time/created/TimeCreated;" 'jm_setTimeCreated_1)
 
     
 (defn jm_setTimeLastModified_1 [this p_timeLastModified]
-  (let [ l_timeLastModified (volatile! p_timeLastModified)]
-        (JR/fset this :timeLastModified @l_timeLastModified)))
+  (let [ l_timeLastModified p_timeLastModified]
+        (JR/fset this :timeLastModified l_timeLastModified)))
 (JR/signature 'UserConfiguration :jm_setTimeLastModified_1 "Lorg/allbinary/business/time/modified/TimeLastModified;" 'jm_setTimeLastModified_1)
 
 

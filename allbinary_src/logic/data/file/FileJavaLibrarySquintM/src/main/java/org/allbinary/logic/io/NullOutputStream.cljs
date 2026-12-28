@@ -42,13 +42,13 @@
 
     
 (defn jm_write_1 [this p_b]
-  (let [ l_b (volatile! p_b)]
+  (let [ l_b p_b]
         nil))
 (JR/signature 'NullOutputStream :jm_write_1 "I" 'jm_write_1)
 
     
 (defn jm_write_3 [this p_b p_off p_len]
-  (let [ l_b (volatile! p_b) l_off (volatile! p_off) l_len (volatile! p_len)]
+  (let [ l_b p_b l_off p_off l_len p_len]
         nil))
 (JR/signature 'NullOutputStream :jm_write_3 "[BII" 'jm_write_3)
 

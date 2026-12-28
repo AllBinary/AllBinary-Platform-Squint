@@ -37,26 +37,26 @@
 
     
 (defn jm_notifyObject_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         nil))
 (JR/signature 'ThreadObjectUtil :jm_notifyObject_1 "Ljava/lang/Object;" 'jm_notifyObject_1)
 
     
 (defn jm_waitObject_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType)]
+  (let [ l_anyType p_anyType]
         nil))
 (JR/signature 'ThreadObjectUtil :jm_waitObject_1 "Ljava/lang/Object;" 'jm_waitObject_1)
 
     
 (defn jm_waitObjectFor_2 [this p_anyType p_delay]
-  (let [ l_anyType (volatile! p_anyType) l_delay (volatile! p_delay)]
+  (let [ l_anyType p_anyType l_delay p_delay]
         nil))
 (JR/signature 'ThreadObjectUtil :jm_waitObjectFor_2 "Ljava/lang/Object;J" 'jm_waitObjectFor_2)
 
     
 (defn jm_processThread_1 [this p_runnable]
-  (let [ l_runnable (volatile! p_runnable)]
-        (JR/invoke @l_runnable :jm_run_0)))
+  (let [ l_runnable p_runnable]
+        (JR/invoke l_runnable :jm_run_0)))
 (JR/signature 'ThreadObjectUtil :jm_processThread_1 "Ljava/lang/Runnable;" 'jm_processThread_1)
 
 

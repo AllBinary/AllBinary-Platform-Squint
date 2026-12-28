@@ -77,26 +77,26 @@
 
     
 (defn jm_getComponentType_1 [this p_component]
-  (let [ l_component (volatile! p_component)]
-        (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :ETHERNET))) 0)
+  (let [ l_component p_component]
+        (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :ETHERNET))) 0)
             (do
             (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :ETHERNET)))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :BRIDGE))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :BRIDGE))) 0)
             (do
             (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :BRIDGE)))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :IDE))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :IDE))) 0)
             (do
             (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :IDE)))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :MULTIMEDIA))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :MULTIMEDIA))) 0)
             (do
             (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :MULTIMEDIA)))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :SCSI))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :SCSI))) 0)
             (do
             (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :SCSI)))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :USB))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :USB))) 0)
             (do
             (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :USB)))
-            (if (>= (JR/invoke @l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :VGA))) 0)
+            (if (>= (JR/invoke l_component :jm_indexOf_1 (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :VGA))) 0)
             (do
             (JR/to-string-of (JR/fget (JR/fget this :componentFactory) :VGA)))
             (do
@@ -105,74 +105,74 @@
 
     
 (defn jm_getMultimedia_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :multimediaInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :multimediaInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getMultimedia_1 "I" 'jm_getMultimedia_1)
 
     
 (defn jm_getBridge_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :bridgeInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :bridgeInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getBridge_1 "I" 'jm_getBridge_1)
 
     
 (defn jm_getCpu_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :cpuInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :cpuInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getCpu_1 "I" 'jm_getCpu_1)
 
     
 (defn jm_getEthernet_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :ethernetInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :ethernetInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getEthernet_1 "I" 'jm_getEthernet_1)
 
     
 (defn jm_getFireWire_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :fireWireInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :fireWireInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getFireWire_1 "I" 'jm_getFireWire_1)
 
     
 (defn jm_getHardDriveController_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :hardDriveControllerInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :hardDriveControllerInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getHardDriveController_1 "I" 'jm_getHardDriveController_1)
 
     
 (defn jm_getHardDrive_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :hardDriveInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :hardDriveInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getHardDrive_1 "I" 'jm_getHardDrive_1)
 
     
 (defn jm_getMachineAccessControlAddress_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :macInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :macInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getMachineAccessControlAddress_1 "I" 'jm_getMachineAccessControlAddress_1)
 
     
 (defn jm_getMonitor_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :monitorInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :monitorInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getMonitor_1 "I" 'jm_getMonitor_1)
 
     
 (defn jm_getUsb_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :usbInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :usbInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getUsb_1 "I" 'jm_getUsb_1)
 
     
 (defn jm_getVideo_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :videoInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :videoInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getVideo_1 "I" 'jm_getVideo_1)
 
     
 (defn jm_getComponent_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :componentInterfaceVector) :jm_get_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :componentInterfaceVector) :jm_get_1 l_index)))
 (JR/signature 'WindowsHardware :jm_getComponent_1 "I" 'jm_getComponent_1)
 
     
@@ -189,13 +189,13 @@
 
     
 (defn jm_compareTo_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         true))
 (JR/signature 'WindowsHardware :jm_compareTo_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_compareTo_1)
 
     
 (defn jm_difference_1 [this p_hardwareInterface]
-  (let [ l_hardwareInterface (volatile! p_hardwareInterface)]
+  (let [ l_hardwareInterface p_hardwareInterface]
         (JR/fget (JR/scall 'StdUtil :jm_getInstance_0) :NULL_TABLE)))
 (JR/signature 'WindowsHardware :jm_difference_1 "Lorg/allbinary/logic/system/hardware/HardwareInterface;" 'jm_difference_1)
 

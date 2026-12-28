@@ -49,8 +49,8 @@
 
     
 (defn jm_setColorRangeInterface_1 [this p_colorRangeInterface]
-  (let [ l_colorRangeInterface (volatile! p_colorRangeInterface)]
-        (JR/fset this :colorRangeInterface @l_colorRangeInterface)))
+  (let [ l_colorRangeInterface p_colorRangeInterface]
+        (JR/fset this :colorRangeInterface l_colorRangeInterface)))
 (JR/signature 'ImageColorRangeResults :jm_setColorRangeInterface_1 "Lorg/allbinary/media/image/analysis/ColorRangeInterface;" 'jm_setColorRangeInterface_1)
 
     
@@ -60,8 +60,8 @@
 
     
 (defn jm_setMatchingPixelsChecked_1 [this p_matchingPixelsChecked]
-  (let [ l_matchingPixelsChecked (volatile! p_matchingPixelsChecked)]
-        (JR/fset this :matchingPixelsChecked @l_matchingPixelsChecked)))
+  (let [ l_matchingPixelsChecked p_matchingPixelsChecked]
+        (JR/fset this :matchingPixelsChecked l_matchingPixelsChecked)))
 (JR/signature 'ImageColorRangeResults :jm_setMatchingPixelsChecked_1 "J" 'jm_setMatchingPixelsChecked_1)
 
     
@@ -81,8 +81,8 @@
 
     
 (defn jm_setTotalPixelsChecked_1 [this p_totalPixelsChecked]
-  (let [ l_totalPixelsChecked (volatile! p_totalPixelsChecked)]
-        (JR/fset this :totalPixelsChecked @l_totalPixelsChecked)))
+  (let [ l_totalPixelsChecked p_totalPixelsChecked]
+        (JR/fset this :totalPixelsChecked l_totalPixelsChecked)))
 (JR/signature 'ImageColorRangeResults :jm_setTotalPixelsChecked_1 "J" 'jm_setTotalPixelsChecked_1)
 
     

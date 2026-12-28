@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_dataMappingInterface]
-  (let [ l_dataMappingInterface (volatile! p_dataMappingInterface)]
+  (let [ l_dataMappingInterface p_dataMappingInterface]
     nil (jinitfields this)
-        (JR/fset this :dataMappingInterface @l_dataMappingInterface))
+        (JR/fset this :dataMappingInterface l_dataMappingInterface))
   this)
 
 (defn jnew_1 [p_dataMappingInterface ]
@@ -42,13 +42,13 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_EMPTY_STRING (volatile! nil) l_hashMap (volatile! nil)]
+  (let [ l_document p_document l_EMPTY_STRING (volatile! nil) l_hashMap (volatile! nil)]
         (vreset! l_EMPTY_STRING (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
         (vreset! l_hashMap (JR/invoke (JR/fget this :dataMappingInterface) :jm_toHashMap_0))
         (JR/invoke @l_hashMap :jm_put_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :LASTMODIFIED) @l_EMPTY_STRING)
         (JR/invoke @l_hashMap :jm_put_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ENCRYPTION) @l_EMPTY_STRING)
         (JR/invoke @l_hashMap :jm_put_2 (JR/sget 'UserData "PASSWORD") @l_EMPTY_STRING)
-        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'UserData "NAME") @l_hashMap)))
+        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'UserData "NAME") @l_hashMap)))
 (JR/signature 'UserDomNode :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
     

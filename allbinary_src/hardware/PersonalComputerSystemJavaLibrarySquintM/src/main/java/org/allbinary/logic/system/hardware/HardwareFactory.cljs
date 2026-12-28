@@ -50,16 +50,16 @@
 
     
 (defn jm_getInstance_1 [p_os]
-  (let [this nil l_os (volatile! p_os) l_operatingSystems (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [this nil l_os p_os l_operatingSystems (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_operatingSystems (JR/scall 'OperatingSystems :jm_getInstance_0))
-            (if (JR/eq (JR/invoke (JR/invoke @l_os :jm_getName_0) :jm_compareTo_1 (JR/fget @l_operatingSystems :LINUX)) 0)
+            (if (JR/eq (JR/invoke (JR/invoke l_os :jm_getName_0) :jm_compareTo_1 (JR/fget @l_operatingSystems :LINUX)) 0)
                 (do
                 (JR/jreturn (LinuxHardware/jnew_0)))
-                (if (>= (JR/invoke (JR/invoke @l_os :jm_getName_0) :jm_indexOf_1 (JR/fget @l_operatingSystems :WINDOWS)) 0)
+                (if (>= (JR/invoke (JR/invoke l_os :jm_getName_0) :jm_indexOf_1 (JR/fget @l_operatingSystems :WINDOWS)) 0)
                 (do
                 (JR/jreturn (WindowsHardware/jnew_0)))))
-            (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No Hardware Imp for: ") (JR/s (JR/invoke @l_os :jm_getName_0))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "No Hardware Imp for: ") (JR/s (JR/invoke l_os :jm_getName_0))))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/jthrow @l_e)) :else (throw jt))))))))

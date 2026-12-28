@@ -25,9 +25,9 @@
 
 (defn jclinit_p1 []
   (let [this nil]
-    (reset! jsv_instance (let [] (JR/anon 'NullShaderComposite nil {
-        :jm_init_1 (fn [jthis p_gl] (let [ l_gl (volatile! p_gl)]
-            nil))} [(JR/fget (JR/scall 'OpenGLCapabilities :jm_getInstance_0) :VERSION_2_0) (JR/afrom "Object" 1 [(Shader/jnew_0) (Shader/jnew_0)]) (JR/scall 'CompositeShaderUpdater :jm_getInstance_0) (JR/scall 'ShaderInitializer :jm_getInstance_0) (JR/scall 'ModelViewProjection :jm_getInstance_0) (JR/scall 'NullOpenGLProcessorFactory :jm_getInstance_0) (JR/scall 'NullOpenGLProcessorFactory :jm_getInstance_0) (JR/scall 'NullOpenGLProcessorFactory :jm_getInstance_0)])))
+    (reset! jsv_instance (let [ jthis (JR/anon 'NullShaderComposite nil {
+        :jm_init_1 (fn [jthis p_gl] (let [ l_gl p_gl]
+            nil))} [(JR/fget (JR/scall 'OpenGLCapabilities :jm_getInstance_0) :VERSION_2_0) (JR/afrom "Object" 1 [(Shader/jnew_0) (Shader/jnew_0)]) (JR/scall 'CompositeShaderUpdater :jm_getInstance_0) (JR/scall 'ShaderInitializer :jm_getInstance_0) (JR/scall 'ModelViewProjection :jm_getInstance_0) (JR/scall 'NullOpenGLProcessorFactory :jm_getInstance_0) (JR/scall 'NullOpenGLProcessorFactory :jm_getInstance_0) (JR/scall 'NullOpenGLProcessorFactory :jm_getInstance_0)])] jthis))
     nil))
 
 (defn jclinit [] (jclinit_p1) nil)
@@ -42,8 +42,8 @@
 
     
 (defn jinit_8 [this p_requiresOpenGLVersion p_shaderArray p_compositeShaderUpdater p_shaderInitializer p_modelViewProjection p_colorOpenGLProcessor p_vertexOpenGLProcessor p_disableProgramShaderOpenGLProcessor]
-  (let [ l_requiresOpenGLVersion (volatile! p_requiresOpenGLVersion) l_shaderArray (volatile! p_shaderArray) l_compositeShaderUpdater (volatile! p_compositeShaderUpdater) l_shaderInitializer (volatile! p_shaderInitializer) l_modelViewProjection (volatile! p_modelViewProjection) l_colorOpenGLProcessor (volatile! p_colorOpenGLProcessor) l_vertexOpenGLProcessor (volatile! p_vertexOpenGLProcessor) l_disableProgramShaderOpenGLProcessor (volatile! p_disableProgramShaderOpenGLProcessor)]
-        (ShaderComposite/jinit_8 this @l_requiresOpenGLVersion @l_shaderArray @l_compositeShaderUpdater @l_shaderInitializer @l_modelViewProjection @l_colorOpenGLProcessor @l_vertexOpenGLProcessor @l_disableProgramShaderOpenGLProcessor) (jinitfields this)
+  (let [ l_requiresOpenGLVersion p_requiresOpenGLVersion l_shaderArray p_shaderArray l_compositeShaderUpdater p_compositeShaderUpdater l_shaderInitializer p_shaderInitializer l_modelViewProjection p_modelViewProjection l_colorOpenGLProcessor p_colorOpenGLProcessor l_vertexOpenGLProcessor p_vertexOpenGLProcessor l_disableProgramShaderOpenGLProcessor p_disableProgramShaderOpenGLProcessor]
+        (ShaderComposite/jinit_8 this l_requiresOpenGLVersion l_shaderArray l_compositeShaderUpdater l_shaderInitializer l_modelViewProjection l_colorOpenGLProcessor l_vertexOpenGLProcessor l_disableProgramShaderOpenGLProcessor) (jinitfields this)
         (JR/fset this :useProgramShaderOpenGLProcessor (JR/scall 'NullOpenGLProcessorFactory :jm_getInstance_0)))
   this)
 

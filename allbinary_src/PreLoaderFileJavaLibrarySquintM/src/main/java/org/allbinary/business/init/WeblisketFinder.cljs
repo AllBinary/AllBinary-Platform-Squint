@@ -60,10 +60,10 @@
 
     
 (defn jm_findAll_1 [this p_path]
-  (let [ l_path (volatile! p_path) l_e (volatile! nil)](JR/method
+  (let [ l_path p_path l_e (volatile! nil)](JR/method
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "findAll")
-            (JR/jreturn (JR/invoke (JR/fget this :subDirectory) :jm_search_2 (WeblisketFinder/jstatic_KEY) (JR/scall 'AbFile :jm_createAbFile_1 @l_path))))
+            (JR/jreturn (JR/invoke (JR/fget this :subDirectory) :jm_search_2 (WeblisketFinder/jstatic_KEY) (JR/scall 'AbFile :jm_createAbFile_1 l_path))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "findAll" @l_e)
@@ -75,9 +75,9 @@
 
     
 (defn jm_getInstallationPath_1 [this p_file]
-  (let [ l_file (volatile! p_file) l_filePath (volatile! nil) l_end (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_file p_file l_filePath (volatile! nil) l_end (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_filePath (JR/invoke @l_file :jm_getPath_0))
+            (vreset! l_filePath (JR/invoke l_file :jm_getPath_0))
             (vreset! l_end (JR/invoke @l_filePath :jm_indexOf_1 (WeblisketFinder/jstatic_KEY)))
             (if (< @l_end 0)
                 (do
@@ -93,7 +93,7 @@
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_stringUtil (volatile! nil) l_vector (volatile! nil)]
+  (let [this nil l_args p_args l_stringUtil (volatile! nil) l_vector (volatile! nil)]
         (vreset! l_stringUtil (JR/scall 'StringUtil :jm_getInstance_0))
         (vreset! l_vector (JR/invoke (WeblisketFinder/jm_getInstance_0) :jm_findAll_1 (JR/fget @l_stringUtil :EMPTY_STRING)))
         (JR/println* (JR/invoke @l_vector :jm_size_0))))

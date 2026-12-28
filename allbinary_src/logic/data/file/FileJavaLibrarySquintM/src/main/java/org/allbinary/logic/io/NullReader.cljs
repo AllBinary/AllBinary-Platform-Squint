@@ -47,7 +47,7 @@
 
     
 (defn jm_read_3 [this p_cbuf p_off p_len]
-  (let [ l_cbuf (volatile! p_cbuf) l_off (volatile! p_off) l_len (volatile! p_len)]
+  (let [ l_cbuf p_cbuf l_off p_off l_len p_len]
         (int (JR/unchecked-negate (JR/c2i 1)))))
 (JR/signature 'NullReader :jm_read_3 "[CII" 'jm_read_3)
 
@@ -58,7 +58,7 @@
 
     
 (defn jm_skip_1 [this p_n]
-  (let [ l_n (volatile! p_n)]
+  (let [ l_n p_n]
         0))
 (JR/signature 'NullReader :jm_skip_1 "J" 'jm_skip_1)
 

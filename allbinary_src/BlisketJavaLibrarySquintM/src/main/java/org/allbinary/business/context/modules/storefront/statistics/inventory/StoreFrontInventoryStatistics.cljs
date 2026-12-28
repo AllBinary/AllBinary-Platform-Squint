@@ -33,11 +33,11 @@
 
     
 (defn jinit_1 [this p_storeFrontInterface]
-  (let [ l_storeFrontInterface (volatile! p_storeFrontInterface) l_inventoryEntityInterface (volatile! nil) l_itemVector (volatile! nil) l_size (volatile! nil) l_itemInterface (volatile! nil) l_numberInStock (volatile! nil) l_itemPriceMoney (volatile! nil) l_index (volatile! nil)]
+  (let [ l_storeFrontInterface p_storeFrontInterface l_inventoryEntityInterface (volatile! nil) l_itemVector (volatile! nil) l_size (volatile! nil) l_itemInterface (volatile! nil) l_numberInStock (volatile! nil) l_itemPriceMoney (volatile! nil) l_index (volatile! nil)]
     nil (jinitfields this)
         (JR/fset this :totalInventorySaleValueMoney (Money/jnew_0))
         (vreset! l_inventoryEntityInterface (JR/invoke (JR/scall 'InventoryEntityFactory :jm_getInstance_0) :jm_getInventoryEntityInstance_0))
-        (vreset! l_itemVector (JR/invoke @l_inventoryEntityInterface :jm_getItems_1 @l_storeFrontInterface))
+        (vreset! l_itemVector (JR/invoke @l_inventoryEntityInterface :jm_getItems_1 l_storeFrontInterface))
         (vreset! l_size (JR/invoke @l_itemVector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))

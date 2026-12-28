@@ -49,13 +49,13 @@
 
     
 (defn jm_getRole_1 [this p_role]
-  (let [ l_role (volatile! p_role) l_roleVector (volatile! nil) l_size (volatile! nil) l_userRole (volatile! nil) l_index (volatile! nil)](JR/method
+  (let [ l_role p_role l_roleVector (volatile! nil) l_size (volatile! nil) l_userRole (volatile! nil) l_index (volatile! nil)](JR/method
         (vreset! l_roleVector (JR/invoke this :jm_getAll_0))
         (vreset! l_size (JR/invoke @l_roleVector :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_userRole (JR/invoke @l_roleVector :jm_get_1 @l_index))
-            (if (== (JR/invoke @l_role :jm_compareTo_1 (JR/to-string-of @l_userRole)) 0)
+            (if (== (JR/invoke l_role :jm_compareTo_1 (JR/to-string-of @l_userRole)) 0)
                 (do
                 (JR/jreturn @l_userRole)))))
         (JR/jthrow (JR/jvm-new java.lang.Exception "Unable to get role - Unknown Role")))))

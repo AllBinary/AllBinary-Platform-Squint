@@ -66,8 +66,8 @@
 
     
 (defn jm_add_2 [this p_name p_list]
-  (let [ l_name (volatile! p_name) l_list (volatile! p_list)]
-        (JR/invoke (JR/fget this :hashtable) :jm_put_2 @l_name @l_list)))
+  (let [ l_name p_name l_list p_list]
+        (JR/invoke (JR/fget this :hashtable) :jm_put_2 l_name l_list)))
 (JR/signature 'GameFeatureChoiceGroups :jm_add_2 "Ljava/lang/String;Lorg/allbinary/util/BasicArrayList;" 'jm_add_2)
 
 

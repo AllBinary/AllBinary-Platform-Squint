@@ -36,10 +36,10 @@
 
     
 (defn jinit_2 [this p_abeClientInformation p_transformInfoInterface]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (AbTransformer/jinit_1 this @l_transformInfoInterface) (jinitfields this)
-        (JR/fset this :abeClientInformation @l_abeClientInformation)
-        (JR/invoke this :jm_setTemplateAsInputStream_0))
+  (let [ l_abeClientInformation p_abeClientInformation l_transformInfoInterface p_transformInfoInterface]
+        (AbTransformer/jinit_1 this l_transformInfoInterface) (jinitfields this)
+        (JR/fset this :abeClientInformation l_abeClientInformation)
+        (BasicTransformer/jm_setTemplateAsInputStream_0 this))
   this)
 
 (defn jnew_2 [p_abeClientInformation p_transformInfoInterface ]
@@ -47,14 +47,14 @@
 
     
 (defn jm_setEncryptedTemplateFileAsInputStream_1 [this p_file]
-  (let [ l_file (volatile! p_file) l_outputStream (volatile! nil) l_inputStream (volatile! nil) l_abCrypt (volatile! nil) l_decrypted (volatile! nil) l_stringBuffer (volatile! nil) l_e (volatile! nil)]
+  (let [ l_file p_file l_outputStream (volatile! nil) l_inputStream (volatile! nil) l_abCrypt (volatile! nil) l_decrypted (volatile! nil) l_stringBuffer (volatile! nil) l_e (volatile! nil)]
         (vreset! l_outputStream nil)
         (vreset! l_inputStream nil)
         (try (do
             (vreset! l_outputStream (JR/jvm-new java.io.ByteArrayOutputStream))
-            (vreset! l_inputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 @l_file))
+            (vreset! l_inputStream (JR/scall 'AbFileInputStream :jm_createFromAbFile_1 l_file))
             (vreset! l_outputStream (JR/invoke (JR/fget this :streamUtil) :jm_get_3 @l_inputStream @l_outputStream (JR/anew "BYTE" 1 16384)))
-            (vreset! l_abCrypt (AbCrypt/jnew_2 (JR/sget 'KeySpecFactory "DESEDE") (JR/invoke (JR/scall 'AbKeys :jm_getInstance_0) :jm_getKey_2 (JR/fget this :abeClientInformation) (JR/invoke @l_file :jm_getAbsolutePath_0))))
+            (vreset! l_abCrypt (AbCrypt/jnew_2 (JR/sget 'KeySpecFactory "DESEDE") (JR/invoke (JR/scall 'AbKeys :jm_getInstance_0) :jm_getKey_2 (JR/fget this :abeClientInformation) (JR/invoke l_file :jm_getAbsolutePath_0))))
             (vreset! l_decrypted (JR/invoke @l_abCrypt :jm_decrypt_1 (JR/invoke @l_outputStream :jm_toByteArray_0)))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORY))
                 (do
@@ -67,9 +67,9 @@
                 (do
                 (vreset! l_stringBuffer (StringMaker/jnew_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 "Failed to get Encrypted File: ")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_file :jm_getPath_0))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_file :jm_getPath_0))
                 (JR/invoke @l_stringBuffer :jm_append_1 " \nName:")
-                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_file :jm_getName_0))
+                (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke l_file :jm_getName_0))
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/to-string-of @l_stringBuffer) this "setEncryptedTemplateFileAsInputStream()" @l_e)))
             (JR/jthrow @l_e)) :else (throw jt))))
             (finally
@@ -141,7 +141,7 @@
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "setTemplateAsInputStream()")))
                     (if (JR/invoke @l_encFile :jm_isFile_0)
                         (do
-                        (JR/invoke this :jm_setEncryptedTemplateFileAsInputStream_1 @l_encFile)
+                        (BasicTransformer/jm_setEncryptedTemplateFileAsInputStream_1 this @l_encFile)
                         (JR/jreturn))
                         (do
                         (vreset! l_file (JR/scall 'AbFile :jm_createAbFileFromAbPath_1 (JR/invoke (JR/invoke this :jm_getTransformInfoInterface_0) :jm_getTemplateFilePath_0)))
@@ -171,11 +171,11 @@
                     (vreset! l_file (JR/scall 'AbFile :jm_createAbFile_1 (JR/to-string-of @l_stringBuffer)))
                     (if (JR/invoke @l_file :jm_isFile_0)
                         (do
-                        (JR/invoke this :jm_setEncryptedTemplateFileAsInputStream_1 @l_file))))
+                        (BasicTransformer/jm_setEncryptedTemplateFileAsInputStream_1 this @l_file))))
                     (do
                     (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "View Template File Type Is Not Recognized: ") (JR/s (JR/invoke (JR/invoke this :jm_getTransformInfoInterface_0) :jm_getTemplateFilePath_0)))))))))
                 (do
-                (JR/invoke this :jm_setEncryptedTemplateAsInputStream_0))))
+                (BasicTransformer/jm_setEncryptedTemplateAsInputStream_0 this))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :TAGHELPERFACTORYERROR))

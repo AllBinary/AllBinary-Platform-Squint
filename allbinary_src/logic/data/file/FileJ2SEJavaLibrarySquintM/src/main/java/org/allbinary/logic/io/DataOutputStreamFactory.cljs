@@ -47,17 +47,17 @@
 
     
 (defn jm_getInstanceForAbFile_1 [this p_file]
-  (let [ l_file (volatile! p_file) l_idFileOutputStream (volatile! nil) l_idOutData (volatile! nil)]
-        (vreset! l_idFileOutputStream (JR/scall 'AbFileOutputStream :jm_createFromAbFile_1 @l_file))
+  (let [ l_file p_file l_idFileOutputStream (volatile! nil) l_idOutData (volatile! nil)]
+        (vreset! l_idFileOutputStream (JR/scall 'AbFileOutputStream :jm_createFromAbFile_1 l_file))
         (vreset! l_idOutData (AbDataOutputStream/jnew_1 @l_idFileOutputStream))
         @l_idOutData))
 (JR/signature 'DataOutputStreamFactory :jm_getInstanceForAbFile_1 "Lorg/allbinary/logic/io/file/AbFile;" 'jm_getInstanceForAbFile_1)
 
     
 (defn jm_getInstance_2 [this p_filePath p_fileName]
-  (let [ l_filePath (volatile! p_filePath) l_fileName (volatile! p_fileName) l_fileStreamFactory (volatile! nil) l_fileOutputStream (volatile! nil) l_idOutData (volatile! nil)]
+  (let [ l_filePath p_filePath l_fileName p_fileName l_fileStreamFactory (volatile! nil) l_fileOutputStream (volatile! nil) l_idOutData (volatile! nil)]
         (vreset! l_fileStreamFactory (JR/scall 'FileStreamFactory :jm_getInstance_0))
-        (vreset! l_fileOutputStream (JR/invoke @l_fileStreamFactory :jm_getFileOutputStreamInstance_2 @l_filePath @l_fileName))
+        (vreset! l_fileOutputStream (JR/invoke @l_fileStreamFactory :jm_getFileOutputStreamInstance_2 l_filePath l_fileName))
         (vreset! l_idOutData (AbDataOutputStream/jnew_1 @l_fileOutputStream))
         @l_idOutData))
 (JR/signature 'DataOutputStreamFactory :jm_getInstance_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_getInstance_2)

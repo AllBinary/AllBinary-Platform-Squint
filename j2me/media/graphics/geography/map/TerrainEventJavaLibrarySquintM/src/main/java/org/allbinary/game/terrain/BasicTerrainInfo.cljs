@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
+  (let [ l_angle p_angle]
     nil (jinitfields this)
-        (JR/fset this :angle @l_angle))
+        (JR/fset this :angle l_angle))
   this)
 
 (defn jnew_1 [p_angle ]
@@ -51,8 +51,8 @@
 
     
 (defn jm_setAngle_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/fset this :angle @l_angle)))
+  (let [ l_angle p_angle]
+        (JR/fset this :angle l_angle)))
 (JR/signature 'BasicTerrainInfo :jm_setAngle_1 "Lorg/allbinary/math/Angle;" 'jm_setAngle_1)
 
 

@@ -36,23 +36,23 @@
 
     
 (defn jinit_4 [this p_parent p_modal p_dimension p_newName]
-  (let [ l_parent (volatile! p_parent) l_modal (volatile! p_modal) l_dimension (volatile! p_dimension) l_newName (volatile! p_newName) l_submitButton (volatile! nil) l_e (volatile! nil)]
-        (JR/jsuper-init this 'javax.swing.JDialog [@l_parent @l_modal]) (jinitfields this)
+  (let [ l_parent p_parent l_modal p_modal l_dimension p_dimension l_newName p_newName l_submitButton (volatile! nil) l_e (volatile! nil)]
+        (JR/jsuper-init this 'javax.swing.JDialog [l_parent l_modal]) (jinitfields this)
         (try (do
-            (JR/invoke this :jm_initComponents_0)
-            (JR/fset this :parent @l_parent)
+            (NewWorkAreaJDialog/jm_initComponents_0 this)
+            (JR/fset this :parent l_parent)
             (JR/fset this :xSizeJTextField (JR/jvm-new javax.swing.JTextField "12"))
             (JR/fset this :ySizeJTextField (JR/jvm-new javax.swing.JTextField "12"))
-            (JR/fset this :nameJTextField (JR/jvm-new javax.swing.JTextField @l_newName))
-            (JR/fset this :dimension @l_dimension)
+            (JR/fset this :nameJTextField (JR/jvm-new javax.swing.JTextField l_newName))
+            (JR/fset this :dimension l_dimension)
             (vreset! l_submitButton (JR/jvm-new javax.swing.JButton "Ok"))
-            (JR/invoke @l_submitButton :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-                :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt) l_e (volatile! nil)]
+            (JR/invoke @l_submitButton :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+                :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt l_e (volatile! nil)]
                     (try (do
                         (JR/invoke jthis :jm_disposeNewDialog_0))
                         (catch :default jt (let [je (JR/caught jt)] (cond
                             (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-                        nil) :else (throw jt)))))))} [])))
+                        nil) :else (throw jt)))))))} [])] jthis))
             (JR/invoke this :jm_setSize_2 150 100)
             (JR/invoke (JR/invoke this :jm_getContentPane_0) :jm_setLayout_1 (JR/jvm-new java.awt.GridLayout 5 2))
             (JR/invoke (JR/invoke this :jm_getContentPane_0) :jm_add_1 (JR/jvm-new javax.swing.JLabel "Please enter"))
@@ -94,21 +94,21 @@
     
 (defn jm_initComponents_0 [this]
   (let []
-        (JR/invoke this :jm_addWindowListener_1 (let [] (JR/anon java.awt.event.WindowAdapter this {
-            :jm_windowClosing_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_closeDialog_1 @l_evt)))} [])))
+        (JR/invoke this :jm_addWindowListener_1 (let [ jthis (JR/anon java.awt.event.WindowAdapter this {
+            :jm_windowClosing_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_closeDialog_1 l_evt)))} [])] jthis))
         (JR/invoke this :jm_pack_0)))
 
     
 (defn jm_closeDialog_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke this :jm_setVisible_1 false)
         (JR/invoke this :jm_dispose_0)))
 (JR/signature 'NewWorkAreaJDialog :jm_closeDialog_1 "Ljava/awt/event/WindowEvent;" 'jm_closeDialog_1)
 
     
 (defn jm_main_1 [p_args]
-  (let [this nil l_args (volatile! p_args) l_e (volatile! nil)]
+  (let [this nil l_args p_args l_e (volatile! nil)]
         (try (do
             (JR/invoke (NewWorkAreaJDialog/jnew_4 (MyFrame/jnew_0) true (JR/jvm-new java.awt.Dimension 100 100) "testing") :jm_show_0))
             (catch :default jt (let [je (JR/caught jt)] (cond

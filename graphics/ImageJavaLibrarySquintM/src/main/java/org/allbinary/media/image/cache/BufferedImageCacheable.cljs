@@ -33,10 +33,10 @@
 
     
 (defn jinit_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
     nil (jinitfields this)
-        (JR/fset this :key @l_key)
-        (JR/invoke this :jm_setBufferedImage_1 (JR/jvm-new java.awt.image.BufferedImage (JR/invoke @l_key :jm_getWidth_0) (JR/invoke @l_key :jm_getHeight_0) (JR/invoke @l_key :jm_getType_0))))
+        (JR/fset this :key l_key)
+        (BufferedImageCacheable/jm_setBufferedImage_1 this (JR/jvm-new java.awt.image.BufferedImage (JR/invoke l_key :jm_getWidth_0) (JR/invoke l_key :jm_getHeight_0) (JR/invoke l_key :jm_getType_0))))
   this)
 
 (defn jnew_1 [p_key ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setBufferedImage_1 [this p_bufferedImage]
-  (let [ l_bufferedImage (volatile! p_bufferedImage)]
-        (JR/fset this :bufferedImage @l_bufferedImage)))
+  (let [ l_bufferedImage p_bufferedImage]
+        (JR/fset this :bufferedImage l_bufferedImage)))
 (JR/signature 'BufferedImageCacheable :jm_setBufferedImage_1 "Ljava/awt/image/BufferedImage;" 'jm_setBufferedImage_1)
 
     

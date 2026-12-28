@@ -33,9 +33,9 @@
 
     
 (defn jinit_1 [this p_maxLevel]
-  (let [ l_maxLevel (volatile! p_maxLevel)]
+  (let [ l_maxLevel p_maxLevel]
     nil (jinitfields this)
-        (JR/fset this :maxLevel @l_maxLevel))
+        (JR/fset this :maxLevel l_maxLevel))
   this)
 
 (defn jnew_1 [p_maxLevel ]

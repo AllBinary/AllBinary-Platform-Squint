@@ -45,12 +45,12 @@
 
     
 (defn jinit_1 [this p_capturedImageActionScriptOutputInterface]
-  (let [ l_capturedImageActionScriptOutputInterface (volatile! p_capturedImageActionScriptOutputInterface)]
+  (let [ l_capturedImageActionScriptOutputInterface p_capturedImageActionScriptOutputInterface]
     (JR/jsuper-init this 'javax.swing.JPanel []) (jinitfields this)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
-        (JR/invoke this :jm_initComponents_0)
-        (JR/fset this :capturedImageActionScriptOutputInterface @l_capturedImageActionScriptOutputInterface)
-        (JR/invoke this :jm_set_0))
+        (ImageActionScriptOutputJPanel/jm_initComponents_0 this)
+        (JR/fset this :capturedImageActionScriptOutputInterface l_capturedImageActionScriptOutputInterface)
+        (ImageActionScriptOutputJPanel/jm_set_0 this))
   this)
 
 (defn jnew_1 [p_capturedImageActionScriptOutputInterface ]
@@ -59,7 +59,7 @@
     
 (defn jm_set_0 [this]
   (let [ l_imageTypes (volatile! nil) l_vector (volatile! nil) l_selectedArray (volatile! nil) l_size (volatile! nil) l_imageType (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke this :jm_setImageTypeJlistModel_0)
+        (ImageActionScriptOutputJPanel/jm_setImageTypeJlistModel_0 this)
         (vreset! l_imageTypes (JR/invoke (JR/fget this :capturedImageActionScriptOutputInterface) :jm_getImageTypes_0))
         (vreset! l_vector (JR/invoke @l_imageTypes :jm_getVector_0))
         (vreset! l_selectedArray (JR/anew "INT" 1 (JR/invoke @l_vector :jm_size_0)))
@@ -114,8 +114,8 @@
 
     
 (defn jm_setCapturedImageActionJDialog_1 [this p_capturedImageActionJDialog]
-  (let [ l_capturedImageActionJDialog (volatile! p_capturedImageActionJDialog)]
-        (JR/fset this :capturedImageActionJDialog @l_capturedImageActionJDialog)))
+  (let [ l_capturedImageActionJDialog p_capturedImageActionJDialog]
+        (JR/fset this :capturedImageActionJDialog l_capturedImageActionJDialog)))
 (JR/signature 'ImageActionScriptOutputJPanel :jm_setCapturedImageActionJDialog_1 "Ljavax/swing/JDialog;" 'jm_setCapturedImageActionJDialog_1)
 
     
@@ -133,23 +133,23 @@
         (JR/invoke (JR/fget this :capturedImageActionJDialog) :jm_setMinimumSize_1 (JR/jvm-new java.awt.Dimension 250 250))
         (JR/invoke (JR/fget this :titleJLabel) :jm_setText_1 "Image Output Options")
         (JR/invoke (JR/fget this :okJButton) :jm_setText_1 "OK")
-        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_okJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :okJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_okJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :saveJCheckBox) :jm_setText_1 "Save To File")
         (JR/invoke (JR/fget this :saveJCheckBox) :jm_setBorder_1 (javax.swing.BorderFactory/createEmptyBorder 0 0 0 0))
         (JR/invoke (JR/fget this :saveJCheckBox) :jm_setMargin_1 (JR/jvm-new java.awt.Insets 0 0 0 0))
         (JR/invoke (JR/fget this :displayJCheckBox) :jm_setText_1 "Display")
         (JR/invoke (JR/fget this :displayJCheckBox) :jm_setBorder_1 (javax.swing.BorderFactory/createEmptyBorder 0 0 0 0))
         (JR/invoke (JR/fget this :displayJCheckBox) :jm_setMargin_1 (JR/jvm-new java.awt.Insets 0 0 0 0))
-        (JR/invoke (JR/fget this :displayJCheckBox) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_displayJCheckBoxActionPerformed_1 @l_evt)))} [])))
-        (JR/invoke (JR/fget this :itemTypesJList) :jm_setModel_1 (let [ l_strings (volatile! (JR/afrom "String" 1 ["Item 1" "Item 2" "Item 3" "Item 4" "Item 5"]))] (JR/anon javax.swing.AbstractListModel this {
+        (JR/invoke (JR/fget this :displayJCheckBox) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_displayJCheckBoxActionPerformed_1 l_evt)))} [])] jthis))
+        (JR/invoke (JR/fget this :itemTypesJList) :jm_setModel_1 (let [ l_strings (volatile! nil) jthis (JR/anon javax.swing.AbstractListModel this {
             :jm_getSize_0 (fn [jthis] (let []
                 (JR/alen @l_strings)))
-            :jm_getElementAt_1 (fn [jthis p_i] (let [ l_i (volatile! p_i)]
-                (JR/aget* @l_strings @l_i)))} [])))
+            :jm_getElementAt_1 (fn [jthis p_i] (let [ l_i p_i]
+                (JR/aget* @l_strings l_i)))} [])] (vreset! l_strings (JR/afrom "String" 1 ["Item 1" "Item 2" "Item 3" "Item 4" "Item 5"])) jthis))
         (JR/invoke (JR/fget this :jScrollPane1) :jm_setViewportView_1 (JR/fget this :itemTypesJList))
         (vreset! l_capturedImageActionJDialogLayout (JR/jvm-new javax.swing.GroupLayout (JR/invoke (JR/fget this :capturedImageActionJDialog) :jm_getContentPane_0)))
         (JR/invoke (JR/invoke (JR/fget this :capturedImageActionJDialog) :jm_getContentPane_0) :jm_setLayout_1 @l_capturedImageActionJDialogLayout)
@@ -157,9 +157,9 @@
         (JR/invoke @l_capturedImageActionJDialogLayout :jm_setVerticalGroup_1 (JR/invoke (JR/invoke @l_capturedImageActionJDialogLayout :jm_createParallelGroup_1 javax.swing.GroupLayout$Alignment/LEADING) :jm_addGroup_1 (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_capturedImageActionJDialogLayout :jm_createSequentialGroup_0) :jm_addComponent_1 (JR/fget this :titleJLabel)) :jm_addGap_3 5 5 5) :jm_addComponent_4 (JR/fget this :jScrollPane1) javax.swing.GroupLayout/DEFAULT_SIZE 105 java.lang.Short/MAX_VALUE) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addComponent_1 (JR/fget this :saveJCheckBox)) :jm_addPreferredGap_1 javax.swing.LayoutStyle$ComponentPlacement/RELATED) :jm_addComponent_1 (JR/fget this :displayJCheckBox)) :jm_addGap_3 9 9 9) :jm_addComponent_1 (JR/fget this :okJButton)) :jm_addContainerGap_0)))
         (JR/invoke this :jm_setMinimumSize_1 (JR/jvm-new java.awt.Dimension 100 0))
         (JR/invoke (JR/fget this :capturedImageActionJButton) :jm_setText_1 "Edit")
-        (JR/invoke (JR/fget this :capturedImageActionJButton) :jm_addActionListener_1 (let [] (JR/anon java.awt.event.ActionListener this {
-            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt (volatile! p_evt)]
-                (JR/invoke jthis :jm_capturedImageActionJButtonActionPerformed_1 @l_evt)))} [])))
+        (JR/invoke (JR/fget this :capturedImageActionJButton) :jm_addActionListener_1 (let [ jthis (JR/anon java.awt.event.ActionListener this {
+            :jm_actionPerformed_1 (fn [jthis p_evt] (let [ l_evt p_evt]
+                (JR/invoke jthis :jm_capturedImageActionJButtonActionPerformed_1 l_evt)))} [])] jthis))
         (JR/invoke (JR/fget this :jLabel1) :jm_setText_1 "Capture Image:")
         (vreset! l_layout (JR/jvm-new javax.swing.GroupLayout this))
         (JR/invoke this :jm_setLayout_1 @l_layout)
@@ -168,20 +168,20 @@
 
     
 (defn jm_displayJCheckBoxActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         nil))
 (JR/signature 'ImageActionScriptOutputJPanel :jm_displayJCheckBoxActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_displayJCheckBoxActionPerformed_1)
 
     
 (defn jm_okJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
-        (JR/invoke this :jm_update_0)
+  (let [ l_evt p_evt]
+        (ImageActionScriptOutputJPanel/jm_update_0 this)
         (JR/invoke (JR/invoke this :jm_getCapturedImageActionJDialog_0) :jm_setVisible_1 false)))
 (JR/signature 'ImageActionScriptOutputJPanel :jm_okJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_okJButtonActionPerformed_1)
 
     
 (defn jm_capturedImageActionJButtonActionPerformed_1 [this p_evt]
-  (let [ l_evt (volatile! p_evt)]
+  (let [ l_evt p_evt]
         (JR/invoke (JR/invoke this :jm_getCapturedImageActionJDialog_0) :jm_setVisible_1 true)))
 (JR/signature 'ImageActionScriptOutputJPanel :jm_capturedImageActionJButtonActionPerformed_1 "Ljava/awt/event/ActionEvent;" 'jm_capturedImageActionJButtonActionPerformed_1)
 

@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_scrollCurrentSelectionForm]
-  (let [ l_scrollCurrentSelectionForm (volatile! p_scrollCurrentSelectionForm)]
+  (let [ l_scrollCurrentSelectionForm p_scrollCurrentSelectionForm]
     (ItemIndexDx/jinit_0 this) (jinitfields this)
-        (JR/fset this :scrollCurrentSelectionForm @l_scrollCurrentSelectionForm))
+        (JR/fset this :scrollCurrentSelectionForm l_scrollCurrentSelectionForm))
   this)
 
 (defn jnew_1 [p_scrollCurrentSelectionForm ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_getDx_4 [this p_index p_item p_dx p_dy]
-  (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (JR/invoke (JR/fget this :scrollCurrentSelectionForm) :jm_getXHorizontalForm_4 @l_index @l_item @l_dx @l_dy)))
+  (let [ l_index p_index l_item p_item l_dx p_dx l_dy p_dy]
+        (JR/invoke (JR/fget this :scrollCurrentSelectionForm) :jm_getXHorizontalForm_4 l_index l_item l_dx l_dy)))
 (JR/signature 'HorizontalItemIndexDx :jm_getDx_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getDx_4)
 
 

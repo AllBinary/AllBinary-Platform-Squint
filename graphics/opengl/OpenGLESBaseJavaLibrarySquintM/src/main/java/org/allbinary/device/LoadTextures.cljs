@@ -38,7 +38,7 @@
 
     
 (defn jm_load_1 [this p_gl]
-  (let [ l_gl (volatile! p_gl)]
+  (let [ l_gl p_gl]
         nil))
 (JR/signature 'LoadTextures :jm_load_1 "Ljavax/microedition/khronos/opengles/GL10;" 'jm_load_1)
 

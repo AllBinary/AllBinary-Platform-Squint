@@ -42,8 +42,8 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node)]
-        (FontFamilyView/jinit_1 this @l_node) (jinitfields this))
+  (let [ l_node p_node]
+        (FontFamilyView/jinit_1 this l_node) (jinitfields this))
   this)
 
 (defn jnew_1 [p_node ]
@@ -89,7 +89,7 @@
 
     
 (defn jm_toValidationInfoNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
+  (let [ l_document p_document]
         nil))
 (JR/signature 'FontFamilyValidation :jm_toValidationInfoNode_1 "Lorg/w3c/dom/Document;" 'jm_toValidationInfoNode_1)
 

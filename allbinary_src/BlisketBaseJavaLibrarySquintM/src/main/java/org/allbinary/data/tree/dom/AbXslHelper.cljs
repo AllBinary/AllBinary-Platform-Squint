@@ -47,8 +47,8 @@
 
     
 (defn jm_translate_2_oLorg_allbinary_logic_io_file_AbFile_Lorg_allbinary_logic_io_file_AbFile_ [this p_xslFile p_xmlFile]
-  (let [ l_xslFile (volatile! p_xslFile) l_xmlFile (volatile! p_xmlFile)]
-        (JR/invoke this :jm_translate_2 (JR/invoke @l_xslFile :jm_getAbsolutePath_0) (JR/invoke @l_xmlFile :jm_getAbsolutePath_0))))
+  (let [ l_xslFile p_xslFile l_xmlFile p_xmlFile]
+        (JR/invoke this :jm_translate_2 (JR/invoke l_xslFile :jm_getAbsolutePath_0) (JR/invoke l_xmlFile :jm_getAbsolutePath_0))))
 (JR/signature 'AbXslHelper :jm_translate_2 "Lorg/allbinary/logic/io/file/AbFile;Lorg/allbinary/logic/io/file/AbFile;" 'jm_translate_2_oLorg_allbinary_logic_io_file_AbFile_Lorg_allbinary_logic_io_file_AbFile_)
 
 (declare jm_translate_2_oLorg_allbinary_logic_io_file_AbFile_Lorg_allbinary_logic_io_file_AbFile_ jm_translate_2_oLorg_allbinary_logic_io_path_AbPath_Lorg_allbinary_logic_io_path_AbPath_ jm_translate_2_oLjava_lang_String_Ljava_lang_String_)
@@ -57,16 +57,16 @@
 
     
 (defn jm_translate_2_oLorg_allbinary_logic_io_path_AbPath_Lorg_allbinary_logic_io_path_AbPath_ [this p_xslPath p_xmlPath]
-  (let [ l_xslPath (volatile! p_xslPath) l_xmlPath (volatile! p_xmlPath)]
-        (JR/invoke this :jm_translate_2 (JR/invoke @l_xslPath :jm_getPath_0) (JR/invoke @l_xmlPath :jm_getPath_0))))
+  (let [ l_xslPath p_xslPath l_xmlPath p_xmlPath]
+        (JR/invoke this :jm_translate_2 (JR/invoke l_xslPath :jm_getPath_0) (JR/invoke l_xmlPath :jm_getPath_0))))
 (JR/signature 'AbXslHelper :jm_translate_2 "Lorg/allbinary/logic/io/path/AbPath;Lorg/allbinary/logic/io/path/AbPath;" 'jm_translate_2_oLorg_allbinary_logic_io_path_AbPath_Lorg_allbinary_logic_io_path_AbPath_)
 
     
 (defn jm_translate_2_oLjava_lang_String_Ljava_lang_String_ [this p_xsltFilePath p_xmlFilePath]
-  (let [ l_xsltFilePath (volatile! p_xsltFilePath) l_xmlFilePath (volatile! p_xmlFilePath) l_outputStream (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_xsltFilePath p_xsltFilePath l_xmlFilePath p_xmlFilePath l_outputStream (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_outputStream (JR/jvm-new java.io.ByteArrayOutputStream))
-            (JR/jreturn (JR/to-string-of (JR/invoke (JR/scall 'XslHelper :jm_getInstance_0) :jm_translate_3 (JR/jvm-new javax.xml.transform.stream.StreamSource @l_xsltFilePath) (JR/jvm-new javax.xml.transform.stream.StreamSource @l_xmlFilePath) (JR/jvm-new javax.xml.transform.stream.StreamResult @l_outputStream)))))
+            (JR/jreturn (JR/to-string-of (JR/invoke (JR/scall 'XslHelper :jm_getInstance_0) :jm_translate_3 (JR/jvm-new javax.xml.transform.stream.StreamSource l_xsltFilePath) (JR/jvm-new javax.xml.transform.stream.StreamSource l_xmlFilePath) (JR/jvm-new javax.xml.transform.stream.StreamResult @l_outputStream)))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/jthrow @l_e)) :else (throw jt))))))))

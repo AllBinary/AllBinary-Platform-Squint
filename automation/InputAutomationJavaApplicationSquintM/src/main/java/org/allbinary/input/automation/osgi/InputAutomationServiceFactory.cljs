@@ -54,14 +54,14 @@
 
     
 (defn jm_getService_2 [this p_bundle p_registration]
-  (let [ l_bundle (volatile! p_bundle) l_registration (volatile! p_registration)]
+  (let [ l_bundle p_bundle l_registration p_registration]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "getService")
         (JR/scall 'InputAutomationJFrame :jm_getInstance_0)))
 (JR/signature 'InputAutomationServiceFactory :jm_getService_2 "Lorg/osgi/framework/Bundle;Lorg/osgi/framework/ServiceRegistration;" 'jm_getService_2)
 
     
 (defn jm_ungetService_3 [this p_bundle p_registration p_service]
-  (let [ l_bundle (volatile! p_bundle) l_registration (volatile! p_registration) l_service (volatile! p_service)]
+  (let [ l_bundle p_bundle l_registration p_registration l_service p_service]
         nil))
 (JR/signature 'InputAutomationServiceFactory :jm_ungetService_3 "Lorg/osgi/framework/Bundle;Lorg/osgi/framework/ServiceRegistration;Ljava/lang/Object;" 'jm_ungetService_3)
 

@@ -54,9 +54,9 @@
 
     
 (defn jm_init_2 [this p_lower p_higher]
-  (let [ l_lower (volatile! p_lower) l_higher (volatile! p_higher)]
-        (JR/fset this :lower @l_lower)
-        (JR/fset this :higher @l_higher)))
+  (let [ l_lower p_lower l_higher p_higher]
+        (JR/fset this :lower l_lower)
+        (JR/fset this :higher l_higher)))
 (JR/signature 'BottomLimiter :jm_init_2 "II" 'jm_init_2)
 
     

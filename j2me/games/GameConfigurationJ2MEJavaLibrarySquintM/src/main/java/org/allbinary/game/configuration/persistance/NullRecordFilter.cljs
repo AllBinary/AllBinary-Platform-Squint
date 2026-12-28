@@ -42,7 +42,7 @@
 
     
 (defn jm_matches_1 [this p_candidate]
-  (let [ l_candidate (volatile! p_candidate)]
+  (let [ l_candidate p_candidate]
         true))
 (JR/signature 'NullRecordFilter :jm_matches_1 "[B" 'jm_matches_1)
 

@@ -44,11 +44,11 @@
 
     
 (defn jinit_1_oLjava_lang_String_ [this p_id]
-  (let [ l_id (volatile! p_id) l_EMPTY_STRING (volatile! nil)]
+  (let [ l_id p_id l_EMPTY_STRING (volatile! nil)]
     nil (jinitfields this)
         (vreset! l_EMPTY_STRING (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
         (JR/fset this :id (JR/invoke (ProductIdGenerator/jnew_0) :jm_getNext_0))
-        (JR/fset this :basicItemId @l_id)
+        (JR/fset this :basicItemId l_id)
         (JR/fset this :enabled (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :YES))
         (JR/fset this :system "Java")
         (JR/fset this :platform "Android")
@@ -71,38 +71,38 @@
 
     
 (defn jinit_1_oLjava_util_HashMap_ [this p_hashMap]
-  (let [ l_hashMap (volatile! p_hashMap) l_value (volatile! nil) l_validTime (volatile! nil) l_totalYears (volatile! nil) l_totalMonths (volatile! nil) l_totalDays (volatile! nil) l_totalHours (volatile! nil) l_totalMinutes (volatile! nil) l_totalSeconds (volatile! nil) l_totalTime (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_value (volatile! nil) l_validTime (volatile! nil) l_totalYears (volatile! nil) l_totalMonths (volatile! nil) l_totalDays (volatile! nil) l_totalHours (volatile! nil) l_totalMinutes (volatile! nil) l_totalSeconds (volatile! nil) l_totalTime (volatile! nil)]
     nil (jinitfields this)
-        (JR/fset this :id (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "ID")))
-        (JR/fset this :basicItemId (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'BasicItemData :jm_getInstance_0) :ID)))
-        (JR/fset this :enabled (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ENABLE)))
-        (JR/fset this :system (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "SYSTEM")))
-        (JR/fset this :platform (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "PLATFORM")))
-        (JR/fset this :specialName (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "SPECIAL_NAME")))
-        (JR/fset this :version (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VERSION")))
-        (JR/fset this :changes (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "CHANGES")))
-        (JR/fset this :licenseFile (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "LICENSE_FILE")))
-        (JR/fset this :file (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "FILE")))
-        (vreset! l_value (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "SIZE")))
+        (JR/fset this :id (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "ID")))
+        (JR/fset this :basicItemId (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'BasicItemData :jm_getInstance_0) :ID)))
+        (JR/fset this :enabled (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :ENABLE)))
+        (JR/fset this :system (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "SYSTEM")))
+        (JR/fset this :platform (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "PLATFORM")))
+        (JR/fset this :specialName (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "SPECIAL_NAME")))
+        (JR/fset this :version (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VERSION")))
+        (JR/fset this :changes (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "CHANGES")))
+        (JR/fset this :licenseFile (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "LICENSE_FILE")))
+        (JR/fset this :file (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "FILE")))
+        (vreset! l_value (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "SIZE")))
         (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_value))
             (do
             (JR/fset this :size (JR/s @l_value)))
             (do
             (JR/fset this :size (long 0))))
-        (vreset! l_validTime (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME")))
+        (vreset! l_validTime (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME")))
         (if (not (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 @l_validTime))
             (do
             (JR/fset this :validTime (JR/s @l_validTime)))
             (do
-            (vreset! l_totalYears (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_YEARS")))
-            (vreset! l_totalMonths (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_MONTHS")))
-            (vreset! l_totalDays (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_DAYS")))
-            (vreset! l_totalHours (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_HOURS")))
-            (vreset! l_totalMinutes (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_MINUTES")))
-            (vreset! l_totalSeconds (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_SECONDS")))
+            (vreset! l_totalYears (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_YEARS")))
+            (vreset! l_totalMonths (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_MONTHS")))
+            (vreset! l_totalDays (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_DAYS")))
+            (vreset! l_totalHours (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_HOURS")))
+            (vreset! l_totalMinutes (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_MINUTES")))
+            (vreset! l_totalSeconds (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "VALID_TIME_SECONDS")))
             (vreset! l_totalTime (JR/invoke (JR/scall 'TimeUtil :jm_getInstance_0) :jm_getTotalTime_6 @l_totalYears @l_totalMonths @l_totalDays @l_totalHours @l_totalMinutes @l_totalSeconds))
             (JR/fset this :validTime (long @l_totalTime))))
-        (JR/fset this :retries (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "RETRIES"))))
+        (JR/fset this :retries (JR/invoke l_hashMap :jm_get_1 (JR/sget 'DownloadItemData "RETRIES"))))
   this)
 
     

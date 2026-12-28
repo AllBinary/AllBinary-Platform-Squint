@@ -42,7 +42,7 @@
 
     
 (defn jinit_1 [this p_context]
-  (let [ l_context (volatile! p_context)]
+  (let [ l_context p_context]
     nil (jinitfields this)
         nil)
   this)

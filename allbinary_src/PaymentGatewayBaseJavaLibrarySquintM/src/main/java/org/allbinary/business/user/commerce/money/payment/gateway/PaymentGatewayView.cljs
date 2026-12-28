@@ -36,9 +36,9 @@
 
     
 (defn jinit_1 [this p_paymentGatewayInterface]
-  (let [ l_paymentGatewayInterface (volatile! p_paymentGatewayInterface)]
+  (let [ l_paymentGatewayInterface p_paymentGatewayInterface]
     nil (jinitfields this)
-        (JR/fset this :paymentGatewayInterface @l_paymentGatewayInterface))
+        (JR/fset this :paymentGatewayInterface l_paymentGatewayInterface))
   this)
 
 (defn jnew_1 [p_paymentGatewayInterface ]
@@ -57,14 +57,14 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil) l_paymentGatewayNode (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_document p_document l_hashMap (volatile! nil) l_paymentGatewayNode (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "toXmlNode")))
             (vreset! l_hashMap (JR/invoke (PaymentGatewayMapping/jnew_1 (JR/fget this :paymentGatewayInterface)) :jm_toHashMap_0))
             (JR/invoke @l_hashMap :jm_putAll_1 (JR/invoke this :jm_toHashMap_0))
-            (vreset! l_paymentGatewayNode (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 @l_document (JR/to-string-of (JR/sget 'PaymentGatewayData "NAME")) @l_hashMap))
+            (vreset! l_paymentGatewayNode (JR/scall 'ModDomHelper :jm_createNodeWithValueNodes_3 l_document (JR/to-string-of (JR/sget 'PaymentGatewayData "NAME")) @l_hashMap))
             (JR/jreturn @l_paymentGatewayNode))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

@@ -31,9 +31,9 @@
 
     
 (defn jinit_1 [this p_node]
-  (let [ l_node (volatile! p_node) l_actionNode (volatile! nil)]
+  (let [ l_node p_node l_actionNode (volatile! nil)]
     nil (jinitfields this)
-        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'GenericProfileActionScriptProcessorData "NAME") (JR/invoke @l_node :jm_getChildNodes_0))))
+        (vreset! l_actionNode (JR/scall 'DomSearchHelper :jm_getNode_2 (JR/sget 'GenericProfileActionScriptProcessorData "NAME") (JR/invoke l_node :jm_getChildNodes_0))))
   this)
 
 (defn jnew_1 [p_node ]
@@ -51,8 +51,8 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/invoke @l_document :jm_createElement_1 (JR/sget 'GenericProfileActionScriptProcessorData "NAME")))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/invoke l_document :jm_createElement_1 (JR/sget 'GenericProfileActionScriptProcessorData "NAME")))
         @l_node))
 (JR/signature 'BasicProfileActionScriptProcessorNode :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

@@ -55,9 +55,9 @@
 
     
 (defn jm_fireWithColor_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
+  (let [ l_basicColor p_basicColor]
         (JR/invoke (JR/scall 'PrimaryPlayerQueueFactory :jm_getInstance_0) :jm_add_1 (JR/scall 'ErrorSound :jm_getInstance_0))
-        (JR/invoke (JR/fget this :gameNotificationEvent) :jm_setBasicColorP_1 @l_basicColor)
+        (JR/invoke (JR/fget this :gameNotificationEvent) :jm_setBasicColorP_1 l_basicColor)
         (JR/invoke (JR/scall 'GameNotificationEventHandler :jm_getInstance_0) :jm_fireEvent_1 (JR/fget this :gameNotificationEvent))))
 (JR/signature 'LockedFeatureNotificationUtil :jm_fireWithColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_fireWithColor_1)
 

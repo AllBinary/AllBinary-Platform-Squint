@@ -1142,36 +1142,36 @@
 
     
 (defn jm_sin_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/aget* (JR/fget this :noDecimalSin) @l_angle)))
+  (let [ l_angle p_angle]
+        (JR/aget* (JR/fget this :noDecimalSin) l_angle)))
 (JR/signature 'NoDecimalTrigTable :jm_sin_1 "I" 'jm_sin_1)
 
     
 (defn jm_cos_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/aget* (JR/fget this :noDecimalCos) @l_angle)))
+  (let [ l_angle p_angle]
+        (JR/aget* (JR/fget this :noDecimalCos) l_angle)))
 (JR/signature 'NoDecimalTrigTable :jm_cos_1 "I" 'jm_cos_1)
 
     
 (defn jm_tan_1 [this p_angle]
-  (let [ l_angle (volatile! p_angle)]
-        (JR/aget* (JR/fget this :noDecimalTan) @l_angle)))
+  (let [ l_angle p_angle]
+        (JR/aget* (JR/fget this :noDecimalTan) l_angle)))
 (JR/signature 'NoDecimalTrigTable :jm_tan_1 "I" 'jm_tan_1)
 
     
 (defn jm_antiTan_2 [this p_dx p_dy]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_MAX_VALUE (volatile! nil) l_MIN_VALUE (volatile! nil) l_ratio (volatile! nil) l_dxl (volatile! nil) l_index (volatile! nil) l_stringBuffer (volatile! nil)](JR/method
+  (let [ l_dx p_dx l_dy p_dy l_MAX_VALUE (volatile! nil) l_MIN_VALUE (volatile! nil) l_ratio (volatile! nil) l_dxl (volatile! nil) l_index (volatile! nil) l_stringBuffer (volatile! nil)](JR/method
         (vreset! l_MAX_VALUE java.lang.Integer/MAX_VALUE)
         (vreset! l_MIN_VALUE java.lang.Integer/MIN_VALUE)
         (vreset! l_ratio (JR/unchecked-subtract @l_MAX_VALUE 1))
-        (if (not (== @l_dy 0))
+        (if (not (== l_dy 0))
             (do
-            (vreset! l_dxl @l_dx)
-            (vreset! l_ratio (JR/ldiv (JR/unchecked-multiply (JR/fget this :SCALE) @l_dxl) @l_dy))
-            (if (and (<= @l_dx 0) (< @l_dy 0))
+            (vreset! l_dxl l_dx)
+            (vreset! l_ratio (JR/ldiv (JR/unchecked-multiply (JR/fget this :SCALE) @l_dxl) l_dy))
+            (if (and (<= l_dx 0) (< l_dy 0))
                 (do
                 (vreset! l_ratio (JR/invoke (JR/fget this :mathUtil) :jm_abslong_1 @l_ratio))))))
-        (if (and (>= @l_dx 0) (< @l_dy 0))
+        (if (and (>= l_dx 0) (< l_dy 0))
             (do
             (do (vreset! l_index 180)
                 (JR/jfor false false (> @l_index 90) (do (JR/vinc l_index -1 :int false))
@@ -1183,14 +1183,14 @@
                         (if (and (== (JR/aget* (JR/fget this :noDecimalTan) (int (JR/unchecked-subtract @l_index 1))) @l_MAX_VALUE) (> @l_ratio @l_MIN_VALUE))
                         (do
                         (JR/jreturn (JR/i16 @l_index))))))))))
-            (if (and (< @l_dx 0) (<= @l_dy 0))
+            (if (and (< l_dx 0) (<= l_dy 0))
             (do
             (do (vreset! l_index 270)
                 (JR/jfor false false (> @l_index 180) (do (JR/vinc l_index -1 :int false))
                 (if (and (< @l_ratio (JR/aget* (JR/fget this :noDecimalTan) @l_index)) (>= @l_ratio (JR/aget* (JR/fget this :noDecimalTan) (int (JR/unchecked-subtract @l_index 1)))))
                     (do
                     (JR/jreturn (JR/i16 @l_index)))))))
-            (if (and (< @l_dx 0) (> @l_dy 0))
+            (if (and (< l_dx 0) (> l_dy 0))
             (do
             (do (vreset! l_index (int (JR/unchecked-subtract (JR/alen (JR/fget this :noDecimalTan)) 1)))
                 (JR/jfor false false (> @l_index 270) (do (JR/vinc l_index -1 :int false))
@@ -1202,7 +1202,7 @@
                         (if (and (== (JR/aget* (JR/fget this :noDecimalTan) (int (JR/unchecked-subtract @l_index 1))) @l_MAX_VALUE) (>= @l_ratio @l_MIN_VALUE))
                         (do
                         (JR/jreturn (JR/i16 @l_index))))))))))
-            (if (and (>= @l_dx 0) (>= @l_dy 0))
+            (if (and (>= l_dx 0) (>= l_dy 0))
             (do
             (do (vreset! l_index 90)
                 (JR/jfor false false (> @l_index 0) (do (JR/vinc l_index -1 :int false))
@@ -1214,33 +1214,33 @@
         (JR/invoke @l_stringBuffer :jm_appendlong_1 @l_ratio)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'PositionStrings :jm_getInstance_0) :DX_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 @l_dx)
+        (JR/invoke @l_stringBuffer :jm_appendint_1 l_dx)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'PositionStrings :jm_getInstance_0) :DX_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 @l_dy)
+        (JR/invoke @l_stringBuffer :jm_appendint_1 l_dy)
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of @l_stringBuffer))))))
 (JR/signature 'NoDecimalTrigTable :jm_antiTan_2 "II" 'jm_antiTan_2)
 
     
 (defn jm_antiTanDebug_4 [this p_screenX p_screenY p_targetX p_targetY]
-  (let [ l_screenX (volatile! p_screenX) l_screenY (volatile! p_screenY) l_targetX (volatile! p_targetX) l_targetY (volatile! p_targetY) l_METHOD_NAME (volatile! nil) l_TARGET_ANGLE (volatile! nil) l_stringMaker (volatile! nil) l_targetX2 (volatile! nil) l_targetY2 (volatile! nil) l_screenX2 (volatile! nil) l_screenY2 (volatile! nil) l_dx (volatile! nil) l_dy (volatile! nil) l_angleOfTarget (volatile! nil) l_angleFactory (volatile! nil) l_angle (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
+  (let [ l_screenX p_screenX l_screenY p_screenY l_targetX p_targetX l_targetY p_targetY l_METHOD_NAME (volatile! nil) l_TARGET_ANGLE (volatile! nil) l_stringMaker (volatile! nil) l_targetX2 (volatile! nil) l_targetY2 (volatile! nil) l_screenX2 (volatile! nil) l_screenY2 (volatile! nil) l_dx (volatile! nil) l_dy (volatile! nil) l_angleOfTarget (volatile! nil) l_angleFactory (volatile! nil) l_angle (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
         (vreset! l_METHOD_NAME "antiTanDebug")
         (vreset! l_TARGET_ANGLE " Targeting angle: ")
         (vreset! l_stringMaker (StringMaker/jnew_0))
-        (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 "screenX: ") :jm_appendint_1 @l_screenX) :jm_append_1 " screenY: ") :jm_appendint_1 @l_screenY) :jm_append_1 " targetX: ") :jm_appendint_1 @l_targetX) :jm_append_1 " targetY: ") :jm_appendint_1 @l_targetY)) this @l_METHOD_NAME)
-        (vreset! l_targetX2 (int (JR/unchecked-negate (JR/c2i @l_targetX))))
-        (vreset! l_targetY2 (int (JR/unchecked-negate (JR/c2i @l_targetY))))
-        (vreset! l_screenX2 (int (JR/unchecked-negate (JR/c2i @l_screenX))))
-        (vreset! l_screenY2 (int (JR/unchecked-negate (JR/c2i @l_screenY))))
+        (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 "screenX: ") :jm_appendint_1 l_screenX) :jm_append_1 " screenY: ") :jm_appendint_1 l_screenY) :jm_append_1 " targetX: ") :jm_appendint_1 l_targetX) :jm_append_1 " targetY: ") :jm_appendint_1 l_targetY)) this @l_METHOD_NAME)
+        (vreset! l_targetX2 (int (JR/unchecked-negate (JR/c2i l_targetX))))
+        (vreset! l_targetY2 (int (JR/unchecked-negate (JR/c2i l_targetY))))
+        (vreset! l_screenX2 (int (JR/unchecked-negate (JR/c2i l_screenX))))
+        (vreset! l_screenY2 (int (JR/unchecked-negate (JR/c2i l_screenY))))
         (vreset! l_dx (JR/anew "INT" 1 4))
-        (JR/aset* @l_dx 0 (int (JR/unchecked-subtract @l_screenX @l_targetX)))
-        (JR/aset* @l_dx 1 (int (JR/unchecked-subtract @l_screenX @l_targetX2)))
-        (JR/aset* @l_dx 2 (int (JR/unchecked-subtract @l_screenX2 @l_targetX)))
+        (JR/aset* @l_dx 0 (int (JR/unchecked-subtract l_screenX l_targetX)))
+        (JR/aset* @l_dx 1 (int (JR/unchecked-subtract l_screenX @l_targetX2)))
+        (JR/aset* @l_dx 2 (int (JR/unchecked-subtract @l_screenX2 l_targetX)))
         (JR/aset* @l_dx 3 (int (JR/unchecked-subtract @l_screenX2 @l_targetX2)))
         (vreset! l_dy (JR/anew "INT" 1 4))
-        (JR/aset* @l_dy 0 (int (JR/unchecked-subtract @l_screenY @l_targetY)))
-        (JR/aset* @l_dy 1 (int (JR/unchecked-subtract @l_screenY @l_targetY2)))
-        (JR/aset* @l_dy 2 (int (JR/unchecked-subtract @l_screenY2 @l_targetY)))
+        (JR/aset* @l_dy 0 (int (JR/unchecked-subtract l_screenY l_targetY)))
+        (JR/aset* @l_dy 1 (int (JR/unchecked-subtract l_screenY @l_targetY2)))
+        (JR/aset* @l_dy 2 (int (JR/unchecked-subtract @l_screenY2 l_targetY)))
         (JR/aset* @l_dy 3 (int (JR/unchecked-subtract @l_screenY2 @l_targetY2)))
         (vreset! l_angleOfTarget 0)
         (vreset! l_angleFactory (JR/scall 'AngleFactory :jm_getInstance_0))

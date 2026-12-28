@@ -41,7 +41,7 @@
 
     
 (defn jm_compareTo_1 [this p_componentInterface]
-  (let [ l_componentInterface (volatile! p_componentInterface)]
+  (let [ l_componentInterface p_componentInterface]
         true))
 (JR/signature 'MachineAccessControlAddress :jm_compareTo_1 "Lorg/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface;" 'jm_compareTo_1)
 

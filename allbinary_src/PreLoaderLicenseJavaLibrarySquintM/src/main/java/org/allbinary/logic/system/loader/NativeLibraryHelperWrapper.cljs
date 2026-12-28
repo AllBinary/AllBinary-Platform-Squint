@@ -34,9 +34,9 @@
 
     
 (defn jinit_1 [this p_libraryName]
-  (let [ l_libraryName (volatile! p_libraryName)]
+  (let [ l_libraryName p_libraryName]
     nil (jinitfields this)
-        (JR/invoke this :jm_setLibraryName_1 @l_libraryName))
+        (JR/invoke this :jm_setLibraryName_1 l_libraryName))
   this)
 
 (defn jnew_1 [p_libraryName ]
@@ -77,8 +77,8 @@
 
     
 (defn jm_setLibraryName_1 [this p_libraryName]
-  (let [ l_libraryName (volatile! p_libraryName)]
-        (JR/fset this :libraryName @l_libraryName)))
+  (let [ l_libraryName p_libraryName]
+        (JR/fset this :libraryName l_libraryName)))
 (JR/signature 'NativeLibraryHelperWrapper :jm_setLibraryName_1 "Ljava/lang/String;" 'jm_setLibraryName_1)
 
 

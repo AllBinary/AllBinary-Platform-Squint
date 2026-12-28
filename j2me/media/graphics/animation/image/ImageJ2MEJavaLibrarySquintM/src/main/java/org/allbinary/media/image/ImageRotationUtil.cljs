@@ -52,8 +52,8 @@
 
     
 (defn jm_createRotatedImage_2 [this p_originalImage p_rotationInDegrees]
-  (let [ l_originalImage (volatile! p_originalImage) l_rotationInDegrees (volatile! p_rotationInDegrees)]
-        @l_originalImage))
+  (let [ l_originalImage p_originalImage l_rotationInDegrees p_rotationInDegrees]
+        l_originalImage))
 (JR/signature 'ImageRotationUtil :jm_createRotatedImage_2 "Ljavax/microedition/lcdui/Image;I" 'jm_createRotatedImage_2)
 
 

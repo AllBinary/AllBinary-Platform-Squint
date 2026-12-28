@@ -31,7 +31,9 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
   this)
 
@@ -52,19 +54,20 @@
 
     
 (defn jm_getKey_2 [this p_abeClientInformation p_keyName]
-  (JR/locking this (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_keyName (volatile! p_keyName) l_e (volatile! nil)](JR/method
-        (try (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Getting Key: ") (JR/s @l_keyName)) this "getKey")
-            (if (or (or (or (== (JR/invoke @l_keyName :jm_compareTo_1 "DirectX 8") 0) (== (JR/invoke @l_keyName :jm_compareTo_1 "DirectX") 0)) (== (JR/invoke @l_keyName :jm_compareTo_1 "Low Level") 0)) (== (JR/invoke @l_keyName :jm_compareTo_1 "System Drivers") 0))
-                (do
-                (JR/jreturn "Temp For Input Library")))
-            (JR/jreturn (JR/invoke (JR/invoke (JR/scall 'AbeLicenseInterfaceFactory :jm_getInstance_0) :jm_getLicenseInstance_1 @l_abeClientInformation) :jm_getKey_1 @l_keyName)))
-            (catch :default jt (let [je (JR/caught jt)] (cond
-                (JR/instance-of je 'LicensingException) (do (vreset! l_e je)
-            (JR/jthrow @l_e))
-                (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Licensing Failure" this "getKey()" @l_e)
-            (JR/jthrow (LicensingException/jnew_1 "Unknown License Failure"))) :else (throw jt)))))))))
+  (let [ l_abeClientInformation p_abeClientInformation l_keyName p_keyName l_e (volatile! nil)](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (try (do
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Getting Key: ") (JR/s l_keyName)) this "getKey")
+                (if (or (or (or (== (JR/invoke l_keyName :jm_compareTo_1 "DirectX 8") 0) (== (JR/invoke l_keyName :jm_compareTo_1 "DirectX") 0)) (== (JR/invoke l_keyName :jm_compareTo_1 "Low Level") 0)) (== (JR/invoke l_keyName :jm_compareTo_1 "System Drivers") 0))
+                    (do
+                    (JR/jreturn "Temp For Input Library")))
+                (JR/jreturn (JR/invoke (JR/invoke (JR/scall 'AbeLicenseInterfaceFactory :jm_getInstance_0) :jm_getLicenseInstance_1 l_abeClientInformation) :jm_getKey_1 l_keyName)))
+                (catch :default jt (let [je (JR/caught jt)] (cond
+                    (JR/instance-of je 'LicensingException) (do (vreset! l_e je)
+                (JR/jthrow @l_e))
+                    (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Licensing Failure" this "getKey()" @l_e)
+                (JR/jthrow (LicensingException/jnew_1 "Unknown License Failure"))) :else (throw jt)))))))))
 (JR/signature 'AbKeys :jm_getKey_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Ljava/lang/String;" 'jm_getKey_2)
 
 

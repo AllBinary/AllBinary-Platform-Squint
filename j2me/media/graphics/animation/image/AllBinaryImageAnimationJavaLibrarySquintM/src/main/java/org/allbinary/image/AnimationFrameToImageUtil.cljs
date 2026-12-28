@@ -47,23 +47,23 @@
 
     
 (defn jm_getInstanceTranslate_3 [this p_width p_height p_animationInterface]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height) l_animationInterface (volatile! p_animationInterface) l_image (volatile! nil) l_graphics (volatile! nil) l_tranlateX (volatile! nil) l_tranlateY (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name (AnimationFrameToImageUtil/jstatic_instance)) (JR/ishr (JR/imul @l_width 3) 1) (JR/ishr (JR/imul @l_height 3) 1)))
+  (let [ l_width p_width l_height p_height l_animationInterface p_animationInterface l_image (volatile! nil) l_graphics (volatile! nil) l_tranlateX (volatile! nil) l_tranlateY (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name (AnimationFrameToImageUtil/jstatic_instance)) (JR/ishr (JR/imul l_width 3) 1) (JR/ishr (JR/imul l_height 3) 1)))
         (vreset! l_graphics (JR/invoke @l_image :jm_getGraphics_0))
-        (vreset! l_tranlateX (JR/ishr @l_width 2))
-        (vreset! l_tranlateY (JR/ishr @l_height 2))
+        (vreset! l_tranlateX (JR/ishr l_width 2))
+        (vreset! l_tranlateY (JR/ishr l_height 2))
         (JR/invoke @l_graphics :jm_translate_2 @l_tranlateX @l_tranlateY)
-        (JR/invoke @l_animationInterface :jm_paintXY_3 @l_graphics 0 0)
+        (JR/invoke l_animationInterface :jm_paintXY_3 @l_graphics 0 0)
         (JR/invoke @l_graphics :jm_translate_2 (int (JR/unchecked-negate (JR/c2i @l_tranlateX))) (int (JR/unchecked-negate (JR/c2i @l_tranlateY))))
         @l_image))
 (JR/signature 'AnimationFrameToImageUtil :jm_getInstanceTranslate_3 "IILorg/allbinary/animation/Animation;" 'jm_getInstanceTranslate_3)
 
     
 (defn jm_getInstanceWH_3 [this p_width p_height p_animationInterface]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height) l_animationInterface (volatile! p_animationInterface) l_image (volatile! nil) l_graphics (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name (AnimationFrameToImageUtil/jstatic_instance)) @l_width @l_height))
+  (let [ l_width p_width l_height p_height l_animationInterface p_animationInterface l_image (volatile! nil) l_graphics (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'GameFeatureImageCacheFactory :jm_getInstance_0) :jm_get_3 (JR/class-name (AnimationFrameToImageUtil/jstatic_instance)) l_width l_height))
         (vreset! l_graphics (JR/invoke @l_image :jm_getGraphics_0))
-        (JR/invoke @l_animationInterface :jm_paintXY_3 @l_graphics 0 0)
+        (JR/invoke l_animationInterface :jm_paintXY_3 @l_graphics 0 0)
         @l_image))
 (JR/signature 'AnimationFrameToImageUtil :jm_getInstanceWH_3 "IILorg/allbinary/animation/Animation;" 'jm_getInstanceWH_3)
 

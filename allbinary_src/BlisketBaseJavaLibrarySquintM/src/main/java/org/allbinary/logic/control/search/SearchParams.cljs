@@ -37,23 +37,23 @@
 
     
 (defn jinit_1 [this p_request]
-  (let [ l_request (volatile! p_request) l_page (volatile! nil) l_index (volatile! nil) l_columnName (volatile! nil) l_columnValue (volatile! nil)]
+  (let [ l_request p_request l_page (volatile! nil) l_index (volatile! nil) l_columnName (volatile! nil) l_columnValue (volatile! nil)]
     nil (jinitfields this)
         (JR/fset this :columnsAndSearchValues (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-        (JR/invoke this :jm_setLength_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'SearchData "LENGTH")))
-        (JR/invoke this :jm_setOrder_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'SearchData "ORDER")))
-        (vreset! l_page (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'SearchData "PAGE")))
+        (JR/invoke this :jm_setLength_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'SearchData "LENGTH")))
+        (JR/invoke this :jm_setOrder_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'SearchData "ORDER")))
+        (vreset! l_page (JR/invoke l_request :jm_getParameter_1 (JR/sget 'SearchData "PAGE")))
         (JR/invoke this :jm_setStartPage_1 @l_page)
         (JR/invoke this :jm_setEndPage_1 @l_page)
-        (JR/invoke this :jm_setSortBy_1 (JR/invoke @l_request :jm_getParameter_1 (JR/sget 'SearchData "SORTBY")))
+        (JR/invoke this :jm_setSortBy_1 (JR/invoke l_request :jm_getParameter_1 (JR/sget 'SearchData "SORTBY")))
         (vreset! l_index 0)
-        (vreset! l_columnName (JR/invoke @l_request :jm_getParameter_1 (str (JR/s (JR/sget 'SearchData "COLUMNNAME")) (JR/s "[0]"))))
-        (vreset! l_columnValue (JR/invoke @l_request :jm_getParameter_1 (str (JR/s (JR/sget 'SearchData "COLUMNVALUE")) (JR/s "[0]"))))
+        (vreset! l_columnName (JR/invoke l_request :jm_getParameter_1 (str (JR/s (JR/sget 'SearchData "COLUMNNAME")) (JR/s "[0]"))))
+        (vreset! l_columnValue (JR/invoke l_request :jm_getParameter_1 (str (JR/s (JR/sget 'SearchData "COLUMNVALUE")) (JR/s "[0]"))))
         (JR/jwhile false false (some? @l_columnName)
             (JR/invoke this :jm_add_2 @l_columnName @l_columnValue)
             (JR/vinc l_index 1 :int false)
-            (vreset! l_columnName (JR/invoke @l_request :jm_getParameter_1 (str (JR/s (str (JR/s (str (JR/s (JR/sget 'SearchData "COLUMNNAME")) (JR/s "["))) (JR/s @l_index))) (JR/s "]"))))
-            (vreset! l_columnValue (JR/invoke @l_request :jm_getParameter_1 (str (JR/s (str (JR/s (str (JR/s (JR/sget 'SearchData "COLUMNVALUE")) (JR/s "["))) (JR/s @l_index))) (JR/s "]"))))))
+            (vreset! l_columnName (JR/invoke l_request :jm_getParameter_1 (str (JR/s (str (JR/s (str (JR/s (JR/sget 'SearchData "COLUMNNAME")) (JR/s "["))) (JR/s @l_index))) (JR/s "]"))))
+            (vreset! l_columnValue (JR/invoke l_request :jm_getParameter_1 (str (JR/s (str (JR/s (str (JR/s (JR/sget 'SearchData "COLUMNVALUE")) (JR/s "["))) (JR/s @l_index))) (JR/s "]"))))))
   this)
 
 (defn jnew_1 [p_request ]
@@ -61,38 +61,38 @@
 
     
 (defn jm_add_2 [this p_column p_value]
-  (let [ l_column (volatile! p_column) l_value (volatile! p_value)]
-        (JR/invoke (JR/fget this :columnsAndSearchValues) :jm_put_2 @l_column @l_value)))
+  (let [ l_column p_column l_value p_value]
+        (JR/invoke (JR/fget this :columnsAndSearchValues) :jm_put_2 l_column l_value)))
 (JR/signature 'SearchParams :jm_add_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_add_2)
 
     
 (defn jm_setOrder_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :order @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :order l_value)))
 (JR/signature 'SearchParams :jm_setOrder_1 "Ljava/lang/String;" 'jm_setOrder_1)
 
     
 (defn jm_setSortBy_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :sortBy @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :sortBy l_value)))
 (JR/signature 'SearchParams :jm_setSortBy_1 "Ljava/lang/String;" 'jm_setSortBy_1)
 
     
 (defn jm_setLength_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :listLength @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :listLength l_value)))
 (JR/signature 'SearchParams :jm_setLength_1 "Ljava/lang/String;" 'jm_setLength_1)
 
     
 (defn jm_setStartPage_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :startPage @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :startPage l_value)))
 (JR/signature 'SearchParams :jm_setStartPage_1 "Ljava/lang/String;" 'jm_setStartPage_1)
 
     
 (defn jm_setEndPage_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :endPage @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :endPage l_value)))
 (JR/signature 'SearchParams :jm_setEndPage_1 "Ljava/lang/String;" 'jm_setEndPage_1)
 
     
@@ -154,19 +154,19 @@
 
     
 (defn jm_getParamsNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_paramsNode (volatile! nil)]
-        (vreset! l_paramsNode (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'SearchData "PARAMS") (JR/sget 'SearchData "PARAMS")))
-        (JR/invoke @l_paramsNode :jm_appendChild_1 (JR/invoke this :jm_getFieldsNode_1 @l_document))
-        (JR/invoke @l_paramsNode :jm_appendChild_1 (JR/invoke this :jm_getOrderNode_1 @l_document))
-        (JR/invoke @l_paramsNode :jm_appendChild_1 (JR/invoke this :jm_getSortByNode_1 @l_document))
-        (JR/invoke @l_paramsNode :jm_appendChild_1 (JR/invoke this :jm_getLengthNode_1 @l_document))
+  (let [ l_document p_document l_paramsNode (volatile! nil)]
+        (vreset! l_paramsNode (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'SearchData "PARAMS") (JR/sget 'SearchData "PARAMS")))
+        (JR/invoke @l_paramsNode :jm_appendChild_1 (SearchParams/jm_getFieldsNode_1 this l_document))
+        (JR/invoke @l_paramsNode :jm_appendChild_1 (SearchParams/jm_getOrderNode_1 this l_document))
+        (JR/invoke @l_paramsNode :jm_appendChild_1 (SearchParams/jm_getSortByNode_1 this l_document))
+        (JR/invoke @l_paramsNode :jm_appendChild_1 (SearchParams/jm_getLengthNode_1 this l_document))
         @l_paramsNode))
 (JR/signature 'SearchParams :jm_getParamsNode_1 "Lorg/w3c/dom/Document;" 'jm_getParamsNode_1)
 
     
 (defn jm_getFieldsNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_fieldsNode (volatile! nil) l_set (volatile! nil) l_searchValueArray (volatile! nil) l_size (volatile! nil) l_key (volatile! nil) l_searchValue (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_fieldsNode (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'SearchData "FIELDS") (JR/to-string-of (long (JR/invoke (JR/fget this :columnsAndSearchValues) :jm_size_0)))))
+  (let [ l_document p_document l_fieldsNode (volatile! nil) l_set (volatile! nil) l_searchValueArray (volatile! nil) l_size (volatile! nil) l_key (volatile! nil) l_searchValue (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_fieldsNode (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'SearchData "FIELDS") (JR/to-string-of (long (JR/invoke (JR/fget this :columnsAndSearchValues) :jm_size_0)))))
         (vreset! l_set (JR/invoke (JR/fget this :columnsAndSearchValues) :jm_keySet_0))
         (vreset! l_searchValueArray (JR/invoke @l_set :jm_toArray_0))
         (vreset! l_size (JR/alen @l_searchValueArray))
@@ -174,26 +174,26 @@
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_key (JR/aget* @l_searchValueArray @l_index))
             (vreset! l_searchValue (JR/invoke (JR/fget this :columnsAndSearchValues) :jm_get_1 @l_key))
-            (JR/invoke @l_fieldsNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_4 @l_document (JR/sget 'SearchData "FIELD") @l_key (JR/scall 'ToDomHelper :jm_convertNull_1 @l_searchValue)))))
+            (JR/invoke @l_fieldsNode :jm_appendChild_1 (JR/scall 'ModDomHelper :jm_createNameValueNodes_4 l_document (JR/sget 'SearchData "FIELD") @l_key (JR/scall 'ToDomHelper :jm_convertNull_1 @l_searchValue)))))
         @l_fieldsNode))
 (JR/signature 'SearchParams :jm_getFieldsNode_1 "Lorg/w3c/dom/Document;" 'jm_getFieldsNode_1)
 
     
 (defn jm_getOrderNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'SearchData "ORDER") (JR/scall 'ToDomHelper :jm_convertNull_1 (JR/invoke this :jm_getOrder_0)))))
+  (let [ l_document p_document]
+        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'SearchData "ORDER") (JR/scall 'ToDomHelper :jm_convertNull_1 (JR/invoke this :jm_getOrder_0)))))
 (JR/signature 'SearchParams :jm_getOrderNode_1 "Lorg/w3c/dom/Document;" 'jm_getOrderNode_1)
 
     
 (defn jm_getSortByNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'SearchData "SORTBY") (JR/scall 'ToDomHelper :jm_convertNull_1 (JR/invoke this :jm_getSortBy_0)))))
+  (let [ l_document p_document]
+        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'SearchData "SORTBY") (JR/scall 'ToDomHelper :jm_convertNull_1 (JR/invoke this :jm_getSortBy_0)))))
 (JR/signature 'SearchParams :jm_getSortByNode_1 "Lorg/w3c/dom/Document;" 'jm_getSortByNode_1)
 
     
 (defn jm_getLengthNode_1 [this p_document]
-  (let [ l_document (volatile! p_document)]
-        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/sget 'SearchData "LENGTH") (JR/scall 'ToDomHelper :jm_convertNull_1 (JR/invoke this :jm_getLength_0)))))
+  (let [ l_document p_document]
+        (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/sget 'SearchData "LENGTH") (JR/scall 'ToDomHelper :jm_convertNull_1 (JR/invoke this :jm_getLength_0)))))
 (JR/signature 'SearchParams :jm_getLengthNode_1 "Lorg/w3c/dom/Document;" 'jm_getLengthNode_1)
 
 

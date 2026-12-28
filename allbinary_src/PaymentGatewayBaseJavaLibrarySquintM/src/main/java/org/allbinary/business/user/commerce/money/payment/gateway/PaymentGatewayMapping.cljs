@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_paymentGatewayInterface]
-  (let [ l_paymentGatewayInterface (volatile! p_paymentGatewayInterface)]
+  (let [ l_paymentGatewayInterface p_paymentGatewayInterface]
     nil (jinitfields this)
-        (JR/fset this :paymentGatewayInterface @l_paymentGatewayInterface))
+        (JR/fset this :paymentGatewayInterface l_paymentGatewayInterface))
   this)
 
 (defn jnew_1 [p_paymentGatewayInterface ]

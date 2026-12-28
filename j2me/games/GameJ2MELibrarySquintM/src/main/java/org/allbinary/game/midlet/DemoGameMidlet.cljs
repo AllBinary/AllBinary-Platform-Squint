@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_clientInformationFactory]
-  (let [ l_clientInformationFactory (volatile! p_clientInformationFactory)]
-        (GameMidlet/jinit_1 this @l_clientInformationFactory) (jinitfields this))
+  (let [ l_clientInformationFactory p_clientInformationFactory]
+        (GameMidlet/jinit_1 this l_clientInformationFactory) (jinitfields this))
   this)
 
 (defn jnew_1 [p_clientInformationFactory ]
@@ -61,7 +61,7 @@
 
     
 (defn jm_createGameCanvasRunnable_1 [this p_allBinaryGameLayerManager]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager)]
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager]
         (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 (JR/signature 'DemoGameMidlet :jm_createGameCanvasRunnable_1 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;" 'jm_createGameCanvasRunnable_1)
 
@@ -82,23 +82,25 @@
 
     
 (defn jm_setDemo_0 [this]
-  (JR/locking this (let [ l_progressCanvas (volatile! nil)]
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "setDemo")
-        (vreset! l_progressCanvas (JR/scall 'ProgressCanvasFactory :jm_getInstance_0))
-        (JR/invoke @l_progressCanvas :jm_start_0)
-        (JR/invoke (JR/scall 'PrimaryThreadPool :jm_getInstance_0) :jm_runTask_1 (DemoRunnable/jnew_1 this)))))
+  (let [ l_progressCanvas (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "setDemo")
+            (vreset! l_progressCanvas (JR/scall 'ProgressCanvasFactory :jm_getInstance_0))
+            (JR/invoke @l_progressCanvas :jm_start_0)
+            (JR/invoke (JR/scall 'PrimaryThreadPool :jm_getInstance_0) :jm_runTask_1 (DemoRunnable/jnew_1 this)))))
 
     
 (defn jm_createGame_0 [this]
-  (JR/locking this (let [ l_CREATE_GAME (volatile! nil) l_progressCanvas (volatile! nil) l_hashtable (volatile! nil)]
-        (vreset! l_CREATE_GAME "createGame")
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this @l_CREATE_GAME)
-        (vreset! l_progressCanvas (JR/scall 'ProgressCanvasFactory :jm_getInstance_0))
-        (JR/invoke @l_progressCanvas :jm_start_0)
-        (vreset! l_hashtable (JR/invoke this :jm_getStartStateHashtable_0))
-        (JR/invoke this :jm_setStartStateHashtable_1 (JR/fget (JR/scall 'StdUtil :jm_getInstance_0) :NULL_TABLE))
-        (JR/invoke (JR/scall 'PrimaryThreadPool :jm_getInstance_0) :jm_runTask_1 (CreateGameRunnable/jnew_2 this @l_hashtable))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :END) this @l_CREATE_GAME))))
+  (let [ l_CREATE_GAME (volatile! nil) l_progressCanvas (volatile! nil) l_hashtable (volatile! nil)]
+        (JR/locking (JR/fget this :lockObject)
+            (vreset! l_CREATE_GAME "createGame")
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this @l_CREATE_GAME)
+            (vreset! l_progressCanvas (JR/scall 'ProgressCanvasFactory :jm_getInstance_0))
+            (JR/invoke @l_progressCanvas :jm_start_0)
+            (vreset! l_hashtable (JR/invoke this :jm_getStartStateHashtable_0))
+            (JR/invoke this :jm_setStartStateHashtable_1 (JR/fget (JR/scall 'StdUtil :jm_getInstance_0) :NULL_TABLE))
+            (JR/invoke (JR/scall 'PrimaryThreadPool :jm_getInstance_0) :jm_runTask_1 (CreateGameRunnable/jnew_2 this @l_hashtable))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :END) this @l_CREATE_GAME))))
 
     
 (defn jm_isReady_0 [this]

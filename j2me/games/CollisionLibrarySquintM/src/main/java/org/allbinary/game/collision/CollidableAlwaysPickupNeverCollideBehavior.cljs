@@ -40,7 +40,7 @@
 
     
 (defn jm_getCollisionTypeWith_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
+  (let [ l_layerInterface p_layerInterface]
         (JR/fget (JR/scall 'CollisionTypeFactory :jm_getInstance_0) :PICKUP)))
 (JR/signature 'CollidableAlwaysPickupNeverCollideBehavior :jm_getCollisionTypeWith_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_getCollisionTypeWith_1)
 

@@ -33,8 +33,8 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (PaymentGatewayViewAbstract/jinit_1 this @l_transformInfoInterface) (jinitfields this))
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (PaymentGatewayViewAbstract/jinit_1 this l_transformInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_getFormData_1 [this p_request]
-  (let [ l_request (volatile! p_request)]
-        (JR/invoke-super 'PaymentGatewayViewAbstract this :jm_getFormData_1 @l_request)
+  (let [ l_request p_request]
+        (JR/invoke-super 'PaymentGatewayViewAbstract this :jm_getFormData_1 l_request)
         (if (JR/invoke (JR/scall 'StringValidationUtil :jm_getInstance_0) :jm_isEmpty_1 (JR/invoke (JR/invoke this :jm_getPaymentGatewayPrimaryKey_0) :jm_getName_0))
             (do
             (JR/invoke (JR/invoke this :jm_getPaymentGatewayPrimaryKey_0) :jm_setName_1 (JR/invoke (JR/invoke this :jm_getWeblisketSession_0) :jm_getPaymentMethod_0))))))

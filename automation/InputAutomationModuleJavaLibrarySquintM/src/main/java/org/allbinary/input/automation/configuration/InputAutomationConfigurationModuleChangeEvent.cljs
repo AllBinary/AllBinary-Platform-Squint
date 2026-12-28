@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_inputAutomationModuleConfiguration]
-  (let [ l_inputAutomationModuleConfiguration (volatile! p_inputAutomationModuleConfiguration)]
+  (let [ l_inputAutomationModuleConfiguration p_inputAutomationModuleConfiguration]
     nil (jinitfields this)
-        (JR/invoke this :jm_setInputAutomationModuleConfiguration_1 @l_inputAutomationModuleConfiguration))
+        (InputAutomationConfigurationModuleChangeEvent/jm_setInputAutomationModuleConfiguration_1 this l_inputAutomationModuleConfiguration))
   this)
 
 (defn jnew_1 [p_inputAutomationModuleConfiguration ]
@@ -47,8 +47,8 @@
 
     
 (defn jm_setInputAutomationModuleConfiguration_1 [this p_inputAutomationModuleConfiguration]
-  (let [ l_inputAutomationModuleConfiguration (volatile! p_inputAutomationModuleConfiguration)]
-        (JR/fset this :inputAutomationModuleConfiguration @l_inputAutomationModuleConfiguration)))
+  (let [ l_inputAutomationModuleConfiguration p_inputAutomationModuleConfiguration]
+        (JR/fset this :inputAutomationModuleConfiguration l_inputAutomationModuleConfiguration)))
 (JR/signature 'InputAutomationConfigurationModuleChangeEvent :jm_setInputAutomationModuleConfiguration_1 "Lorg/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration;" 'jm_setInputAutomationModuleConfiguration_1)
 
 

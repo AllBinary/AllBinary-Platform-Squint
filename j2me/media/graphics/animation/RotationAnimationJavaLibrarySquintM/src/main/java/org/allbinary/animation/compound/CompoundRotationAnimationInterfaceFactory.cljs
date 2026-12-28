@@ -31,9 +31,9 @@
 
     
 (defn jinit_2 [this p_basicAnimationInterfaceFactoryInterfaceArray p_animationBehaviorFactory]
-  (let [ l_basicAnimationInterfaceFactoryInterfaceArray (volatile! p_basicAnimationInterfaceFactoryInterfaceArray) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (CompoundAnimationInterfaceFactory/jinit_2 this @l_basicAnimationInterfaceFactoryInterfaceArray @l_animationBehaviorFactory) (jinitfields this)
-        (if (JR/eq @l_animationBehaviorFactory (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0))
+  (let [ l_basicAnimationInterfaceFactoryInterfaceArray p_basicAnimationInterfaceFactoryInterfaceArray l_animationBehaviorFactory p_animationBehaviorFactory]
+        (CompoundAnimationInterfaceFactory/jinit_2 this l_basicAnimationInterfaceFactoryInterfaceArray l_animationBehaviorFactory) (jinitfields this)
+        (if (JR/eq l_animationBehaviorFactory (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0))
             (do
             (JR/scall 'ForcedLogUtil :jm_log_2 "Using default AnimationBehaviorFactory with IndexedAnimationFactory" this))))
   this)
@@ -43,14 +43,14 @@
 
     
 (defn jm_createArray_1 [this p_size]
-  (let [ l_size (volatile! p_size)]
-        (JR/anew "Object" 1 @l_size)))
+  (let [ l_size p_size]
+        (JR/anew "Object" 1 l_size)))
 (JR/signature 'CompoundRotationAnimationInterfaceFactory :jm_createArray_1 "I" 'jm_createArray_1)
 
     
 (defn jm_createAnimation_1 [this p_animationInterfaceArray]
-  (let [ l_animationInterfaceArray (volatile! p_animationInterfaceArray)]
-        (CompoundRotationAnimation/jnew_2 @l_animationInterfaceArray (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
+  (let [ l_animationInterfaceArray p_animationInterfaceArray]
+        (CompoundRotationAnimation/jnew_2 l_animationInterfaceArray (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
 (JR/signature 'CompoundRotationAnimationInterfaceFactory :jm_createAnimation_1 "[Lorg/allbinary/animation/Animation;" 'jm_createAnimation_1)
 
 

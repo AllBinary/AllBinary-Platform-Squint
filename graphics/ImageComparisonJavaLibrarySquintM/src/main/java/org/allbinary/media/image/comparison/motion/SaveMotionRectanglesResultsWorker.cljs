@@ -27,10 +27,12 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
   (JR/fdefault this :logUtil nil)
   (JR/fdefault this :commonStrings nil)
   (JR/fdefault this :running false)
   (JR/fdefault this :motionRectanglesVector nil)
+    (JR/fset this :lockObject (SynchObject/jnew_0))
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
   this)
@@ -52,26 +54,28 @@
 
     
 (defn jm_onMotionRectanglesImageComparisonResultsEvent_1 [this p_motionRectanglesResultsEvent]
-  (let [ l_motionRectanglesResultsEvent (volatile! p_motionRectanglesResultsEvent)]
-        (JR/invoke (JR/invoke this :jm_getMotionRectanglesVector_0) :jm_add_1 @l_motionRectanglesResultsEvent)
+  (let [ l_motionRectanglesResultsEvent p_motionRectanglesResultsEvent]
+        (JR/invoke (JR/invoke this :jm_getMotionRectanglesVector_0) :jm_add_1 l_motionRectanglesResultsEvent)
         (JR/invoke this :jm_run_0)))
 (JR/signature 'SaveMotionRectanglesResultsWorker :jm_onMotionRectanglesImageComparisonResultsEvent_1 "Lorg/allbinary/media/image/comparison/motion/MotionRectanglesResultsEvent;" 'jm_onMotionRectanglesImageComparisonResultsEvent_1)
 
     
 (defn jm_onEvent_1 [this p_allBinaryEventObject]
-  (let [ l_allBinaryEventObject (volatile! p_allBinaryEventObject)]
-        (JR/invoke this :jm_onMotionRectanglesImageComparisonResultsEvent_1 @l_allBinaryEventObject)))
+  (let [ l_allBinaryEventObject p_allBinaryEventObject]
+        (JR/invoke this :jm_onMotionRectanglesImageComparisonResultsEvent_1 l_allBinaryEventObject)))
 (JR/signature 'SaveMotionRectanglesResultsWorker :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_isRunning_0 [this]
-  (JR/locking this (let []
-        (JR/fget this :running))))
+  (let [](JR/method
+        (JR/locking (JR/fget this :lockObject)
+            (JR/jreturn (JR/fget this :running))))))
 
     
 (defn jm_setRunning_1 [this p_running]
-  (JR/locking this (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running))))
+  (let [ l_running p_running]
+        (JR/locking (JR/fget this :lockObject)
+            (JR/fset this :running l_running))))
 (JR/signature 'SaveMotionRectanglesResultsWorker :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     

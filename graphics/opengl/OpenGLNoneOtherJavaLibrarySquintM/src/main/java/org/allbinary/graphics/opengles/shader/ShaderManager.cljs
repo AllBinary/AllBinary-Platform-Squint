@@ -46,10 +46,10 @@
 
     
 (defn jinit_2 [this p_GL_VERTEX_SHADER p_GL_FRAGMENT_SHADER]
-  (let [ l_GL_VERTEX_SHADER (volatile! p_GL_VERTEX_SHADER) l_GL_FRAGMENT_SHADER (volatile! p_GL_FRAGMENT_SHADER)]
+  (let [ l_GL_VERTEX_SHADER p_GL_VERTEX_SHADER l_GL_FRAGMENT_SHADER p_GL_FRAGMENT_SHADER]
     nil (jinitfields this)
-        (JR/fset this :GL_VERTEX_SHADER @l_GL_VERTEX_SHADER)
-        (JR/fset this :GL_FRAGMENT_SHADER @l_GL_FRAGMENT_SHADER))
+        (JR/fset this :GL_VERTEX_SHADER l_GL_VERTEX_SHADER)
+        (JR/fset this :GL_FRAGMENT_SHADER l_GL_FRAGMENT_SHADER))
   this)
 
 (defn jnew_2 [p_GL_VERTEX_SHADER p_GL_FRAGMENT_SHADER ]
@@ -57,13 +57,13 @@
 
     
 (defn jm_load_4 [this p_gl p_resource p_shaderAsStringArray p_shaderType]
-  (let [ l_gl (volatile! p_gl) l_resource (volatile! p_resource) l_shaderAsStringArray (volatile! p_shaderAsStringArray) l_shaderType (volatile! p_shaderType)]
+  (let [ l_gl p_gl l_resource p_resource l_shaderAsStringArray p_shaderAsStringArray l_shaderType p_shaderType]
         (int (JR/unchecked-negate (JR/c2i 1)))))
 (JR/signature 'ShaderManager :jm_load_4 "Ljavax/microedition/khronos/opengles/GL10;Ljava/lang/String;[Ljava/lang/String;I" 'jm_load_4)
 
     
 (defn jm_loadShader_4 [this p_gl p_resource p_stringList p_shaderType]
-  (let [ l_gl (volatile! p_gl) l_resource (volatile! p_resource) l_stringList (volatile! p_stringList) l_shaderType (volatile! p_shaderType)]
+  (let [ l_gl p_gl l_resource p_resource l_stringList p_stringList l_shaderType p_shaderType]
         (int (JR/unchecked-negate (JR/c2i 1)))))
 (JR/signature 'ShaderManager :jm_loadShader_4 "Ljavax/microedition/khronos/opengles/GL10;Ljava/lang/String;Lorg/allbinary/util/BasicArrayList;I" 'jm_loadShader_4)
 

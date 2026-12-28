@@ -37,12 +37,12 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_request (volatile! nil) l_storeName (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_request (volatile! nil) l_storeName (volatile! nil)]
     (ModifyTable/jinit_0 this) (jinitfields this)
-        (vreset! l_request (JR/invoke @l_pageContext :jm_getRequest_0))
-        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 @l_hashMap @l_pageContext))
+        (vreset! l_request (JR/invoke l_pageContext :jm_getRequest_0))
+        (JR/fset this :weblisketSession (WeblisketSession/jnew_2 l_hashMap l_pageContext))
         (JR/fset this :quoteRequest (QuoteRequest/jnew_2 (JR/invoke (JR/fget this :weblisketSession) :jm_getUserName_0) @l_request))
-        (vreset! l_storeName (JR/invoke @l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
+        (vreset! l_storeName (JR/invoke l_hashMap :jm_get_1 (JR/fget (JR/scall 'StoreFrontData :jm_getInstance_0) :NAME)))
         (if (some? @l_storeName)
             (do
             (JR/fset this :storeFrontInterface (JR/scall 'StoreFrontFactory :jm_getInstance_1 @l_storeName)))))

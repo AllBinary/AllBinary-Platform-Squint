@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_userConfigurationInterface]
-  (let [ l_userConfigurationInterface (volatile! p_userConfigurationInterface)]
+  (let [ l_userConfigurationInterface p_userConfigurationInterface]
     nil (jinitfields this)
-        (JR/fset this :userConfigurationInterface @l_userConfigurationInterface))
+        (JR/fset this :userConfigurationInterface l_userConfigurationInterface))
   this)
 
 (defn jnew_1 [p_userConfigurationInterface ]

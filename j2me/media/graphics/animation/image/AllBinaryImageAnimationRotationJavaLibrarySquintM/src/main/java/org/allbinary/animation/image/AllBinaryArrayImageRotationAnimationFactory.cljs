@@ -34,24 +34,24 @@
 
     
 (defn jm_createFactory_3 [p_image p_dx p_dy]
-  (let [this nil l_image (volatile! p_image) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_arrayImageRotationAnimationFactory (volatile! nil)]
-        (vreset! l_arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory/jnew_5 @l_image (JR/invoke @l_image :jm_getWidth_0) (JR/invoke @l_image :jm_getHeight_0) (JR/idiv (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :TOTAL_ANGLE) (JR/invoke (JR/scall 'GameConfigurationCentral :jm_getInstance_0) :jm_getGameControlFidelity_0)) (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0)))
-        (JR/invoke @l_arrayImageRotationAnimationFactory :jm_initDXY_2 @l_dx @l_dy)
+  (let [this nil l_image p_image l_dx p_dx l_dy p_dy l_arrayImageRotationAnimationFactory (volatile! nil)]
+        (vreset! l_arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory/jnew_5 l_image (JR/invoke l_image :jm_getWidth_0) (JR/invoke l_image :jm_getHeight_0) (JR/idiv (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :TOTAL_ANGLE) (JR/invoke (JR/scall 'GameConfigurationCentral :jm_getInstance_0) :jm_getGameControlFidelity_0)) (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0)))
+        (JR/invoke @l_arrayImageRotationAnimationFactory :jm_initDXY_2 l_dx l_dy)
         @l_arrayImageRotationAnimationFactory))
 
     
 (defn jm_createFactoryA_4 [p_image p_dx p_dy p_angleIncrement]
-  (let [this nil l_image (volatile! p_image) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_angleIncrement (volatile! p_angleIncrement) l_arrayImageRotationAnimationFactory (volatile! nil)]
-        (vreset! l_arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory/jnew_5 @l_image (JR/invoke @l_image :jm_getWidth_0) (JR/invoke @l_image :jm_getHeight_0) @l_angleIncrement (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0)))
-        (JR/invoke @l_arrayImageRotationAnimationFactory :jm_initDXY_2 @l_dx @l_dy)
+  (let [this nil l_image p_image l_dx p_dx l_dy p_dy l_angleIncrement p_angleIncrement l_arrayImageRotationAnimationFactory (volatile! nil)]
+        (vreset! l_arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory/jnew_5 l_image (JR/invoke l_image :jm_getWidth_0) (JR/invoke l_image :jm_getHeight_0) l_angleIncrement (JR/scall 'AnimationBehaviorFactory :jm_getInstance_0)))
+        (JR/invoke @l_arrayImageRotationAnimationFactory :jm_initDXY_2 l_dx l_dy)
         @l_arrayImageRotationAnimationFactory))
 
     
 (defn jinit_5 [this p_image p_width p_height p_angleIncrement p_animationBehaviorFactory]
-  (let [ l_image (volatile! p_image) l_width (volatile! p_width) l_height (volatile! p_height) l_angleIncrement (volatile! p_angleIncrement) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
-        (BaseImageAnimationFactory/jinit_7 this @l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) @l_width @l_height 0 0 @l_animationBehaviorFactory) (jinitfields this)
-        (JR/fset this :angleIncrement @l_angleIncrement)
-        (JR/invoke this :jm_init_0))
+  (let [ l_image p_image l_width p_width l_height p_height l_angleIncrement p_angleIncrement l_animationBehaviorFactory p_animationBehaviorFactory]
+        (BaseImageAnimationFactory/jinit_7 this l_image (JR/scall 'PrimitiveIntUtil :jm_getArrayInstance_0) l_width l_height 0 0 l_animationBehaviorFactory) (jinitfields this)
+        (JR/fset this :angleIncrement l_angleIncrement)
+        (AllBinaryArrayImageRotationAnimationFactory/jm_init_0 this))
   this)
 
 (defn jnew_5 [p_image p_width p_height p_angleIncrement p_animationBehaviorFactory ]
@@ -64,16 +64,16 @@
 
     
 (defn jm_initDXY_2 [this p_dx p_dy]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx @l_dx)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy @l_dy)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :originalDx @l_dx)
-        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :originalDy @l_dy)))
+  (let [ l_dx p_dx l_dy p_dy]
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx l_dx)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy l_dy)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :originalDx l_dx)
+        (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :originalDy l_dy)))
 (JR/signature 'AllBinaryArrayImageRotationAnimationFactory :jm_initDXY_2 "II" 'jm_initDXY_2)
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId) l_scaledImageArray (volatile! nil) l_size (volatile! nil) l_image (volatile! nil) l_index (volatile! nil)]
+  (let [ l_instanceId p_instanceId l_scaledImageArray (volatile! nil) l_size (volatile! nil) l_image (volatile! nil) l_index (volatile! nil)]
         (vreset! l_scaledImageArray (JR/anew "Object" 1 (JR/alen (JR/fget this :imageArray))))
         (vreset! l_size (JR/alen @l_scaledImageArray))
         (vreset! l_image (JR/invoke this :jm_getImage_0))
@@ -90,8 +90,8 @@
 
     
 (defn jm_setImageArray_1 [this p_imageArray]
-  (let [ l_imageArray (volatile! p_imageArray)]
-        (JR/fset this :imageArray @l_imageArray)))
+  (let [ l_imageArray p_imageArray]
+        (JR/fset this :imageArray l_imageArray)))
 (JR/signature 'AllBinaryArrayImageRotationAnimationFactory :jm_setImageArray_1 "[Ljavax/microedition/lcdui/Image;" 'jm_setImageArray_1)
 
     

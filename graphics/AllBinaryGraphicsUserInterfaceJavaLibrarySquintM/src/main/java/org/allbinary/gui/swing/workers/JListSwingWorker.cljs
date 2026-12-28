@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_jList p_listModel]
-  (let [ l_jList (volatile! p_jList) l_listModel (volatile! p_listModel)]
+  (let [ l_jList p_jList l_listModel p_listModel]
     (JR/jsuper-init this 'javax.swing.SwingWorker []) (jinitfields this)
-        (JR/invoke this :jm_setJList_1 @l_jList)
-        (JR/invoke this :jm_setListModel_1 @l_listModel))
+        (JListSwingWorker/jm_setJList_1 this l_jList)
+        (JListSwingWorker/jm_setListModel_1 this l_listModel))
   this)
 
 (defn jnew_2 [p_jList p_listModel ]
@@ -50,7 +50,7 @@
     
 (defn jm_done_0 [this]
   (let []
-        (JR/invoke (JR/invoke this :jm_getJList_0) :jm_setModel_1 (JR/invoke this :jm_getListModel_0))))
+        (JR/invoke (JListSwingWorker/jm_getJList_0 this) :jm_setModel_1 (JListSwingWorker/jm_getListModel_0 this))))
 
     
 (defn jm_getJList_0 [this]
@@ -59,8 +59,8 @@
 
     
 (defn jm_setJList_1 [this p_jList]
-  (let [ l_jList (volatile! p_jList)]
-        (JR/fset this :jList @l_jList)))
+  (let [ l_jList p_jList]
+        (JR/fset this :jList l_jList)))
 (JR/signature 'JListSwingWorker :jm_setJList_1 "Ljavax/swing/JList;" 'jm_setJList_1)
 
     
@@ -70,8 +70,8 @@
 
     
 (defn jm_setListModel_1 [this p_listModel]
-  (let [ l_listModel (volatile! p_listModel)]
-        (JR/fset this :listModel @l_listModel)))
+  (let [ l_listModel p_listModel]
+        (JR/fset this :listModel l_listModel)))
 (JR/signature 'JListSwingWorker :jm_setListModel_1 "Ljavax/swing/ListModel;" 'jm_setListModel_1)
 
 

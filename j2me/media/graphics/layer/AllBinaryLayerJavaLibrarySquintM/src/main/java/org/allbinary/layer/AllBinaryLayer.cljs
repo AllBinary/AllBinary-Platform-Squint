@@ -46,16 +46,16 @@
 
     
 (defn jinit_3 [this p_name p_rectangle p_viewPosition]
-  (let [ l_name (volatile! p_name) l_rectangle (volatile! p_rectangle) l_viewPosition (volatile! p_viewPosition) l_localName (volatile! nil) l_point (volatile! nil)]
-        (Layer/jinit_2 this (JR/invoke @l_rectangle :jm_getWidth_0) (JR/invoke @l_rectangle :jm_getHeight_0)) (jinitfields this)
+  (let [ l_name p_name l_rectangle p_rectangle l_viewPosition p_viewPosition l_localName (volatile! nil) l_point (volatile! nil)]
+        (Layer/jinit_2 this (JR/invoke l_rectangle :jm_getWidth_0) (JR/invoke l_rectangle :jm_getHeight_0)) (jinitfields this)
         (vreset! l_localName nil)
-        (vreset! l_localName (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_name) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON)) :jm_append_1 (java.lang.Integer/toHexString (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 this)))))
+        (vreset! l_localName (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 l_name) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON)) :jm_append_1 (java.lang.Integer/toHexString (JR/invoke (JR/scall 'TsUtil :jm_getInstance_0) :jm_hashCode_1 this)))))
         (JR/fset this :name @l_localName)
-        (vreset! l_point (JR/invoke @l_rectangle :jm_getPoint_0))
+        (vreset! l_point (JR/invoke l_rectangle :jm_getPoint_0))
         (JR/invoke this :jm_setPosition_3 (JR/invoke @l_point :jm_getX_0) (JR/invoke @l_point :jm_getY_0) (JR/invoke @l_point :jm_getZ_0))
         (JR/invoke this :jm_setHalfWidth_1 (JR/ishr (JR/invoke this :jm_getWidth_0) 1))
         (JR/invoke this :jm_setHalfHeight_1 (JR/ishr (JR/invoke this :jm_getHeight_0) 1))
-        (JR/fset this :viewPosition @l_viewPosition)
+        (JR/fset this :viewPosition l_viewPosition)
         (JR/invoke (JR/fget this :viewPosition) :jm_setAllbinaryLayer_1 this))
   this)
 
@@ -64,14 +64,14 @@
 
     
 (defn jm_setPosition_3 [this p_x p_y p_z]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
-        (JR/invoke-super 'Layer this :jm_setPosition_3 @l_x @l_y @l_z)))
+  (let [ l_x p_x l_y p_y l_z p_z]
+        (JR/invoke-super 'Layer this :jm_setPosition_3 l_x l_y l_z)))
 (JR/signature 'AllBinaryLayer :jm_setPosition_3 "III" 'jm_setPosition_3)
 
     
 (defn jm_moveDXYZ_3 [this p_dx p_dy p_dz]
-  (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_dz (volatile! p_dz)]
-        (JR/invoke-super 'Layer this :jm_moveDXYZ_3 @l_dx @l_dy @l_dz)))
+  (let [ l_dx p_dx l_dy p_dy l_dz p_dz]
+        (JR/invoke-super 'Layer this :jm_moveDXYZ_3 l_dx l_dy l_dz)))
 (JR/signature 'AllBinaryLayer :jm_moveDXYZ_3 "III" 'jm_moveDXYZ_3)
 
     
@@ -101,8 +101,8 @@
 
     
 (defn jm_setVisible_1 [this p_visible]
-  (let [ l_visible (volatile! p_visible)]
-        (JR/invoke-super 'Layer this :jm_setVisible_1 @l_visible)))
+  (let [ l_visible p_visible]
+        (JR/invoke-super 'Layer this :jm_setVisible_1 l_visible)))
 (JR/signature 'AllBinaryLayer :jm_setVisible_1 "Z" 'jm_setVisible_1)
 
     
@@ -112,21 +112,26 @@
 
     
 (defn jm_paint_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke-super 'Layer this :jm_paint_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke-super 'Layer this :jm_paint_1 l_graphics)))
 (JR/signature 'AllBinaryLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_onChangeEvent_1 [this p_layerManagerEvent]
-  (let [ l_layerManagerEvent (volatile! p_layerManagerEvent)]
+  (let [ l_layerManagerEvent p_layerManagerEvent]
         nil))
 (JR/signature 'AllBinaryLayer :jm_onChangeEvent_1 "Lorg/allbinary/view/event/ViewPositionEvent;" 'jm_onChangeEvent_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
+  (let [ l_graphics p_graphics]
         nil))
 (JR/signature 'AllBinaryLayer :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
+
+    
+(defn jm_release_0 [this]
+  (let []
+        nil))
 
     
 (defn jm_getX2_0 [this]
@@ -150,8 +155,8 @@
 
     
 (defn jm_setHalfWidth_1 [this p_halfWidth]
-  (let [ l_halfWidth (volatile! p_halfWidth)]
-        (JR/fset this :halfWidth @l_halfWidth)))
+  (let [ l_halfWidth p_halfWidth]
+        (JR/fset this :halfWidth l_halfWidth)))
 (JR/signature 'AllBinaryLayer :jm_setHalfWidth_1 "I" 'jm_setHalfWidth_1)
 
     
@@ -161,8 +166,8 @@
 
     
 (defn jm_setHalfHeight_1 [this p_halfHeight]
-  (let [ l_halfHeight (volatile! p_halfHeight)]
-        (JR/fset this :halfHeight @l_halfHeight)))
+  (let [ l_halfHeight p_halfHeight]
+        (JR/fset this :halfHeight l_halfHeight)))
 (JR/signature 'AllBinaryLayer :jm_setHalfHeight_1 "I" 'jm_setHalfHeight_1)
 
     
@@ -182,8 +187,8 @@
 
     
 (defn jm_setViewPosition_1 [this p_viewPosition]
-  (let [ l_viewPosition (volatile! p_viewPosition)]
-        (JR/fset this :viewPosition @l_viewPosition)))
+  (let [ l_viewPosition p_viewPosition]
+        (JR/fset this :viewPosition l_viewPosition)))
 (JR/signature 'AllBinaryLayer :jm_setViewPosition_1 "Lorg/allbinary/view/ViewPositionBase;" 'jm_setViewPosition_1)
 
     
@@ -228,29 +233,29 @@
 
     
 (defn jm_toStringAppend_1 [this p_stringBuffer]
-  (let [ l_stringBuffer (volatile! p_stringBuffer) l_commonSeps (volatile! nil) l_positionStrings (volatile! nil) l_commonLabels (volatile! nil)]
+  (let [ l_stringBuffer p_stringBuffer l_commonSeps (volatile! nil) l_positionStrings (volatile! nil) l_commonLabels (volatile! nil)]
         (vreset! l_commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
         (vreset! l_positionStrings (JR/scall 'PositionStrings :jm_getInstance_0))
         (vreset! l_commonLabels (JR/scall 'CommonLabels :jm_getInstance_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getName_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :COLON))
-        (JR/invoke @l_stringBuffer :jm_append_1 (AllBinaryLayer/jstatic_TYPE))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getType_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :X_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getXP_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :Y_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getYP_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :Z_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getZP_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonLabels :WIDTH_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getWidth_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonLabels :HEIGHT_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getHeight_0))))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/invoke this :jm_getName_0))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :COLON))
+        (JR/invoke l_stringBuffer :jm_append_1 (AllBinaryLayer/jstatic_TYPE))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getType_0))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :X_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getXP_0))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :Y_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getYP_0))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :Z_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getZP_0))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_commonLabels :WIDTH_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getWidth_0))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
+        (JR/invoke l_stringBuffer :jm_append_1 (JR/fget @l_commonLabels :HEIGHT_LABEL))
+        (JR/invoke l_stringBuffer :jm_appendint_1 (JR/invoke this :jm_getHeight_0))))
 (JR/signature 'AllBinaryLayer :jm_toStringAppend_1 "Lorg/allbinary/logic/string/StringMaker;" 'jm_toStringAppend_1)
 
     

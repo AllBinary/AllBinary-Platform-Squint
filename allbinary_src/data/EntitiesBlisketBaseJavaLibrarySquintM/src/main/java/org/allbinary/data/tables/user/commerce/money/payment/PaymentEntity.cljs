@@ -45,25 +45,25 @@
 
     
 (defn jm_getLastId_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName)]
-        (JR/invoke-super 'AbSqlBean this :jm_getLargestIntegerInColumnWhere_3 (JR/sget 'PaymentData "ID") (JR/sget 'UserData "USERNAME") @l_userName)))
+  (let [ l_userName p_userName]
+        (JR/invoke-super 'AbSqlBean this :jm_getLargestIntegerInColumnWhere_3 (JR/sget 'PaymentData "ID") (JR/sget 'UserData "USERNAME") l_userName)))
 (JR/signature 'PaymentEntity :jm_getLastId_1 "Ljava/lang/String;" 'jm_getLastId_1)
 
     
 (defn jm_setDefault_2 [this p_userName p_index]
-  (let [ l_userName (volatile! p_userName) l_index (volatile! p_index) l_updateKeyAndValue (volatile! nil) l_whereKeyAndValue (volatile! nil) l_paymentInterface (volatile! nil) l_e (volatile! nil)]
+  (let [ l_userName p_userName l_index p_index l_updateKeyAndValue (volatile! nil) l_whereKeyAndValue (volatile! nil) l_paymentInterface (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_updateKeyAndValue (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
             (vreset! l_whereKeyAndValue (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_whereKeyAndValue :jm_put_2 (JR/sget 'UserData "USERNAME") @l_userName)
-            (vreset! l_paymentInterface (JR/invoke this :jm_getDefault_1 @l_userName))
+            (JR/invoke @l_whereKeyAndValue :jm_put_2 (JR/sget 'UserData "USERNAME") l_userName)
+            (vreset! l_paymentInterface (JR/invoke this :jm_getDefault_1 l_userName))
             (if (some? @l_paymentInterface)
                 (do
                 (JR/invoke @l_updateKeyAndValue :jm_put_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :DEFAULT) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
                 (JR/invoke @l_whereKeyAndValue :jm_put_2 (JR/sget 'PaymentData "ID") (JR/invoke @l_paymentInterface :jm_getId_0))
                 (JR/invoke-super 'AbSqlBean this :jm_updateWhere_2 @l_whereKeyAndValue @l_updateKeyAndValue)))
             (JR/invoke @l_updateKeyAndValue :jm_put_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :DEFAULT) (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :DEFAULT))
-            (JR/invoke @l_whereKeyAndValue :jm_put_2 (JR/sget 'PaymentData "ID") (JR/to-string-of @l_index))
+            (JR/invoke @l_whereKeyAndValue :jm_put_2 (JR/sget 'PaymentData "ID") (JR/to-string-of l_index))
             (JR/invoke-super 'AbSqlBean this :jm_updateWhere_2 @l_whereKeyAndValue @l_updateKeyAndValue)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
@@ -77,11 +77,11 @@
 
     
 (defn jm_get_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName) l_paymentVector (volatile! nil) l_keyAndValue (volatile! nil) l_paymentList (volatile! nil) l_size (volatile! nil) l_paymentHashMap (volatile! nil) l_payment (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_userName p_userName l_paymentVector (volatile! nil) l_keyAndValue (volatile! nil) l_paymentList (volatile! nil) l_size (volatile! nil) l_paymentHashMap (volatile! nil) l_payment (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_paymentVector (BasicArrayListD/jnew_0))
             (vreset! l_keyAndValue (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_keyAndValue :jm_put_2 (JR/sget 'UserData "USERNAME") @l_userName)
+            (JR/invoke @l_keyAndValue :jm_put_2 (JR/sget 'UserData "USERNAME") l_userName)
             (vreset! l_paymentList (JR/invoke-super 'AbSqlBean this :jm_getRows_1 @l_keyAndValue))
             (vreset! l_size (JR/invoke @l_paymentList :jm_size_0))
             (do (vreset! l_index 0)
@@ -102,12 +102,12 @@
 
     
 (defn jm_getDefault_1 [this p_userName]
-  (let [ l_userName (volatile! p_userName) l_paymentHashMap (volatile! nil) l_updateKeyAndValue (volatile! nil) l_payment (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_userName p_userName l_paymentHashMap (volatile! nil) l_updateKeyAndValue (volatile! nil) l_payment (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_paymentHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
             (vreset! l_updateKeyAndValue (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
             (JR/invoke @l_updateKeyAndValue :jm_put_2 (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :DEFAULT) (JR/fget (JR/scall 'EntryData :jm_getInstance_0) :DEFAULT))
-            (JR/invoke @l_updateKeyAndValue :jm_put_2 (JR/sget 'UserData "USERNAME") @l_userName)
+            (JR/invoke @l_updateKeyAndValue :jm_put_2 (JR/sget 'UserData "USERNAME") l_userName)
             (vreset! l_paymentHashMap (JR/invoke-super 'AbSqlBean this :jm_getRow_1 @l_updateKeyAndValue))
             (if (some? @l_paymentHashMap)
                 (do
@@ -128,11 +128,11 @@
 
     
 (defn jm_remove_2 [this p_userName p_index]
-  (let [ l_userName (volatile! p_userName) l_index (volatile! p_index) l_whereHashMap (volatile! nil) l_e (volatile! nil)]
+  (let [ l_userName p_userName l_index p_index l_whereHashMap (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_whereHashMap (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashMap_0))
-            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'UserData "USERNAME") @l_userName)
-            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'PaymentData "ID") (JR/to-string-of @l_index))
+            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'UserData "USERNAME") l_userName)
+            (JR/invoke @l_whereHashMap :jm_put_2 (JR/sget 'PaymentData "ID") (JR/to-string-of l_index))
             (JR/invoke-super 'AbSqlBean this :jm_deleteWhere_1 @l_whereHashMap)
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :SQLLOGGING))
                 (do
@@ -146,17 +146,17 @@
 
     
 (defn jm_add_2 [this p_userName p_paymentInterface]
-  (let [ l_userName (volatile! p_userName) l_paymentInterface (volatile! p_paymentInterface) l_vector (volatile! nil) l_random (volatile! nil) l_calendar (volatile! nil) l_time (volatile! nil) l_e (volatile! nil)]
+  (let [ l_userName p_userName l_paymentInterface p_paymentInterface l_vector (volatile! nil) l_random (volatile! nil) l_calendar (volatile! nil) l_time (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_vector (BasicArrayListD/jnew_0))
             (JR/invoke @l_vector :jm_add_1 (JR/invoke (PaymentIdGenerator/jnew_0) :jm_getNext_0))
-            (JR/invoke @l_vector :jm_add_1 @l_userName)
+            (JR/invoke @l_vector :jm_add_1 l_userName)
             (JR/invoke @l_vector :jm_add_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_paymentInterface :jm_getName_0))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_paymentInterface :jm_getType_0))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke @l_paymentInterface :jm_getExpiration_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_paymentInterface :jm_getName_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_paymentInterface :jm_getType_0))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke l_paymentInterface :jm_getExpiration_0))
             (vreset! l_random (JR/invoke (JR/jvm-new java.util.Random) :jm_nextInt_1 (JR/sget 'SuperCrypt "KEYMAX")))
-            (JR/invoke @l_vector :jm_add_1 (JR/invoke (SuperCrypt/jnew_1 @l_random) :jm_encrypt_1 (JR/invoke @l_paymentInterface :jm_getNumber_0)))
+            (JR/invoke @l_vector :jm_add_1 (JR/invoke (SuperCrypt/jnew_1 @l_random) :jm_encrypt_1 (JR/invoke l_paymentInterface :jm_getNumber_0)))
             (JR/invoke @l_vector :jm_add_1 (JR/to-string-of (long @l_random)))
             (vreset! l_calendar (java.util.Calendar/getInstance))
             (vreset! l_time (JR/new-string (JR/to-string-of (long (JR/invoke @l_calendar :jm_getTimeInMillis_0)))))
@@ -183,7 +183,7 @@
     
 (defn jm_createTable_0 [this]
   (let []
-        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (JR/invoke this :jm_createTableStatement_0))))
+        (JR/invoke-super 'AbSqlBean this :jm_createTable_1 (PaymentEntity/jm_createTableStatement_0 this))))
 
     
 (defn jm_drop_0 [this]
@@ -192,8 +192,8 @@
 
     
 (defn jm_insert_1 [this p_values]
-  (let [ l_values (volatile! p_values)]
-        (JR/invoke-super 'AbSqlBean this :jm_insert_1 @l_values)))
+  (let [ l_values p_values]
+        (JR/invoke-super 'AbSqlBean this :jm_insert_1 l_values)))
 (JR/signature 'PaymentEntity :jm_insert_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_insert_1)
 
     

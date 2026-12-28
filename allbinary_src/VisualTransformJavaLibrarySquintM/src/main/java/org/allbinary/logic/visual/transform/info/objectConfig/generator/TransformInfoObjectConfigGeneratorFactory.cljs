@@ -52,18 +52,18 @@
 
     
 (defn jm_getInstance_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_type (volatile! nil) l_commonStrings (volatile! nil)]
-        (vreset! l_type (JR/invoke (JR/invoke @l_transformInfoInterface :jm_getObjectConfigInterface_0) :jm_getOutputTypeName_0))
+  (let [ l_transformInfoInterface p_transformInfoInterface l_type (volatile! nil) l_commonStrings (volatile! nil)]
+        (vreset! l_type (JR/invoke (JR/invoke l_transformInfoInterface :jm_getObjectConfigInterface_0) :jm_getOutputTypeName_0))
         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :VIEW))
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "Generating Instance for type: ") (JR/s @l_type)) this (JR/fget @l_commonStrings :GET_INSTANCE))))
-        (if (or (or (nil? @l_type) (== (JR/invoke @l_type :jm_compareTo_1 (JR/fget (JR/scall 'InputOutputTypeData :jm_getInstance_0) :RESPONSE)) 0)) (JR/invoke @l_transformInfoInterface :jm_isChild_0))
+        (if (or (or (nil? @l_type) (== (JR/invoke @l_type :jm_compareTo_1 (JR/fget (JR/scall 'InputOutputTypeData :jm_getInstance_0) :RESPONSE)) 0)) (JR/invoke l_transformInfoInterface :jm_isChild_0))
             (do
             (BasicGenerator/jnew_0))
             (if (== (JR/invoke @l_type :jm_compareTo_1 (JR/fget (JR/scall 'InputOutputTypeData :jm_getInstance_0) :FILE)) 0)
             (do
-            (StoreFileGenerator/jnew_1 @l_transformInfoInterface))
+            (StoreFileGenerator/jnew_1 l_transformInfoInterface))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "No Such TransformInfoObjectConfigGenerator Type")))))))
 (JR/signature 'TransformInfoObjectConfigGeneratorFactory :jm_getInstance_1 "Lorg/allbinary/logic/visual/transform/info/TransformInfoInterface;" 'jm_getInstance_1)

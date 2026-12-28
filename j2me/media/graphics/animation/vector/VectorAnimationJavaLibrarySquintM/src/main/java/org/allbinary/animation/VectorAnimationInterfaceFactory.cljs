@@ -35,11 +35,11 @@
 
     
 (defn jinit_3 [this p_currentPoints p_basicColor p_animationBehaviorFactory]
-  (let [ l_currentPoints (volatile! p_currentPoints) l_basicColor (volatile! p_basicColor) l_animationBehaviorFactory (volatile! p_animationBehaviorFactory)]
+  (let [ l_currentPoints p_currentPoints l_basicColor p_basicColor l_animationBehaviorFactory p_animationBehaviorFactory]
     nil (jinitfields this)
-        (JR/fset this :currentPoints @l_currentPoints)
-        (JR/invoke this :jm_setBasicColorP_1 @l_basicColor)
-        (JR/fset this :animationBehaviorFactory @l_animationBehaviorFactory))
+        (JR/fset this :currentPoints l_currentPoints)
+        (JR/invoke this :jm_setBasicColorP_1 l_basicColor)
+        (JR/fset this :animationBehaviorFactory l_animationBehaviorFactory))
   this)
 
 (defn jnew_3 [p_currentPoints p_basicColor p_animationBehaviorFactory ]
@@ -47,14 +47,14 @@
 
     
 (defn jm_getInstance_1 [this p_instanceId]
-  (let [ l_instanceId (volatile! p_instanceId)]
+  (let [ l_instanceId p_instanceId]
         (VectorAnimation/jnew_3 (JR/fget this :currentPoints) (JR/invoke this :jm_getBasicColorP_0) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
 (JR/signature 'VectorAnimationInterfaceFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/fset this :basicColor @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/fset this :basicColor l_basicColor)))
 (JR/signature 'VectorAnimationInterfaceFactory :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
@@ -64,7 +64,7 @@
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
-  (let [ l_scaleProperties (volatile! p_scaleProperties)]
+  (let [ l_scaleProperties p_scaleProperties]
         nil))
 (JR/signature 'VectorAnimationInterfaceFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 

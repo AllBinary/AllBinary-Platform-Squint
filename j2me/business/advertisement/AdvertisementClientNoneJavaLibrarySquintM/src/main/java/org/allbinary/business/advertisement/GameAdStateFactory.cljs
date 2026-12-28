@@ -44,7 +44,7 @@
 
     
 (defn jm_getInstanceForApp_1 [this p_softwareInformation]
-  (let [ l_softwareInformation (volatile! p_softwareInformation)]
+  (let [ l_softwareInformation p_softwareInformation]
         (JR/fset this :gameAdState (JR/aget* (JR/fget this :gameAdStateArray) 0))
         (JR/aget* (JR/fget this :gameAdStateArray) 0)))
 (JR/signature 'GameAdStateFactory :jm_getInstanceForApp_1 "Lorg/allbinary/logic/system/SoftwareInformation;" 'jm_getInstanceForApp_1)

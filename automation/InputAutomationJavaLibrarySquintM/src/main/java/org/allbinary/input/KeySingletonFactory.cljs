@@ -69,8 +69,8 @@
 
     
 (defn jm_getInstance_1 [p_index]
-  (let [this nil l_index (volatile! p_index)]
-        (JR/s @l_index)))
+  (let [this nil l_index p_index]
+        (JR/s l_index)))
 
     
 (defn jm_getArray_0 []

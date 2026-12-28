@@ -53,10 +53,10 @@
 
     
 (defn jinit_2 [this p_name p_index]
-  (let [ l_name (volatile! p_name) l_index (volatile! p_index)]
+  (let [ l_name p_name l_index p_index]
     nil (jinitfields this)
-        (JR/fset this :name @l_name)
-        (JR/fset this :index @l_index)
+        (JR/fset this :name l_name)
+        (JR/fset this :index l_index)
         (JR/invoke (InputImageType/jstatic_TYPE_VECTOR) :jm_add_1 this)
         (JR/invoke (InputImageType/jstatic_hashMap) :jm_put_2 (JR/invoke this :jm_getName_0) this))
   this)
@@ -76,8 +76,8 @@
 
     
 (defn jm_getInstance_1 [p_imageTypeString]
-  (let [this nil l_imageTypeString (volatile! p_imageTypeString)]
-        (JR/invoke (InputImageType/jstatic_hashMap) :jm_get_1 @l_imageTypeString)))
+  (let [this nil l_imageTypeString p_imageTypeString]
+        (JR/invoke (InputImageType/jstatic_hashMap) :jm_get_1 l_imageTypeString)))
 
     
 (defn jm_getAllAsVector_0 []

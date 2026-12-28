@@ -53,15 +53,15 @@
 
     
 (defn jm_setStatusNoLog_1 [this p_status]
-  (let [ l_status (volatile! p_status)]
-        (JR/invoke (JR/sget 'MyFrame "statusJLabel") :jm_setText_1 @l_status)))
+  (let [ l_status p_status]
+        (JR/invoke (JR/sget 'MyFrame "statusJLabel") :jm_setText_1 l_status)))
 (JR/signature 'StatusFactory :jm_setStatusNoLog_1 "Ljava/lang/String;" 'jm_setStatusNoLog_1)
 
     
 (defn jm_setStatus_1 [this p_status]
-  (let [ l_status (volatile! p_status)]
-        (JR/invoke this :jm_setStatusNoLog_1 @l_status)
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :STATUS_LABEL)) (JR/s @l_status)) this (JR/fget this :SETSTATUS))))
+  (let [ l_status p_status]
+        (JR/invoke this :jm_setStatusNoLog_1 l_status)
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :STATUS_LABEL)) (JR/s l_status)) this (JR/fget this :SETSTATUS))))
 (JR/signature 'StatusFactory :jm_setStatus_1 "Ljava/lang/String;" 'jm_setStatus_1)
 
 

@@ -48,27 +48,27 @@
 
     
 (defn jm_getDecryptedInputStream_3 [this p_abeClientInformation p_name p_inputStream]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_name (volatile! p_name) l_inputStream (volatile! p_inputStream) l_key (volatile! nil) l_decrypted (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_abeClientInformation p_abeClientInformation l_name p_name l_inputStream p_inputStream l_key (volatile! nil) l_decrypted (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (vreset! l_key (JR/invoke (JR/scall 'AbKeys :jm_getInstance_0) :jm_getKey_2 @l_abeClientInformation @l_name))
-            (vreset! l_decrypted (JR/invoke (JR/fget this :abCryptUtil) :jm_decrypt_2 @l_inputStream @l_key))
+            (vreset! l_key (JR/invoke (JR/scall 'AbKeys :jm_getInstance_0) :jm_getKey_2 l_abeClientInformation l_name))
+            (vreset! l_decrypted (JR/invoke (JR/fget this :abCryptUtil) :jm_decrypt_2 l_inputStream @l_key))
             (JR/jreturn (JR/jvm-new java.io.ByteArrayInputStream @l_decrypted)))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'LicensingException) (do (vreset! l_e je)
-            (JR/invoke this :jm_showLicenseDialog_2 @l_abeClientInformation @l_e))
+            (CryptService/jm_showLicenseDialog_2 this l_abeClientInformation @l_e))
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/invoke this :jm_showLicenseDialog_2 @l_abeClientInformation @l_e)) :else (throw jt)))))
+            (CryptService/jm_showLicenseDialog_2 this l_abeClientInformation @l_e)) :else (throw jt)))))
         nil)))
 (JR/signature 'CryptService :jm_getDecryptedInputStream_3 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Ljava/lang/String;Ljava/io/InputStream;" 'jm_getDecryptedInputStream_3)
 
     
 (defn jm_showLicenseDialog_2 [this p_abeClientInformation p_e]
-  (let [ l_abeClientInformation (volatile! p_abeClientInformation) l_e (volatile! p_e) l_basicTextJDialog (volatile! nil) l_abeLicenseInterface (volatile! nil) l_e2 (volatile! nil) l_e3 (volatile! nil)]
+  (let [ l_abeClientInformation p_abeClientInformation l_e p_e l_basicTextJDialog (volatile! nil) l_abeLicenseInterface (volatile! nil) l_e2 (volatile! nil) l_e3 (volatile! nil)]
         (try (do
-            (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :INIT) @l_e)
-            (vreset! l_basicTextJDialog (BasicTextJDialog/jnew_1 (JR/invoke @l_e :jm_getMessage_0)))
+            (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :INIT) l_e)
+            (vreset! l_basicTextJDialog (BasicTextJDialog/jnew_1 (JR/invoke l_e :jm_getMessage_0)))
             (try (do
-                (vreset! l_abeLicenseInterface (JR/invoke (JR/scall 'AbeLicenseInterfaceFactory :jm_getInstance_0) :jm_getLicenseInstance_1 @l_abeClientInformation))
+                (vreset! l_abeLicenseInterface (JR/invoke (JR/scall 'AbeLicenseInterfaceFactory :jm_getInstance_0) :jm_getLicenseInstance_1 l_abeClientInformation))
                 (if (not (JR/eq @l_abeLicenseInterface (JR/scall 'AbeNoLicense :jm_getInstance_0)))
                     (do
                     (if (JR/invoke @l_abeLicenseInterface :jm_isValid_0)

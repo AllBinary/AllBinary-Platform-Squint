@@ -17,14 +17,18 @@
 
 (JR/register 'UploadMediaSingleton nil '[])
 
+(def jsv_CLASS_LOCK_OBJECT (atom nil))
 (def jsv_uploadMedia (atom nil))
 (def jclinit-state (atom 0))
 (declare jclinit)
+(defn jstatic_CLASS_LOCK_OBJECT [] (JR/ensure-init jclinit-state jclinit) @jsv_CLASS_LOCK_OBJECT)
+(defn jstatic_set_CLASS_LOCK_OBJECT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CLASS_LOCK_OBJECT v))
 (defn jstatic_uploadMedia [] (JR/ensure-init jclinit-state jclinit) @jsv_uploadMedia)
 (defn jstatic_set_uploadMedia [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_uploadMedia v))
 
 (defn jclinit_p1 []
   (let [this nil]
+    (reset! jsv_CLASS_LOCK_OBJECT (SynchObject/jnew_0))
     nil))
 
 (defn jclinit [] (jclinit_p1) nil)
@@ -78,55 +82,56 @@
 
     
 (defn jm_getInstance_0 []
-  (JR/locking (JR/the-ns 'UploadMediaSingleton) (let [this nil]
-        (if (nil? (UploadMediaSingleton/jstatic_uploadMedia))
-            (do
-            (UploadMediaSingleton/jstatic_set_uploadMedia (UploadMediaSingleton/jnew_0))))
-        (UploadMediaSingleton/jstatic_uploadMedia))))
+  (let [this nil](JR/method
+        (JR/locking (UploadMediaSingleton/jstatic_CLASS_LOCK_OBJECT)
+            (if (nil? (UploadMediaSingleton/jstatic_uploadMedia))
+                (do
+                (UploadMediaSingleton/jstatic_set_uploadMedia (UploadMediaSingleton/jnew_0))))
+            (JR/jreturn (UploadMediaSingleton/jstatic_uploadMedia))))))
 
     
 (defn jm_isReaderSupported_1 [this p_mediaFileType]
-  (let [ l_mediaFileType (volatile! p_mediaFileType)]
-        (JR/invoke (JR/fget this :readerFileTypesHashMap) :jm_containsKey_1 @l_mediaFileType)))
+  (let [ l_mediaFileType p_mediaFileType]
+        (JR/invoke (JR/fget this :readerFileTypesHashMap) :jm_containsKey_1 l_mediaFileType)))
 (JR/signature 'UploadMediaSingleton :jm_isReaderSupported_1 "Ljava/lang/String;" 'jm_isReaderSupported_1)
 
     
 (defn jm_isWriterSupported_1 [this p_mediaFileType]
-  (let [ l_mediaFileType (volatile! p_mediaFileType)]
-        (JR/invoke (JR/fget this :readerFileTypesHashMap) :jm_containsKey_1 @l_mediaFileType)))
+  (let [ l_mediaFileType p_mediaFileType]
+        (JR/invoke (JR/fget this :readerFileTypesHashMap) :jm_containsKey_1 l_mediaFileType)))
 (JR/signature 'UploadMediaSingleton :jm_isWriterSupported_1 "Ljava/lang/String;" 'jm_isWriterSupported_1)
 
     
 (defn jm_isSupported_1 [this p_mediaFileType]
-  (let [ l_mediaFileType (volatile! p_mediaFileType)]
-        (and (JR/invoke this :jm_isReaderSupported_1 @l_mediaFileType) (JR/invoke this :jm_isWriterSupported_1 @l_mediaFileType))))
+  (let [ l_mediaFileType p_mediaFileType]
+        (and (JR/invoke this :jm_isReaderSupported_1 l_mediaFileType) (JR/invoke this :jm_isWriterSupported_1 l_mediaFileType))))
 (JR/signature 'UploadMediaSingleton :jm_isSupported_1 "Ljava/lang/String;" 'jm_isSupported_1)
 
     
 (defn jm_isMedia_2 [this p_mediaFileType p_aMediaType]
-  (let [ l_mediaFileType (volatile! p_mediaFileType) l_aMediaType (volatile! p_aMediaType)]
-        (and (JR/invoke this :jm_isReaderMedia_2 @l_mediaFileType @l_aMediaType) (JR/invoke this :jm_isWriterMedia_2 @l_mediaFileType @l_aMediaType))))
+  (let [ l_mediaFileType p_mediaFileType l_aMediaType p_aMediaType]
+        (and (JR/invoke this :jm_isReaderMedia_2 l_mediaFileType l_aMediaType) (JR/invoke this :jm_isWriterMedia_2 l_mediaFileType l_aMediaType))))
 (JR/signature 'UploadMediaSingleton :jm_isMedia_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_isMedia_2)
 
     
 (defn jm_isReaderMedia_2 [this p_mediaFileType p_aMediaType]
-  (let [ l_mediaFileType (volatile! p_mediaFileType) l_aMediaType (volatile! p_aMediaType)]
-        (JR/invoke this :jm_isMedia_3 @l_mediaFileType @l_aMediaType (JR/fget this :readerFileTypesHashMap))))
+  (let [ l_mediaFileType p_mediaFileType l_aMediaType p_aMediaType]
+        (UploadMediaSingleton/jm_isMedia_3 this l_mediaFileType l_aMediaType (JR/fget this :readerFileTypesHashMap))))
 (JR/signature 'UploadMediaSingleton :jm_isReaderMedia_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_isReaderMedia_2)
 
     
 (defn jm_isWriterMedia_2 [this p_mediaFileType p_aMediaType]
-  (let [ l_mediaFileType (volatile! p_mediaFileType) l_aMediaType (volatile! p_aMediaType)]
-        (JR/invoke this :jm_isMedia_3 @l_mediaFileType @l_aMediaType (JR/fget this :writerFileTypesHashMap))))
+  (let [ l_mediaFileType p_mediaFileType l_aMediaType p_aMediaType]
+        (UploadMediaSingleton/jm_isMedia_3 this l_mediaFileType l_aMediaType (JR/fget this :writerFileTypesHashMap))))
 (JR/signature 'UploadMediaSingleton :jm_isWriterMedia_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_isWriterMedia_2)
 
     
 (defn jm_isMedia_3 [this p_mediaFileType p_aMediaType p_hashMap]
-  (let [ l_mediaFileType (volatile! p_mediaFileType) l_aMediaType (volatile! p_aMediaType) l_hashMap (volatile! p_hashMap) l_mediaType (volatile! nil)]
-        (if (JR/invoke @l_hashMap :jm_containsKey_1 @l_mediaFileType)
+  (let [ l_mediaFileType p_mediaFileType l_aMediaType p_aMediaType l_hashMap p_hashMap l_mediaType (volatile! nil)]
+        (if (JR/invoke l_hashMap :jm_containsKey_1 l_mediaFileType)
             (do
-            (vreset! l_mediaType (JR/invoke @l_hashMap :jm_get_1 @l_mediaFileType))
-            (if (== (JR/invoke @l_mediaType :jm_compareTo_1 @l_aMediaType) 0)
+            (vreset! l_mediaType (JR/invoke l_hashMap :jm_get_1 l_mediaFileType))
+            (if (== (JR/invoke @l_mediaType :jm_compareTo_1 l_aMediaType) 0)
                 (do
                 true)
                 (do

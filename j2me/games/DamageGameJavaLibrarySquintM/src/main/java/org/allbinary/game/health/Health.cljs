@@ -51,10 +51,10 @@
 
     
 (defn jinit_1 [this p_maxHealth]
-  (let [ l_maxHealth (volatile! p_maxHealth)]
+  (let [ l_maxHealth p_maxHealth]
     nil (jinitfields this)
-        (JR/invoke this :jm_setMaxHealth_1 @l_maxHealth)
-        (JR/invoke this :jm_setHealth_1 @l_maxHealth))
+        (JR/invoke this :jm_setMaxHealth_1 l_maxHealth)
+        (JR/invoke this :jm_setHealth_1 l_maxHealth))
   this)
 
 (defn jnew_1 [p_maxHealth ]
@@ -62,8 +62,8 @@
 
     
 (defn jm_heal_1 [this p_ahealth]
-  (let [ l_ahealth (volatile! p_ahealth) l_newHealth (volatile! nil)]
-        (vreset! l_newHealth (int (JR/unchecked-add (JR/invoke this :jm_getHealth_0) @l_ahealth)))
+  (let [ l_ahealth p_ahealth l_newHealth (volatile! nil)]
+        (vreset! l_newHealth (int (JR/unchecked-add (JR/invoke this :jm_getHealth_0) l_ahealth)))
         (if (> @l_newHealth (JR/invoke this :jm_getMaxHealth_0))
             (do
             (JR/invoke this :jm_setHealth_1 (JR/invoke this :jm_getMaxHealth_0)))
@@ -87,17 +87,17 @@
 
     
 (defn jm_damage_1 [this p_ahealth]
-  (let [ l_ahealth (volatile! p_ahealth) l_stringBuffer (volatile! nil) l_health (volatile! nil)](JR/method
-        (if (< @l_ahealth 0)
+  (let [ l_ahealth p_ahealth l_stringBuffer (volatile! nil) l_health (volatile! nil)](JR/method
+        (if (< l_ahealth 0)
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (JR/invoke @l_stringBuffer :jm_append_1 "******* Trying to heal when damaging. Damage: ")
-            (JR/invoke @l_stringBuffer :jm_appendint_1 @l_ahealth)
+            (JR/invoke @l_stringBuffer :jm_appendint_1 l_ahealth)
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of this))
             (JR/scall 'ForcedLogUtil :jm_log_2 (JR/to-string-of @l_stringBuffer) this)
             (JR/jreturn)))
-        (vreset! l_health (int (JR/unchecked-subtract (JR/invoke this :jm_getHealth_0) @l_ahealth)))
+        (vreset! l_health (int (JR/unchecked-subtract (JR/invoke this :jm_getHealth_0) l_ahealth)))
         (JR/invoke this :jm_setHealth_1 @l_health))))
 (JR/signature 'Health :jm_damage_1 "I" 'jm_damage_1)
 
@@ -117,21 +117,21 @@
 
     
 (defn jm_setMaxHealth_1 [this p_maxHealth]
-  (let [ l_maxHealth (volatile! p_maxHealth)]
-        (JR/fset this :maxHealth @l_maxHealth)))
+  (let [ l_maxHealth p_maxHealth]
+        (JR/fset this :maxHealth l_maxHealth)))
 (JR/signature 'Health :jm_setMaxHealth_1 "I" 'jm_setMaxHealth_1)
 
     
 (defn jm_setHealth_1 [this p_health]
-  (let [ l_health (volatile! p_health)]
-        (if (> @l_health (JR/invoke this :jm_getMaxHealth_0))
+  (let [ l_health p_health]
+        (if (> l_health (JR/invoke this :jm_getMaxHealth_0))
             (do
             (JR/fset this :health (JR/invoke this :jm_getMaxHealth_0)))
-            (if (< @l_health 0)
+            (if (< l_health 0)
             (do
             (JR/fset this :health 0))
             (do
-            (JR/fset this :health @l_health))))
+            (JR/fset this :health l_health))))
         (if (some? (JR/fget this :healthListenerInterface))
             (do
             (JR/invoke (JR/fget this :healthListenerInterface) :jm_onHealthChange_0)))))
@@ -144,8 +144,8 @@
 
     
 (defn jm_addListener_1 [this p_healthGraphic]
-  (let [ l_healthGraphic (volatile! p_healthGraphic)]
-        (JR/fset this :healthListenerInterface @l_healthGraphic)))
+  (let [ l_healthGraphic p_healthGraphic]
+        (JR/fset this :healthListenerInterface l_healthGraphic)))
 (JR/signature 'Health :jm_addListener_1 "Lorg/allbinary/game/health/HealthListenerInterface;" 'jm_addListener_1)
 
     

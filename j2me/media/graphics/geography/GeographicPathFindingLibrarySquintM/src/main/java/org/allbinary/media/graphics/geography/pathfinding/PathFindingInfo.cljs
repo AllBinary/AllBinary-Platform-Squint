@@ -40,11 +40,11 @@
 
     
 (defn jinit_3 [this p_pathFindingNodeCostInfoFactoryInterface p_startPathFindingNodeList p_endPathFindingNodeList]
-  (let [ l_pathFindingNodeCostInfoFactoryInterface (volatile! p_pathFindingNodeCostInfoFactoryInterface) l_startPathFindingNodeList (volatile! p_startPathFindingNodeList) l_endPathFindingNodeList (volatile! p_endPathFindingNodeList)]
+  (let [ l_pathFindingNodeCostInfoFactoryInterface p_pathFindingNodeCostInfoFactoryInterface l_startPathFindingNodeList p_startPathFindingNodeList l_endPathFindingNodeList p_endPathFindingNodeList]
     nil (jinitfields this)
-        (JR/fset this :pathFindingNodeCostInfoFactoryInterface @l_pathFindingNodeCostInfoFactoryInterface)
-        (JR/fset this :startPathFindingNodeList @l_startPathFindingNodeList)
-        (JR/fset this :endPathFindingNodeList @l_endPathFindingNodeList))
+        (JR/fset this :pathFindingNodeCostInfoFactoryInterface l_pathFindingNodeCostInfoFactoryInterface)
+        (JR/fset this :startPathFindingNodeList l_startPathFindingNodeList)
+        (JR/fset this :endPathFindingNodeList l_endPathFindingNodeList))
   this)
 
 (defn jnew_3 [p_pathFindingNodeCostInfoFactoryInterface p_startPathFindingNodeList p_endPathFindingNodeList ]
@@ -67,20 +67,20 @@
 
     
 (defn jm_addStartPathFindingNode_1 [this p_startPathFindingNode]
-  (let [ l_startPathFindingNode (volatile! p_startPathFindingNode)]
-        (JR/invoke (JR/fget this :startPathFindingNodeList) :jm_add_1 @l_startPathFindingNode)))
+  (let [ l_startPathFindingNode p_startPathFindingNode]
+        (JR/invoke (JR/fget this :startPathFindingNodeList) :jm_add_1 l_startPathFindingNode)))
 (JR/signature 'PathFindingInfo :jm_addStartPathFindingNode_1 "Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingNode;" 'jm_addStartPathFindingNode_1)
 
     
 (defn jm_addEndPathFindingNode_1 [this p_endPathFindingNode]
-  (let [ l_endPathFindingNode (volatile! p_endPathFindingNode)]
-        (JR/invoke (JR/fget this :endPathFindingNodeList) :jm_add_1 @l_endPathFindingNode)))
+  (let [ l_endPathFindingNode p_endPathFindingNode]
+        (JR/invoke (JR/fget this :endPathFindingNodeList) :jm_add_1 l_endPathFindingNode)))
 (JR/signature 'PathFindingInfo :jm_addEndPathFindingNode_1 "Lorg/allbinary/media/graphics/geography/pathfinding/PathFindingNode;" 'jm_addEndPathFindingNode_1)
 
     
 (defn jm_setPathFinder_1 [this p_pathFinder]
-  (let [ l_pathFinder (volatile! p_pathFinder)]
-        (JR/fset this :pathFinder @l_pathFinder)))
+  (let [ l_pathFinder p_pathFinder]
+        (JR/fset this :pathFinder l_pathFinder)))
 (JR/signature 'PathFindingInfo :jm_setPathFinder_1 "Lorg/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase;" 'jm_setPathFinder_1)
 
     

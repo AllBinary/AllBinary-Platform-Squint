@@ -33,10 +33,10 @@
 
     
 (defn jinit_3 [this p_anyType p_frame p_bufferedImage]
-  (let [ l_anyType (volatile! p_anyType) l_frame (volatile! p_frame) l_bufferedImage (volatile! p_bufferedImage)]
-        (AllBinaryEventObject/jinit_1 this @l_anyType) (jinitfields this)
-        (JR/fset this :frame @l_frame)
-        (JR/invoke this :jm_setBufferedImage_1 @l_bufferedImage))
+  (let [ l_anyType p_anyType l_frame p_frame l_bufferedImage p_bufferedImage]
+        (AllBinaryEventObject/jinit_1 this l_anyType) (jinitfields this)
+        (JR/fset this :frame l_frame)
+        (CapturedImageWorkerResultsEvent/jm_setBufferedImage_1 this l_bufferedImage))
   this)
 
 (defn jnew_3 [p_anyType p_frame p_bufferedImage ]
@@ -49,8 +49,8 @@
 
     
 (defn jm_setBufferedImage_1 [this p_bufferedImage]
-  (let [ l_bufferedImage (volatile! p_bufferedImage)]
-        (JR/fset this :bufferedImage @l_bufferedImage)))
+  (let [ l_bufferedImage p_bufferedImage]
+        (JR/fset this :bufferedImage l_bufferedImage)))
 (JR/signature 'CapturedImageWorkerResultsEvent :jm_setBufferedImage_1 "Ljava/awt/image/BufferedImage;" 'jm_setBufferedImage_1)
 
     

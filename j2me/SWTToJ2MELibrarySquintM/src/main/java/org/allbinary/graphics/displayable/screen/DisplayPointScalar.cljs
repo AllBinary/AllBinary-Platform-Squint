@@ -50,20 +50,20 @@
 
     
 (defn jm_processX_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        @l_value))
+  (let [ l_value p_value]
+        l_value))
 (JR/signature 'DisplayPointScalar :jm_processX_1 "I" 'jm_processX_1)
 
     
 (defn jm_processY_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        @l_value))
+  (let [ l_value p_value]
+        l_value))
 (JR/signature 'DisplayPointScalar :jm_processY_1 "I" 'jm_processY_1)
 
     
 (defn jm_process_1 [this p_point]
-  (let [ l_point (volatile! p_point)]
-        @l_point))
+  (let [ l_point p_point]
+        l_point))
 (JR/signature 'DisplayPointScalar :jm_process_1 "Lorg/allbinary/graphics/GPoint;" 'jm_process_1)
 
 

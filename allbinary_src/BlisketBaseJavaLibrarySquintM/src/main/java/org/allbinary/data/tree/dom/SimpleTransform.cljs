@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_xsltFilePath p_dataFilePath]
-  (let [ l_xsltFilePath (volatile! p_xsltFilePath) l_dataFilePath (volatile! p_dataFilePath)]
+  (let [ l_xsltFilePath p_xsltFilePath l_dataFilePath p_dataFilePath]
     nil (jinitfields this)
-        (JR/fset this :xsltFilePath @l_xsltFilePath)
-        (JR/fset this :dataFilePath @l_dataFilePath))
+        (JR/fset this :xsltFilePath l_xsltFilePath)
+        (JR/fset this :dataFilePath l_dataFilePath))
   this)
 
 (defn jnew_2 [p_xsltFilePath p_dataFilePath ]

@@ -38,10 +38,10 @@
 
     
 (defn jinit_2 [this p_damageableBaseBehavior p_destroyableBaseBehavior]
-  (let [ l_damageableBaseBehavior (volatile! p_damageableBaseBehavior) l_destroyableBaseBehavior (volatile! p_destroyableBaseBehavior)]
+  (let [ l_damageableBaseBehavior p_damageableBaseBehavior l_destroyableBaseBehavior p_destroyableBaseBehavior]
     nil (jinitfields this)
-        (JR/fset this :damageableBaseBehavior @l_damageableBaseBehavior)
-        (JR/fset this :destroyableBaseBehavior @l_destroyableBaseBehavior))
+        (JR/fset this :damageableBaseBehavior l_damageableBaseBehavior)
+        (JR/fset this :destroyableBaseBehavior l_destroyableBaseBehavior))
   this)
 
 (defn jnew_2 [p_damageableBaseBehavior p_destroyableBaseBehavior ]
@@ -64,8 +64,8 @@
 
     
 (defn jm_setReadyForExplosion_1 [this p_readyForExplosion]
-  (let [ l_readyForExplosion (volatile! p_readyForExplosion)]
-        (JR/fset this :readyForExplosion @l_readyForExplosion)))
+  (let [ l_readyForExplosion p_readyForExplosion]
+        (JR/fset this :readyForExplosion l_readyForExplosion)))
 (JR/signature 'CombatBaseBehavior :jm_setReadyForExplosion_1 "Z" 'jm_setReadyForExplosion_1)
 
 

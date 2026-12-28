@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_storeFrontInventoryStatisticsInterface]
-  (let [ l_storeFrontInventoryStatisticsInterface (volatile! p_storeFrontInventoryStatisticsInterface)]
+  (let [ l_storeFrontInventoryStatisticsInterface p_storeFrontInventoryStatisticsInterface]
     nil (jinitfields this)
-        (JR/fset this :storeFrontInventoryStatisticsInterface @l_storeFrontInventoryStatisticsInterface))
+        (JR/fset this :storeFrontInventoryStatisticsInterface l_storeFrontInventoryStatisticsInterface))
   this)
 
 (defn jnew_1 [p_storeFrontInventoryStatisticsInterface ]
@@ -42,9 +42,9 @@
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_hashMap (volatile! nil) l_node (volatile! nil)]
+  (let [ l_document p_document l_hashMap (volatile! nil) l_node (volatile! nil)]
         (vreset! l_hashMap (JR/invoke (JR/fget this :storeFrontInventoryStatisticsInterface) :jm_toHashMap_0))
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 @l_document (JR/fget (JR/scall 'StoreFrontInventoryStatisticsData :jm_getInstance_0) :NAME) @l_hashMap))
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createNameValueNodes_3 l_document (JR/fget (JR/scall 'StoreFrontInventoryStatisticsData :jm_getInstance_0) :NAME) @l_hashMap))
         @l_node))
 (JR/signature 'StoreFrontInventoryStatisticsView :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 

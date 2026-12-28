@@ -38,25 +38,25 @@
 
     
 (defn jm_getRatio_1 [this p_ratio]
-  (let [ l_ratio (volatile! p_ratio)]
+  (let [ l_ratio p_ratio]
         1.0))
 (JR/signature 'BaseScalable :jm_getRatio_1 "F" 'jm_getRatio_1)
 
     
 (defn jm_getLeft_1 [this p_xOffset]
-  (let [ l_xOffset (volatile! p_xOffset)]
+  (let [ l_xOffset p_xOffset]
         (int (JR/unchecked-negate (JR/c2i 1)))))
 (JR/signature 'BaseScalable :jm_getLeft_1 "I" 'jm_getLeft_1)
 
     
 (defn jm_getTop_1 [this p_yOffset]
-  (let [ l_yOffset (volatile! p_yOffset)]
+  (let [ l_yOffset p_yOffset]
         (int (JR/unchecked-negate (JR/c2i 1)))))
 (JR/signature 'BaseScalable :jm_getTop_1 "I" 'jm_getTop_1)
 
     
 (defn jm_scale_1 [this p_ratio]
-  (let [ l_ratio (volatile! p_ratio)]
+  (let [ l_ratio p_ratio]
         nil))
 (JR/signature 'BaseScalable :jm_scale_1 "F" 'jm_scale_1)
 

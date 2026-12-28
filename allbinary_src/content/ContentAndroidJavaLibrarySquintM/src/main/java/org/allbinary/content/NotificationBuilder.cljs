@@ -42,7 +42,7 @@
 
     
 (defn jm_build_5 [this p_context p_command p_message p_integer p_pendingIntent]
-  (let [ l_context (volatile! p_context) l_command (volatile! p_command) l_message (volatile! p_message) l_integer (volatile! p_integer) l_pendingIntent (volatile! p_pendingIntent)]
+  (let [ l_context p_context l_command p_command l_message p_message l_integer p_integer l_pendingIntent p_pendingIntent]
         (JR/sget 'NullParcelable "NULL_PARCELABLE")))
 (JR/signature 'NotificationBuilder :jm_build_5 "Landroid/content/Context;Ljavax/microedition/lcdui/Command;Ljava/lang/String;Ljava/lang/Integer;Landroid/app/PendingIntent;" 'jm_build_5)
 

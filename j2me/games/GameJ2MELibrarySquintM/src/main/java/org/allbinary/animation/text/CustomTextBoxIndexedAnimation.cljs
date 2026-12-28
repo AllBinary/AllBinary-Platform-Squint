@@ -38,9 +38,9 @@
 
     
 (defn jinit_1 [this p_customTextBox]
-  (let [ l_customTextBox (volatile! p_customTextBox)]
+  (let [ l_customTextBox p_customTextBox]
         (IndexedAnimation/jinit_1 this (JR/scall 'AnimationBehavior :jm_getInstance_0)) (jinitfields this)
-        (JR/fset this :customTextBox @l_customTextBox))
+        (JR/fset this :customTextBox l_customTextBox))
   this)
 
 (defn jnew_1 [p_customTextBox ]
@@ -48,39 +48,39 @@
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/invoke (JR/invoke (JR/fget this :customTextBox) :jm_getTextFieldItem_0) :jm_setForegroundBasicColorP_1 @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/invoke (JR/invoke (JR/fget this :customTextBox) :jm_getTextFieldItem_0) :jm_setForegroundBasicColorP_1 l_basicColor)))
 (JR/signature 'CustomTextBoxIndexedAnimation :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_setBackgroundBasicColorP_1 [this p_basicColor]
-  (let [ l_basicColor (volatile! p_basicColor)]
-        (JR/invoke (JR/invoke (JR/fget this :customTextBox) :jm_getTextFieldItem_0) :jm_setBackgroundBasicColorP_1 @l_basicColor)))
+  (let [ l_basicColor p_basicColor]
+        (JR/invoke (JR/invoke (JR/fget this :customTextBox) :jm_getTextFieldItem_0) :jm_setBackgroundBasicColorP_1 l_basicColor)))
 (JR/signature 'CustomTextBoxIndexedAnimation :jm_setBackgroundBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBackgroundBasicColorP_1)
 
     
 (defn jm_setTextWithOnMeasure_2 [this p_text p_textChangeListener]
-  (let [ l_text (volatile! p_text) l_textChangeListener (volatile! p_textChangeListener)]
-        (JR/invoke this :jm_setText_1 @l_text)
-        (JR/fset this :textChangeListener @l_textChangeListener)))
+  (let [ l_text p_text l_textChangeListener p_textChangeListener]
+        (JR/invoke this :jm_setText_1 l_text)
+        (JR/fset this :textChangeListener l_textChangeListener)))
 (JR/signature 'CustomTextBoxIndexedAnimation :jm_setTextWithOnMeasure_2 "Ljava/lang/String;Lorg/allbinary/animation/text/TextChangeListener;" 'jm_setTextWithOnMeasure_2)
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
-        (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
+  (let [ l_graphics p_graphics l_font (volatile! nil)]
+        (vreset! l_font (JR/invoke l_graphics :jm_getFont_0))
         (JR/invoke (JR/fget this :textChangeListener) :jm_onMeasure_0)
         (JR/fset this :textChangeListener (JR/scall 'TextChangeListener :jm_getInstance_0))))
 (JR/signature 'CustomTextBoxIndexedAnimation :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_setText_1 [this p_text]
-  (let [ l_text (volatile! p_text)]
-        (if (not (JR/eq (JR/fget this :lastText) @l_text))
+  (let [ l_text p_text]
+        (if (not (JR/eq (JR/fget this :lastText) l_text))
             (do
             (JR/fset this :hasChanged true)
-            (JR/fset this :lastText @l_text)
-            (JR/invoke (JR/invoke (JR/fget this :customTextBox) :jm_getTextFieldItem_0) :jm_setString_1 @l_text)))))
+            (JR/fset this :lastText l_text)
+            (JR/invoke (JR/invoke (JR/fget this :customTextBox) :jm_getTextFieldItem_0) :jm_setString_1 l_text)))))
 (JR/signature 'CustomTextBoxIndexedAnimation :jm_setText_1 "Ljava/lang/String;" 'jm_setText_1)
 
     
@@ -90,8 +90,8 @@
 
     
 (defn jm_onEventRaw_3 [this p_keyCode p_deviceId p_repeated]
-  (let [ l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId) l_repeated (volatile! p_repeated)]
-        (JR/invoke (JR/fget this :customTextBox) :jm_onEventRaw_3 @l_keyCode @l_deviceId @l_repeated)))
+  (let [ l_keyCode p_keyCode l_deviceId p_deviceId l_repeated p_repeated]
+        (JR/invoke (JR/fget this :customTextBox) :jm_onEventRaw_3 l_keyCode l_deviceId l_repeated)))
 (JR/signature 'CustomTextBoxIndexedAnimation :jm_onEventRaw_3 "IIZ" 'jm_onEventRaw_3)
 
     
@@ -101,13 +101,13 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/fget this :customTextBox) :jm_paintXY_3 @l_graphics @l_x @l_y)))
+  (let [ l_graphics p_graphics l_x p_x l_y p_y]
+        (JR/invoke (JR/fget this :customTextBox) :jm_paintXY_3 l_graphics l_x l_y)))
 (JR/signature 'CustomTextBoxIndexedAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paintThreedXYZ_4 [this p_graphics p_x p_y p_z]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_z p_z]
         nil))
 (JR/signature 'CustomTextBoxIndexedAnimation :jm_paintThreedXYZ_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintThreedXYZ_4)
 

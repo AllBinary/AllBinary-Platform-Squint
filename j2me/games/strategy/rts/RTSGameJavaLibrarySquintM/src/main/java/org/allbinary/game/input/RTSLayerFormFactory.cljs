@@ -38,7 +38,7 @@
 
     
 (defn jm_getInstance_1 [this p_rtsLayer]
-  (let [ l_rtsLayer (volatile! p_rtsLayer)]
+  (let [ l_rtsLayer p_rtsLayer]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'RTSLayerFormFactory :jm_getInstance_1 "Lorg/allbinary/game/layer/RTSLayer;" 'jm_getInstance_1)
 

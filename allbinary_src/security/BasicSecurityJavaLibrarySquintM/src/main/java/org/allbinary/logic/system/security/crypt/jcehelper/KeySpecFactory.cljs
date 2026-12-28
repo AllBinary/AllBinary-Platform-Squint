@@ -56,15 +56,15 @@
 
     
 (defn jm_getInstance_2 [this p_algorithm p_keyData]
-  (let [ l_algorithm (volatile! p_algorithm) l_keyData (volatile! p_keyData) l_tsUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_algorithm p_algorithm l_keyData p_keyData l_tsUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_tsUtil (JR/scall 'TsUtil :jm_getInstance_0))
-            (if (== (JR/invoke @l_tsUtil :jm_compareTo_2 @l_algorithm (JR/fget this :DES)) 0)
+            (if (== (JR/invoke @l_tsUtil :jm_compareTo_2 l_algorithm (JR/fget this :DES)) 0)
                 (do
-                (JR/jreturn (JR/jvm-new javax.crypto.spec.DESKeySpec @l_keyData)))
-                (if (== (JR/invoke @l_tsUtil :jm_compareTo_2 @l_algorithm (JR/fget this :DESEDE)) 0)
+                (JR/jreturn (JR/jvm-new javax.crypto.spec.DESKeySpec l_keyData)))
+                (if (== (JR/invoke @l_tsUtil :jm_compareTo_2 l_algorithm (JR/fget this :DESEDE)) 0)
                 (do
-                (JR/jreturn (JR/jvm-new javax.crypto.spec.DESedeKeySpec @l_keyData)))
+                (JR/jreturn (JR/jvm-new javax.crypto.spec.DESedeKeySpec l_keyData)))
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))))
             (catch :default jt (let [je (JR/caught jt)] (cond

@@ -35,8 +35,8 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_unusedX p_unusedY]
-  (let [ l_graphics (volatile! p_graphics) l_unusedX (volatile! p_unusedX) l_unusedY (volatile! p_unusedY)]
-        (JR/invoke-super 'RectangleFilledAnimation this :jm_paintXY_3 @l_graphics (JR/fget this :x) (JR/fget this :y))))
+  (let [ l_graphics p_graphics l_unusedX p_unusedX l_unusedY p_unusedY]
+        (JR/invoke-super 'RectangleFilledAnimation this :jm_paintXY_3 l_graphics (JR/fget this :x) (JR/fget this :y))))
 (JR/signature 'ARectangleFilledAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 

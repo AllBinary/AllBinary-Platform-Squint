@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)]
-        (CollisionHelper/jinit_1 this @l_layerInterface) (jinitfields this))
+  (let [ l_layerInterface p_layerInterface]
+        (CollisionHelper/jinit_1 this l_layerInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_layerInterface ]
@@ -40,8 +40,8 @@
 
     
 (defn jm_isCollidable_1 [this p_layerInterface]
-  (let [ l_layerInterface (volatile! p_layerInterface)](JR/method
-        (if (not (JR/eq (JR/fget this :sourceLayerInterface) @l_layerInterface))
+  (let [ l_layerInterface p_layerInterface](JR/method
+        (if (not (JR/eq (JR/fget this :sourceLayerInterface) l_layerInterface))
             (do
             (JR/jreturn true)))
         false)))

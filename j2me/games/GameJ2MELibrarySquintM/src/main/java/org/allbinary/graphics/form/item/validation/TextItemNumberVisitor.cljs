@@ -43,8 +43,8 @@
 
     
 (defn jm_visit_1 [this p_anyType]
-  (let [ l_anyType (volatile! p_anyType) l_value (volatile! nil) l_stringValidationUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
-        (vreset! l_value @l_anyType)
+  (let [ l_anyType p_anyType l_value (volatile! nil) l_stringValidationUtil (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
+        (vreset! l_value l_anyType)
         (if (< (JR/slength @l_value) 2)
             (do
             (vreset! l_stringValidationUtil (JR/scall 'StringValidationUtil :jm_getInstance_0))

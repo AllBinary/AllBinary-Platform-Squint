@@ -43,10 +43,10 @@
 
     
 (defn jinit_2 [this p_pathFindingLayer p_linePathAnimation]
-  (let [ l_pathFindingLayer (volatile! p_pathFindingLayer) l_linePathAnimation (volatile! p_linePathAnimation)]
+  (let [ l_pathFindingLayer p_pathFindingLayer l_linePathAnimation p_linePathAnimation]
     (Animation/jinit_0 this) (jinitfields this)
-        (JR/fset this :pathFindingLayer @l_pathFindingLayer)
-        (JR/fset this :linePathAnimation @l_linePathAnimation))
+        (JR/fset this :pathFindingLayer l_pathFindingLayer)
+        (JR/fset this :linePathAnimation l_linePathAnimation))
   this)
 
 (defn jnew_2 [p_pathFindingLayer p_linePathAnimation ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setAllBinaryGameLayerManager_1 [this p_allBinaryGameLayerManager]
-  (let [ l_allBinaryGameLayerManager (volatile! p_allBinaryGameLayerManager)]
-        (JR/fset this :allBinaryGameLayerManagerP @l_allBinaryGameLayerManager)))
+  (let [ l_allBinaryGameLayerManager p_allBinaryGameLayerManager]
+        (JR/fset this :allBinaryGameLayerManagerP l_allBinaryGameLayerManager)))
 (JR/signature 'PathAnimation :jm_setAllBinaryGameLayerManager_1 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;" 'jm_setAllBinaryGameLayerManager_1)
 
     
@@ -65,7 +65,7 @@
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
-  (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y) l_waypointBehaviorBase (volatile! nil) l_geographicMapCellHistory (volatile! nil) l_list (volatile! nil) l_size (volatile! nil) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_tiledLayer (volatile! nil) l_geographicMapCellPosition (volatile! nil) l_nextPoint (volatile! nil) l_point (volatile! nil) l_start (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
+  (let [ l_graphics p_graphics l_x p_x l_y p_y l_waypointBehaviorBase (volatile! nil) l_geographicMapCellHistory (volatile! nil) l_list (volatile! nil) l_size (volatile! nil) l_geographicMapCompositeInterface (volatile! nil) l_geographicMapInterface (volatile! nil) l_tiledLayer (volatile! nil) l_geographicMapCellPosition (volatile! nil) l_nextPoint (volatile! nil) l_point (volatile! nil) l_start (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_waypointBehaviorBase (JR/invoke (JR/fget this :pathFindingLayer) :jm_getWaypointBehavior_0))
             (if (some? @l_waypointBehaviorBase)
@@ -87,19 +87,19 @@
                         (if (== @l_index @l_start)
                             (do
                             (JR/invoke this :jm_setBasicColorP_1 (JR/fget this :startColor))
-                            (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 @l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0)))
+                            (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0)))
                             (if (JR/invoke @l_geographicMapCellHistory :jm_isVisited_1 @l_geographicMapCellPosition)
                             (do
                             (JR/invoke this :jm_setBasicColorP_1 (JR/fget this :endColor))
-                            (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 @l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0)))
+                            (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0)))
                             (do
                             (JR/invoke this :jm_setBasicColorP_1 (JR/fget this :middleColor))
-                            (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 @l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0)))))
+                            (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0)))))
                         (vreset! l_geographicMapCellPosition (JR/invoke @l_list :jm_get_1 @l_index))
                         (vreset! l_point (JR/invoke @l_geographicMapCellPosition :jm_getMidPoint_0))
                         (vreset! l_geographicMapCellPosition (JR/invoke @l_list :jm_get_1 (int (JR/unchecked-add @l_index 1))))
                         (vreset! l_nextPoint (JR/invoke @l_geographicMapCellPosition :jm_getMidPoint_0))
-                        (JR/invoke (JR/fget this :linePathAnimation) :jm_paint_4 @l_graphics @l_point @l_nextPoint @l_tiledLayer))))))))
+                        (JR/invoke (JR/fget this :linePathAnimation) :jm_paint_4 l_graphics @l_point @l_nextPoint @l_tiledLayer))))))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Cleared Target" this (JR/fget (JR/scall 'CanvasStrings :jm_getInstance_0) :PAINT))) :else (throw jt)))))))

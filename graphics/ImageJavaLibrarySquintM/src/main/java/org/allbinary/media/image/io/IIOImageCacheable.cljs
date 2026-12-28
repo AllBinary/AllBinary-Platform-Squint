@@ -33,9 +33,9 @@
 
     
 (defn jinit_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
+  (let [ l_key p_key]
     nil (jinitfields this)
-        (JR/fset this :key @l_key))
+        (JR/fset this :key l_key))
   this)
 
 (defn jnew_1 [p_key ]
@@ -48,8 +48,8 @@
 
     
 (defn jm_setBufferedImage_1 [this p_bufferedImage]
-  (let [ l_bufferedImage (volatile! p_bufferedImage)]
-        (JR/invoke this :jm_setIioImage_1 (JR/jvm-new javax.imageio.IIOImage @l_bufferedImage nil nil))))
+  (let [ l_bufferedImage p_bufferedImage]
+        (IIOImageCacheable/jm_setIioImage_1 this (JR/jvm-new javax.imageio.IIOImage l_bufferedImage nil nil))))
 (JR/signature 'IIOImageCacheable :jm_setBufferedImage_1 "Ljava/awt/image/BufferedImage;" 'jm_setBufferedImage_1)
 
     
@@ -59,8 +59,8 @@
 
     
 (defn jm_setIioImage_1 [this p_iioImage]
-  (let [ l_iioImage (volatile! p_iioImage)]
-        (JR/fset this :iioImage @l_iioImage)))
+  (let [ l_iioImage p_iioImage]
+        (JR/fset this :iioImage l_iioImage)))
 (JR/signature 'IIOImageCacheable :jm_setIioImage_1 "Ljavax/imageio/IIOImage;" 'jm_setIioImage_1)
 
     

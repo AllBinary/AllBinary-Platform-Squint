@@ -38,8 +38,8 @@
 
     
 (defn jm_getInstance_1 [this p_highScoresCanvas]
-  (let [ l_highScoresCanvas (volatile! p_highScoresCanvas)]
-        (HighScoresCanvasInputProcessor/jnew_1 @l_highScoresCanvas)))
+  (let [ l_highScoresCanvas p_highScoresCanvas]
+        (HighScoresCanvasInputProcessor/jnew_1 l_highScoresCanvas)))
 (JR/signature 'HighScoresCanvasNoInputProcessorFactory :jm_getInstance_1 "Lorg/allbinary/game/score/displayable/HighScoresCanvas;" 'jm_getInstance_1)
 
 

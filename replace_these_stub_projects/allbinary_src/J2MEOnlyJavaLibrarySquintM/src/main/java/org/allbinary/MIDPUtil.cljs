@@ -48,32 +48,32 @@
 
     
 (defn jm_createImageWH_2 [this p_width p_height]
-  (let [ l_width (volatile! p_width) l_height (volatile! p_height)]
-        (JR/scall 'Image :jm_createImage_2 @l_width @l_height)))
+  (let [ l_width p_width l_height p_height]
+        (JR/scall 'Image :jm_createImage_2 l_width l_height)))
 (JR/signature 'MIDPUtil :jm_createImageWH_2 "II" 'jm_createImageWH_2)
 
     
 (defn jm_createImageFromByteArray_3 [this p_imageData p_imageOffset p_imageLength]
-  (let [ l_imageData (volatile! p_imageData) l_imageOffset (volatile! p_imageOffset) l_imageLength (volatile! p_imageLength)]
-        (JR/scall 'Image :jm_createImage_3 @l_imageData @l_imageOffset @l_imageLength)))
+  (let [ l_imageData p_imageData l_imageOffset p_imageOffset l_imageLength p_imageLength]
+        (JR/scall 'Image :jm_createImage_3 l_imageData l_imageOffset l_imageLength)))
 (JR/signature 'MIDPUtil :jm_createImageFromByteArray_3 "[BII" 'jm_createImageFromByteArray_3)
 
     
 (defn jm_createImageFromInputStream_1 [this p_inputStream]
-  (let [ l_inputStream (volatile! p_inputStream)]
-        (JR/scall 'Image :jm_createImage_1 @l_inputStream)))
+  (let [ l_inputStream p_inputStream]
+        (JR/scall 'Image :jm_createImage_1 l_inputStream)))
 (JR/signature 'MIDPUtil :jm_createImageFromInputStream_1 "Ljava/io/InputStream;" 'jm_createImageFromInputStream_1)
 
     
 (defn jm_createPlayerFromInputStream_2 [this p_inputStream p_type]
-  (let [ l_inputStream (volatile! p_inputStream) l_type (volatile! p_type)]
-        (JR/scall 'Manager :jm_createPlayer_2 @l_inputStream @l_type)))
+  (let [ l_inputStream p_inputStream l_type p_type]
+        (JR/scall 'Manager :jm_createPlayer_2 l_inputStream l_type)))
 (JR/signature 'MIDPUtil :jm_createPlayerFromInputStream_2 "Ljava/io/InputStream;Ljava/lang/String;" 'jm_createPlayerFromInputStream_2)
 
     
 (defn jm_appendItem_2 [this p_form p_item]
-  (let [ l_form (volatile! p_form) l_item (volatile! p_item)]
-        (JR/invoke @l_form :jm_append_1 @l_item)))
+  (let [ l_form p_form l_item p_item]
+        (JR/invoke l_form :jm_append_1 l_item)))
 (JR/signature 'MIDPUtil :jm_appendItem_2 "Ljavax/microedition/lcdui/Form;Ljavax/microedition/lcdui/Item;" 'jm_appendItem_2)
 
 

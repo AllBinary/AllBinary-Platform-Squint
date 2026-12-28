@@ -47,8 +47,8 @@
 
     
 (defn jm_getCost_1 [this p_order]
-  (let [ l_order (volatile! p_order) l_basket (volatile! nil) l_money (volatile! nil)]
-        (vreset! l_basket (JR/invoke @l_order :jm_getBasket_0))
+  (let [ l_order p_order l_basket (volatile! nil) l_money (volatile! nil)]
+        (vreset! l_basket (JR/invoke l_order :jm_getBasket_0))
         (vreset! l_money (Money/jnew_0))
         (JR/invoke @l_money :jm_add_1 (JR/invoke @l_basket :jm_getTotalWeight_0))
         (JR/invoke @l_money :jm_multiply_1 1)

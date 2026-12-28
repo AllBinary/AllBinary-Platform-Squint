@@ -52,9 +52,9 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/invoke this :jm_setName_1 @l_name)
+        (JR/invoke this :jm_setName_1 l_name)
         (JR/invoke (GenericProfileDataWorkerType/jstatic_hashMap) :jm_put_2 (JR/invoke this :jm_getName_0) this))
   this)
 
@@ -68,14 +68,14 @@
 
     
 (defn jm_setName_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
-        (JR/fset this :name @l_name)))
+  (let [ l_name p_name]
+        (JR/fset this :name l_name)))
 (JR/signature 'GenericProfileDataWorkerType :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_toXmlNode_1 [this p_document]
-  (let [ l_document (volatile! p_document) l_node (volatile! nil)]
-        (vreset! l_node (JR/scall 'ModDomHelper :jm_createTextNode_3 @l_document (JR/sget 'GenericProfileDataWorkerData "NAME") (JR/fget this :name)))
+  (let [ l_document p_document l_node (volatile! nil)]
+        (vreset! l_node (JR/scall 'ModDomHelper :jm_createTextNode_3 l_document (JR/sget 'GenericProfileDataWorkerData "NAME") (JR/fget this :name)))
         @l_node))
 (JR/signature 'GenericProfileDataWorkerType :jm_toXmlNode_1 "Lorg/w3c/dom/Document;" 'jm_toXmlNode_1)
 
@@ -86,8 +86,8 @@
 
     
 (defn jm_getInstance_1 [p_node]
-  (let [this nil l_node (volatile! p_node) l_name (volatile! nil)]
-        (vreset! l_name (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 @l_node))
+  (let [this nil l_node p_node l_name (volatile! nil)]
+        (vreset! l_name (JR/scall 'DomNodeHelper :jm_getTextNodeValue_1 l_node))
         (JR/invoke (GenericProfileDataWorkerType/jstatic_hashMap) :jm_get_1 @l_name)))
 
 

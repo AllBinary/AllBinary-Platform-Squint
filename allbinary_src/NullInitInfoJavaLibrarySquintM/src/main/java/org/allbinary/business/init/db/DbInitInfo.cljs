@@ -28,11 +28,13 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :lockObject nil)
+    (JR/fset this :lockObject (JR/jvm-new java.lang.Object))
   this)
 
     
 (defn jinit_2 [this p_initFileName p_read]
-  (let [ l_initFileName (volatile! p_initFileName) l_read (volatile! p_read)]
+  (let [ l_initFileName p_initFileName l_read p_read]
         (DbConnectionInfo/jinit_0 this) (jinitfields this))
   this)
 
@@ -48,18 +50,21 @@
 
     
 (defn jm_write_0 [this]
-  (JR/locking this (let []
-        nil)))
+  (let []
+        (JR/locking (JR/fget this :lockObject)
+            nil)))
 
     
 (defn jm_load_0 [this]
-  (JR/locking this (let []
-        nil)))
+  (let []
+        (JR/locking (JR/fget this :lockObject)
+            nil)))
 
     
 (defn jm_setHasRead_1 [this p_value]
-  (JR/locking this (let [ l_value (volatile! p_value)]
-        nil)))
+  (let [ l_value p_value]
+        (JR/locking (JR/fget this :lockObject)
+            nil)))
 (JR/signature 'DbInitInfo :jm_setHasRead_1 "Z" 'jm_setHasRead_1)
 
 

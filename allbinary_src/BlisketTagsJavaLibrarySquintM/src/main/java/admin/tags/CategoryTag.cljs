@@ -45,8 +45,8 @@
 
     
 (defn jm_setXsl_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :xsl @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :xsl l_value)))
 (JR/signature 'CategoryTag :jm_setXsl_1 "Ljava/lang/String;" 'jm_setXsl_1)
 
     
@@ -98,13 +98,13 @@
                     (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/fget (JR/scall 'TransformInfoData :jm_getInstance_0) :TEMPLATEFILENAME) (JR/fget this :xsl))
                     (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :VIEW)) 0)
                         (do
-                        (vreset! l_output (JR/invoke this :jm_viewCategory_0))
+                        (vreset! l_output (CategoryTag/jm_viewCategory_0 this))
                         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAGEXTRAOUTPUT))
                             (do
                             (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 @l_output))))
                         (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/fget (JR/scall 'CategoryData :jm_getInstance_0) :VIEW)) 0)
                         (do
-                        (vreset! l_output (JR/invoke this :jm_viewCategories_0))
+                        (vreset! l_output (CategoryTag/jm_viewCategories_0 this))
                         (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :JSPTAGEXTRAOUTPUT))
                             (do
                             (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 @l_output))))

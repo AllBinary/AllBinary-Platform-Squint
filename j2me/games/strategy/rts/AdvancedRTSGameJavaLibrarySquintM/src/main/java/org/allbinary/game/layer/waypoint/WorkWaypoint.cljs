@@ -35,8 +35,8 @@
 
     
 (defn jinit_1 [this p_ownerLayer]
-  (let [ l_ownerLayer (volatile! p_ownerLayer)]
-        (Waypoint/jinit_2 this @l_ownerLayer (JR/scall 'WorkSound :jm_getInstance_0)) (jinitfields this))
+  (let [ l_ownerLayer p_ownerLayer]
+        (Waypoint/jinit_2 this l_ownerLayer (JR/scall 'WorkSound :jm_getInstance_0)) (jinitfields this))
   this)
 
 (defn jnew_1 [p_ownerLayer ]
@@ -44,8 +44,8 @@
 
     
 (defn jm_visit_1 [this p_unitLayer]
-  (let [ l_unitLayer (volatile! p_unitLayer) l_size (volatile! nil) l_occupyList (volatile! nil) l_outOfResources (volatile! nil) l_geologicalGeographicMapCellPosition (volatile! nil) l_geologicalResource (volatile! nil) l_maxResourceLoad (volatile! nil) l_index (volatile! nil) l_waypointInfoHudPaintable (volatile! nil) l_unitWaypointBehavior (volatile! nil) l_rtsLayer (volatile! nil)](JR/method
-        (if (not (JR/eq (JR/aget* (JR/invoke @l_unitLayer :jm_getGroupInterface_0) 0) (JR/aget* (JR/invoke (JR/fget this :ownerLayer) :jm_getGroupInterface_0) 0)))
+  (let [ l_unitLayer p_unitLayer l_size (volatile! nil) l_occupyList (volatile! nil) l_outOfResources (volatile! nil) l_geologicalGeographicMapCellPosition (volatile! nil) l_geologicalResource (volatile! nil) l_maxResourceLoad (volatile! nil) l_index (volatile! nil) l_waypointInfoHudPaintable (volatile! nil) l_unitWaypointBehavior (volatile! nil) l_rtsLayer (volatile! nil)](JR/method
+        (if (not (JR/eq (JR/aget* (JR/invoke l_unitLayer :jm_getGroupInterface_0) 0) (JR/aget* (JR/invoke (JR/fget this :ownerLayer) :jm_getGroupInterface_0) 0)))
             (do
             (JR/jreturn)))
         (vreset! l_size (JR/invoke (JR/invoke this :jm_getConnectedWaypointList_0) :jm_size_0))
@@ -62,16 +62,16 @@
                 (if (>= (JR/invoke @l_geologicalResource :jm_getTotal_0) 1)
                     (do
                     (vreset! l_outOfResources false)
-                    (vreset! l_maxResourceLoad (JR/invoke @l_unitLayer :jm_getMaxResourceLoad_0))
+                    (vreset! l_maxResourceLoad (JR/invoke l_unitLayer :jm_getMaxResourceLoad_0))
                     (JR/invoke @l_geologicalResource :jm_remove_1 @l_maxResourceLoad)
-                    (JR/invoke @l_unitLayer :jm_setLoad_1 @l_maxResourceLoad)))))
+                    (JR/invoke l_unitLayer :jm_setLoad_1 @l_maxResourceLoad)))))
             (vreset! l_waypointInfoHudPaintable (JR/invoke (JR/fget this :ownerLayer) :jm_getHudPaintable_0))
             (if (JR/eq (JR/fget this :ownerLayer) (JR/invoke @l_waypointInfoHudPaintable :jm_getRtsLayer_0))
                 (do
                 (JR/invoke @l_waypointInfoHudPaintable :jm_updateSelectionInfo_0)))
             (if (not @l_outOfResources)
                 (do
-                (vreset! l_unitWaypointBehavior (JR/invoke @l_unitLayer :jm_getWaypointBehavior_0))
+                (vreset! l_unitWaypointBehavior (JR/invoke l_unitLayer :jm_getWaypointBehavior_0))
                 (vreset! l_rtsLayer nil)
                 (JR/jwhile true false (> (JR/invoke (JR/invoke this :jm_getConnectedWaypointList_0) :jm_size_0) 0)
                     (vreset! l_rtsLayer (JR/invoke (JR/invoke this :jm_getConnectedWaypointList_0) :jm_get_1 0))

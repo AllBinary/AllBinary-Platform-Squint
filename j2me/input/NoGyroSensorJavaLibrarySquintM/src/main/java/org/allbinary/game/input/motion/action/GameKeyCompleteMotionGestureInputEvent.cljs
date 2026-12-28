@@ -35,8 +35,8 @@
 
     
 (defn jinit_3 [this p_name p_motionGestureInput p_inputToGameKeyMapping]
-  (let [ l_name (volatile! p_name) l_motionGestureInput (volatile! p_motionGestureInput) l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
-        (CompleteMotionGestureInputEvent/jinit_2 this @l_name @l_motionGestureInput) (jinitfields this))
+  (let [ l_name p_name l_motionGestureInput p_motionGestureInput l_inputToGameKeyMapping p_inputToGameKeyMapping]
+        (CompleteMotionGestureInputEvent/jinit_2 this l_name l_motionGestureInput) (jinitfields this))
   this)
 
 (defn jnew_3 [p_name p_motionGestureInput p_inputToGameKeyMapping ]
@@ -54,8 +54,8 @@
 
     
 (defn jm_setGameKeyEvent_1 [this p_gameKeyEvent]
-  (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
-        (JR/fset this :gameKeyEvent @l_gameKeyEvent)))
+  (let [ l_gameKeyEvent p_gameKeyEvent]
+        (JR/fset this :gameKeyEvent l_gameKeyEvent)))
 (JR/signature 'GameKeyCompleteMotionGestureInputEvent :jm_setGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_setGameKeyEvent_1)
 
     
@@ -65,8 +65,8 @@
 
     
 (defn jm_setGameKey_1 [this p_gameKey]
-  (let [ l_gameKey (volatile! p_gameKey)]
-        (JR/fset this :gameKey @l_gameKey)))
+  (let [ l_gameKey p_gameKey]
+        (JR/fset this :gameKey l_gameKey)))
 (JR/signature 'GameKeyCompleteMotionGestureInputEvent :jm_setGameKey_1 "Lorg/allbinary/game/input/GameKey;" 'jm_setGameKey_1)
 
     

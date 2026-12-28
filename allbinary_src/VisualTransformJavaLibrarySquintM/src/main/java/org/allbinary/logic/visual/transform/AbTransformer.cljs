@@ -38,9 +38,9 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
+  (let [ l_transformInfoInterface p_transformInfoInterface]
     nil (jinitfields this)
-        (JR/fset this :transformInfoInterface @l_transformInfoInterface))
+        (JR/fset this :transformInfoInterface l_transformInfoInterface))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -53,14 +53,14 @@
 
     
 (defn jm_setInputStream_1 [this p_inputStream]
-  (let [ l_inputStream (volatile! p_inputStream)]
-        (JR/fset this :inputStream @l_inputStream)))
+  (let [ l_inputStream p_inputStream]
+        (JR/fset this :inputStream l_inputStream)))
 (JR/signature 'AbTransformer :jm_setInputStream_1 "Ljava/io/InputStream;" 'jm_setInputStream_1)
 
     
 (defn jm_setURIResolver_1 [this p_uriResolver]
-  (let [ l_uriResolver (volatile! p_uriResolver)]
-        (JR/fset this :uriResolver @l_uriResolver)))
+  (let [ l_uriResolver p_uriResolver]
+        (JR/fset this :uriResolver l_uriResolver)))
 (JR/signature 'AbTransformer :jm_setURIResolver_1 "Ljavax/xml/transform/URIResolver;" 'jm_setURIResolver_1)
 
     
@@ -80,15 +80,15 @@
 
     
 (defn jm_translate_1 [this p_xmlDocumentStr]
-  (let [ l_xmlDocumentStr (volatile! p_xmlDocumentStr) l_result (volatile! nil) l_transformInfoObjectConfigGeneratorInterface (volatile! nil) l_e (volatile! nil)](JR/method
+  (let [ l_xmlDocumentStr p_xmlDocumentStr l_result (volatile! nil) l_transformInfoObjectConfigGeneratorInterface (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :XMLLOGGING))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "xml: \n") (JR/s @l_xmlDocumentStr)) this "translate(String xmlDocumentStr)")))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "xml: \n") (JR/s l_xmlDocumentStr)) this "translate(String xmlDocumentStr)")))
             (if (nil? (JR/invoke this :jm_getURIResolver_0))
                 (do
                 (JR/jthrow (JR/jvm-new java.lang.Exception "No URIResolver"))))
-            (vreset! l_result (JR/invoke (JR/scall 'XslHelper :jm_getInstance_0) :jm_translate_3 (JR/invoke this :jm_getURIResolver_0) (JR/jvm-new javax.xml.transform.stream.StreamSource (JR/invoke this :jm_getInputStream_0)) (JR/jvm-new javax.xml.transform.stream.StreamSource (JR/jvm-new java.io.StringBufferInputStream @l_xmlDocumentStr))))
+            (vreset! l_result (JR/invoke (JR/scall 'XslHelper :jm_getInstance_0) :jm_translate_3 (JR/invoke this :jm_getURIResolver_0) (JR/jvm-new javax.xml.transform.stream.StreamSource (JR/invoke this :jm_getInputStream_0)) (JR/jvm-new javax.xml.transform.stream.StreamSource (JR/jvm-new java.io.StringBufferInputStream l_xmlDocumentStr))))
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :XSLLOGGING))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s "translated xml: ") (JR/s @l_result)) this "translate(String xmlDocumentStr)")))

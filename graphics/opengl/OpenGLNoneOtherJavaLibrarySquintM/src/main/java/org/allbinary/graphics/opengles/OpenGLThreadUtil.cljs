@@ -35,7 +35,7 @@
 
     
 (defn jm_set_1 [this p_glSurfaceView]
-  (let [ l_glSurfaceView (volatile! p_glSurfaceView)]
+  (let [ l_glSurfaceView p_glSurfaceView]
         nil))
 (JR/signature 'OpenGLThreadUtil :jm_set_1 "Ljava/lang/Object;" 'jm_set_1)
 

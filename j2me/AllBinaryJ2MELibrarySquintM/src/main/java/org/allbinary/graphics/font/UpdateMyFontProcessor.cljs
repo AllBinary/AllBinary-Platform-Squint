@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_keyValueDrawCharArray]
-  (let [ l_keyValueDrawCharArray (volatile! p_keyValueDrawCharArray)]
+  (let [ l_keyValueDrawCharArray p_keyValueDrawCharArray]
     (MyFontProcessor/jinit_0 this) (jinitfields this)
-        (JR/fset this :updateMeasurementProcessor @l_keyValueDrawCharArray))
+        (JR/fset this :updateMeasurementProcessor l_keyValueDrawCharArray))
   this)
 
 (defn jnew_1 [p_keyValueDrawCharArray ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_process_1 [this p_graphics]
-  (let [ l_graphics (volatile! p_graphics)]
-        (JR/invoke (JR/fget this :updateMeasurementProcessor) :jm_updateMeasurement_1 @l_graphics)))
+  (let [ l_graphics p_graphics]
+        (JR/invoke (JR/fget this :updateMeasurementProcessor) :jm_updateMeasurement_1 l_graphics)))
 (JR/signature 'UpdateMyFontProcessor :jm_process_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_process_1)
 
 

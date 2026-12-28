@@ -57,32 +57,32 @@
 
     
 (defn jm_removeAt_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/invoke (JR/fget this :list) :jm_removeAt_1 @l_index)))
+  (let [ l_index p_index]
+        (JR/invoke (JR/fget this :list) :jm_removeAt_1 l_index)))
 (JR/signature 'CurrentlyPressedTouchButtonSingleton :jm_removeAt_1 "I" 'jm_removeAt_1)
 
     
 (defn jm_remove_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/invoke (JR/fget this :list) :jm_remove_1 @l_touchButtonInput)))
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (JR/invoke (JR/fget this :list) :jm_remove_1 l_touchButtonInput)))
 (JR/signature 'CurrentlyPressedTouchButtonSingleton :jm_remove_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_remove_1)
 
     
 (defn jm_get_1 [this p_index]
-  (let [ l_index (volatile! p_index)]
-        (JR/aget* (JR/fget (JR/fget this :list) :objectArray) @l_index)))
+  (let [ l_index p_index]
+        (JR/aget* (JR/fget (JR/fget this :list) :objectArray) l_index)))
 (JR/signature 'CurrentlyPressedTouchButtonSingleton :jm_get_1 "I" 'jm_get_1)
 
     
 (defn jm_contains_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/invoke (JR/fget this :list) :jm_contains_1 @l_touchButtonInput)))
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (JR/invoke (JR/fget this :list) :jm_contains_1 l_touchButtonInput)))
 (JR/signature 'CurrentlyPressedTouchButtonSingleton :jm_contains_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_contains_1)
 
     
 (defn jm_add_1 [this p_touchButtonInput]
-  (let [ l_touchButtonInput (volatile! p_touchButtonInput)]
-        (JR/invoke (JR/fget this :list) :jm_add_1 @l_touchButtonInput)))
+  (let [ l_touchButtonInput p_touchButtonInput]
+        (JR/invoke (JR/fget this :list) :jm_add_1 l_touchButtonInput)))
 (JR/signature 'CurrentlyPressedTouchButtonSingleton :jm_add_1 "Lorg/allbinary/input/motion/button/TouchButtonInput;" 'jm_add_1)
 
 

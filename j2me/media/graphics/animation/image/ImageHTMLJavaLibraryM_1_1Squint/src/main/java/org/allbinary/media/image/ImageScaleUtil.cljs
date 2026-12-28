@@ -50,42 +50,42 @@
 
     
 (defn jm_createImage2_7 [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached]
-  (let [ l_imageCache (volatile! p_imageCache) l_originalImage (volatile! p_originalImage) l_scaleNominatorX (volatile! p_scaleNominatorX) l_scaleDenominatorX (volatile! p_scaleDenominatorX) l_scaleNominatorY (volatile! p_scaleNominatorY) l_scaleDenominatorY (volatile! p_scaleDenominatorY) l_cached (volatile! p_cached)]
-        (JR/invoke this :jm_createImage3_8 @l_imageCache @l_originalImage @l_scaleNominatorX @l_scaleDenominatorX @l_scaleNominatorY @l_scaleDenominatorY @l_cached true)))
+  (let [ l_imageCache p_imageCache l_originalImage p_originalImage l_scaleNominatorX p_scaleNominatorX l_scaleDenominatorX p_scaleDenominatorX l_scaleNominatorY p_scaleNominatorY l_scaleDenominatorY p_scaleDenominatorY l_cached p_cached]
+        (JR/invoke this :jm_createImage3_8 l_imageCache l_originalImage l_scaleNominatorX l_scaleDenominatorX l_scaleNominatorY l_scaleDenominatorY l_cached true)))
 (JR/signature 'ImageScaleUtil :jm_createImage2_7 "Lorg/allbinary/image/ImageCache;Ljavax/microedition/lcdui/Image;FFFFZ" 'jm_createImage2_7)
 
     
 (defn jm_createImage3_8 [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached p_mutable]
-  (let [ l_imageCache (volatile! p_imageCache) l_originalImage (volatile! p_originalImage) l_scaleNominatorX (volatile! p_scaleNominatorX) l_scaleDenominatorX (volatile! p_scaleDenominatorX) l_scaleNominatorY (volatile! p_scaleNominatorY) l_scaleDenominatorY (volatile! p_scaleDenominatorY) l_cached (volatile! p_cached) l_mutable (volatile! p_mutable) l_scaleX (volatile! nil) l_scaleY (volatile! nil)]
-        (vreset! l_scaleX (/ (double @l_scaleNominatorX) @l_scaleDenominatorX))
-        (vreset! l_scaleY (/ (double @l_scaleNominatorY) @l_scaleDenominatorY))
-        (JR/invoke this :jm_createImage_5 @l_imageCache @l_originalImage @l_scaleX @l_scaleY @l_cached)))
+  (let [ l_imageCache p_imageCache l_originalImage p_originalImage l_scaleNominatorX p_scaleNominatorX l_scaleDenominatorX p_scaleDenominatorX l_scaleNominatorY p_scaleNominatorY l_scaleDenominatorY p_scaleDenominatorY l_cached p_cached l_mutable p_mutable l_scaleX (volatile! nil) l_scaleY (volatile! nil)]
+        (vreset! l_scaleX (/ (double l_scaleNominatorX) l_scaleDenominatorX))
+        (vreset! l_scaleY (/ (double l_scaleNominatorY) l_scaleDenominatorY))
+        (JR/invoke this :jm_createImage_5 l_imageCache l_originalImage @l_scaleX @l_scaleY l_cached)))
 (JR/signature 'ImageScaleUtil :jm_createImage3_8 "Lorg/allbinary/image/ImageCache;Ljavax/microedition/lcdui/Image;FFFFZZ" 'jm_createImage3_8)
 
     
 (defn jm_createImage_5 [this p_imageCache p_originalImage p_scaleX p_scaleY p_cached]
-  (let [ l_imageCache (volatile! p_imageCache) l_originalImage (volatile! p_originalImage) l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY) l_cached (volatile! p_cached)]
-        (JR/invoke this :jm_createImageInternal_3 @l_originalImage @l_scaleX @l_scaleY)))
+  (let [ l_imageCache p_imageCache l_originalImage p_originalImage l_scaleX p_scaleX l_scaleY p_scaleY l_cached p_cached]
+        (JR/invoke this :jm_createImageInternal_3 l_originalImage l_scaleX l_scaleY)))
 (JR/signature 'ImageScaleUtil :jm_createImage_5 "Lorg/allbinary/image/ImageCache;Ljavax/microedition/lcdui/Image;FFZ" 'jm_createImage_5)
 
     
 (defn jm_createImageInternal_3 [this p_originalImage p_scaleX p_scaleY]
-  (let [ l_originalImage (volatile! p_originalImage) l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY) l_image (volatile! nil) l_originalPlayNImage (volatile! nil) l_originalHTMLImage (volatile! nil) l_htmlImage (volatile! nil) l_canvasImage (volatile! nil) l_canvasSurface (volatile! nil)]
-        (vreset! l_image (JR/invoke (JR/scall 'ImageCreationUtil :jm_getInstance_0) :jm_createImageWH_2 (JR/d2i (* (JR/f32 (JR/invoke @l_originalImage :jm_getWidth_0)) @l_scaleX)) (JR/d2i (* (JR/f32 (JR/invoke @l_originalImage :jm_getHeight_0)) @l_scaleY))))
+  (let [ l_originalImage p_originalImage l_scaleX p_scaleX l_scaleY p_scaleY l_image (volatile! nil) l_originalPlayNImage (volatile! nil) l_originalHTMLImage (volatile! nil) l_htmlImage (volatile! nil) l_canvasImage (volatile! nil) l_canvasSurface (volatile! nil)]
+        (vreset! l_image (JR/invoke (JR/scall 'ImageCreationUtil :jm_getInstance_0) :jm_createImageWH_2 (JR/d2i (* (JR/f32 (JR/invoke l_originalImage :jm_getWidth_0)) l_scaleX)) (JR/d2i (* (JR/f32 (JR/invoke l_originalImage :jm_getHeight_0)) l_scaleY))))
         (if (JR/invoke @l_image :jm_isMutable_0)
             (do
             (vreset! l_originalPlayNImage nil)
-            (if (JR/invoke @l_originalImage :jm_isMutable_0)
+            (if (JR/invoke l_originalImage :jm_isMutable_0)
                 (do
-                (vreset! l_originalHTMLImage @l_originalImage)
+                (vreset! l_originalHTMLImage l_originalImage)
                 (vreset! l_originalPlayNImage (JR/invoke @l_originalHTMLImage :jm_getImage_0)))
                 (do
-                (vreset! l_originalHTMLImage @l_originalImage)
+                (vreset! l_originalHTMLImage l_originalImage)
                 (vreset! l_originalPlayNImage (JR/invoke @l_originalHTMLImage :jm_getImage_0))))
             (vreset! l_htmlImage @l_image)
             (vreset! l_canvasImage (JR/invoke @l_htmlImage :jm_getImage_0))
             (vreset! l_canvasSurface (JR/invoke @l_htmlImage :jm_getCanvasSurface_1 @l_canvasImage))
-            (JR/invoke @l_canvasSurface :jm_drawImage_9 @l_originalPlayNImage 0 0 (JR/invoke @l_image :jm_getWidth_0) (JR/invoke @l_image :jm_getHeight_0) 0 0 (JR/invoke @l_originalImage :jm_getWidth_0) (JR/invoke @l_originalImage :jm_getHeight_0))
+            (JR/invoke @l_canvasSurface :jm_drawImage_9 @l_originalPlayNImage 0 0 (JR/invoke @l_image :jm_getWidth_0) (JR/invoke @l_image :jm_getHeight_0) 0 0 (JR/invoke l_originalImage :jm_getWidth_0) (JR/invoke l_originalImage :jm_getHeight_0))
             @l_image)
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "Not Mutable"))))))

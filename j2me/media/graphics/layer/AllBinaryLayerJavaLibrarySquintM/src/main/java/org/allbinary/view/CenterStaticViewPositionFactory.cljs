@@ -41,9 +41,9 @@
 
     
 (defn jm_getInstance_1 [this p_z]
-  (let [ l_z (volatile! p_z) l_displayInfoSingleton (volatile! nil)]
+  (let [ l_z p_z l_displayInfoSingleton (volatile! nil)]
         (vreset! l_displayInfoSingleton (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
-        (StaticViewPosition/jnew_3 (JR/ishr (JR/invoke @l_displayInfoSingleton :jm_getLastWidth_0) 1) (JR/ishr (JR/invoke @l_displayInfoSingleton :jm_getLastHeight_0) 1) @l_z)))
+        (StaticViewPosition/jnew_3 (JR/ishr (JR/invoke @l_displayInfoSingleton :jm_getLastWidth_0) 1) (JR/ishr (JR/invoke @l_displayInfoSingleton :jm_getLastHeight_0) 1) l_z)))
 (JR/signature 'CenterStaticViewPositionFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
 

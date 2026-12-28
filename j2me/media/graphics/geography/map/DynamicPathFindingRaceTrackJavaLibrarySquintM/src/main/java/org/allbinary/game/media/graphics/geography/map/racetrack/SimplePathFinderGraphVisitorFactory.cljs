@@ -34,11 +34,11 @@
 
     
 (defn jinit_3 [this p_edgeMinimum p_minPathWeight p_maxPathWeight]
-  (let [ l_edgeMinimum (volatile! p_edgeMinimum) l_minPathWeight (volatile! p_minPathWeight) l_maxPathWeight (volatile! p_maxPathWeight)]
+  (let [ l_edgeMinimum p_edgeMinimum l_minPathWeight p_minPathWeight l_maxPathWeight p_maxPathWeight]
     (PathFinderGraphVisitorFactoryBase/jinit_0 this) (jinitfields this)
-        (JR/fset this :edgeMinimum @l_edgeMinimum)
-        (JR/fset this :minPathWeight @l_minPathWeight)
-        (JR/fset this :maxPathWeight @l_maxPathWeight))
+        (JR/fset this :edgeMinimum l_edgeMinimum)
+        (JR/fset this :minPathWeight l_minPathWeight)
+        (JR/fset this :maxPathWeight l_maxPathWeight))
   this)
 
 (defn jnew_3 [p_edgeMinimum p_minPathWeight p_maxPathWeight ]
@@ -46,8 +46,8 @@
 
     
 (defn jm_getInstance_1 [this p_geographicMapInterface]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface)]
-        (BasePathFinderGraphVisitor/jnew_4 @l_geographicMapInterface (JR/fget this :edgeMinimum) (JR/fget this :minPathWeight) (JR/fget this :maxPathWeight))))
+  (let [ l_geographicMapInterface p_geographicMapInterface]
+        (BasePathFinderGraphVisitor/jnew_4 l_geographicMapInterface (JR/fget this :edgeMinimum) (JR/fget this :minPathWeight) (JR/fget this :maxPathWeight))))
 (JR/signature 'SimplePathFinderGraphVisitorFactory :jm_getInstance_1 "Lorg/allbinary/media/graphics/geography/map/BasicGeographicMap;" 'jm_getInstance_1)
 
 

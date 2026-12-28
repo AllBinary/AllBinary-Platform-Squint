@@ -44,10 +44,10 @@
 
     
 (defn jinit_1 [this p_transformInfoInterface]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :request (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0))
-        (JR/invoke this :jm_getFormData_0))
+        (DownloadableInventoryItemView/jm_getFormData_0 this))
   this)
 
 (defn jnew_1 [p_transformInfoInterface ]
@@ -55,8 +55,8 @@
 
     
 (defn jinit_2 [this p_transformInfoInterface p_empty]
-  (let [ l_transformInfoInterface (volatile! p_transformInfoInterface) l_empty (volatile! p_empty)]
-        (HttpStoreComponentView/jinit_1 this @l_transformInfoInterface) (jinitfields this)
+  (let [ l_transformInfoInterface p_transformInfoInterface l_empty p_empty]
+        (HttpStoreComponentView/jinit_1 this l_transformInfoInterface) (jinitfields this)
         (JR/fset this :request (JR/invoke (JR/invoke this :jm_getPageContext_0) :jm_getRequest_0)))
   this)
 
@@ -71,7 +71,7 @@
     
 (defn jm_getFormData_0 [this]
   (let []
-        (JR/invoke this :jm_setRequestHashMap_1 (JR/invoke (MultipartRequestParams/jnew_1 (JR/fget this :request)) :jm_toHashMap_0))
+        (DownloadableInventoryItemView/jm_setRequestHashMap_1 this (JR/invoke (MultipartRequestParams/jnew_1 (JR/fget this :request)) :jm_toHashMap_0))
         (JR/fset this :id (JR/invoke (JR/invoke this :jm_getRequestHashMap_0) :jm_get_1 (JR/fget (JR/fget this :basicItemData) :ID)))))
 
     
@@ -98,9 +98,9 @@
 
     
 (defn jm_processFile_1 [this p_fileItem]
-  (let [ l_fileItem (volatile! p_fileItem) l_fileName (volatile! nil) l_fullPath (volatile! nil) l_itemResourceFile (volatile! nil) l_stringBuffer (volatile! nil) l_file (volatile! nil) l_byteArray (volatile! nil)]
-        (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
-        (vreset! l_fullPath (JR/invoke this :jm_getItemFilePath_0))
+  (let [ l_fileItem p_fileItem l_fileName (volatile! nil) l_fullPath (volatile! nil) l_itemResourceFile (volatile! nil) l_stringBuffer (volatile! nil) l_file (volatile! nil) l_byteArray (volatile! nil)]
+        (vreset! l_fileName (JR/invoke l_fileItem :jm_getName_0))
+        (vreset! l_fullPath (DownloadableInventoryItemView/jm_getItemFilePath_0 this))
         (vreset! l_itemResourceFile (JR/scall 'AbFile :jm_createAbFile_1 @l_fullPath))
         (JR/invoke @l_itemResourceFile :jm_mkdir_0)
         (vreset! l_stringBuffer (StringMaker/jnew_0))
@@ -110,15 +110,15 @@
         (vreset! l_file (JR/scall 'AbFile :jm_createAbFile_1 (JR/to-string-of @l_stringBuffer)))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/invoke @l_file :jm_getPath_0) this "processFiles()")
         (JR/invoke @l_file :jm_createNewFile_0)
-        (vreset! l_byteArray (JR/invoke @l_fileItem :jm_get_0))
+        (vreset! l_byteArray (JR/invoke l_fileItem :jm_get_0))
         (JR/invoke (JR/scall 'FileUtil :jm_getInstance_0) :jm_write_2 (JR/jvm-new java.io.ByteArrayInputStream @l_byteArray) @l_file)))
 (JR/signature 'DownloadableInventoryItemView :jm_processFile_1 "Lorg/apache/commons/fileupload/FileItem;" 'jm_processFile_1)
 
     
 (defn jm_unzip_1 [this p_fileItem]
-  (let [ l_fileItem (volatile! p_fileItem) l_fileName (volatile! nil) l_fullPath (volatile! nil) l_stringBuffer (volatile! nil) l_file (volatile! nil)]
-        (vreset! l_fileName (JR/invoke @l_fileItem :jm_getName_0))
-        (vreset! l_fullPath (JR/invoke this :jm_getItemFilePath_0))
+  (let [ l_fileItem p_fileItem l_fileName (volatile! nil) l_fullPath (volatile! nil) l_stringBuffer (volatile! nil) l_file (volatile! nil)]
+        (vreset! l_fileName (JR/invoke l_fileItem :jm_getName_0))
+        (vreset! l_fullPath (DownloadableInventoryItemView/jm_getItemFilePath_0 this))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 @l_fullPath)
         (JR/invoke @l_stringBuffer :jm_append_1 @l_fileName)
@@ -146,8 +146,8 @@
 
     
 (defn jm_setRequestHashMap_1 [this p_requestHashMap]
-  (let [ l_requestHashMap (volatile! p_requestHashMap)]
-        (JR/fset this :requestHashMap @l_requestHashMap)))
+  (let [ l_requestHashMap p_requestHashMap]
+        (JR/fset this :requestHashMap l_requestHashMap)))
 (JR/signature 'DownloadableInventoryItemView :jm_setRequestHashMap_1 "Ljava/util/HashMap;" 'jm_setRequestHashMap_1)
 
     

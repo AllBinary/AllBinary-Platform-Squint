@@ -34,9 +34,9 @@
 
     
 (defn jinit_2 [this p_hashMap p_pageContext]
-  (let [ l_hashMap (volatile! p_hashMap) l_pageContext (volatile! p_pageContext) l_inventoryTag (volatile! nil) l_inventoryItemViewParentTagHelper (volatile! nil) l_downloadableInventoryItemView (volatile! nil)]
+  (let [ l_hashMap p_hashMap l_pageContext p_pageContext l_inventoryTag (volatile! nil) l_inventoryItemViewParentTagHelper (volatile! nil) l_downloadableInventoryItemView (volatile! nil)]
     (ModifyTable/jinit_0 this) (jinitfields this)
-        (vreset! l_inventoryTag (JR/invoke @l_hashMap :jm_get_1 (JR/sget 'AbTagData "PARENT")))
+        (vreset! l_inventoryTag (JR/invoke l_hashMap :jm_get_1 (JR/sget 'AbTagData "PARENT")))
         (vreset! l_inventoryItemViewParentTagHelper (JR/scall 'InventoryItemViewParentTagHelper :jm_getInstance_0))
         (vreset! l_downloadableInventoryItemView (JR/invoke @l_inventoryItemViewParentTagHelper :jm_getDownloadableInventoryItemView_1 @l_inventoryTag))
         (JR/fset this :downloadableItem (JR/invoke @l_downloadableInventoryItemView :jm_getDownloadableItem_0)))

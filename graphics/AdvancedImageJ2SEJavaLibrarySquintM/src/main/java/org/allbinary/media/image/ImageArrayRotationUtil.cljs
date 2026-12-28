@@ -53,23 +53,23 @@
 
     
 (defn jm_process_3 [this p_imageProcessorInput p_input p_visitor]
-  (let [ l_imageProcessorInput (volatile! p_imageProcessorInput) l_input (volatile! p_input) l_visitor (volatile! p_visitor) l_totalAngle (volatile! nil) l_generatedBufferedImage (volatile! nil) l_bufferedImageArray (volatile! nil) l_index (volatile! nil)]
+  (let [ l_imageProcessorInput p_imageProcessorInput l_input p_input l_visitor p_visitor l_totalAngle (volatile! nil) l_generatedBufferedImage (volatile! nil) l_bufferedImageArray (volatile! nil) l_index (volatile! nil)]
         (vreset! l_totalAngle nil)
-        (if (JR/eq @l_input (JR/fget (JR/fget this :commonStrings) :UP))
+        (if (JR/eq l_input (JR/fget (JR/fget this :commonStrings) :UP))
             (do
             (vreset! l_totalAngle (JR/s (int (JR/unchecked-negate (JR/c2i 90))))))
-            (if (JR/eq @l_input (JR/fget (JR/fget this :commonStrings) :DOWN))
+            (if (JR/eq l_input (JR/fget (JR/fget this :commonStrings) :DOWN))
             (do
             (vreset! l_totalAngle (JR/s 90)))
             (do
-            (vreset! l_totalAngle (JR/s @l_input)))))
+            (vreset! l_totalAngle (JR/s l_input)))))
         (vreset! l_generatedBufferedImage nil)
-        (vreset! l_bufferedImageArray (JR/invoke @l_imageProcessorInput :jm_getBufferedImageArray_0))
+        (vreset! l_bufferedImageArray (JR/invoke l_imageProcessorInput :jm_getBufferedImageArray_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/alen @l_bufferedImageArray)) (do (JR/vinc l_index 1 :int false))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (str (JR/s (JR/fget this :TOTAL_ANGLE)) (JR/s @l_totalAngle)) this (JR/fget (JR/fget this :commonStrings) :RUN))
             (vreset! l_generatedBufferedImage (JR/invoke (JR/scall 'ImageJ2SERotationUtil :jm_getInstance_0) :jm_getRotatedImage_2 (JR/aget* @l_bufferedImageArray @l_index) (JR/invoke @l_totalAngle :jm_intValue_0)))
-            (JR/invoke @l_visitor :jm_visit_3 @l_generatedBufferedImage @l_input @l_index)))))
+            (JR/invoke l_visitor :jm_visit_3 @l_generatedBufferedImage l_input @l_index)))))
 (JR/signature 'ImageArrayRotationUtil :jm_process_3 "Lorg/allbinary/media/image/ImageProcessorInput;Ljava/lang/String;Lorg/allbinary/media/image/ImageProcessedVisitor;" 'jm_process_3)
 
 

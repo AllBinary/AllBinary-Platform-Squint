@@ -44,8 +44,8 @@
 
     
 (defn jm_setStatus_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/fset this :status @l_value)))
+  (let [ l_value p_value]
+        (JR/fset this :status l_value)))
 (JR/signature 'OrderHistoryTag :jm_setStatus_1 "Ljava/lang/String;" 'jm_setStatus_1)
 
     
@@ -78,7 +78,7 @@
                 (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/sget 'OrderHistoryData "SETSTATUS")) 0)
                     (do
                     (JR/invoke (JR/invoke this :jm_getPropertiesHashMap_0) :jm_put_2 (JR/sget 'OrderHistoryData "STATUS") (JR/fget this :status))
-                    (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (JR/invoke this :jm_setOrderStatus_0)))
+                    (JR/invoke (JR/invoke (JR/fget this :pageContext) :jm_getOut_0) :jm_print_1 (OrderHistoryTag/jm_setOrderStatus_0 this)))
                     (if (== (JR/invoke (JR/invoke this :jm_getCommand_0) :jm_compareTo_1 (JR/sget 'GLOBALS2 "VIEW")) 0)
                     (do
                     nil)

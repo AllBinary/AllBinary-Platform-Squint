@@ -45,16 +45,16 @@
     
 (defn jm_start_0 [this]
   (let []
-        (JR/invoke this :jm_setStartTime_1 (java.lang.System/currentTimeMillis))
+        (AndroidDebug/jm_setStartTime_1 this (java.lang.System/currentTimeMillis))
         (JR/scall 'Debug :jm_startMethodTracing_2 "trace" (JR/fget this :bufferSize))
-        (JR/invoke this :jm_setRunning_1 true)))
+        (AndroidDebug/jm_setRunning_1 this true)))
 
     
 (defn jm_stop_0 [this]
   (let []
         (JR/fset this :startTime java.lang.Long/MAX_VALUE)
         (JR/scall 'Debug :jm_stopMethodTracing_0)
-        (JR/invoke this :jm_setRunning_1 false)))
+        (AndroidDebug/jm_setRunning_1 this false)))
 
     
 (defn jm_getMaxTime_0 [this]
@@ -63,8 +63,8 @@
 
     
 (defn jm_setStartTime_1 [this p_startTime]
-  (let [ l_startTime (volatile! p_startTime)]
-        (JR/fset this :startTime @l_startTime)))
+  (let [ l_startTime p_startTime]
+        (JR/fset this :startTime l_startTime)))
 (JR/signature 'AndroidDebug :jm_setStartTime_1 "J" 'jm_setStartTime_1)
 
     
@@ -74,8 +74,8 @@
 
     
 (defn jm_setRunning_1 [this p_running]
-  (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running)))
+  (let [ l_running p_running]
+        (JR/fset this :running l_running)))
 (JR/signature 'AndroidDebug :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     

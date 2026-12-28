@@ -31,13 +31,13 @@
 
     
 (defn jinit_1 [this p_aPath]
-  (let [ l_aPath (volatile! p_aPath) l_pathData (volatile! nil) l_abPathUtil (volatile! nil)]
+  (let [ l_aPath p_aPath l_pathData (volatile! nil) l_abPathUtil (volatile! nil)]
         (AbPath/jinit_2 this (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)) (jinitfields this)
         (vreset! l_pathData (JR/scall 'AbPathData :jm_getInstance_0))
         (vreset! l_abPathUtil (JR/scall 'PathUtil :jm_getInstance_0))
-        (JR/fset this :schema (JR/invoke this :jm_getSchema_1 @l_aPath))
-        (JR/invoke this :jm_setName_1 (JR/invoke @l_pathData :jm_getNameFromPath_1 @l_aPath))
-        (JR/invoke this :jm_setPath_1 (JR/invoke @l_abPathUtil :jm_adjust_1 (JR/invoke this :jm_getPathFromPath_1 (JR/to-string-of (JR/invoke @l_abPathUtil :jm_removeNameFromPath_1 @l_aPath))))))
+        (JR/fset this :schema (JR/invoke this :jm_getSchema_1 l_aPath))
+        (JR/invoke this :jm_setName_1 (JR/invoke @l_pathData :jm_getNameFromPath_1 l_aPath))
+        (JR/invoke this :jm_setPath_1 (JR/invoke @l_abPathUtil :jm_adjust_1 (JR/invoke this :jm_getPathFromPath_1 (JR/to-string-of (JR/invoke @l_abPathUtil :jm_removeNameFromPath_1 l_aPath))))))
   this)
 
 (defn jnew_1 [p_aPath ]

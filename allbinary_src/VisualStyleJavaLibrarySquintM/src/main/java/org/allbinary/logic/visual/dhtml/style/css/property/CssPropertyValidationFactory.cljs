@@ -41,8 +41,8 @@
 
     
 (defn jm_getInstance_1 [p_node]
-  (let [this nil l_node (volatile! p_node)]
-        (FontFamilyValidation/jnew_1 @l_node)))
+  (let [this nil l_node p_node]
+        (FontFamilyValidation/jnew_1 l_node)))
 
 
 

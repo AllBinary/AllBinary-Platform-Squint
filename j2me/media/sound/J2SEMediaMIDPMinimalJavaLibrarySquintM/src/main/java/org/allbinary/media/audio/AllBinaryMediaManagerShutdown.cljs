@@ -42,11 +42,11 @@
 
     
 (defn jm_shutdown_1 [p_soundsFactoryInterface]
-  (let [this nil l_soundsFactoryInterface (volatile! p_soundsFactoryInterface) l_logUtil (volatile! nil) l_commonStrings (volatile! nil)]
+  (let [this nil l_soundsFactoryInterface p_soundsFactoryInterface l_logUtil (volatile! nil) l_commonStrings (volatile! nil)]
         (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (JR/invoke @l_logUtil :jm_putF_3 (JR/fget @l_commonStrings :START) (AllBinaryMediaManagerShutdown/jstatic_instance) "shutdown")
-        (JR/scall 'AllBinaryMediaManager :jm_shutdown_1 @l_soundsFactoryInterface)))
+        (JR/scall 'AllBinaryMediaManager :jm_shutdown_1 l_soundsFactoryInterface)))
 
 
 

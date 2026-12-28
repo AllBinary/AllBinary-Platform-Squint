@@ -40,11 +40,11 @@
 
     
 (defn jinit_3 [this p_turnSpeed p_trackPathSelectionSkill p_aggression]
-  (let [ l_turnSpeed (volatile! p_turnSpeed) l_trackPathSelectionSkill (volatile! p_trackPathSelectionSkill) l_aggression (volatile! p_aggression)]
+  (let [ l_turnSpeed p_turnSpeed l_trackPathSelectionSkill p_trackPathSelectionSkill l_aggression p_aggression]
     nil (jinitfields this)
-        (JR/invoke this :jm_setTurnSpeed_1 @l_turnSpeed)
-        (JR/invoke this :jm_setTrackPathSelectionSkill_1 @l_trackPathSelectionSkill)
-        (JR/fset this :aggression @l_aggression))
+        (JR/invoke this :jm_setTurnSpeed_1 l_turnSpeed)
+        (JR/invoke this :jm_setTrackPathSelectionSkill_1 l_trackPathSelectionSkill)
+        (JR/fset this :aggression l_aggression))
   this)
 
 (defn jnew_3 [p_turnSpeed p_trackPathSelectionSkill p_aggression ]
@@ -57,8 +57,8 @@
 
     
 (defn jm_setTurnSpeed_1 [this p_turnSpeed]
-  (let [ l_turnSpeed (volatile! p_turnSpeed)]
-        (JR/fset this :turnSpeed @l_turnSpeed)))
+  (let [ l_turnSpeed p_turnSpeed]
+        (JR/fset this :turnSpeed l_turnSpeed)))
 (JR/signature 'Driver :jm_setTurnSpeed_1 "Ljava/lang/Integer;" 'jm_setTurnSpeed_1)
 
     
@@ -68,8 +68,8 @@
 
     
 (defn jm_setTrackPathSelectionSkill_1 [this p_trackPathSelectionSkill]
-  (let [ l_trackPathSelectionSkill (volatile! p_trackPathSelectionSkill)]
-        (JR/fset this :trackPathSelectionSkill @l_trackPathSelectionSkill)))
+  (let [ l_trackPathSelectionSkill p_trackPathSelectionSkill]
+        (JR/fset this :trackPathSelectionSkill l_trackPathSelectionSkill)))
 (JR/signature 'Driver :jm_setTrackPathSelectionSkill_1 "Ljava/lang/Integer;" 'jm_setTrackPathSelectionSkill_1)
 
     
@@ -79,8 +79,8 @@
 
     
 (defn jm_setAggression_1 [this p_aggression]
-  (let [ l_aggression (volatile! p_aggression)]
-        (JR/fset this :aggression @l_aggression)))
+  (let [ l_aggression p_aggression]
+        (JR/fset this :aggression l_aggression)))
 (JR/signature 'Driver :jm_setAggression_1 "Lorg/allbinary/game/layer/Aggression;" 'jm_setAggression_1)
 
 

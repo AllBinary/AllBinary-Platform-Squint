@@ -41,11 +41,11 @@
 
     
 (defn jm_getInstance_1 [p_node]
-  (let [this nil l_node (volatile! p_node) l_profileActionScriptOutputInterface (volatile! nil)]
+  (let [this nil l_node p_node l_profileActionScriptOutputInterface (volatile! nil)]
         (vreset! l_profileActionScriptOutputInterface nil)
-        (if (some? (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/sget 'ImageActionScriptOutputData "NAME") (JR/invoke @l_node :jm_getChildNodes_0)))
+        (if (some? (JR/scall 'DomSearchHelper :jm_getNodeNoThrow_2 (JR/sget 'ImageActionScriptOutputData "NAME") (JR/invoke l_node :jm_getChildNodes_0)))
             (do
-            (vreset! l_profileActionScriptOutputInterface (ImageActionScriptOutput/jnew_1 @l_node)))
+            (vreset! l_profileActionScriptOutputInterface (ImageActionScriptOutput/jnew_1 l_node)))
             (do
             (JR/jthrow (JR/jvm-new java.lang.Exception "No Such ActionScript Output"))))
         @l_profileActionScriptOutputInterface))

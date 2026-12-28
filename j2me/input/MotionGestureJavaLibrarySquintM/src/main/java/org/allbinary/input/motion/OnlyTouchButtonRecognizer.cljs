@@ -44,29 +44,29 @@
 
     
 (defn jm_processStartMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_deviceId (volatile! p_deviceId) l_modifiers (volatile! p_modifiers)]
-        (if (JR/invoke (JR/fget this :touchButtonRecognizer) :jm_pressTouchButtonInput_3 @l_x @l_y @l_deviceId)
+  (let [ l_x p_x l_y p_y l_deviceId p_deviceId l_modifiers p_modifiers]
+        (if (JR/invoke (JR/fget this :touchButtonRecognizer) :jm_pressTouchButtonInput_3 l_x l_y l_deviceId)
             (do
             (JR/fset this :touchButtonProcessing true)))))
 (JR/signature 'OnlyTouchButtonRecognizer :jm_processStartMotionEvent_4 "IIII" 'jm_processStartMotionEvent_4)
 
     
 (defn jm_processEndMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_deviceId (volatile! p_deviceId) l_modifiers (volatile! p_modifiers)]
+  (let [ l_x p_x l_y p_y l_deviceId p_deviceId l_modifiers p_modifiers]
         (if (JR/fget this :touchButtonProcessing)
             (do
             (JR/fset this :touchButtonProcessing false)))
-        (if (JR/invoke (JR/fget this :touchButtonRecognizer) :jm_releaseTouchButtonInput_3 @l_x @l_y @l_deviceId)
+        (if (JR/invoke (JR/fget this :touchButtonRecognizer) :jm_releaseTouchButtonInput_3 l_x l_y l_deviceId)
             (do
             nil))))
 (JR/signature 'OnlyTouchButtonRecognizer :jm_processEndMotionEvent_4 "IIII" 'jm_processEndMotionEvent_4)
 
     
 (defn jm_processDraggedMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
-  (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_deviceId (volatile! p_deviceId) l_modifiers (volatile! p_modifiers)]
+  (let [ l_x p_x l_y p_y l_deviceId p_deviceId l_modifiers p_modifiers]
         (if (JR/fget this :touchButtonProcessing)
             (do
-            (JR/invoke (JR/fget this :touchButtonRecognizer) :jm_pressTouchButtonInput_3 @l_x @l_y @l_deviceId)))))
+            (JR/invoke (JR/fget this :touchButtonRecognizer) :jm_pressTouchButtonInput_3 l_x l_y l_deviceId)))))
 (JR/signature 'OnlyTouchButtonRecognizer :jm_processDraggedMotionEvent_4 "IIII" 'jm_processDraggedMotionEvent_4)
 
 

@@ -41,8 +41,8 @@
 
     
 (defn jm_getName_1 [p_anyType]
-  (let [this nil l_anyType (volatile! p_anyType) l_classLoader (volatile! nil)](JR/method
-        (vreset! l_classLoader (JR/invoke (JR/class-name @l_anyType) :jm_getClassLoader_0))
+  (let [this nil l_anyType p_anyType l_classLoader (volatile! nil)](JR/method
+        (vreset! l_classLoader (JR/invoke (JR/class-name l_anyType) :jm_getClassLoader_0))
         (if (some? @l_classLoader)
             (do
             (JR/jreturn (str (JR/s "ClassLoader: ") (JR/s (JR/class-name @l_classLoader))))))

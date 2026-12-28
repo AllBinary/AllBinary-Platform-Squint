@@ -44,13 +44,13 @@
 
     
 (defn jm_searchTotalPath_3 [this p_startPathFindingNodeList p_endPathFindingNodeList p_totalPaths]
-  (let [ l_startPathFindingNodeList (volatile! p_startPathFindingNodeList) l_endPathFindingNodeList (volatile! p_endPathFindingNodeList) l_totalPaths (volatile! p_totalPaths)]
+  (let [ l_startPathFindingNodeList p_startPathFindingNodeList l_endPathFindingNodeList p_endPathFindingNodeList l_totalPaths p_totalPaths]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'GeographicPathFinderBase :jm_searchTotalPath_3 "Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/util/BasicArrayList;I" 'jm_searchTotalPath_3)
 
     
 (defn jm_searchTotalPathN_4 [this p_startPathFindingNodeList p_endPathFindingNodeList p_totalPaths p_multipassState]
-  (let [ l_startPathFindingNodeList (volatile! p_startPathFindingNodeList) l_endPathFindingNodeList (volatile! p_endPathFindingNodeList) l_totalPaths (volatile! p_totalPaths) l_multipassState (volatile! p_multipassState)]
+  (let [ l_startPathFindingNodeList p_startPathFindingNodeList l_endPathFindingNodeList p_endPathFindingNodeList l_totalPaths p_totalPaths l_multipassState p_multipassState]
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 (JR/signature 'GeographicPathFinderBase :jm_searchTotalPathN_4 "Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/util/BasicArrayList;ILorg/allbinary/media/graphics/geography/pathfinding/MultipassState;" 'jm_searchTotalPathN_4)
 

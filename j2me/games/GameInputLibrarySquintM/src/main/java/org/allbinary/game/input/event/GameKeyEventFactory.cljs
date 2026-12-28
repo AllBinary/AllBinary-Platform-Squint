@@ -74,15 +74,15 @@
 
     
 (defn jm_getInstanceForKey_2 [this p_anyType p_key]
-  (let [ l_anyType (volatile! p_anyType) l_key (volatile! p_key) l_gameKeyEvent (volatile! nil)]
-        (vreset! l_gameKeyEvent (JR/aget* (JR/aget* (JR/fget this :ARRAY) (JR/invoke @l_anyType :jm_getSourceId_0)) @l_key))
+  (let [ l_anyType p_anyType l_key p_key l_gameKeyEvent (volatile! nil)]
+        (vreset! l_gameKeyEvent (JR/aget* (JR/aget* (JR/fget this :ARRAY) (JR/invoke l_anyType :jm_getSourceId_0)) l_key))
         @l_gameKeyEvent))
 (JR/signature 'GameKeyEventFactory :jm_getInstanceForKey_2 "Lorg/allbinary/game/input/GameKeyEventSourceInterface;I" 'jm_getInstanceForKey_2)
 
     
 (defn jm_getInstanceForInput_2 [this p_anyType p_input]
-  (let [ l_anyType (volatile! p_anyType) l_input (volatile! p_input) l_gameKeyEvent (volatile! nil)]
-        (vreset! l_gameKeyEvent (JR/aget* (JR/aget* (JR/fget this :ARRAY) (JR/invoke @l_anyType :jm_getSourceId_0)) (JR/invoke @l_input :jm_getId_0)))
+  (let [ l_anyType p_anyType l_input p_input l_gameKeyEvent (volatile! nil)]
+        (vreset! l_gameKeyEvent (JR/aget* (JR/aget* (JR/fget this :ARRAY) (JR/invoke l_anyType :jm_getSourceId_0)) (JR/invoke l_input :jm_getId_0)))
         @l_gameKeyEvent))
 (JR/signature 'GameKeyEventFactory :jm_getInstanceForInput_2 "Lorg/allbinary/game/input/GameKeyEventSourceInterface;Lorg/allbinary/game/input/Input;" 'jm_getInstanceForInput_2)
 

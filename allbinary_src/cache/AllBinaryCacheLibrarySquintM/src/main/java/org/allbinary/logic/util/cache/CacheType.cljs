@@ -33,10 +33,10 @@
 
     
 (defn jinit_2 [this p_vendor p_type]
-  (let [ l_vendor (volatile! p_vendor) l_type (volatile! p_type)]
+  (let [ l_vendor p_vendor l_type p_type]
     nil (jinitfields this)
-        (JR/fset this :vendor @l_vendor)
-        (JR/fset this :type @l_type))
+        (JR/fset this :vendor l_vendor)
+        (JR/fset this :type l_type))
   this)
 
 (defn jnew_2 [p_vendor p_type ]

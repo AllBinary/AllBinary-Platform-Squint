@@ -39,15 +39,15 @@
 
     
 (defn jinit_1 [this p_geographicMapInterface]
-  (let [ l_geographicMapInterface (volatile! p_geographicMapInterface)]
+  (let [ l_geographicMapInterface p_geographicMapInterface]
     nil (jinitfields this)
-        (JR/fset this :geographicMapInterface @l_geographicMapInterface)
+        (JR/fset this :geographicMapInterface l_geographicMapInterface)
         (JR/fset this :geographicMapCellPositionFactoryInterface (JR/invoke (JR/fget this :geographicMapInterface) :jm_getGeographicMapCellPositionFactoryInterface_0))
         (JR/fset this :tiledLayer (JR/invoke (JR/fget this :geographicMapInterface) :jm_getAllBinaryTiledLayer_0))
         (JR/fset this :columns (JR/invoke (JR/fget this :tiledLayer) :jm_getColumns_0))
         (JR/fset this :rows (JR/invoke (JR/fget this :tiledLayer) :jm_getRows_0))
         (JR/fset this :geographicMapCellPositionArray (JR/anew "Object" 2 (JR/fget this :rows) (JR/fget this :columns)))
-        (JR/invoke this :jm_init_0))
+        (BasicGeographicMapCellPositionFactory/jm_init_0 this))
   this)
 
 (defn jnew_1 [p_geographicMapInterface ]
@@ -69,7 +69,7 @@
 
     
 (defn jm_visit_1 [this p_geographicMapCelPositionFactoryInitVisitorInterface]
-  (let [ l_geographicMapCelPositionFactoryInitVisitorInterface (volatile! p_geographicMapCelPositionFactoryInitVisitorInterface) l_tiledLayer (volatile! nil) l_columns (volatile! nil) l_rows (volatile! nil) l_cellPosition (volatile! nil) l_row (volatile! nil) l_column (volatile! nil) l_commonSeps (volatile! nil) l_e (volatile! nil)]
+  (let [ l_geographicMapCelPositionFactoryInitVisitorInterface p_geographicMapCelPositionFactoryInitVisitorInterface l_tiledLayer (volatile! nil) l_columns (volatile! nil) l_rows (volatile! nil) l_cellPosition (volatile! nil) l_row (volatile! nil) l_column (volatile! nil) l_commonSeps (volatile! nil) l_e (volatile! nil)]
         (vreset! l_tiledLayer (JR/fget this :tiledLayer))
         (vreset! l_columns (JR/invoke this :jm_getColumns_0))
         (vreset! l_rows (JR/invoke this :jm_getRows_0))
@@ -80,7 +80,7 @@
                 (do (vreset! l_row 0)
                     (JR/jfor false false (< @l_row @l_rows) (do (JR/vinc l_row 1 :int false))
                     (vreset! l_cellPosition (JR/invoke this :jm_getAt_2 @l_column @l_row))
-                    (JR/invoke @l_geographicMapCelPositionFactoryInitVisitorInterface :jm_visit_2 @l_tiledLayer @l_cellPosition))))))
+                    (JR/invoke l_geographicMapCelPositionFactoryInitVisitorInterface :jm_visit_2 @l_tiledLayer @l_cellPosition))))))
             (catch :default jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
@@ -90,24 +90,24 @@
 
     
 (defn jm_getAt_2 [this p_i_column p_i_row]
-  (let [ l_i_column (volatile! p_i_column) l_i_row (volatile! p_i_row)]
-        (JR/aget* (JR/aget* (JR/fget this :geographicMapCellPositionArray) @l_i_row) @l_i_column)))
+  (let [ l_i_column p_i_column l_i_row p_i_row]
+        (JR/aget* (JR/aget* (JR/fget this :geographicMapCellPositionArray) l_i_row) l_i_column)))
 (JR/signature 'BasicGeographicMapCellPositionFactory :jm_getAt_2 "II" 'jm_getAt_2)
 
     
 (defn jm_getInstance_1 [this p_anotherMapGeographicMapCellPosition]
-  (let [ l_anotherMapGeographicMapCellPosition (volatile! p_anotherMapGeographicMapCellPosition)]
-        (JR/invoke this :jm_getAt_2 (JR/invoke @l_anotherMapGeographicMapCellPosition :jm_getColumn_0) (JR/invoke @l_anotherMapGeographicMapCellPosition :jm_getRow_0))))
+  (let [ l_anotherMapGeographicMapCellPosition p_anotherMapGeographicMapCellPosition]
+        (JR/invoke this :jm_getAt_2 (JR/invoke l_anotherMapGeographicMapCellPosition :jm_getColumn_0) (JR/invoke l_anotherMapGeographicMapCellPosition :jm_getRow_0))))
 (JR/signature 'BasicGeographicMapCellPositionFactory :jm_getInstance_1 "Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_getInstance_1)
 
     
 (defn jm_createInstance_4 [this p_i_column p_i_row p_width p_height]
-  (let [ l_i_column (volatile! p_i_column) l_i_row (volatile! p_i_row) l_width (volatile! p_width) l_height (volatile! p_height) l_cellPositionCanBeNull (volatile! nil)]
-        (vreset! l_cellPositionCanBeNull (JR/aget* (JR/aget* (JR/fget this :geographicMapCellPositionArray) @l_i_row) @l_i_column))
+  (let [ l_i_column p_i_column l_i_row p_i_row l_width p_width l_height p_height l_cellPositionCanBeNull (volatile! nil)]
+        (vreset! l_cellPositionCanBeNull (JR/aget* (JR/aget* (JR/fget this :geographicMapCellPositionArray) l_i_row) l_i_column))
         (if (nil? @l_cellPositionCanBeNull)
             (do
-            (vreset! l_cellPositionCanBeNull (JR/invoke (JR/fget this :geographicMapCellPositionFactoryInterface) :jm_getInstance_7 (JR/fget this :geographicMapInterface) @l_i_column @l_i_row (JR/fget this :columns) (JR/fget this :rows) @l_width @l_height))
-            (JR/aset* (JR/aget* (JR/fget this :geographicMapCellPositionArray) @l_i_row) @l_i_column @l_cellPositionCanBeNull)))
+            (vreset! l_cellPositionCanBeNull (JR/invoke (JR/fget this :geographicMapCellPositionFactoryInterface) :jm_getInstance_7 (JR/fget this :geographicMapInterface) l_i_column l_i_row (JR/fget this :columns) (JR/fget this :rows) l_width l_height))
+            (JR/aset* (JR/aget* (JR/fget this :geographicMapCellPositionArray) l_i_row) l_i_column @l_cellPositionCanBeNull)))
         @l_cellPositionCanBeNull))
 (JR/signature 'BasicGeographicMapCellPositionFactory :jm_createInstance_4 "IIII" 'jm_createInstance_4)
 

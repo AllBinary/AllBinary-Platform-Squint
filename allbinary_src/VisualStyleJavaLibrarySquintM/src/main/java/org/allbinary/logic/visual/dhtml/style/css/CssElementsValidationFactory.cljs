@@ -41,14 +41,14 @@
 
     
 (defn jm_getInstance_1_oLorg_allbinary_util_BasicArrayList_ [p_cssElementStyleNodeList]
-  (let [this nil l_cssElementStyleNodeList (volatile! p_cssElementStyleNodeList) l_styles (volatile! nil) l_size (volatile! nil) l_cssElementStyleNode (volatile! nil) l_cssValidationInterface (volatile! nil) l_index (volatile! nil)]
+  (let [this nil l_cssElementStyleNodeList p_cssElementStyleNodeList l_styles (volatile! nil) l_size (volatile! nil) l_cssElementStyleNode (volatile! nil) l_cssValidationInterface (volatile! nil) l_index (volatile! nil)]
         (vreset! l_styles (BasicArrayListD/jnew_0))
-        (vreset! l_size (JR/invoke @l_cssElementStyleNodeList :jm_size_0))
+        (vreset! l_size (JR/invoke l_cssElementStyleNodeList :jm_size_0))
         (vreset! l_cssElementStyleNode nil)
         (vreset! l_cssValidationInterface nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_cssElementStyleNode (JR/invoke @l_cssElementStyleNodeList :jm_get_1 @l_index))
+            (vreset! l_cssElementStyleNode (JR/invoke l_cssElementStyleNodeList :jm_get_1 @l_index))
             (vreset! l_cssValidationInterface (JR/scall 'CssElementValidationFactory :jm_getInstance_1 @l_cssElementStyleNode))
             (JR/invoke @l_styles :jm_add_1 @l_cssValidationInterface)))
         @l_styles))
@@ -59,7 +59,7 @@
 
     
 (defn jm_getInstance_1_oLjava_util_HashMap_ [p_hashMap]
-  (let [this nil l_hashMap (volatile! p_hashMap) l_styles (volatile! nil)]
+  (let [this nil l_hashMap p_hashMap l_styles (volatile! nil)]
         (vreset! l_styles (BasicArrayListD/jnew_0))
         @l_styles))
 

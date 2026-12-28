@@ -50,14 +50,14 @@
 
     
 (defn jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2 [this p_vector p_pointsPerFrame]
-  (let [ l_vector (volatile! p_vector) l_pointsPerFrame (volatile! p_pointsPerFrame) l_size (volatile! nil) l_points (volatile! nil) l_nextBasicArrayList (volatile! nil) l_framePoints (volatile! nil) l_pointIndex (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_size (JR/invoke @l_vector :jm_size_0))
-        (vreset! l_points (JR/anew "INT" 3 @l_size @l_pointsPerFrame 2))
+  (let [ l_vector p_vector l_pointsPerFrame p_pointsPerFrame l_size (volatile! nil) l_points (volatile! nil) l_nextBasicArrayList (volatile! nil) l_framePoints (volatile! nil) l_pointIndex (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_size (JR/invoke l_vector :jm_size_0))
+        (vreset! l_points (JR/anew "INT" 3 @l_size l_pointsPerFrame 2))
         (vreset! l_nextBasicArrayList nil)
         (vreset! l_framePoints nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_nextBasicArrayList (JR/aget* (JR/fget @l_vector :objectArray) @l_index))
+            (vreset! l_nextBasicArrayList (JR/aget* (JR/fget l_vector :objectArray) @l_index))
             (vreset! l_framePoints (JR/invoke this :jm_toFrameArrayFromPointBasicArrayList_1 @l_nextBasicArrayList))
             (do (vreset! l_pointIndex 0)
                 (JR/jfor false false (< @l_pointIndex (JR/alen @l_framePoints)) (do (JR/vinc l_pointIndex 1 :int false))
@@ -68,14 +68,14 @@
 
     
 (defn jm_toAnimationArrayFromListOfPointList_1 [this p_vector]
-  (let [ l_vector (volatile! p_vector) l_size (volatile! nil) l_points (volatile! nil) l_nextBasicArrayList (volatile! nil) l_framePoints (volatile! nil) l_pointIndex (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_size (JR/invoke @l_vector :jm_size_0))
+  (let [ l_vector p_vector l_size (volatile! nil) l_points (volatile! nil) l_nextBasicArrayList (volatile! nil) l_framePoints (volatile! nil) l_pointIndex (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_size (JR/invoke l_vector :jm_size_0))
         (vreset! l_points (JR/anew "INT" 3 @l_size 0 0))
         (vreset! l_nextBasicArrayList nil)
         (vreset! l_framePoints nil)
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_nextBasicArrayList (JR/aget* (JR/fget @l_vector :objectArray) @l_index))
+            (vreset! l_nextBasicArrayList (JR/aget* (JR/fget l_vector :objectArray) @l_index))
             (vreset! l_framePoints (JR/invoke this :jm_toFrameArrayFromPointBasicArrayList_1 @l_nextBasicArrayList))
             (JR/aset* @l_points @l_index (JR/anew "INT" 2 (JR/alen @l_framePoints) 2))
             (do (vreset! l_pointIndex 0)
@@ -87,12 +87,12 @@
 
     
 (defn jm_toFrameArrayFromPointBasicArrayList_1 [this p_list]
-  (let [ l_list (volatile! p_list) l_points (volatile! nil) l_size (volatile! nil) l_nextPoint (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_points (JR/anew "INT" 2 (JR/invoke @l_list :jm_size_0) 2))
-        (vreset! l_size (JR/invoke @l_list :jm_size_0))
+  (let [ l_list p_list l_points (volatile! nil) l_size (volatile! nil) l_nextPoint (volatile! nil) l_index (volatile! nil)]
+        (vreset! l_points (JR/anew "INT" 2 (JR/invoke l_list :jm_size_0) 2))
+        (vreset! l_size (JR/invoke l_list :jm_size_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_nextPoint (JR/aget* (JR/fget @l_list :objectArray) @l_index))
+            (vreset! l_nextPoint (JR/aget* (JR/fget l_list :objectArray) @l_index))
             (JR/aset* (JR/aget* @l_points @l_index) 0 (JR/invoke @l_nextPoint :jm_getX_0))
             (JR/aset* (JR/aget* @l_points @l_index) 1 (JR/invoke @l_nextPoint :jm_getY_0))))
         @l_points))

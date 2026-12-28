@@ -39,12 +39,12 @@
 
     
 (defn jinit_2 [this p_point p_typesAllowedList]
-  (let [ l_point (volatile! p_point) l_typesAllowedList (volatile! p_typesAllowedList)]
+  (let [ l_point p_point l_typesAllowedList p_typesAllowedList]
     nil (jinitfields this)
-        (JR/fset this :x (JR/invoke @l_point :jm_getX_0))
-        (JR/fset this :y (JR/invoke @l_point :jm_getY_0))
-        (JR/fset this :z (JR/invoke @l_point :jm_getZ_0))
-        (JR/fset this :typesAllowedList @l_typesAllowedList))
+        (JR/fset this :x (JR/invoke l_point :jm_getX_0))
+        (JR/fset this :y (JR/invoke l_point :jm_getY_0))
+        (JR/fset this :z (JR/invoke l_point :jm_getZ_0))
+        (JR/fset this :typesAllowedList l_typesAllowedList))
   this)
 
 (defn jnew_2 [p_point p_typesAllowedList ]
@@ -72,8 +72,8 @@
 
     
 (defn jm_setTypesAllowedList_1 [this p_typesAllowedList]
-  (let [ l_typesAllowedList (volatile! p_typesAllowedList)]
-        (JR/fset this :typesAllowedList @l_typesAllowedList)))
+  (let [ l_typesAllowedList p_typesAllowedList]
+        (JR/fset this :typesAllowedList l_typesAllowedList)))
 (JR/signature 'RelativeRelationship :jm_setTypesAllowedList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setTypesAllowedList_1)
 
 

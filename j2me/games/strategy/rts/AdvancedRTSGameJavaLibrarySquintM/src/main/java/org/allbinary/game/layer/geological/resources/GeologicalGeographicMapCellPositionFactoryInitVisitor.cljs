@@ -38,8 +38,8 @@
 
     
 (defn jm_visit_2 [this p_tiledLayer p_cellPosition]
-  (let [ l_tiledLayer (volatile! p_tiledLayer) l_cellPosition (volatile! p_cellPosition) l_geologicalGeographicMapCellPosition (volatile! nil)]
-        (vreset! l_geologicalGeographicMapCellPosition @l_cellPosition)
+  (let [ l_tiledLayer p_tiledLayer l_cellPosition p_cellPosition l_geologicalGeographicMapCellPosition (volatile! nil)]
+        (vreset! l_geologicalGeographicMapCellPosition l_cellPosition)
         (JR/invoke (JR/invoke @l_geologicalGeographicMapCellPosition :jm_getGeologicalResource_0) :jm_init_0)))
 (JR/signature 'GeologicalGeographicMapCellPositionFactoryInitVisitor :jm_visit_2 "Lorg/allbinary/game/layer/AllBinaryTiledLayer;Lorg/allbinary/media/graphics/geography/map/GeographicMapCellPosition;" 'jm_visit_2)
 

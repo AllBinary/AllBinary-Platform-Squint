@@ -49,14 +49,14 @@
 
     
 (defn jm_isTestHtmlPathValid_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke (JR/fget this :directory) :jm_create_1 @l_value)))
+  (let [ l_value p_value]
+        (JR/invoke (JR/fget this :directory) :jm_create_1 l_value)))
 (JR/signature 'InitInfo2 :jm_isTestHtmlPathValid_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_isTestHtmlPathValid_1)
 
     
 (defn jm_isMainPathValid_1 [this p_value]
-  (let [ l_value (volatile! p_value)]
-        (JR/invoke (JR/fget this :directory) :jm_create_1 @l_value)))
+  (let [ l_value p_value]
+        (JR/invoke (JR/fget this :directory) :jm_create_1 l_value)))
 (JR/signature 'InitInfo2 :jm_isMainPathValid_1 "Lorg/allbinary/logic/io/path/AbPath;" 'jm_isMainPathValid_1)
 
 

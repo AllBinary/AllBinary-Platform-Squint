@@ -32,9 +32,9 @@
 
     
 (defn jinit_1 [this p_name]
-  (let [ l_name (volatile! p_name)]
+  (let [ l_name p_name]
     nil (jinitfields this)
-        (JR/fset this :name @l_name))
+        (JR/fset this :name l_name))
   this)
 
 (defn jnew_1 [p_name ]
@@ -42,8 +42,8 @@
 
     
 (defn jm_isEqual_1 [this p_tenderType]
-  (let [ l_tenderType (volatile! p_tenderType)]
-        (if (== (JR/invoke (JR/to-string-of this) :jm_compareTo_1 (JR/to-string-of @l_tenderType)) 0)
+  (let [ l_tenderType p_tenderType]
+        (if (== (JR/invoke (JR/to-string-of this) :jm_compareTo_1 (JR/to-string-of l_tenderType)) 0)
             (do
             true)
             (do

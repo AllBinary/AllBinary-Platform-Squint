@@ -31,8 +31,8 @@
 
     
 (defn jinit_1 [this p_databaseConnectionInfoInterface]
-  (let [ l_databaseConnectionInfoInterface (volatile! p_databaseConnectionInfoInterface)]
-        (AbSqlBasic/jinit_1 this @l_databaseConnectionInfoInterface) (jinitfields this))
+  (let [ l_databaseConnectionInfoInterface p_databaseConnectionInfoInterface]
+        (AbSqlBasic/jinit_1 this l_databaseConnectionInfoInterface) (jinitfields this))
   this)
 
 (defn jnew_1 [p_databaseConnectionInfoInterface ]

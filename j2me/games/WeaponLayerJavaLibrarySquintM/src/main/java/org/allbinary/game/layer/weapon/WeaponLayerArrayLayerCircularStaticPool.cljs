@@ -69,14 +69,14 @@
 
     
 (defn jm_getWeaponLayerArrays_1 [this p_size]
-  (let [ l_size (volatile! p_size)](JR/method
-        (if (== @l_size 1)
+  (let [ l_size p_size](JR/method
+        (if (== l_size 1)
             (do
             (JR/jreturn (JR/fget this :WEAPONLAYER_ARRAY)))
-            (if (== @l_size 2)
+            (if (== l_size 2)
             (do
             (JR/jreturn (JR/fget this :TWO_WEAPONLAYER_ARRAY)))
-            (if (== @l_size 3)
+            (if (== l_size 3)
             (do
             (JR/jreturn (JR/fget this :THREE_WEAPONLAYER_ARRAY))))))
         (JR/jthrow (JR/jvm-new java.lang.RuntimeException)))))
@@ -84,8 +84,8 @@
 
     
 (defn jm_getInstanceArray_1 [this p_size]
-  (let [ l_size (volatile! p_size) l_weaponLayerArray (volatile! nil)]
-        (vreset! l_weaponLayerArray (JR/aget* (JR/invoke this :jm_getWeaponLayerArrays_1 @l_size) (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)))
+  (let [ l_size p_size l_weaponLayerArray (volatile! nil)]
+        (vreset! l_weaponLayerArray (JR/aget* (WeaponLayerArrayLayerCircularStaticPool/jm_getWeaponLayerArrays_1 this l_size) (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0)))
         (JR/invoke (JR/fget this :circularIndexUtil) :jm_next_0)
         @l_weaponLayerArray))
 (JR/signature 'WeaponLayerArrayLayerCircularStaticPool :jm_getInstanceArray_1 "I" 'jm_getInstanceArray_1)

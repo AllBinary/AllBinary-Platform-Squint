@@ -55,8 +55,8 @@
 
     
 (defn jm_initView_1 [this p_view]
-  (let [ l_view (volatile! p_view)]
-        (JR/invoke-super 'AndroidGameStatistics this :jm_initView_1 @l_view)
+  (let [ l_view p_view]
+        (JR/invoke-super 'AndroidGameStatistics this :jm_initView_1 l_view)
         (JR/fset this :frameProcessingTimeElapsed (JR/invoke (JR/invoke this :jm_getTimeDelayHelper_0) :jm_getStartTime_0))
         (JR/fset this :bestFrameProcessingTime java.lang.Integer/MAX_VALUE)
         (JR/fset this :worstFrameProcessingTime 0)))
